@@ -1,0 +1,193 @@
+"""Exercise the installed SDK and the real stdio entry point, without network or API keys."""
+
+import asyncio
+import json
+import subprocess
+import sys
+import unittest
+from importlib.metadata import PackageNotFoundError, version
+from pathlib import Path
+
+from econspec.api import call_tool, tool_definitions
+from econspec.proof import lean_executable
+
+ROOT = Path(__file__).resolve().parents[1]
+try:
+    HAS_MCP = version("mcp").startswith("2.")
+except PackageNotFoundError:
+    HAS_MCP = False
+
+if HAS_MCP:
+    from mcp import Client, MCPError, StdioServerParameters
+
+    SERVER = StdioServerParameters(
+        command=sys.executable, args=["-m", "econspec.mcp_server"], cwd=ROOT
+    )
+
+
+class OptionalDependencyTests(unittest.TestCase):
+    def test_without_extra(self):
+        run = subprocess.run(
+            [sys.executable, "-E", "-S", "-m", "econspec.mcp_server"],
+            cwd=ROOT,
+            check=False,
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        self.assertNotEqual(run.returncode, 0)
+        self.assertEqual(run.stdout, "")
+        self.assertIn(".[mcp]", run.stderr)
+
+
+@unittest.skipUnless(HAS_MCP, "Install .[mcp] to run the stdio integration tests.")
+class StdioTests(unittest.IsolatedAsyncioTestCase):
+    async def test_paper_workflow(self):
+        async with asyncio.timeout(120), Client(SERVER) as client:
+
+            async def run(name, args):
+                response = await client.call_tool(name, args)
+                self.assertFalse(response.is_error, response.content)
+                self.assertEqual(json.loads(response.content[0].text), response.structured_content)
+                return response.structured_content
+
+            inputs = await run("data_compute_example", {})
+            result = await run("solve_equilibrium", inputs)
+            self.assertEqual(result, call_tool("solve_equilibrium", inputs))
+            self.assertAlmostEqual(result["market"]["W"], 1.697383891146366)
+            checked = await run(
+                "verify_data_compute", {**inputs, "regime": "market", "candidate": result["market"]}
+            )
+            self.assertTrue(checked["valid"])
+            grid = await run(
+                "scan_data_compute", {**inputs, "parameter": "eta1", "values": ["1/2", "13/20"]}
+            )
+            self.assertAlmostEqual(grid["points"][1]["planner"]["W"], result["planner"]["W"])
+            extra = await run(
+                "solve_extension", {"scenario": {**inputs, "kind": "resale", "settings": {}}}
+            )
+            self.assertAlmostEqual(extra["mixed"]["W"], 1.18707778)
+            tables = await run("reproduce_paper", {"section": "tables"})
+            self.assertEqual(tables["tables"]["3"]["matched"], 20)
+            if lean_executable():
+                proof = await run("check_paper_lean", {})
+                self.assertEqual(proof["status"], "checked")
+                self.assertIn("EconSpec.DataCompute.mixed_incompatible", proof["axioms"])
+                self.assertIn("EconSpec.DataCompute.zero_privacy", proof["axioms"])
+            rejected = await client.call_tool("check_paper_lean", {"source": "#eval 2"})
+            self.assertTrue(rejected.is_error)
+
+    async def test_discovery_and_exact_solution(self):
+        async with asyncio.timeout(30), Client(SERVER) as client:
+            listed = (await client.list_tools()).tools
+            expected = tool_definitions()
+            self.assertEqual([t.name for t in listed], [t["name"] for t in expected])
+            for tool, spec in zip(listed, expected, strict=True):
+                self.assertEqual(tool.input_schema, spec["inputSchema"])
+                self.assertEqual(tool.description, spec["description"])
+                self.assertTrue(tool.annotations.read_only_hint)
+                self.assertFalse(tool.annotations.open_world_hint)
+
+            model = {
+                "goods": ["x", "y"],
+                "numeraire": "y",
+                "agents": [
+                    {
+                        "id": "甲",
+                        "shares": {"x": "7/10", "y": "0.3"},
+                        "endowment": {"x": 5, "y": 7},
+                    },
+                    {
+                        "id": "乙",
+                        "shares": {"x": "0.3", "y": "0.7"},
+                        "endowment": {"x": 5, "y": 3},
+                    },
+                ],
+            }
+            result = await client.call_tool("solve_equilibrium", {"model": model})
+            self.assertFalse(result.is_error)
+            solution = result.structured_content
+            self.assertEqual(solution, json.loads(result.content[0].text))
+            self.assertEqual(solution, call_tool("solve_equilibrium", {"model": model}))
+            self.assertEqual(solution["prices"], {"x": "29/25", "y": "1"})
+
+            candidate = {
+                "model": model,
+                "prices": solution["prices"],
+                "allocations": solution["allocations"],
+            }
+            verified = await client.call_tool("verify_equilibrium", candidate)
+            self.assertFalse(verified.is_error)
+            self.assertTrue(verified.structured_content["valid"])
+            # A check that rejects a candidate still counts as a successful tool call.
+            candidate["prices"]["x"] = "1"
+            rejected = await client.call_tool("verify_equilibrium", candidate)
+            self.assertFalse(rejected.is_error)
+            self.assertFalse(rejected.structured_content["valid"])
+
+    async def test_legacy_client_recovers_from_invalid_calls(self):
+        async with asyncio.timeout(30), Client(SERVER, mode="legacy") as client:
+            with self.assertRaises(MCPError) as err:
+                await client.call_tool("not_an_econspec_tool", {})
+            self.assertEqual(err.exception.code, -32602)
+            invalid = await client.call_tool("solve_equilibrium", {"model": "model.json"})
+            self.assertTrue(invalid.is_error)
+            self.assertEqual(json.loads(invalid.content[0].text), invalid.structured_content)
+            error = invalid.structured_content["error"]
+            self.assertEqual(error["code"], "expected_object")
+            self.assertEqual(error["path"], "model")
+            self.assertTrue(error["message"])
+            example = await client.call_tool("example_model", {})
+            self.assertFalse(example.is_error)
+            self.assertEqual(example.structured_content, call_tool("example_model", {}))
+
+    async def test_research_workflow(self):
+        async with asyncio.timeout(30), Client(SERVER) as client:
+
+            async def run(name, arguments):
+                result = await client.call_tool(name, arguments)
+                self.assertFalse(result.is_error, result.content)
+                self.assertEqual(result.structured_content, json.loads(result.content[0].text))
+                return result.structured_content
+
+            scenario = await run("example_model", {})
+            model = {"model": scenario["model"]}
+            self.assertTrue((await run("validate_model", model))["valid"])
+            compiled = await run("compile_model", model)
+            self.assertEqual(compiled["numeraire"], "y")
+            experiment = await run("counterfactual", scenario)
+            self.assertEqual(experiment["after"]["prices"]["x"], "29/25")
+            route = {k: v for k, v in scenario["transfer"].items() if k != "amount"}
+            sweep = await run(
+                "comparative_statics", {**model, "transfer": route, "amounts": [0, 1, 2]}
+            )
+            self.assertEqual(sweep["points"][-1]["prices"], experiment["after"]["prices"])
+            search = {
+                **scenario,
+                "claim": {"effect": "increases", "when": "any"},
+                "grid": ["0.2", "0.5", "0.8"],
+            }
+            counterexample = await run("search_counterexample", search)
+            self.assertEqual(counterexample["witness"]["after"]["prices"]["x"], "19/25")
+            search["claim"]["when"] = "recipient_share_higher"
+            conditional = await run("search_counterexample", search)
+            self.assertEqual(conditional["status"], "no_counterexample_in_grid")
+            self.assertIsNone(conditional["witness"])
+            proof = await run("export_lean", scenario)
+            self.assertEqual(proof["status"], "unchecked")
+            self.assertIn("29/25", proof["source"])
+
+    @unittest.skipUnless(lean_executable(), "Install Lean 4.24.0 to exercise the MCP checker.")
+    async def test_lean_checks_trusted_numeric_instance_only(self):
+        async with asyncio.timeout(90), Client(SERVER) as client:
+            args = call_tool("example_model", {})
+            invalid = await client.call_tool("check_lean", {**args, "source": "arbitrary"})
+            self.assertTrue(invalid.is_error)
+            self.assertEqual(invalid.structured_content["error"]["code"], "unexpected_field")
+            proof = await client.call_tool("check_lean", args)
+            self.assertFalse(proof.is_error, proof.content)
+            self.assertEqual(proof.structured_content["status"], "checked")
+            self.assertEqual(
+                proof.structured_content["source"], call_tool("export_lean", args)["source"]
+            )

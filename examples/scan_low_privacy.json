@@ -1,0 +1,8 @@
+{
+  "model": {
+    "kind": "data_compute.xie_wei_li_2026",
+    "parameters": {"phi": 0.01}
+  },
+  "parameter": "eta1",
+  "values": [0.5, 0.65, 0.75, 0.7752257227956818, 0.8, 0.9]
+}

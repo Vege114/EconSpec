@@ -1,0 +1,9 @@
+{
+  "kind": "exchange.cobb_douglas",
+  "goods": ["x", "y"],
+  "numeraire": "y",
+  "agents": [
+    {"id": "A", "shares": {"x": "0.7", "y": "0.3"}, "endowment": {"x": 5, "y": 5}},
+    {"id": "B", "shares": {"x": "0.3", "y": "0.7"}, "endowment": {"x": 5, "y": 5}}
+  ]
+}

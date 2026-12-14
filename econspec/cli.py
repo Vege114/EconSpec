@@ -1,0 +1,197 @@
+"""Command-line entry point for the lab, exact tools and optional Lean checker."""
+
+import argparse
+import sys
+from fractions import Fraction
+from pathlib import Path
+
+from . import __version__
+from .api import call_tool, example_model, tool_definitions
+from .experiments import CONDITIONS, EFFECTS
+from .jsonio import MAX_INPUT, decode_json, encode_json
+from .model import SpecError, parse_model
+from .proof import check_lean
+from .replay import replay
+
+_SIMPLE = {"solve": "solve_equilibrium", "validate": "validate_model", "compile": "compile_model"}
+_SCENARIOS = {
+    "transfer": "counterfactual",
+    "scan": "comparative_statics",
+    "search": "search_counterexample",
+    "lean": "export_lean",
+}
+
+
+def _parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="econspec", description="Solve exchange or data-compute economies and verify results."
+    )
+    parser.add_argument("--version", action="version", version=__version__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("demo", help="Run the two-household redistribution experiment.")
+    lab = commands.add_parser("serve", help="Start the local interactive lab on 127.0.0.1.")
+    lab.add_argument("--port", type=int, default=8765, help="Use 0 to select an available port.")
+    lab.add_argument(
+        "--open", action="store_true", help="Open the local lab in your default browser."
+    )
+    commands.add_parser("tools", help="Print the machine-readable tool catalog.")
+    paper = commands.add_parser(
+        "reproduce", help="Recompute the tables and figures of Xie, Wei & Li (2026)."
+    )
+    paper.add_argument(
+        "--output",
+        type=Path,
+        help="Write an offline HTML report, JSON and CSV files in this directory.",
+    )
+    paper.add_argument(
+        "--check", action="store_true", help="Run Lean on the bundled algebraic checks."
+    )
+    paper.add_argument(
+        "--json", action="store_true", help="Write a compact, machine-readable summary to stdout."
+    )
+    rerun = commands.add_parser(
+        "replay", help="Recompute and compare a JSON record exported by the lab."
+    )
+    rerun.add_argument("record", help="Saved JSON file or - for stdin.")
+    call = commands.add_parser("call", help="Invoke a tool on a JSON arguments object.")
+    call.add_argument("name")
+    call.add_argument("input", nargs="?", help="Arguments JSON file or - for stdin.")
+    for name, tool in _SIMPLE.items():
+        p = commands.add_parser(name, help=f"Run {tool} on a model.")
+        p.add_argument("model", help="Model JSON file or - for stdin.")
+    for name, tool in _SCENARIOS.items():
+        p = commands.add_parser(name, help=f"Run {tool} on an endowment transfer.")
+        p.add_argument(
+            "model", nargs="?", help="Model file, - for stdin, or omit for the built-in example."
+        )
+        p.add_argument("--from", dest="donor", default="B")
+        p.add_argument("--to", default="A")
+        p.add_argument("--good", default="y")
+        if name == "scan":
+            p.add_argument("--amounts", nargs="+", default=["0", "1", "2", "3", "4", "5"])
+        else:
+            p.add_argument("--amount", default="2")
+        if name == "search":
+            p.add_argument("--effect", choices=EFFECTS, default="increases")
+            p.add_argument("--when", choices=CONDITIONS, default="any")
+            p.add_argument("--grid", nargs="+", default=["0.2", "0.5", "0.8"])
+        if name == "lean":
+            p.add_argument(
+                "--check", action="store_true", help="Compile both Lean files and audit axioms."
+            )
+            p.add_argument("--lean-bin", help="Lean executable (default: current venv or PATH).")
+    return parser
+
+
+def _read(path: str) -> dict:
+    if path == "-":
+        return decode_json(sys.stdin.buffer.read(MAX_INPUT + 1))
+    with Path(path).open("rb") as file:
+        return decode_json(file.read(MAX_INPUT + 1))
+
+
+def _demo() -> str:
+    args = example_model()
+    trial = call_tool("counterfactual", args)
+    claim = {"effect": "increases", "when": "any"}
+    grid = ["0.2", "0.5", "0.8"]
+    search = call_tool("search_counterexample", {**args, "claim": claim, "grid": grid})
+    witness = search["witness"]
+    before, after = trial["baseline"], trial["after"]
+    percent = Fraction(trial["relative_price_changes"]["x"]) * 100
+    direction = "上涨" if percent > 0 else "下降" if percent < 0 else "变化"
+
+    def shares(data: dict) -> str:
+        return "、".join(
+            f"{a['id']} 取 {100 * Fraction(a['shares']['x'])}%" for a in data["model"]["agents"]
+        )
+
+    bundles = {
+        i: "(" + ", ".join(bundle.values()) + ")" for i, bundle in after["allocations"].items()
+    }
+    stocks = "，".join(
+        f"{a['id']} 持有 ({a['endowment']['x']}, {a['endowment']['y']})"
+        for a in trial["model"]["agents"]
+    )
+    return "\n".join(
+        (
+            f"EconSpec {__version__}  ·  两人两商品纯交换经济，pᵧ = 1",
+            f"{stocks}。对 x 的支出份额，{shares(trial)}。",
+            f"从 B 向 A 转移 {trial['transfer']['amount']} 单位 y，pₓ 从 {before['prices']['x']} 变为 {after['prices']['x']}，{direction} {abs(percent)}%。",
+            f"转移后 A 的消费束为 {bundles['A']}，B 为 {bundles['B']}。",
+            "两组均衡的预算、最优支出份额、市场出清和 Walras 残差均为 0。",
+            f"扫描 {search['checked']} 组份额，{search['violations']} 组不满足“总会上涨”。",
+            f"反例中，{shares(witness)}，pₓ 从 {witness['baseline']['prices']['x']} 降至 {witness['after']['prices']['x']}。",
+            "运行 python3 -m econspec serve 即可交互实验。",
+        )
+    )
+
+
+def _execute(args: argparse.Namespace) -> dict | list | str | None:
+    cmd = args.command
+    if cmd == "demo":
+        return _demo()
+    if cmd == "serve":
+        from .server import serve
+
+        serve(args.port, open_browser=args.open)
+        return None
+    if cmd == "tools":
+        return tool_definitions()
+    if cmd == "reproduce":
+        from .report import describe, lab_data, save_report
+
+        data = lab_data(check=args.check)
+        if args.output:
+            save_report(args.output, data)
+        if args.json:
+            return {
+                **data["summary"],
+                "proof": {k: v for k, v in data["proof"].items() if k != "source"},
+            }
+        return describe(data) + (
+            f"\n离线报告    {(args.output / 'index.html').resolve()}" if args.output else ""
+        )
+    if cmd == "replay":
+        return replay(_read(args.record))
+    if cmd == "call":
+        if (
+            args.name in ("example_model", "data_compute_example", "check_paper_lean")
+            and args.input is None
+        ):
+            return call_tool(args.name, {})
+        return call_tool(args.name, _read(args.input or "-"))
+    if cmd in _SIMPLE:
+        return call_tool(_SIMPLE[cmd], {"model": _read(args.model)})
+    model = _read(args.model) if args.model else example_model()["model"]
+    route = {"good": args.good, "from": args.donor, "to": args.to}
+    payload = {"model": model, "transfer": route}
+    if cmd == "scan":
+        payload["amounts"] = args.amounts
+    else:
+        route["amount"] = args.amount
+    if cmd == "search":
+        payload.update(grid=args.grid, claim={"effect": args.effect, "when": args.when})
+    if cmd == "lean":
+        if args.check:
+            return check_lean(parse_model(model), route, executable=args.lean_bin)
+        return call_tool("export_lean", payload)["source"]
+    return call_tool(_SCENARIOS[cmd], payload)
+
+
+def main() -> None:
+    args = _parser().parse_args()
+    try:
+        result = _execute(args)
+        if result is not None:
+            print(result if isinstance(result, str) else encode_json(result, pretty=True))
+    except (SpecError, OSError) as exc:
+        error = (
+            exc.to_dict()
+            if isinstance(exc, SpecError)
+            else {"code": "io_error", "path": "input", "message": str(exc)}
+        )
+        print(encode_json({"error": error}), file=sys.stderr)
+        raise SystemExit(2) from None
+    except KeyboardInterrupt:
+        raise SystemExit(130) from None

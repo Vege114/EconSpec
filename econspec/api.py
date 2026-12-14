@@ -1,0 +1,290 @@
+"""The same model and tool contracts back Python, JSON, MCP and the local lab."""
+
+from __future__ import annotations
+
+import json
+from copy import deepcopy
+
+from . import data_compute, replication
+from .experiments import (
+    CONDITIONS,
+    EFFECTS,
+    MAX_AMOUNTS,
+    MAX_GRID,
+    comparative_statics,
+    counterfactual,
+    search_counterexample,
+)
+from .extensions import EXTENSIONS, run_extension
+from .model import (
+    KIND,
+    MAX_AGENTS,
+    MAX_GOODS,
+    NAME_PATTERN,
+    NUMBER_PATTERN,
+    Economy,
+    SpecError,
+    fields,
+    parse_model,
+    rational,
+)
+from .proof import check_lean, check_paper_lean, export_lean
+from .resources import bundled_dir
+from .solver import compile_model, solve_equilibrium, verify_equilibrium
+
+
+def example_model() -> dict:
+    raw = json.loads((bundled_dir("examples") / "redistribution.json").read_text(encoding="utf-8"))
+    return {
+        "model": raw,
+        "transfer": {"good": "y", "from": "B", "to": "A", "amount": "2"},
+    }
+
+
+def _object(properties: dict, optional: tuple = ()) -> dict:
+    return {
+        "type": "object",
+        "properties": properties,
+        "required": [k for k in properties if k not in optional],
+        "additionalProperties": False,
+    }
+
+
+def _array(items: dict, low: int, high: int, *, unique: bool = False) -> dict:
+    schema = {"type": "array", "minItems": low, "maxItems": high, "items": items}
+    if unique:
+        schema["uniqueItems"] = True
+    return schema
+
+
+_ID = {"type": "string", "pattern": NAME_PATTERN}
+_NUMBER = {"anyOf": [{"type": "number"}, {"type": "string", "pattern": NUMBER_PATTERN}]}
+_VECTOR = {"type": "object", "additionalProperties": _NUMBER}
+_AGENT = _object(
+    {
+        "id": _ID,
+        "shares": {
+            **_VECTOR,
+            "description": "All goods, strictly positive shares summing exactly to 1.",
+        },
+        "endowment": {
+            **_VECTOR,
+            "description": "All goods, nonnegative quantities; positive wealth.",
+        },
+    }
+)
+_MODEL = _object(
+    {
+        "kind": {"const": KIND, "type": "string"},
+        "goods": _array(_ID, 2, MAX_GOODS, unique=True),
+        "numeraire": {**_ID, "description": "A listed good with price fixed at 1."},
+        "agents": _array(_AGENT, 1, MAX_AGENTS),
+    },
+    optional=("kind",),
+)
+_PAPER_MODEL = _object(
+    {
+        "kind": {"const": data_compute.KIND, "type": "string"},
+        "parameters": {
+            **_object(
+                {key: _NUMBER for key in data_compute.PARAMETERS}, optional=data_compute.PARAMETERS
+            ),
+            "description": "Table 1 defaults for omitted parameters. eta1, eta2 in (0,1), gamma>1, theta in [0,1], phi≥0, N and chi_s, chi_c positive.",
+        },
+    }
+)
+_SUPPORTED_MODEL = {"oneOf": [_MODEL, _PAPER_MODEL]}
+
+
+def _extension_schema() -> dict:
+    choices = []
+    for name, (_, options) in EXTENSIONS.items():
+        settings = {}
+        for k, domain in options.items():
+            if domain is float:
+                settings[k] = _NUMBER
+            elif domain is bool:
+                settings[k] = {"type": "boolean"}
+            else:
+                settings[k] = {"type": "string", "enum": list(domain)}
+        props = {"kind": {"const": name, "type": "string"}, "settings": _object(settings)}
+        if name != "growth":
+            props["model"] = _PAPER_MODEL
+        choices.append(_object(props))
+    return {"type": "object", "oneOf": choices}
+
+
+_ROUTE = {"good": _ID, "from": _ID, "to": _ID}
+_TRANSFER = _object({**_ROUTE, "amount": _NUMBER})
+_SCENARIO = {"model": _MODEL, "transfer": _TRANSFER}
+_CLAIM = _object(
+    {
+        "effect": {"type": "string", "enum": list(EFFECTS)},
+        "when": {"type": "string", "enum": list(CONDITIONS)},
+    }
+)
+
+# Keep descriptions close to their schemas. Numeric strings preserve exact decimals.
+_TOOLS = {
+    "example_model": ("Get a runnable two-household economy and a transfer from B to A.", {}),
+    "validate_model": (
+        "Validate an exchange or data-compute model. Fill omitted paper parameters from Table 1.",
+        {"model": _SUPPORTED_MODEL},
+    ),
+    "compile_model": (
+        "Compile the exchange clearing matrix or the data-compute system (15)–(18).",
+        {"model": _SUPPORTED_MODEL},
+    ),
+    "solve_equilibrium": (
+        "Exchange returns exact rational strings. Data-compute returns numeric planner and market solutions, prices, welfare and residuals.",
+        {"model": _SUPPORTED_MODEL},
+    ),
+    "verify_equilibrium": (
+        "Independently check candidate prices and allocations from primitives. Read valid and residuals.",
+        {
+            "model": _MODEL,
+            "prices": _VECTOR,
+            "allocations": {"type": "object", "additionalProperties": _VECTOR},
+        },
+    ),
+    "counterfactual": (
+        "Transfer endowments before trade. Return both verified equilibria and exact price changes.",
+        _SCENARIO,
+    ),
+    "comparative_statics": (
+        "Re-solve each transfer amount independently, holding the original endowments as baseline.",
+        {"model": _MODEL, "transfer": _object(_ROUTE), "amounts": _array(_NUMBER, 1, MAX_AMOUNTS)},
+    ),
+    "search_counterexample": (
+        (
+            "Test the non-numeraire price response to a positive numeraire transfer in a two-good economy. "
+            "Vary both parties' non-numeraire shares over grid × grid. A clean grid is only finite evidence."
+        ),
+        {**_SCENARIO, "claim": _CLAIM, "grid": _array(_NUMBER, 1, MAX_GRID, unique=True)},
+    ),
+    "check_lean": (
+        (
+            "Run local Lean on a generated two-household, two-good transfer certificate and audit axioms. "
+            "Pass only model and transfer. No custom code or executable paths."
+        ),
+        _SCENARIO,
+    ),
+    "export_lean": (
+        "Generate an unchecked Lean 4 certificate for a two-household, two-good numeraire transfer.",
+        _SCENARIO,
+    ),
+    "data_compute_example": (
+        "Table 1 model of Xie, Wei & Li (2026), ready for solve_equilibrium.",
+        {},
+    ),
+    "verify_data_compute": (
+        "Check a complete planner or market row independently against the paper's equations.",
+        {
+            "model": _PAPER_MODEL,
+            "regime": {"type": "string", "enum": list(data_compute.REGIMES)},
+            "candidate": _object(
+                {k: _NUMBER for k in (*data_compute.QUANTITIES, *data_compute.PRICES, "residual")},
+                optional=(*data_compute.PRICES, "residual"),
+            ),
+        },
+    ),
+    "scan_data_compute": (
+        "Vary a Table 1 parameter, solving both regimes at each value, including private costs as negative terms.",
+        {
+            "model": _PAPER_MODEL,
+            "parameter": {"type": "string", "enum": list(data_compute.PARAMETERS)},
+            "values": _array(_NUMBER, 1, 201),
+        },
+    ),
+    "solve_extension": (
+        "Run a section IV extension with explicit assumptions. Examine branch checks before interpreting candidates.",
+        {"scenario": _extension_schema()},
+    ),
+    "reproduce_paper": (
+        "Compare the supplied article's exhibits to recomputed outcomes. Begin with summary. Only printed uses Table 1 costs for figures 9 and 10.",
+        {"section": {"type": "string", "enum": list(replication.SECTIONS)}},
+    ),
+    "check_paper_lean": (
+        "Run bundled Lean proofs about Gamma, zero-privacy-cost allocation rankings, and four-decimal incompatibilities in tables 2 and 3. Does not certify the numeric solver.",
+        {},
+    ),
+}
+
+
+def tool_definitions() -> list[dict]:
+    return [
+        {"name": name, "description": desc, "inputSchema": _object(deepcopy(props))}
+        for name, (desc, props) in _TOOLS.items()
+    ]
+
+
+def _verify(model: Economy, prices: dict, allocations: dict) -> dict:
+    def vector(row: dict, path: str) -> tuple:
+        fields(row, path, model.goods)
+        # Computed determinants can have many more digits than the inputs.
+        return tuple(rational(row[g], f"{path}.{g}", digits=4000) for g in model.goods)
+
+    fields(allocations, "allocations", tuple(a.id for a in model.agents))
+    return verify_equilibrium(
+        model,
+        vector(prices, "prices"),
+        tuple(vector(allocations[a.id], f"allocations.{a.id}") for a in model.agents),
+    )
+
+
+def call_tool(name: str, arguments: dict) -> dict:
+    """Invoke only an allowlisted, stateless operation on JSON data."""
+    if not isinstance(name, str) or name not in _TOOLS:
+        raise SpecError("unknown_tool", "name", "Select a tool from tool_definitions().")
+    fields(arguments, "arguments", tuple(_TOOLS[name][1]))
+    if name == "example_model":
+        return example_model()
+    if name == "data_compute_example":
+        return {"model": data_compute.Parameters().to_dict()}
+    if name == "reproduce_paper":
+        return replication.section(arguments["section"])
+    if name == "check_paper_lean":
+        return check_paper_lean()
+    if name == "solve_extension":
+        return run_extension(arguments["scenario"])
+    if name == "verify_data_compute":
+        return data_compute.verify(
+            data_compute.parse_spec(arguments["model"]), arguments["regime"], arguments["candidate"]
+        )
+    if name == "scan_data_compute":
+        return data_compute.scan(
+            data_compute.parse_spec(arguments["model"]), arguments["parameter"], arguments["values"]
+        )
+    obj = arguments["model"]
+    if (
+        name in ("validate_model", "compile_model", "solve_equilibrium")
+        and isinstance(obj, dict)
+        and obj.get("kind") == data_compute.KIND
+    ):
+        p = data_compute.parse_spec(obj)
+        if name == "validate_model":
+            return {"valid": True, "model": p.to_dict()}
+        if name == "compile_model":
+            return data_compute.compile_spec(p)
+        return data_compute.experiment(p)
+    model = parse_model(arguments["model"])
+    if name == "validate_model":
+        return {"valid": True, "model": model.to_dict()}
+    if name == "compile_model":
+        return compile_model(model)
+    if name == "solve_equilibrium":
+        return solve_equilibrium(model).to_dict()
+    if name == "verify_equilibrium":
+        return _verify(model, arguments["prices"], arguments["allocations"])
+    transfer = arguments["transfer"]
+    if name == "counterfactual":
+        return counterfactual(model, transfer)
+    if name == "comparative_statics":
+        return comparative_statics(model, transfer, arguments["amounts"])
+    if name == "search_counterexample":
+        return search_counterexample(model, transfer, arguments["claim"], arguments["grid"])
+    if name == "export_lean":
+        return export_lean(model, transfer)
+    if name == "check_lean":
+        return check_lean(model, transfer)
+    raise RuntimeError(f"Missing handler for {name}")

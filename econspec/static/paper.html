@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>数据与算力经济 · EconSpec 论文复现</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/paper.css">
+</head>
+<body>
+  <header class="screen">
+    <div class="wrap mast">
+      <a class="brand" id="home" href="#overview"><img src="/mark.svg" alt="" width="32" height="32">EconSpec</a>
+      <nav aria-label="复现报告">
+        <a href="#overview" aria-current="page">模型结果</a>
+        <a href="#tables">表格核对</a>
+        <a href="#figures">比较静态</a>
+        <a href="#extensions">理论拓展</a>
+        <a href="#methods">核验方法</a>
+      </nav>
+      <button id="print" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3v-7a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v7h-3m-12-3h12v7H6zM17 12h1"/></svg>打印报告</button>
+    </div>
+  </header>
+  <main class="wrap screen">
+    <noscript>此交互报告需要 JavaScript。也可在命令行运行 python3 -m econspec reproduce。</noscript>
+    <p id="loading" role="status">正在计算两种制度的均衡和比较静态曲线…</p>
+    <div id="error" role="alert" hidden></div>
+    <section id="overview" class="view" hidden>
+      <div class="heading">
+        <div>
+          <div class="eyebrow">论文复现 <span>/</span> 《管理世界》2026 年第 3 期</div>
+          <h1>数据与算力经济</h1>
+          <p>一个数字经济的一般均衡理论 <span>·</span> 谢丹夏、魏文石、李尧</p>
+        </div>
+        <div class="actions">
+          <button id="export-result">导出实验</button>
+          <button class="primary" id="tune" aria-expanded="false" aria-controls="inputs" hidden>调整参数</button>
+          <a href="#figures" class="button primary" id="offline-action" hidden>查看曲线 ↗</a>
+        </div>
+      </div>
+      <section class="panel" id="inputs" hidden>
+        <div class="row"><h2>基准模型参数</h2><div class="actions">
+          <button id="no-privacy">零隐私成本</button><button id="low-privacy">低隐私成本</button><button id="reset">恢复表 1</button></div>
+        </div>
+        <div id="sliders"></div>
+        <p class="fine" id="input-note">每次调整都会重新求解两种制度。其他页面始终与论文原始设定对照。</p>
+      </section>
+      <div id="overview-body" aria-live="polite"></div>
+    </section>
+    <section id="tables" class="view" hidden></section>
+    <section id="figures" class="view" hidden></section>
+    <section id="extensions" class="view" hidden></section>
+    <section id="methods" class="view" hidden></section>
+    <footer><span>EconSpec 0.2 <span>·</span> <span id="runtime"></span></span><span>DOI 10.19744/j.cnki.11-1235/f.2026.0033</span></footer>
+  </main>
+  <div id="print-pages" aria-hidden="true"></div>
+  <script id="payload" type="application/json"></script>
+  <script src="/paper.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "kind": "exchange.cobb_douglas",
+  "goods": ["food", "cloth", "books"],
+  "numeraire": "cloth",
+  "agents": [
+    {
+      "id": "alice",
+      "shares": {"food": "1/2", "cloth": "1/3", "books": "1/6"},
+      "endowment": {"food": 8, "cloth": 0, "books": 1}
+    },
+    {
+      "id": "bob",
+      "shares": {"food": "1/6", "cloth": "1/6", "books": "2/3"},
+      "endowment": {"food": 1, "cloth": 5, "books": 0}
+    },
+    {
+      "id": "chen",
+      "shares": {"food": "1/3", "cloth": "1/2", "books": "1/6"},
+      "endowment": {"food": 0, "cloth": 3, "books": 4}
+    }
+  ]
+}

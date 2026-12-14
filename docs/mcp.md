@@ -1,0 +1,106 @@
+# 让 AI 调用 EconSpec
+
+EconSpec 提供本地 [MCP stdio 服务](https://modelcontextprotocol.io/specification/latest/basic/transports)。AI 客户端把研究问题转换成模型和实验参数，EconSpec 在本机求解。服务无需 API 密钥，不监听端口，也不接受模型文件路径、编译器路径或可执行代码。
+
+## 安装与接入
+
+在仓库根目录用 Python 3.11 或更新版本安装可选的 [MCP Python SDK](https://py.sdk.modelcontextprotocol.io/)。以下命令适用于 macOS 和 Linux 的新环境。如果已用 uv 创建了 `.venv`，把前两行替换为 `uv pip install -e '.[mcp]'`。
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -e '.[mcp]'
+.venv/bin/python -m unittest discover -s tests -p 'test_mcp.py' -v
+```
+
+测试会启动服务子进程，并检查工具发现和错误恢复。要覆盖全部十六个工具，需在服务环境中准备 [Lean 4.24.0](../formal/README.md)，让虚拟环境的可执行文件目录或 PATH 包含 `lean`。用 [Codex CLI](https://developers.openai.com/codex/mcp/) 时，可在同一目录运行以下命令，将本地服务加入 Codex 配置。
+
+```sh
+codex mcp add econspec -- "$PWD/.venv/bin/econspec-mcp"
+```
+
+其他支持 stdio 的客户端可把启动命令设为虚拟环境中 `econspec-mcp` 的绝对路径。也可以指定同一环境的 Python 解释器，参数填 `["-m", "econspec.mcp_server"]`。服务由客户端启动，在终端单独运行时会等待协议消息。
+
+## 论文复算
+
+> 用 EconSpec 读取《数据与算力经济》表 1，求社会最优与市场均衡，核验市场的价格、利润和预算。再将隐私成本系数设为 0.01，让生产部门的数据弹性分别取 0.65 和 0.90，解释共享量的排序为何改变。报告表 2 与图 5 的原文对照，区分数值复算与 Lean 的证明范围。
+
+`data_compute_example` 返回的 `{"model": ...}` 可原样传给 `validate_model`、`compile_model`、`solve_equilibrium`。论文模型由 `model.kind = "data_compute.xie_wei_li_2026"` 识别，`model.parameters` 里没有填写的参数取表 1 的值。三个工具分别给出补全的模型、方程和两种制度的解。以下六项是论文专用工具。
+
+| 工具 | 输入 | 输出 |
+| --- | --- | --- |
+| `data_compute_example` | `{}` | 表 1 的完整模型 |
+| `verify_data_compute` | `model`、`regime`、`candidate` | 取 `"planner"` 或 `"market"`，传入求解结果中同名的整行，独立回代各方程并返回 `valid` 与残差 |
+| `scan_data_compute` | `model`、`parameter`、`values` | 逐点改变一个参数。每次可传 1 至 201 个值 |
+| `solve_extension` | `scenario` | 用明确给定的设置求解正文第四节的一个拓展，见[参数表](replication.md#九项拓展) |
+| `reproduce_paper` | `section` | 取 `"summary"`、`"tables"`、`"extensions"` 或 `"figure2"` 至 `"figure7"`、`"figure9"`、`"figure10"`。先看摘要可减少数据量 |
+| `check_paper_lean` | `{}` | 编译随附的四项证明，返回源码和公理审计。无自定义执行参数 |
+
+例如，对 `scan_data_compute` 传入下面的对象。令每个点的 `market.d` 减去 `planner.d`，可在 0.75 和 0.80 之间观察到符号改变。
+
+```json
+{
+  "model": {
+    "kind": "data_compute.xie_wei_li_2026",
+    "parameters": {"phi": 0.01}
+  },
+  "parameter": "eta1",
+  "values": [0.65, 0.75, 0.80, 0.90]
+}
+```
+
+命令行可用 `python3 -m econspec call scan_data_compute examples/scan_low_privacy.json` 或 `python3 -m econspec call solve_extension examples/digital.json` 复验。论文模型返回 JSON 数值。`reproduce_paper` 按论文参数运行，曲线上的 `W_chart` 是专为对照图形而列的诊断值，比较福利请用 `W`。
+
+## 纯交换实验
+
+连接后可让 AI 直接执行以下研究任务。
+
+> 用 EconSpec 建立两人两商品的纯交换经济。以 y 为计价物，A 和 B 各有 5 单位 x、5 单位 y，分别把 70% 和 30% 的收入用于 x。验证并求解均衡，再从 B 向 A 转移 2 单位 y。报告 x 的价格变化，复核转移后的市场出清。最后让双方对 x 的支出份额分别取 0.2、0.5、0.8，寻找“这种转移总会提高 x 价格”的反例。若 Lean 可用，再对反例中的模型和转移运行检查，报告验证范围。
+
+客户端可通过 `tools/list` 获取每个工具的输入格式。下表按纯交换经济说明，除 `example_model` 外，每次都传入完整 `model` 对象。各次实验相互独立。建议将小数、分数和大整数写成字符串，如 `"0.7"`、`"1/3"`，以免客户端提前舍入。
+
+| 工具 | 除 `model` 外的参数 | 用途 |
+| --- | --- | --- |
+| `example_model` | 无需任何参数 | 取得示例 `model` 和 `transfer` |
+| `validate_model` | 无 | 检查份额、禀赋、计价物等条件 |
+| `compile_model` | 无 | 查看完整市场方程和价格归一化后的线性系统 |
+| `solve_equilibrium` | 无 | 取得 `prices`、`allocations`、`incomes` 与 `checks` |
+| `verify_equilibrium` | `prices`、`allocations` | 独立核验一组候选解 |
+| `counterfactual` | `transfer` | 基准与转移后的均衡、价格差和变化率 |
+| `comparative_statics` | 不带 `amount` 的 `transfer`、`amounts` | 逐次从同一基准转移，比较价格 |
+| `search_counterexample` | `transfer`、`claim`、`grid` | 在两商品模型中转移计价物，检查价格命题 |
+| `export_lean` | `transfer` | 为两人两商品模型中的计价物转移生成 Lean 源码 |
+| `check_lean` | `transfer` | 从数值参数生成实例，调用本机 Lean 编译并审计公理 |
+
+下面是 `search_counterexample` 的完整 `arguments`。需要复算该次转移时，只保留 `model` 和 `transfer` 传给 `counterfactual`。
+
+```json
+{
+  "model": {
+    "goods": ["x", "y"],
+    "numeraire": "y",
+    "agents": [
+      {"id": "A", "shares": {"x": "0.7", "y": "0.3"}, "endowment": {"x": 5, "y": 5}},
+      {"id": "B", "shares": {"x": "0.3", "y": "0.7"}, "endowment": {"x": 5, "y": 5}}
+    ]
+  },
+  "transfer": {"good": "y", "from": "B", "to": "A", "amount": 2},
+  "claim": {"effect": "increases", "when": "any"},
+  "grid": ["0.2", "0.5", "0.8"]
+}
+```
+
+- 在原始偏好下，x 的价格从 1 上升到 29/25，涨幅 16%。将 `model_after` 作为新 `model`，再把 `after` 下的 `prices`、`allocations` 一起传给 `verify_equilibrium`，即可复核转移后的均衡。
+- 网格覆盖九种偏好组合，其中三种上涨、三种不变、三种下降。A 对 x 的份额为 0.2、B 为 0.8 时，价格从 1 降到 19/25。
+- 将 `when` 改为 `"recipient_share_higher"` 后，三个符合条件的组合均上涨。`no_counterexample_in_grid` 仅说明在该网格内未发现反例。一般性结论还需要数学证明。
+
+## 如何读取结果
+
+服务在 [MCP 结构化结果](https://modelcontextprotocol.io/specification/latest/server/tools) 的 `structuredContent` 中返回对象，同时把同一对象编码为 `content[0].text` 中的 JSON。精确量以字符串表示，复核时保留 `"29/25"` 等原值。
+
+- `isError: true` 表示工具执行出错。检查 `structuredContent.error` 下的 `code`、`path`、`message`，修正对应字段后重试。
+- `verify_equilibrium` 返回 `valid: false` 表示核验已完成，候选解未通过。查看各项残差可以定位问题。
+- `export_lean` 返回 `status: "unchecked"`，同时提供变量映射、工具链版本和源码。此操作只生成源码，另行调用 `check_lean` 才会执行 Lean。安装指定版本的 Lean 后，可在仓库根目录运行 `.venv/bin/python -m econspec lean --check` 来核验上面的基准例子。
+
+## 如何验证反例
+
+将 `witness.model` 和 `witness.transfer` 组成新的参数对象传给 `check_lean`。该工具只支持两人两商品、转移计价物的情形。它为一次具体转移核验均衡、价格变化、方程系数、收入和消费量。检查通过后读取 `status: "checked"`、`binding` 与 `axioms`。若本机没有 Lean，会明确返回 `missing_lean`。可改用 `export_lean` 保存源码，状态为 `unchecked`。

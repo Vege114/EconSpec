@@ -1,0 +1,15 @@
+{
+  "scenario": {
+    "kind": "digital",
+    "model": {
+      "kind": "data_compute.xie_wei_li_2026",
+      "parameters": {"chi_s": 0.5, "chi_c": 0.5}
+    },
+    "settings": {
+      "regime": "market",
+      "intensity": 0.4,
+      "beta2": 0.5,
+      "literal": false
+    }
+  }
+}

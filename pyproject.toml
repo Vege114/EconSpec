@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "econspec"
+version = "0.2.0"
+description = "Solve exchange and data-compute economies, reproduce published exhibits and check Lean proofs."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=2.3,<3"]
+
+[project.scripts]
+econspec = "econspec.cli:main"
+econspec-mcp = "econspec.mcp_server:main"
+
+[tool.setuptools]
+packages = ["econspec", "econspec.formal", "econspec.examples"]
+
+[tool.setuptools.package-dir]
+"econspec.formal" = "formal"
+"econspec.examples" = "examples"
+
+[tool.setuptools.package-data]
+econspec = ["static/*", "figure_refs.json", "paper_tables.json"]
+"econspec.formal" = ["*.lean", "lean-toolchain"]
+"econspec.examples" = ["*.json"]
+
+[tool.ruff]
+line-length = 100
