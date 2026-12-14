@@ -1,3 +1,4 @@
+include ROADMAP.md
 include formal/README.md
 recursive-include docs *.md *.png
 recursive-include tests *.py
