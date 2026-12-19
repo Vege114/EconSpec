@@ -404,6 +404,10 @@ function compiledSummary(kind) {
       return ['容量约束与均衡条件', 'allocation 给出资源配置的 KKT 条件，recovery 说明如何恢复工资、利润和影子价格。']
     case 'policy.innovation_compute':
       return ['创新算力补贴方程', 'equations 列出部门决策、财政收支和家庭预算，derivation 说明化简步骤。']
+    case 'policy.instrument_mix':
+      return ['组合政策与容量条件','请核对税基、产权归属、三项补贴、实物上限和许可证收支。']
+    case 'policy.households':
+      return ['异质家庭的决策和市场条件','逐组核对劳动、利润与税负归属，以及人均消费和数据出售条件。']
     case 'data_compute.xie_wei_li_2026':
       return ['式（15）至（18）', '社会最优和市场均衡共用技术与福利函数，决策权重见 weights。']
     default:
@@ -413,6 +417,9 @@ function compiledSummary(kind) {
 function solutionSummary(kind, result) {
   // A successful HTTP request can carry a failed solve or an unverified candidate.
   const {checks, status, converged} = result
+  if (status === 'multiple_equilibria') {
+    return ['存在多个数值均衡', '已保留各组通过核验的候选解。未指定均衡选择规则，暂停福利比较。', true]
+  }
   if (status === 'not_converged' || converged === false) {
     return ['求解未收敛', '本次未得到通过核验的解。请检查约束、变量尺度和起点。未收敛无法判定问题是否有解。', true]
   }
@@ -438,6 +445,12 @@ function solutionSummary(kind, result) {
         (result.capacity_binding ? '已绑定。' : '有余量。')]
     case 'policy.innovation_compute':
       return ['创新算力补贴均衡', '内点解通过数值核验。checks 包含政府收支、部门决策和家庭预算的残差。']
+    case 'policy.instrument_mix':
+      return ['组合政策均衡','配置和收支通过数值核验。comparison 将保留制度的无补贴市场和仅保留容量的市场分开。']
+    case 'policy.households':
+      return result.comparison ?
+        ['异质家庭均衡','政策和零补贴均衡均通过核验。请在 comparison 中查看逐组福利变化。'] :
+        ['异质家庭均衡','当前配置已通过核验，基准缺少单一、可比较的均衡。',true]
     case 'data_compute.xie_wei_li_2026':
       return ['社会最优与市场均衡', '两种制度均通过数值核验。checks 包含数量、价格和最优条件的回代残差。']
     case 'static.competitive':

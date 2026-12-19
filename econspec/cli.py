@@ -45,6 +45,12 @@ def _parser() -> argparse.ArgumentParser:
     for analysis in ANALYSES:
         experiment = commands.add_parser(analysis.name, help=analysis.description)
         experiment.add_argument("input", help="Experiment JSON file or - for stdin.")
+        if analysis.name == "portfolio":
+            experiment.add_argument(
+                "--confirm",
+                action="store_true",
+                help="Use the policy specification from a reviewed plan-policies draft.",
+            )
         output = experiment.add_mutually_exclusive_group()
         output.add_argument("--record", action="store_true", help="Include replayable inputs.")
         output.add_argument("--output", type=Path, help="Save a new offline report directory.")
@@ -70,6 +76,10 @@ def _parser() -> argparse.ArgumentParser:
         "plan", help="Draft an innovation compute subsidy study without running it."
     )
     plan.add_argument("question", help="Chinese or English research question.")
+    mix = commands.add_parser(
+        "plan-policies", help="Draft a policy portfolio for review, without solving."
+    )
+    mix.add_argument("question", help="Chinese or English question about policy instruments.")
     study = commands.add_parser(
         "research", help="Run a reviewed plan and save a reproducible study."
     )
@@ -209,7 +219,25 @@ def _execute(args: argparse.Namespace) -> dict | list | str | None:
         if args.output and args.output.exists():
             raise SpecError("output_exists", "--output", "Choose a new report directory.")
         tool = entry.export if args.record or args.output else entry.tool
-        result = call_tool(tool, _read(args.input))
+        inputs = _read(args.input)
+        if cmd == "portfolio" and ("question" in inputs or args.confirm):
+            if not args.confirm:
+                raise SpecError(
+                    "confirmation_required", "--confirm", "Review the draft before running it."
+                )
+            if inputs.get("ready") is not True or not isinstance(inputs.get("spec"), dict):
+                raise SpecError(
+                    "incomplete_plan", "spec", "Resolve the draft's issues before solving."
+                )
+            original = call_tool("plan_policies", {"question": inputs.get("question")})
+            if not original["ready"]:
+                raise SpecError(
+                    "incomplete_plan", "question", "Resolve the ambiguous question first."
+                )
+            # The user's edited specification is authoritative. The exported record
+            # carries the exact economic inputs, independent of parser revisions.
+            inputs = inputs["spec"]
+        result = call_tool(tool, inputs)
         return save_analysis(args.output, result) if args.output else result
     if cmd == "reproduce":
         from .report import describe, lab_data, save_report
@@ -225,6 +253,8 @@ def _execute(args: argparse.Namespace) -> dict | list | str | None:
         return describe(data) + (
             f"\n离线报告    {(args.output / 'index.html').resolve()}" if args.output else ""
         )
+    if cmd == "plan-policies":
+        return call_tool("plan_policies", {"question": args.question})
     if cmd == "plan":
         return call_tool("plan_research", {"question": args.question})
     if cmd == "research":

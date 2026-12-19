@@ -1,0 +1,26 @@
+{
+  "base": {"kind": "data_compute.xie_wei_li_2026", "parameters": {}},
+  "policies": [
+    {"id": "neutral"},
+    {"id": "innovation", "subsidies": {"innovation_compute": 0.25}},
+    {"id": "data", "subsidies": {"data_purchase": 0.05}},
+    {
+      "id": "mix",
+      "subsidies": {
+        "production_compute": 0.05,
+        "innovation_compute": 0.25,
+        "data_purchase": 0.1
+      },
+      "data_income_tax": 0.2,
+      "household_data_share": 0.8,
+      "public_rent_share": 0.5
+    }
+  ],
+  "capacities": [null, 1.2, 1, 0.9, 0.5],
+  "shocks": [
+    {"id": "cost", "parameters": {"chi_c": 0.25}},
+    {"id": "elasticity", "parameters": {"eta1": 0.2, "eta2": 0.8}}
+  ],
+  "budget": 0.25,
+  "budget_basis": "gross"
+}

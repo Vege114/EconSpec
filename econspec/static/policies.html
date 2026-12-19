@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>政策组合与家庭分配 · EconSpec</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/research.css">
+  <link rel="stylesheet" href="/policies.css">
+  <script type="module" src="/policies.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="/"><img src="/mark.svg" width="32" height="32" alt="">EconSpec</a>
+      <nav aria-label="研究工具">
+        <a href="/research">政策研究</a><a href="/regions">有效区域</a>
+        <a href="/choose">预算选择</a><a href="/policies" aria-current="page">政策组合</a>
+      </nav>
+      <span class="local">本机计算</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading row">
+      <div>
+        <p class="eyebrow">政策研究 <span>/</span> 制度与分配</p>
+        <h1 id="title">不同情景下，哪套政策更稳健？</h1>
+      </div>
+      <div class="actions">
+        <button id="reset" disabled>恢复示例</button>
+        <button id="print" hidden>打印</button>
+        <button id="csv" hidden>下载 CSV</button>
+        <button id="download" hidden>导出复算记录</button>
+      </div>
+    </div>
+    <noscript>请启用 JavaScript，或使用命令行运行相应实验。</noscript>
+    <div class="modes" role="group" aria-label="选择实验">
+      <button id="show-portfolio" aria-controls="portfolio" aria-pressed="true">组合政策比较</button>
+      <button id="show-households" aria-controls="households" aria-pressed="false">家庭分配效应</button>
+    </div>
+    <section id="portfolio" aria-label="组合政策比较">
+      <div class="panel design">
+        <details id="planner">
+          <summary>从问题生成草案</summary>
+          <form id="question-form">
+            <label for="question">写明要比较的政策和比例，生成草案后逐项核对。</label>
+            <textarea id="question" required maxlength="500" rows="3" placeholder="创新算力补贴25%，数据采购补贴5%，比较组合与分别实施和无政策。"></textarea>
+            <div class="row">
+              <button class="text" type="button" id="example-question">填入示例问题</button>
+              <button id="prepare" type="submit" disabled>生成草案</button>
+            </div>
+          </form>
+          <p class="fine" id="planning" role="status"></p>
+          <div class="tint caution" id="issues" role="alert" hidden></div>
+          <div id="draft" hidden>
+            <h3>核对拟采用的设定</h3>
+            <dl id="provenance"></dl>
+            <ul id="confirmations"></ul>
+            <div class="row">
+              <label><input type="checkbox" id="confirmed"> 我已核对这些设定，同意替换当前方案</label>
+              <button type="button" id="apply-plan" disabled>填入编辑器</button>
+            </div>
+          </div>
+        </details>
+        <form id="portfolio-form">
+          <fieldset id="portfolio-inputs" disabled>
+            <div class="toolbar">
+              <label>财政预算（消费品）<input id="budget" type="number" step="any" min="0" placeholder="不限"></label>
+              <label>预算按什么计算
+                <select id="budget-basis"><option value="gross">补贴总额</option><option value="net">净筹资额</option></select>
+              </label>
+              <label>创新算力上限（从宽到紧）<input id="capacities" type="text" required aria-describedby="cap-hint"></label>
+              <button id="compare" class="primary">比较方案</button>
+            </div>
+            <p id="cap-hint" class="fine">用逗号分隔各档上限，可在首位写「不限」。净筹资额为补贴总额减数据税收、公共数据收入和政府取得的许可证租金。</p>
+            <details id="menu">
+              <summary>编辑政策与参数情景 <span class="fine" id="size"></span></summary>
+              <div class="row"><h3>候选政策</h3><button type="button" class="text" id="add-policy">＋ 添加方案</button></div>
+              <p class="fine">比例用百分数，25 表示 25%。补贴率、税率须低于 100%。家庭数据收益权须大于 0%，剩余部分归政府。方案名称用汉字或英文字母开头，不能重名。</p>
+              <div id="policies" class="editor"></div>
+              <div class="row"><h3>主设定与独立扰动</h3><button type="button" class="text" id="add-shock">＋ 添加情景</button></div>
+              <p class="fine">每行独立覆盖主设定，空白项沿用主设定。最多 8 个方案、6 种情景、12 档上限，共不超过 96 个样本。</p>
+              <div id="shocks" class="editor"></div>
+            </details>
+          </fieldset>
+        </form>
+      </div>
+      <p id="portfolio-progress" role="status"></p>
+      <div id="portfolio-error" role="alert" class="tint caution" hidden></div>
+      <article id="portfolio-results" hidden>
+        <section class="panel">
+          <div class="row">
+            <h2 id="winner" aria-live="polite"></h2>
+            <span id="verified" class="badge"></span>
+          </div>
+          <p id="summary" class="fine"></p>
+          <div class="row ranking-head">
+            <h3>按最差情景下的福利变化排序</h3>
+            <label class="inline">比较范围 <select id="scope"></select></label>
+          </div>
+          <div class="scroll" role="region" aria-label="政策排序" tabindex="0">
+            <table class="ranking">
+              <thead><tr><th>方案与制度</th><th>最小福利变化</th><th>最高补贴总额</th><th>最高净筹资额</th><th>资格</th><th>最差情景</th></tr></thead>
+              <tbody id="ranking"></tbody>
+            </table>
+          </div>
+          <p class="fine" id="rank-note"></p>
+        </section>
+        <section class="panel">
+          <div class="row">
+            <h2>算力上限收紧后，哪个方案表现更好？</h2>
+            <div class="actions">
+              <label class="inline">情景 <select id="shock"></select></label>
+              <label class="inline">指标
+                <select id="metric">
+                  <option value="neutral">福利变化 · 只保留上限</option>
+                  <option value="baseline">福利变化 · 只撤销补贴</option>
+                  <option value="gap">共享差距缩小量 · 只保留上限</option>
+                  <option value="compute">实际创新算力</option>
+                  <option value="rent">许可证总租金</option>
+                  <option value="gross">补贴总额</option>
+                  <option value="net">净筹资额</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <p id="scenario" class="fine"></p>
+          <div class="scroll" role="region" aria-label="逐上限比较" tabindex="0"><table id="matrix"></table></div>
+          <p id="matrix-note" class="fine"></p>
+          <details id="thresholds">
+            <summary id="switch-count"></summary>
+            <p class="fine">每行固定方案和情景，列出创新算力上限从宽松转为约束的临界用量。点击两侧的样本即可查看投入和租金。</p>
+            <div class="scroll" role="region" aria-label="临界用量" tabindex="0">
+              <table><thead><tr><th>方案</th><th>情景</th><th>较宽上限</th><th>临界用量</th><th>较紧上限</th><th>核验</th></tr></thead>
+                <tbody id="switches"></tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+        <section class="panel" id="inspector" tabindex="-1">
+          <div class="row">
+            <h2>逐项核对一个样本</h2>
+            <div class="actions">
+              <button class="text" id="positive">查看同时改善样本</button>
+              <button class="text" id="negative">查看反例</button>
+              <button class="text" id="reversal">查看结论反转</button>
+            </div>
+          </div>
+          <div class="row selected">
+            <div class="actions">
+              <label class="inline">方案 <select id="policy"></select></label>
+              <label class="inline">情景 <select id="inspect-shock"></select></label>
+              <label class="inline">上限 <select id="cap"></select></label>
+            </div>
+            <span class="badge" id="point-status"></span>
+          </div>
+          <p id="interpretation" role="status" class="tint"></p>
+          <div id="point-details">
+            <div class="columns" id="contrasts"></div>
+            <p class="fine">两项改善要求福利提高，共享量与同一上限下社会最优的绝对差距缩小。样本与反例针对「补贴总能同时改善两项指标」的猜想，以只保留上限的市场为共同参照。预算资格单独判定。</p>
+            <details id="accounts">
+              <summary>展开财政收支、真实资源与均衡核验</summary>
+              <div class="columns">
+                <div><h3>财政与许可证收入</h3><dl class="ledger" id="cash"></dl></div>
+                <div><h3>劳动分配、消费与福利</h3><dl class="ledger" id="real"></dl></div>
+              </div>
+              <p class="fine">净筹资额为负表示政府向家庭返还收入。许可证租金在家庭和政府之间分配，不能再扣作真实资源消耗。</p>
+              <div class="scroll" role="region" aria-label="同一上限下的配置" tabindex="0">
+                <table><thead><tr><th>配置</th><th>共享量</th><th>创新算力</th><th>消费</th><th>福利</th><th>最大残差</th></tr></thead><tbody id="allocations"></tbody></table>
+              </div>
+            </details>
+          </div>
+        </section>
+        <p class="fine">结果只覆盖给定方案、情景与上限。导出复算记录保留所有样本与核验结果。不同家庭的税负分配可在独立的「家庭分配效应」实验中调整。</p>
+      </article>
+    </section>
+    <section id="households" aria-label="家庭分配效应" hidden>
+      <form class="panel design" id="households-form">
+        <fieldset id="households-inputs" disabled>
+          <div class="row">
+            <label class="inline">创新算力补贴率（%）<input id="rate" type="number" step="any" min="0" max="100" required></label>
+            <div class="actions">
+              <button type="button" class="text" id="equal-tax">按人口分摊税款</button>
+              <button type="button" class="text" id="add-group">＋ 添加家庭组</button>
+              <button id="solve" class="primary">比较家庭福利</button>
+            </div>
+          </div>
+          <p class="fine">这里只补贴创新部门的算力采购，政府征收定额税。每列份额须精确加总为 1，支持小数和分数，如 0.4 或 2/5。每组的隐私成本单独设定。</p>
+          <div id="groups" class="editor"></div>
+          <details id="technology">
+            <summary>调整技术参数</summary>
+            <div id="technology-fields"></div>
+          </details>
+        </fieldset>
+      </form>
+      <p id="households-progress" role="status"></p>
+      <div id="households-error" role="alert" class="tint caution" hidden></div>
+      <article id="households-results" hidden>
+        <section class="panel">
+          <div class="row"><h2 id="hh-title" aria-live="polite"></h2><span class="badge" id="hh-status"></span></div>
+          <p id="hh-summary" class="fine"></p>
+          <div id="distribution">
+            <div id="bars"></div>
+            <p class="fine">横条表示人均福利变化，左侧为负，右侧为正。对总福利的贡献等于人均福利变化乘以人口份额。</p>
+            <div class="scroll" role="region" aria-label="分组效应" tabindex="0">
+              <table><thead><tr><th>家庭组</th><th>消费变化</th><th>共享量变化</th><th>福利变化</th><th>对总福利的贡献</th></tr></thead><tbody id="effects"></tbody></table>
+            </div>
+          </div>
+        </section>
+        <section class="panel" id="hh-inspector">
+          <div class="row"><h2>家庭人均账目</h2><label class="inline">家庭组 <select id="group"></select></label></div>
+          <p class="fine" id="hh-description"></p>
+          <div class="scroll" role="region" aria-label="家庭人均账目" tabindex="0">
+            <table><thead><tr><th>项目</th><th>无补贴</th><th>当前设定</th><th>变化</th></tr></thead><tbody id="income"></tbody></table>
+          </div>
+          <p class="fine">劳动收入、净利润和数据收入扣除税款后用于消费。福利为消费对数减去隐私成本。所有金额均以消费品计。</p>
+        </section>
+        <section class="panel">
+          <h2>均衡搜索与核验</h2>
+          <div id="diagnostics" class="columns"></div>
+          <p class="fine">数值搜索只检查采样点和相邻样本间的变号，不能据此证明均衡唯一。任一情形出现多个均衡或未收敛时，页面保留诊断并暂停福利比较。</p>
+        </section>
+      </article>
+    </section>
+    <footer>
+      <span>EconSpec · 政策与分配</span>
+      <a href="/finance">数据所得税要征多少？ ↗</a>
+      <a href="/data-compute">回到论文模型 ↗</a><a href="/">交换实验 ↗</a>
+    </footer>
+  </main>
+</body>
+</html>

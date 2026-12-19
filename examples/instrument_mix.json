@@ -1,0 +1,16 @@
+{
+  "kind": "policy.instrument_mix",
+  "base": {
+    "kind": "data_compute.xie_wei_li_2026",
+    "parameters": {}
+  },
+  "subsidies": {
+    "production_compute": "1/20",
+    "innovation_compute": "1/4",
+    "data_purchase": "1/10"
+  },
+  "data_income_tax": "1/5",
+  "household_data_share": "4/5",
+  "innovation_capacity": "9/10",
+  "public_rent_share": "1/2"
+}

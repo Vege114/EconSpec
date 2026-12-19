@@ -126,16 +126,26 @@ def check_install(work, version, wheel, evidence, check_lean):
         "v0.3/heldout_change.json",
         "v0.7/benchmark.json",
         "v1.0/study.json",
+        "v1.2/instrument_mix.json",
+        "v1.2/households.json",
     ):
         replay = json.loads(run(cli, "replay", evidence / rel))
         if replay["status"] != "reproduced":
             raise SystemExit(f"Replay failed: {rel}")
         print(f"Replayed {rel}")
 
-    for rel, count in (("v1.1/regions", 5), ("v1.1/choice", 3)):
+    for rel, count in (
+        ("v1.1/regions", 5),
+        ("v1.1/choice", 3),
+        ("v1.2/portfolio", 4),
+        ("v1.2/funding", 3),
+    ):
         result = json.loads(run(cli, "verify-report", evidence / rel))
         if result["status"] != "reproduced" or result["verified_files"] != count:
             raise SystemExit(f"Unexpected report result for {rel}: {result}")
+        if not rel.startswith("v1.1/"):
+            print(f"Verified {rel}: {count} files")
+            continue
         audit = json.loads(
             run(
                 python, "-I", "-m", "econspec.controls.policy_audit", evidence / rel / "record.json"

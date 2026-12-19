@@ -1,0 +1,34 @@
+h1 {font-size:clamp(23px,3.3vw,30px)}
+fieldset {min-width:0;margin:0;padding:0;border:0}
+.params {grid-template-columns:repeat(4,minmax(0,1fr)) auto;margin:0 0 12px;align-items:end;gap:14px}
+.params label {min-width:0;font-size:13px;font-weight:530}
+.params input {font-size:15px;font-weight:410;height:40px;padding:7px 11px;margin-top:6px}
+#caps {display:block;width:100%;border:1px solid #c9d6d0;border-radius:8px}
+#more .params {margin-top:15px;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.7fr)}
+#results section {margin-top:18px}
+#results .fine,#results details {margin-top:11px}
+.key {display:flex;flex-wrap:wrap;gap:16px;margin-top:15px;font-size:13px;color:var(--muted)}
+.key span::before {content:"";display:inline-block;margin:0 7px 3px 0;width:23px;border-top:3px solid var(--green)}
+.key span+span::before {border-color:var(--warm);border-top-style:dashed}
+#graph {display:block;width:100%;height:270px;margin:10px 0 14px}
+#graph text {font-size:12px;fill:var(--muted)}
+#graph path {fill:none;stroke-width:2.6;stroke-linejoin:round}
+#graph .income {stroke:var(--green)}
+#graph .cost {stroke:var(--warm);stroke-dasharray:6 4}
+#graph circle {fill:white;stroke:var(--deep);stroke-width:2}
+#graph .guide {stroke:#637671;stroke-dasharray:3 4}
+#graph .grid {stroke:var(--line)}
+#reading {font-size:14px}
+@media(max-width:940px){
+  .params,#more .params {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #run {grid-column:1/-1}
+}
+@media(max-width:540px){
+  .params label {font-size:12px}
+  #limits {grid-column:1/-1}
+  #graph {height:225px}
+}
+@media print {
+  #design button, #reset, #save {display:none}
+  table td,table th {font-size:9px;padding:3px}
+}

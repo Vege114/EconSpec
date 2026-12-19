@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 from decimal import Decimal
 
+from . import instruments
 from .analyses import ANALYSES
 from .api import call_tool
 from .model import SpecError, fields
@@ -46,14 +47,31 @@ _EXACT_COORDINATES = {
     "gamma",
     "theta",
     "N",
-    "production_subsidy",
+    *instruments.SUBSIDIES,
+    *instruments.OPTIONS,
     "government_balance",
     "budget",
     "precision",
 }
 # Unit-free residuals and signed log utilities can have cancellation near zero.
 # Prices, quantities and transfers may genuinely be many orders below one.
-_LEVELS = (set(CANDIDATE_FIELDS) | {"max_subsidy"}) - {"log_c", "W"}
+_LEVELS = {
+    *CANDIDATE_FIELDS,
+    *instruments.ACCOUNTS,
+    "shadow_value",
+    "gross",
+    "net",
+    "max_gross",
+    "max_net",
+    "max_subsidy",
+    "labor_income",
+    "data_income",
+    "delta_subsidy",
+    "delta_capacity_rent",
+    "capacity",
+    "tax_base",
+    "revenue",
+} - {"log_c", "W"}
 
 
 def _compare(saved, computed, path: str) -> None:
@@ -66,13 +84,28 @@ def _compare(saved, computed, path: str) -> None:
         and -1e308 <= saved <= 1e308
     ):
         key = path.rsplit(".", 1)[-1]
-        if key == "budget_slack" and (saved > 0, saved < 0) != (computed > 0, computed < 0):
+        funding_gap = (
+            key == "tax" and path.startswith("record.result.cases[") and ".candidates[" in path
+        )
+        if (key in ("budget_slack", "capacity_slack", "relative_gap") or funding_gap) and (
+            saved > 0,
+            saved < 0,
+        ) != (
+            computed > 0,
+            computed < 0,
+        ):
             # Subtracting nearly equal amounts loses relative accuracy. The monetary
             # levels are still checked separately, and the side of the cap matters.
-            raise SpecError("replay_mismatch", path, "The budget margin changed sign.")
-        level = key in _LEVELS and ".differences." not in path and ".residuals." not in path
+            raise SpecError("replay_mismatch", path, "The constraint margin changed sign.")
+        level = (
+            key in _LEVELS
+            and ".differences." not in path
+            and ".residuals." not in path
+            and not funding_gap
+        )
         if (
             key in _EXACT_COORDINATES
+            or (key == "capacity" and ".switches[" not in path and ".residuals." not in path)
             or (level and computed == 0)
             or (path.startswith("record.result.axes[") and ".values[" in path)
         ):

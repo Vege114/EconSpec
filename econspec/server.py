@@ -16,6 +16,22 @@ from .resources import bundled_dir
 
 _STATIC = Path(__file__).resolve().parent / "static"
 _ASSETS = {
+    "/lab.js": (_STATIC / "lab.js", "text/javascript"),
+    "/income_financing.json": (
+        bundled_dir("examples") / "income_financing.json",
+        "application/json",
+    ),
+    "/finance": (_STATIC / "finance.html", "text/html"),
+    "/finance.js": (_STATIC / "finance.js", "text/javascript"),
+    "/finance.css": (_STATIC / "finance.css", "text/css"),
+    "/policies": (_STATIC / "policies.html", "text/html"),
+    "/policies.js": (_STATIC / "policies.js", "text/javascript"),
+    "/policies.css": (_STATIC / "policies.css", "text/css"),
+    "/policy_portfolio.json": (
+        bundled_dir("examples") / "policy_portfolio.json",
+        "application/json",
+    ),
+    "/households.json": (bundled_dir("examples") / "households.json", "application/json"),
     "/choose": (_STATIC / "choose.html", "text/html"),
     "/choose.js": (_STATIC / "choose.js", "text/javascript"),
     "/choose.css": (_STATIC / "choose.css", "text/css"),

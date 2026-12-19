@@ -320,7 +320,290 @@ def _choice(r):
     return {"points.csv": points, "index.html": page("财政预算与稳健补贴选择", text)}
 
 
-_RENDERERS = {"scan_regions": _regions, "choose_policy": _choice}
+def _portfolio(r):
+    points, summary, best = r["points"], r["summary"], r["recommendation"]
+    criterion = (
+        "补贴总额"
+        if r["budget_basis"] == "gross"
+        else "扣除数据所得税、公共数据收入和政府租金后的净额"
+    )
+    limit = "未设上限" if r["budget"] is None else number(r["budget"])
+    title = "补贴组合、财政与创新算力上限"
+    verdicts = {"eligible": "满足条件", "over_budget": "超支", "undetermined": "未决"}
+    heading = (
+        f"稳健候选为 <strong>{escape(best['policy'])}</strong>，最小福利变化 {number(best['score'], '+.7g')}。"
+        if best
+        else "没有在所有给定情景和容量下都通过核验并符合预算的方案。"
+    )
+    body = f"""<p>{heading}限于给定的 {len(r["policies"])} 个方案、{len(r["shocks"])} 组参数和 {len(r["capacities"])} 档容量。
+预算按{criterion}计算，上限为 {limit}。政府用当期定额税或返还结清余款。</p>
+<h2>同一方案用于所有情景</h2>
+<p>在同一容量与技术下，以没有补贴、家庭保留全部数据收入和许可证租金、不对数据征税的市场为共同参照。按最差福利变化排序，同分时优先考虑最高补贴总额更低的方案。</p>"""
+    body += table(
+        ("方案", "状态", "最差福利变化", "最大总额", "最大净额", "最差样本编号"),
+        (
+            (
+                x["policy"],
+                verdicts[x["status"]],
+                number(x["score"], "+.7g"),
+                number(x["max_gross"]),
+                number(x["max_net"]),
+                number(x["worst_index"]),
+            )
+            for x in r["ranking"]
+        ),
+    )
+    body += "<h2>政策参数</h2>"
+    body += table(
+        (
+            "方案",
+            "生产算力补贴",
+            "创新算力补贴",
+            "数据采购补贴",
+            "数据所得税",
+            "家庭数据收益权",
+            "公共租金份额",
+        ),
+        (
+            [
+                m["id"],
+                *(
+                    number(m["subsidies"][k], ".4%")
+                    for k in ("production_compute", "innovation_compute", "data_purchase")
+                ),
+                *(
+                    number(m[k], ".4%")
+                    for k in ("data_income_tax", "household_data_share", "public_rent_share")
+                ),
+            ]
+            for m in r["policies"]
+        ),
+    )
+
+    def capacity(x):
+        return "不限" if x is None else number(x)
+
+    body += "<h2>知道容量和参数后再选</h2>"
+    body += table(
+        ("参数组", "创新算力上限", "可行方案数", "候选", "福利变化"),
+        (
+            (
+                x["shock"],
+                capacity(x["capacity"]),
+                x["eligible"],
+                x["policy"] or "—",
+                number(x["score"], "+.7g"),
+            )
+            for x in r["by_cell"]
+        ),
+    )
+    body += f"""<h2>容量从宽松转为绑定</h2><p>已定位 {summary["switches"]} 处，未决区间 {len(r["unresolved_intervals"])} 处。投入受限时，补贴可能转为许可证租金。租金是收支转移，实际资源成本按劳动用量另计。</p>"""
+    body += table(
+        ("方案", "参数组", "临界容量", "较宽松档", "较紧档"),
+        (
+            (
+                s["policy"],
+                s["shock"],
+                number(s["capacity"], ".10g"),
+                capacity(points[s["upper_index"]]["capacity"]),
+                capacity(points[s["lower_index"]]["capacity"]),
+            )
+            for s in r["switches"]
+        ),
+    )
+    body += f"""<h2>逐项复核</h2><p>{summary["attempted"]} 个样本中，{summary["verified"]} 个通过核验，{summary["unsolved"]} 个未解。
+同制度比较只撤销补贴，共同参照还撤销税收和产权调整。共有 {len(r["baseline_reversals"])} 个正补贴样本在同制度下提高福利，与共同参照相比却降低福利。编号从 0 开始。</p>"""
+    rows, details, flows = [], [], []
+    for p in points:
+        z, cash, real = (p.get(k, {}) for k in ("candidate", "cash", "real"))
+        base, neutral = (p.get(k, {}).get("delta_W") for k in ("vs_baseline", "vs_neutral"))
+        index = [p["index"], p["policy"], p["shock"], p["capacity"]]
+        values = [
+            base,
+            neutral,
+            z.get("K_c2"),
+            cash.get("capacity_rent"),
+            cash.get("gross"),
+            cash.get("net"),
+            p.get("budget_slack"),
+        ]
+        verdict = (
+            p["error"]["code"]
+            if "error" in p
+            else "超支"
+            if p["within_budget"] is False
+            else "通过"
+        )
+        rows.append(
+            [
+                *index,
+                p["status"],
+                *values,
+                p.get("within_budget"),
+                p.get("error", {}).get("code", ""),
+            ]
+        )
+        details.append([*index[:3], capacity(p["capacity"]), verdict, *(number(x) for x in values)])
+        flows.append(
+            [
+                *index,
+                *(
+                    cash.get(k)
+                    for k in (
+                        "production_subsidy",
+                        "innovation_subsidy",
+                        "data_subsidy",
+                        "data_tax",
+                        "public_data_revenue",
+                        "public_rent",
+                        "household_rent",
+                        "net",
+                    )
+                ),
+                *(
+                    real.get(k)
+                    for k in (
+                        "storage_labor",
+                        "production_labor",
+                        "innovation_labor",
+                        "consumption",
+                        "privacy_loss",
+                        "welfare",
+                    )
+                ),
+            ]
+        )
+    body += table(
+        (
+            "编号",
+            "方案",
+            "参数组",
+            "容量",
+            "核验与预算",
+            "同制度 ΔW",
+            "共同参照 ΔW",
+            "创新算力",
+            "总租金",
+            "补贴总额",
+            "净额",
+            "余量",
+        ),
+        details,
+    )
+    idx = ["index", "policy", "shock", "capacity"]
+    return {
+        "index.html": page(title, body, ("points.csv", "accounts.csv")),
+        "points.csv": csv_text(
+            [
+                *idx,
+                "status",
+                "delta_W_vs_baseline",
+                "delta_W_vs_neutral",
+                "K_c2",
+                "capacity_rent",
+                "gross",
+                "net",
+                "budget_slack",
+                "within_budget",
+                "error",
+            ],
+            rows,
+        ),
+        "accounts.csv": csv_text(
+            [
+                *idx,
+                "production_subsidy",
+                "innovation_subsidy",
+                "data_subsidy",
+                "data_tax",
+                "public_data_revenue",
+                "public_rent",
+                "household_rent",
+                "net",
+                "storage_labor",
+                "production_labor",
+                "innovation_labor",
+                "consumption",
+                "privacy_loss",
+                "welfare",
+            ],
+            flows,
+        ),
+    }
+
+
+def _financing(r):
+    cols = (
+        "rate",
+        "status",
+        "tax_base",
+        "data_tax",
+        "revenue",
+        "subsidy",
+        "gap",
+        "relative_gap",
+        "W",
+        "d",
+        "K_c2",
+        "capacity_branch",
+    )
+    samples, rows = [], []
+    label = {
+        "no_crossing": "未发现平衡点",
+        "located": "已定位",
+        "already_balanced": "零税已平衡",
+        "undetermined": "有未决区间",
+    }
+    for c in r["cases"]:
+        cap = c["capacity"]
+        base = (c["reference"] or {}).get("delta_W")
+        for sample in c["grid"]:
+            samples.append(
+                [
+                    cap,
+                    "grid",
+                    *(sample.get(k) for k in cols),
+                    sample.get("error", {}).get("code", ""),
+                ]
+            )
+        for choice in c["candidates"] or [None]:
+            row = choice or {}
+            p = row.get("point", {})
+            if choice:
+                samples.append([cap, "selected", *(p[k] for k in cols), ""])
+            rows.append(
+                [
+                    "不限" if cap is None else number(cap),
+                    label[c["status"]],
+                    number(base, "+.7g"),
+                    number(p.get("rate"), ".8%"),
+                    number(p.get("tax_base")),
+                    number(p.get("subsidy")),
+                    number(p.get("gap")),
+                    number(row.get("delta_W"), "+.7g"),
+                ]
+            )
+    summary = r["summary"]
+    body = f"""<p>分别以零数据所得税和内生数据所得税筹资。福利变化与同容量、无补贴、家庭持有全部产权且不征税的市场比较。税基为家庭应税数据收入，随税率和均衡一起变化。</p>
+<p>{summary["schedules"]} 档容量下发现 {summary["located"]} 个数值平衡点，{len(summary["reversals"])} 档的福利变化出现由正转负的情形。{summary["unresolved"]} 档有未决问题。</p>"""
+    body += table(
+        ("创新容量", "状态", "零税 ΔW", "数据所得税率", "税基", "补贴支出", "剩余定额税", "新 ΔW"),
+        rows,
+    )
+    body += f"""<p>其余政府收入含公共数据收入和政府所得的许可证租金。剩余定额税等于补贴总额减去全部这些收入与数据所得税。负数表示向家庭返还。</p>
+<h2>搜索范围</h2><p>数据所得税率从 0 到 {r["upper"]:.6%}，初始划分 {r["steps"]} 个区间，只细化有变号证据的区间。数值候选取支出有保障的一侧，实际差额和税率见 CSV。未证明连续域上的存在性或唯一性。零税已平衡时无需再寻找正税率。</p>"""
+    return {
+        "index.html": page("如何用数据所得税筹集补贴", body),
+        "points.csv": csv_text(["capacity", "source", *cols, "error"], samples),
+    }
+
+
+_RENDERERS = {
+    "scan_regions": _regions,
+    "choose_policy": _choice,
+    "compare_portfolio": _portfolio,
+    "finance_policy": _financing,
+}
 
 
 def _files(record):

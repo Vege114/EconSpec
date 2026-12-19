@@ -1,0 +1,140 @@
+h1 {font-size:clamp(21px,5.8vw,32px);text-wrap:balance}
+h1,h2,h3,p,dd,dt,label,td,th,summary,.badge,#bars b {overflow-wrap:anywhere}
+label {min-width:0;font-weight:520}
+label.inline {display:flex;align-items:center;gap:8px;max-width:100%}
+label.inline select {flex:1;min-width:0}
+fieldset {padding:0;margin:0;min-width:0;border:0}
+input[type=text] {border:1px solid #c9d6d0;border-radius:8px;padding:8px 10px;width:100%}
+[role=status]:not(:empty),[role=alert]:not(:empty),article>.panel,.modes+.design {margin-top:16px}
+[role=status]:not(.tint) {color:var(--muted);font-size:13px}
+article>.fine,.panel .fine {margin-top:9px}
+details {padding-top:12px;border-top:1px solid var(--line)}
+summary .fine {margin-left:10px;font-weight:440}
+.modes {display:flex;gap:6px;margin:0 0 17px}
+.modes button {padding:7px 16px;height:auto;background:transparent;border-color:transparent;border-radius:8px}
+.modes button[aria-pressed=true] {background:var(--deep);color:white}
+#planner {margin-top:0;border-top:0;border-bottom:1px solid var(--line);padding:0 0 13px}
+#planner[open] {padding-bottom:18px}
+#question-form,#draft {margin-top:12px}
+#question {font-size:15px;height:82px;margin:7px 0 10px}
+#provenance>div {grid-template-columns:minmax(150px,1fr) minmax(0,3fr);gap:10px}
+#provenance .fine {display:inline-block;margin:0 0 0 10px}
+#confirmations {margin:9px 0 12px;padding-left:20px}
+#issues p+p {margin-top:5px}
+.toolbar {display:grid;grid-template-columns:1.2fr 1.45fr 2.4fr minmax(120px,1fr);gap:16px;align-items:end;margin-top:15px}
+.toolbar input,.toolbar select,#technology-fields input {width:100%;display:block;margin-top:5px;height:40px}
+#rate {width:95px}
+#menu>.row {margin-top:14px}
+.editor {margin-top:9px}
+.entry,#technology-fields {display:grid;gap:8px;align-items:end}
+.entry {grid-template-columns:1.2fr repeat(6,1fr) 40px;padding:8px 0}
+#shocks .entry {grid-template-columns:1.2fr repeat(8,1fr) 40px}
+#groups .entry {grid-template-columns:1.2fr repeat(5,1fr) 40px}
+.entry input[type=text],.entry input[type=number] {display:block;width:100%;min-width:0;height:36px;padding:7px 8px;margin-top:5px;font-size:14px;font-weight:460}
+.entry input:disabled {background:var(--canvas)}
+.entry label,#technology-fields label {font-size:12px}
+.entry+.entry label span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.entry button.text {height:36px;color:var(--warm)}
+#technology-fields {grid-template-columns:repeat(7,minmax(0,1fr));margin-top:10px}
+#portfolio-results .actions,#inspector .actions {min-width:0;max-width:100%;gap:10px 16px}
+.ranking-head,.selected {margin-top:17px;padding-top:16px;border-top:1px solid var(--line)}
+#ranking tr td:first-child {white-space:normal;width:34%;min-width:165px}
+#ranking span {display:block;font-size:12px;color:var(--muted);margin-top:2px}
+#ranking tr:first-child:not(.ineligible) {background:var(--pale)}
+#matrix tr>th:first-child {position:sticky;left:0;max-width:165px;white-space:normal}
+#matrix td {padding:4px;min-width:112px}
+#matrix button {display:flex;flex-direction:column;align-items:stretch;gap:5px;height:50px;width:100%;text-align:right;padding:5px 10px;border:1px solid transparent;font-variant-numeric:tabular-nums}
+#matrix button[aria-pressed=true] {border-color:var(--deep);box-shadow:inset 0 0 0 1px var(--deep);background:#f4faf7}
+#matrix button:focus-visible {outline-offset:-3px}
+#matrix td button.unavailable {background:var(--cream)}
+#matrix tfoot {font-size:12px;color:var(--muted)}
+#matrix tfoot td {padding:6px 10px;white-space:normal}
+#matrix svg {display:block;width:100%;height:6px;margin:0}
+.cell svg,.group-bar svg {stroke:none}
+.bar-axis {stroke:#7c9790;stroke-width:1;vector-effect:non-scaling-stroke}
+.gain {fill:#278673}
+.loss {fill:#b76438}
+.level {fill:#587280}
+#thresholds:not([open]) {margin-bottom:0}
+#inspector:focus {outline:0}
+#inspector .tint {font-size:14px}
+#contrasts,#accounts .columns,#diagnostics {margin-top:15px}
+#contrasts>div,#diagnostics>div {padding:16px 18px;border:1px solid var(--line);border-radius:10px}
+#contrasts .ledger {margin-bottom:0}
+#contrasts .ledger>div,#accounts .ledger>div {padding-block:6px}
+#contrasts .ledger div:last-child dd,#accounts .ledger div:last-child dd {color:inherit;font-weight:520}
+#bars {padding:9px 0;margin:16px 0;border-block:1px solid var(--line)}
+#bars button {display:grid;grid-template-columns:minmax(74px,1fr) minmax(90px,4fr) minmax(92px,1fr);gap:14px;width:100%;height:auto;padding:10px 12px;background:transparent;border:0;white-space:normal;text-align:left}
+#bars button:hover,#bars button[aria-pressed=true] {background:#f0f6f3}
+#bars svg {display:block;width:100%;height:24px;margin:0}
+#bars b:last-child {text-align:right}
+#effects tr:last-child {background:var(--canvas);font-weight:550}
+#effects td:first-child button {max-width:180px;height:auto;white-space:normal;overflow-wrap:anywhere}
+#hh-inspector td:first-child {color:var(--muted)}
+#diagnostics p {margin-top:6px}
+#diagnostics .down {font-size:13px}
+@media(max-width:1000px) {
+  .toolbar {gap:9px}
+  .entry,#groups .entry,#shocks .entry {grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 12px}
+  #shocks .entry {grid-template-columns:repeat(5,minmax(0,1fr))}
+  .entry+.entry {border-top:1px solid var(--line)}
+  .entry+.entry label span {position:static;clip-path:none}
+  #technology-fields {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #matrix td {min-width:98px}
+  #matrix button {font-size:13px;padding-inline:6px}
+}
+@media(max-width:790px) {
+  .toolbar {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .toolbar label:nth-child(3) {grid-column:1/-1}
+  #compare {grid-column:1/-1}
+  .entry,#groups .entry,#shocks .entry,#technology-fields {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .panel .actions {max-width:100%;font-size:13px}
+  #provenance>div {grid-template-columns:minmax(95px,1fr) minmax(0,2fr)}
+}
+@media(max-width:640px) {
+  .heading {gap:10px}
+  .modes {margin:12px 0}
+  .modes button {flex:1;font-size:13px;padding-inline:8px}
+  #question {height:124px;font-size:16px}
+  .toolbar,.design,.inline {font-size:13px}
+  .entry,#groups .entry,#shocks .entry,#technology-fields {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .entry input[type=text],.entry input[type=number],.toolbar input,#technology-fields input,#rate {font-size:16px}
+  #portfolio-results .actions,#inspector .actions {gap:5px 11px}
+  #matrix tr>th:first-child {max-width:86px;font-size:11px}
+  #matrix td {min-width:94px}
+  #matrix button {font-size:12px}
+  #contrasts>div,#diagnostics>div {padding:12px}
+  #bars button {padding:9px 6px;grid-template-columns:minmax(44px,1fr) minmax(70px,3fr) 87px;gap:6px;font-size:13px}
+  #bars svg {height:20px}
+  #income td {padding-inline:4px}
+  #effects td,#effects th {padding-inline:6px}
+  #hh-inspector th {font-size:12px}
+  #provenance>div {grid-template-columns:minmax(0,1fr);gap:3px}
+  footer {gap:8px}
+}
+@media(max-width:370px) {
+  .modes button {padding-inline:6px}
+  .toolbar label {font-size:12px}
+  .toolbar select {font-size:13px;padding:0 4px}
+  #income td {font-size:11px;padding-inline:3px}
+}
+@media print {
+  .design,.modes,article .actions,article select,.inline,#portfolio-progress,#households-progress {display:none!important}
+  .heading {margin:12px 0}
+  h1 {font-size:19px}
+  h2 {font-size:15px}
+  h3 {font-size:13px}
+  article>.panel {margin-top:8px;break-inside:auto!important}
+  #matrix {table-layout:fixed}
+  #matrix td,#matrix tfoot td,#matrix th {min-width:0;padding:2px;font-size:9px;white-space:normal}
+  #matrix button {height:auto;font-size:9px;white-space:normal;padding:2px}
+  #matrix tr>th:first-child {position:static}
+  #bars button {font-size:11px;height:auto;break-inside:avoid}
+  #contrasts,#diagnostics {break-inside:avoid}
+  #contrasts>div,#diagnostics>div {padding:8px}
+  .ranking td,.ranking th,#switches td {white-space:normal}
+  #ranking span {font-size:10px}
+  #ranking tr td:first-child {min-width:0}
+  .entry label,#income td,table th {font-size:10px}
+  #accounts .ledger>div,#contrasts .ledger>div {padding-block:3px}
+}

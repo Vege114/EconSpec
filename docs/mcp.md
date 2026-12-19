@@ -39,6 +39,12 @@ MCP 不写入文件。将 `export_research` 的返回对象保存为 `research.j
 
 两个导出工具都返回可交给 `replay_experiment` 的记录。把结果原样保存为 JSON 后，可用[独立程序](policy-audit.md)核查数值。
 
+## 多项补贴、筹资与家庭分配
+
+1. `plan_policies` 接收单个 `question`。检查 `ready`、`issues`、`provenance` 及待确认条件。核对后，将 `spec` 直接交给 `compare_portfolio` 或 `export_portfolio`。说明预算口径和所有未求解项，再比较 `vs_baseline` 与 `vs_neutral`。[中英文例子](policy-plan.md)
+2. 需要反求数据所得税率时，用 `finance_policy` 或 `export_financing` 接收[筹资示例](../examples/income_financing.json)。检查每档容量是否已在零税下平衡、是否存在变号证据与未解决区间。
+3. [组合政策](../examples/instrument_mix.json)和[异质家庭](../examples/households.json)可作为模型传入通用校验、编译、求解或导出工具。`verify_instruments`、`verify_constrained_planner` 和 `verify_incidence` 分别接收 `{model,candidate}`。核验有容量限制的社会最优时，传入 `solution.planner`。家庭模型遇到多根或未决时不要自行挑选一个分支。
+
 ## 优化问题、互补条件与容量上限
 
 使用 [optimization.separable 或 equilibrium.capacity](optimization.md) 作为模型，仍可校验、编译、求解和导出。分别调用 `verify_optimization`、`verify_capacity`，传入 `model` 和求解结果的 `candidate`。调用 `audit_branches` 时传入与 `solve_extension` 相同的转售或合成 `scenario`。

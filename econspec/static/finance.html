@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>数据所得税与补贴筹资 · EconSpec</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/research.css">
+  <link rel="stylesheet" href="/finance.css">
+  <script type="module" src="/finance.js"></script>
+</head>
+<body>
+<header><div class="wrap mast">
+  <a class="brand" href="/"><img src="/mark.svg" width="32" height="32" alt="">EconSpec</a>
+  <nav aria-label="研究工具"><a href="/research">政策研究</a><a href="/choose">预算选择</a><a href="/policies">政策组合</a><a href="/finance" aria-current="page">补贴筹资</a></nav>
+  <span class="local">本机计算</span>
+</div></header>
+<main class="wrap">
+  <div class="heading row"><div><p class="eyebrow">政策研究 <span>/</span> 收支平衡</p><h1>数据所得税要征多少，才够支付补贴？</h1></div>
+    <div class="actions"><button id="reset" disabled>恢复示例</button><button id="save" hidden>导出记录</button></div>
+  </div>
+  <noscript>请启用 JavaScript，或使用命令行的 finance 命令。</noscript>
+  <form class="panel" id="design">
+    <fieldset id="settings" disabled>
+      <div class="params">
+        <label>创新算力补贴（%）<input id="innovation_compute" required type="number" min="0" max="100" step="any"></label>
+        <label>生产算力补贴（%）<input id="production_compute" required type="number" min="0" max="100" step="any"></label>
+        <label>数据采购补贴（%）<input id="data_purchase" required type="number" min="0" max="100" step="any"></label>
+        <label>最高税率（%）<input id="upper" required type="number" min="0" max="100" step="any"></label>
+        <button class="primary" type="submit" id="run">计算平衡税率</button>
+      </div>
+      <p class="fine">对家庭出售数据所得的收入征税。每个税率下都重新计算家庭出售的数据、市场价格和补贴金额。公共数据收入和政府所得的许可证租金也可用于筹资。</p>
+      <details id="more"><summary>修改产权、算力上限与搜索精度</summary>
+        <div class="params">
+          <label>家庭数据收益权（%）<input id="ownership" type="number" step="any" min="0" max="100" required></label>
+          <label>政府租金份额（%）<input id="rent" type="number" step="any" min="0" max="100" required></label>
+          <label>初始区间数<input id="steps" type="number" min="2" max="80" step="1" required></label>
+          <label id="limits">创新算力上限，由大到小<input id="caps" type="text" required maxlength="260" aria-describedby="cap-help"></label>
+        </div>
+        <p id="cap-help" class="fine">用逗号分隔，最多 12 档。可在开头写「不限」。没有上限的情景也需要满足经济的总劳动约束。</p>
+      </details>
+    </fieldset>
+  </form>
+  <p id="progress" role="status">正在读取示例…</p>
+  <div id="error" role="alert" hidden></div>
+  <div id="results" hidden>
+    <section class="panel">
+      <h2 id="headline"></h2><p class="fine">福利增益以相同容量下没有补贴、没有数据所得税且家庭享有全部数据收入与租金的市场为基准。</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="各档容量的筹资结果">
+        <table><thead><tr><th>算力上限</th><th>零税率福利增益</th><th>数据所得税率</th><th>筹资后福利增益</th><th>税基</th><th>所得税收入</th><th>补贴支出</th><th>状态</th></tr></thead><tbody id="choices"></tbody></table>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="row"><h2>政府收入与补贴支出</h2><label>创新算力上限 <select id="case"></select></label></div>
+      <div class="key"><span>政府收入</span><span>补贴支出</span></div>
+      <svg id="graph" role="img" aria-label="不同数据所得税率下的政府收入和补贴总额，数据见下表"></svg>
+      <p id="reading" class="tint"></p>
+      <details><summary>查看当前容量的税率网格</summary>
+        <div class="scroll" tabindex="0" role="region" aria-label="税率网格">
+          <table><thead><tr><th>所得税率</th><th>税基</th><th>共享量</th><th>创新算力</th><th>政府收入</th><th>补贴支出</th><th>定额税</th><th>福利</th></tr></thead><tbody id="points"></tbody></table>
+        </div>
+      </details>
+      <p class="fine">正的定额税表示仍需筹资，负值表示剩余收入返还家庭。程序只细化已观察到的变号区间，可能遗漏相切点或其他交点。图中折线连接数值样本，表中显示值经过舍入。请使用原始记录复验。</p>
+    </section>
+  </div>
+</main>
+<footer class="wrap"><a href="/policies">返回方案对比</a><a href="/policies#households">查看不同家庭的得失 →</a></footer>
+</body></html>

@@ -43,6 +43,40 @@ class OptionalDependencyTests(unittest.TestCase):
 
 @unittest.skipUnless(HAS_MCP, "Install .[mcp] to run the stdio integration tests.")
 class StdioTests(unittest.IsolatedAsyncioTestCase):
+    async def test_policy_mix_and_distribution(self):
+        async with asyncio.timeout(45), Client(SERVER) as client:
+            draft = (
+                await client.call_tool(
+                    "plan_policies",
+                    {"question": "创新算力补贴25%，数据采购补贴5%，比较组合与分别实施和无政策。"},
+                )
+            ).structured_content
+            self.assertTrue(draft["ready"])
+            result = await client.call_tool("compare_portfolio", draft["spec"])
+            self.assertEqual(result.structured_content["summary"]["verified"], 4)
+            for example, verifier in (
+                ("instrument_mix", "verify_instruments"),
+                ("households", "verify_incidence"),
+            ):
+                model = json.loads((ROOT / f"examples/{example}.json").read_text())
+                record = (
+                    await client.call_tool("export_experiment", {"model": model})
+                ).structured_content
+                solution = record["result"]["solution"]
+                check = await client.call_tool(
+                    verifier, {"model": model, "candidate": solution["candidate"]}
+                )
+                self.assertTrue(check.structured_content["valid"])
+                if example == "instrument_mix":
+                    plan = await client.call_tool(
+                        "verify_constrained_planner",
+                        {"model": model, "candidate": solution["planner"]},
+                    )
+                    self.assertTrue(plan.structured_content["valid"])
+                    model["data_income_tax"] = 0
+                    outcome = await client.call_tool("finance_policy", {"model": model, "steps": 6})
+                    self.assertEqual(outcome.structured_content["summary"]["schedules"], 1)
+
     async def test_grid_and_budget_analyses(self):
         async with asyncio.timeout(45), Client(SERVER) as client:
             for tool, path in (

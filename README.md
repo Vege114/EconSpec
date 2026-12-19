@@ -1,6 +1,6 @@
 # EconSpec
 
-**EconSpec 1.1.0** 让研究者用一份模型描述推导均衡、检验命题并交付可复算的证据。在本地网页、命令行或 MCP 中，可以从一个政策问题开始，也可以直接写模型、检查候选解或复算论文。
+**EconSpec 1.2.0** 让研究者用一份模型描述推导均衡、检验命题并交付可复算的证据。在本地网页、命令行或 MCP 中，可以从一个政策问题开始，也可以直接写模型、检查候选解或复算论文。
 
 [开发路线图](ROADMAP.md) · [版本记录](CHANGELOG.md) · [政策研究指南](docs/research.md) · [论文复现基准](docs/benchmarks.md) · [接入 AI 客户端](docs/mcp.md)
 
@@ -49,6 +49,18 @@ python3 -m econspec verify-report output/choice
 ```
 
 两份报告均可离线阅读。样本计数不代表成功概率，数值搜索不保证全局最优。[扫描方法](docs/regions.md) · [预算选择](docs/choice.md) · [独立复算](docs/policy-audit.md)
+
+## 如何比较补贴工具和家庭得失
+
+打开[政策组合](http://127.0.0.1:8765/policies)，把创新算力上限从不限收紧到 0.5。示例中，25% 创新补贴带来的新增财政支出和新增稀缺租金同为 0.061827，实际投入与福利不变。另可查看[数据所得税筹资](http://127.0.0.1:8765/finance)和[不同家庭的福利变化](http://127.0.0.1:8765/policies#households)。
+
+```sh
+python3 -m econspec portfolio examples/policy_portfolio.json --output output/portfolio
+python3 -m econspec finance examples/income_financing.json --output output/funding
+python3 -m econspec solve examples/households.json
+```
+
+[从问题起草方案](docs/policy-plan.md) · [政策比较](docs/portfolio.md) · [收入与支出](docs/financing.md) · [家庭分配](docs/households.md)
 
 ## 其他研究入口
 

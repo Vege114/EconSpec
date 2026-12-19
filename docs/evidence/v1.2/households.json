@@ -1,0 +1,587 @@
+{
+  "format_version": "2",
+  "tool": "run_model",
+  "arguments": {
+    "model": {
+      "kind": "policy.households",
+      "base": {
+        "kind": "data_compute.xie_wei_li_2026",
+        "parameters": {
+          "eta1": "0.65",
+          "eta2": "0.65",
+          "chi_s": "0.2",
+          "chi_c": "0.2",
+          "gamma": "2.5",
+          "N": 1,
+          "theta": "0.85"
+        }
+      },
+      "rate": "0.25",
+      "households": [
+        {
+          "id": "A",
+          "population": "0.4",
+          "labor_share": "0.35",
+          "profit_share": "0.25",
+          "tax_share": "0.85",
+          "phi": "0.2"
+        },
+        {
+          "id": "B",
+          "population": "0.6",
+          "labor_share": "0.65",
+          "profit_share": "0.75",
+          "tax_share": "0.15",
+          "phi": "0.05"
+        }
+      ]
+    }
+  },
+  "result": {
+    "compiled": {
+      "model": {
+        "kind": "policy.households",
+        "base": {
+          "kind": "data_compute.xie_wei_li_2026",
+          "parameters": {
+            "eta1": 0.65,
+            "eta2": 0.65,
+            "chi_s": 0.2,
+            "chi_c": 0.2,
+            "gamma": 2.5,
+            "N": 1.0,
+            "theta": 0.85,
+            "phi": 0.1
+          }
+        },
+        "rate": 0.25,
+        "households": [
+          {
+            "id": "A",
+            "population": "2/5",
+            "labor_share": "7/20",
+            "profit_share": "1/4",
+            "tax_share": "17/20",
+            "phi": 0.2
+          },
+          {
+            "id": "B",
+            "population": "3/5",
+            "labor_share": "13/20",
+            "profit_share": "3/4",
+            "tax_share": "3/20",
+            "phi": 0.05
+          }
+        ]
+      },
+      "rate": 0.25,
+      "numeraire": "consumption",
+      "source": "Xie, Wei & Li (2026), DOI 10.19744/j.cnki.11-1235/f.2026.0033",
+      "assumptions": {
+        "target": "Only innovation compute K_c2 is eligible. No resale or relabeling.",
+        "settlement": "The processor receives p_Kc on both uses. The entrant pays (1-rate)*p_Kc.",
+        "financing": "Contemporaneous lump-sum tax. Each group takes its fixed tax bill as given.",
+        "ownership": "Labor, net dividends N*pi and the tax are divided by distinct group shares.",
+        "welfare": "W = sum_i n_i*(log(c_i) - phi_i*d_i^2/2). Individual allocations are per capita.",
+        "comparison": "Same households and endowments at zero subsidy.",
+        "privacy": "Only household phi enters. base.parameters.phi is reference metadata."
+      },
+      "unknowns": [
+        "L_s",
+        "kappa",
+        "p_d",
+        "c.A",
+        "d.A",
+        "c.B",
+        "d.B"
+      ],
+      "domain": "0 <= rate < 1, 0 < L_s,kappa < 1, p_d > 0, c_i > 0, d_i > 0",
+      "weights": {
+        "a": 0.4,
+        "b": 0.6,
+        "q": 0.75
+      },
+      "definitions": {
+        "s": "L_s",
+        "k": "kappa",
+        "q": "1 - rate",
+        "a": "1/gamma",
+        "b": "1 - a",
+        "h": "1 - eta2",
+        "M": "N + delta_N",
+        "r": "delta_N / M",
+        "Gamma": "1 / (gamma - 1) + eta1",
+        "n_i": "Population share of group i",
+        "phi_i": "Per capita marginal privacy cost coefficient of group i",
+        "d_i": "Per capita data supplied by group i",
+        "c_i": "Per capita consumption of group i"
+      },
+      "equations": {
+        "resources": {
+          "source": "Paper (10)–(14)",
+          "system": [
+            "L_s + L_c = 1",
+            "d = s/chi_s",
+            "K_c = L_c/chi_c",
+            "K_c1 = (1-k)*K_c",
+            "K_c2 = k*K_c"
+          ]
+        },
+        "technology": {
+          "source": "Paper (4)–(8)",
+          "system": [
+            "delta_N = N^theta * d^eta2 * K_c2^h",
+            "Y_v = d^eta1 * (K_c1/M)^(1-eta1)",
+            "c = M^(1/b)*Y_v",
+            "p_v = (c/Y_v)^(1/gamma)",
+            "pi = c/(gamma*M)"
+          ]
+        },
+        "production": {
+          "source": "Paper (5)–(7), (10) and non-eligibility assumption",
+          "system": [
+            "M*p_D1*d = b*eta1*c",
+            "p_Kc1*K_c1 = b*(1-eta1)*c",
+            "p_Kc1 = p_Kc = w*chi_c",
+            "production_payment = p_Kc1*K_c1",
+            "production_subsidy = 0"
+          ]
+        },
+        "innovation": {
+          "source": "Paper (8)–(9) with policy net price",
+          "system": [
+            "p_Kc2 = q*p_Kc",
+            "p_D2*d = pi*delta_N*eta2",
+            "p_Kc2*K_c2 = pi*delta_N*h",
+            "entry_cost = p_D2*d + p_Kc2*K_c2 = pi*delta_N"
+          ]
+        },
+        "data": {
+          "source": "Paper (11)–(12) with a common price for household data",
+          "system": [
+            "(M*p_D1+p_D2)*d = w*L_s + p_d*d",
+            "d = sum_i n_i*d_i"
+          ]
+        },
+        "government": {
+          "source": "Added fiscal and settlement assumptions",
+          "system": [
+            "compute_bill = p_Kc*K_c2",
+            "entrant_payment = p_Kc2*K_c2",
+            "subsidy = rate*compute_bill",
+            "entrant_payment + subsidy = compute_bill",
+            "production_payment + entrant_payment + subsidy = w*L_c",
+            "government_balance = tax - subsidy - production_subsidy = 0"
+          ]
+        },
+        "household": {
+          "source": "Population-weighted extension of paper (1)–(3), (9), (13)",
+          "system": [
+            "gross_profit = M*pi",
+            "household_profit = gross_profit - entry_cost = N*pi",
+            "c + tax = w + household_profit + p_d*d",
+            "c = sum_i n_i*c_i",
+            "log_c = log(c)",
+            "mean_log_c = sum_i n_i*log(c_i)",
+            "privacy = sum_i n_i*privacy_i",
+            "W = mean_log_c + privacy"
+          ]
+        },
+        "household.A": {
+          "source": "model.households[0]",
+          "group": {
+            "id": "A",
+            "population": "2/5",
+            "labor_share": "7/20",
+            "profit_share": "1/4",
+            "tax_share": "17/20",
+            "phi": 0.2
+          },
+          "system": [
+            "n_i*labor_income_i = labor_share_i*w",
+            "n_i*profit_i = profit_share_i*household_profit",
+            "n_i*tax_i = tax_share_i*tax",
+            "data_income_i = p_d*d_i",
+            "c_i + tax_i = labor_income_i + profit_i + data_income_i",
+            "p_d/c_i = phi_i*d_i",
+            "privacy_i = -phi_i*d_i^2/2",
+            "W_i = log(c_i) + privacy_i"
+          ]
+        },
+        "household.B": {
+          "source": "model.households[1]",
+          "group": {
+            "id": "B",
+            "population": "3/5",
+            "labor_share": "13/20",
+            "profit_share": "3/4",
+            "tax_share": "3/20",
+            "phi": 0.05
+          },
+          "system": [
+            "n_i*labor_income_i = labor_share_i*w",
+            "n_i*profit_i = profit_share_i*household_profit",
+            "n_i*tax_i = tax_share_i*tax",
+            "data_income_i = p_d*d_i",
+            "c_i + tax_i = labor_income_i + profit_i + data_income_i",
+            "p_d/c_i = phi_i*d_i",
+            "privacy_i = -phi_i*d_i^2/2",
+            "W_i = log(c_i) + privacy_i"
+          ]
+        }
+      },
+      "derivation": [
+        "Given storage labor, recover compute allocation, product entry and the wage.",
+        "Recover the common data price from intermediary receipts less storage wages.",
+        "Solve each price-taking household's budget and data FOC, then clear aggregate data."
+      ],
+      "zero_residuals": {
+        "labor_17_policy": "(b*eta1+a*r*eta2)/s - p_d/(c*chi_s) - (b*(1-eta1)+a*r*h/q)/(1-s)",
+        "compute_18_policy": "a*r*h/(q*k) - b*(1-eta1)/(1-k)",
+        "data_market": "sum_i n_i*d_i - s/chi_s"
+      }
+    },
+    "solution": {
+      "status": "equilibrium",
+      "converged": true,
+      "solver": {
+        "method": "storage_grid_bisection",
+        "scope": "interior_sign_changes_and_sampled_zeros",
+        "uniqueness": "not_proved",
+        "samples": 319,
+        "roots": [
+          {
+            "lower": 0.4071603056770056,
+            "upper": 0.40961307860277074,
+            "L_s": 0.4090656247593028
+          }
+        ],
+        "failed_samples": 0,
+        "unresolved_brackets": 0,
+        "zero_price_endpoint": 0.6279098689958641,
+        "roots_found": 1
+      },
+      "candidate": {
+        "L_s": 0.4090656247593028,
+        "L_c": 0.5909343752406973,
+        "kappa": 0.3545921505643001,
+        "d": 2.045328123796514,
+        "K_c": 2.954671876203486,
+        "K_c1": 1.9069684214086362,
+        "K_c2": 1.0477034547948496,
+        "delta_N": 1.618375797927635,
+        "c": 7.088020095012759,
+        "log_c": 1.9584060483739245,
+        "privacy": -0.15725962308779645,
+        "W": 1.7672681380685418,
+        "mean_log_c": 1.9245277611563383,
+        "Y_v": 1.4249675571727238,
+        "p_v": 1.8997129593315292,
+        "pi": 1.082811733995206,
+        "p_D1": 0.5161721624820135,
+        "p_D2": 0.5569070235499074,
+        "p_Kc": 0.7805500097653258,
+        "w": 3.902750048826629,
+        "p_d": 1.1278897115914566,
+        "rate": 0.25,
+        "p_Kc1": 0.7805500097653258,
+        "p_Kc2": 0.5854125073239944,
+        "production_payment": 1.488484219952679,
+        "production_subsidy": 0.0,
+        "compute_bill": 0.8177849418712855,
+        "entrant_payment": 0.6133387064034641,
+        "subsidy": 0.20444623546782137,
+        "tax": 0.20444623546782137,
+        "government_balance": 0.0,
+        "gross_profit": 2.8352080380051032,
+        "entry_cost": 1.7523963040098973,
+        "household_profit": 1.082811733995206,
+        "households": {
+          "A": {
+            "c": 4.943809460707866,
+            "d": 1.1407091237593554,
+            "W": 1.4680144494091043,
+            "privacy": -0.13012173050278364,
+            "labor_income": 3.4149062927233005,
+            "profit": 0.6767573337470038,
+            "tax": 0.4344482503691204,
+            "data_income": 1.2865940846066826
+          },
+          "B": {
+            "c": 8.51749385121602,
+            "d": 2.6484074571546197,
+            "W": 1.9667705971748333,
+            "privacy": -0.17535155147780498,
+            "labor_income": 4.227979219562181,
+            "profit": 1.3535146674940075,
+            "tax": 0.05111155886695534,
+            "data_income": 2.987111523026787
+          }
+        }
+      },
+      "checks": {
+        "valid": true,
+        "residual": 2.220446049250313e-16,
+        "tolerance": 1e-09,
+        "residuals": {
+          "policy_rate": 0.0,
+          "net_rate": 0.0,
+          "labor": 0.0,
+          "storage": 0.0,
+          "compute": 0.0,
+          "compute_split": 0.0,
+          "innovation_share": 0.0,
+          "entry_8": 0.0,
+          "production_6": 0.0,
+          "ces_4": -1.1102230246251565e-16,
+          "consumption": 0.0,
+          "labor_17_policy": 1.1102230246251565e-16,
+          "compute_18_policy": 0.0,
+          "final_demand_5": 0.0,
+          "final_revenue": 0.0,
+          "profit_7": 1.1102230246251565e-16,
+          "line_profit": 0.0,
+          "firm_data": 0.0,
+          "firm_compute": -2.220446049250313e-16,
+          "entrant_data": 0.0,
+          "entrant_compute": 2.220446049250313e-16,
+          "entry_profit_9": 0.0,
+          "processor_10": 0.0,
+          "intermediary_12": -1.1102230246251565e-16,
+          "production_price": 0.0,
+          "production_payment": 0.0,
+          "production_subsidy": 0.0,
+          "innovation_price": 0.0,
+          "innovation_gross": 0.0,
+          "innovation_net": 0.0,
+          "subsidy_formula": 0.0,
+          "innovation_settlement": 0.0,
+          "processor_receipts": -2.220446049250313e-16,
+          "government_budget": 0.0,
+          "government_balance": 0.0,
+          "balanced_budget": 0.0,
+          "gross_profit": 0.0,
+          "entry_cost": 0.0,
+          "profit_ownership": 0.0,
+          "profit_distribution": 0.0,
+          "budget_2_policy": 0.0,
+          "households.A.labor_income": 0.0,
+          "households.A.profit": 1.1102230246251565e-16,
+          "households.A.tax": 0.0,
+          "households.A.data_income": 0.0,
+          "households.A.budget": 0.0,
+          "households.A.supply": 1.1102230246251565e-16,
+          "households.A.privacy": 0.0,
+          "households.A.welfare": 0.0,
+          "households.B.labor_income": 0.0,
+          "households.B.profit": 1.1102230246251565e-16,
+          "households.B.tax": 0.0,
+          "households.B.data_income": 0.0,
+          "households.B.budget": 0.0,
+          "households.B.supply": 2.220446049250313e-16,
+          "households.B.privacy": 0.0,
+          "households.B.welfare": 0.0,
+          "data_market": 0.0,
+          "consumption_market": 0.0,
+          "data_payments": 0.0,
+          "labor_income": 0.0,
+          "dividends": 0.0,
+          "tax_incidence": 0.0,
+          "privacy": 0.0,
+          "mean_log_c": 0.0,
+          "welfare": -1.1102230246251565e-16,
+          "welfare_decomposition": 0.0
+        }
+      },
+      "baseline": {
+        "status": "equilibrium",
+        "converged": true,
+        "solver": {
+          "method": "storage_grid_bisection",
+          "scope": "interior_sign_changes_and_sampled_zeros",
+          "uniqueness": "not_proved",
+          "samples": 319,
+          "roots": [
+            {
+              "lower": 0.41640625000000003,
+              "upper": 0.4189453125,
+              "L_s": 0.4165426156568861
+            }
+          ],
+          "failed_samples": 0,
+          "unresolved_brackets": 0,
+          "zero_price_endpoint": 0.65,
+          "roots_found": 1
+        },
+        "candidate": {
+          "L_s": 0.4165426156568861,
+          "L_c": 0.5834573843431139,
+          "kappa": 0.2864096617578792,
+          "d": 2.0827130782844305,
+          "K_c": 2.9172869217155695,
+          "K_c1": 2.0817477612163287,
+          "K_c2": 0.8355391604992408,
+          "delta_N": 1.5128557561685718,
+          "c": 7.005614941399432,
+          "log_c": 1.9467119620030129,
+          "privacy": -0.1614952017287304,
+          "W": 1.7568579127693422,
+          "mean_log_c": 1.9183531144980726,
+          "Y_v": 1.5083437565935873,
+          "p_v": 1.848325150971096,
+          "pi": 1.115163880648861,
+          "p_D1": 0.5220521227668365,
+          "p_D2": 0.5265263726318871,
+          "p_Kc": 0.7067038404471715,
+          "w": 3.533519202235857,
+          "p_d": 1.1316642138993829,
+          "rate": 0.0,
+          "p_Kc1": 0.7067038404471715,
+          "p_Kc2": 0.7067038404471715,
+          "production_payment": 1.4711791376938808,
+          "production_subsidy": 0.0,
+          "compute_bill": 0.5904787335688191,
+          "entrant_payment": 0.5904787335688191,
+          "subsidy": 0.0,
+          "tax": 0.0,
+          "government_balance": 0.0,
+          "gross_profit": 2.8022459765597727,
+          "entry_cost": 1.6870820959109116,
+          "household_profit": 1.115163880648861,
+          "households": {
+            "A": {
+              "c": 5.055429078449544,
+              "d": 1.1192563443560901,
+              "W": 1.4951892544200671,
+              "privacy": -0.12527347643813588,
+              "labor_income": 3.0918293019563747,
+              "profit": 0.6969774254055382,
+              "tax": 0.0,
+              "data_income": 1.2666223510876318
+            },
+            "B": {
+              "c": 8.305738850032691,
+              "d": 2.725017567569991,
+              "W": 1.9313036850021923,
+              "privacy": -0.18564301858912674,
+              "labor_income": 3.8279791357555117,
+              "profit": 1.3939548508110764,
+              "tax": 0.0,
+              "data_income": 3.083804863466102
+            }
+          }
+        },
+        "checks": {
+          "valid": true,
+          "residual": 3.3306690738754696e-16,
+          "tolerance": 1e-09,
+          "residuals": {
+            "policy_rate": 0.0,
+            "net_rate": 0.0,
+            "labor": 0.0,
+            "storage": 0.0,
+            "compute": 0.0,
+            "compute_split": 0.0,
+            "innovation_share": 0.0,
+            "entry_8": 0.0,
+            "production_6": 0.0,
+            "ces_4": 0.0,
+            "consumption": 0.0,
+            "labor_17_policy": 3.3306690738754696e-16,
+            "compute_18_policy": 2.220446049250313e-16,
+            "final_demand_5": -1.1102230246251565e-16,
+            "final_revenue": 0.0,
+            "profit_7": 0.0,
+            "line_profit": 0.0,
+            "firm_data": 2.220446049250313e-16,
+            "firm_compute": 3.3306690738754696e-16,
+            "entrant_data": 0.0,
+            "entrant_compute": 0.0,
+            "entry_profit_9": 0.0,
+            "processor_10": 0.0,
+            "intermediary_12": 1.1102230246251565e-16,
+            "production_price": 0.0,
+            "production_payment": 0.0,
+            "production_subsidy": 0.0,
+            "innovation_price": 0.0,
+            "innovation_gross": 0.0,
+            "innovation_net": 0.0,
+            "subsidy_formula": 0.0,
+            "innovation_settlement": 0.0,
+            "processor_receipts": 0.0,
+            "government_budget": 0.0,
+            "government_balance": 0.0,
+            "balanced_budget": 0.0,
+            "gross_profit": 0.0,
+            "entry_cost": 0.0,
+            "profit_ownership": 0.0,
+            "profit_distribution": 0.0,
+            "budget_2_policy": 0.0,
+            "households.A.labor_income": 0.0,
+            "households.A.profit": 0.0,
+            "households.A.tax": 0.0,
+            "households.A.data_income": 0.0,
+            "households.A.budget": -2.220446049250313e-16,
+            "households.A.supply": 0.0,
+            "households.A.privacy": 0.0,
+            "households.A.welfare": 0.0,
+            "households.B.labor_income": 1.1102230246251565e-16,
+            "households.B.profit": 0.0,
+            "households.B.tax": 0.0,
+            "households.B.data_income": 0.0,
+            "households.B.budget": 2.220446049250313e-16,
+            "households.B.supply": 0.0,
+            "households.B.privacy": 0.0,
+            "households.B.welfare": 0.0,
+            "data_market": 0.0,
+            "consumption_market": 1.1102230246251565e-16,
+            "data_payments": 0.0,
+            "labor_income": 0.0,
+            "dividends": 0.0,
+            "tax_incidence": 0.0,
+            "privacy": 0.0,
+            "mean_log_c": 0.0,
+            "welfare": -1.1102230246251565e-16,
+            "welfare_decomposition": 0.0
+          }
+        }
+      },
+      "comparison": {
+        "delta_c": 0.08240515361332701,
+        "delta_d": -0.037384954487916566,
+        "delta_W": 0.01041022529919955,
+        "sign_tolerance": 1e-10,
+        "gainers": [
+          "B"
+        ],
+        "losers": [
+          "A"
+        ],
+        "households": {
+          "A": {
+            "delta_c": -0.1116196177416775,
+            "delta_d": 0.021452779403265287,
+            "delta_W": -0.02717480501096281,
+            "delta_privacy": -0.004848254064647756,
+            "delta_labor_income": 0.32307699076692575,
+            "delta_profit": -0.020220091658534445,
+            "delta_tax": 0.4344482503691204,
+            "delta_data_income": 0.019971733519050794,
+            "weighted_delta_W": -0.010869922004385125
+          },
+          "B": {
+            "delta_c": 0.21175500118332913,
+            "delta_d": -0.07661011041537114,
+            "delta_W": 0.035466912172640974,
+            "delta_privacy": 0.010291467111321756,
+            "delta_labor_income": 0.4000000838066695,
+            "delta_profit": -0.04044018331706889,
+            "delta_tax": 0.05111155886695534,
+            "delta_data_income": -0.0966933404393151,
+            "weighted_delta_W": 0.021280147303584584
+          }
+        }
+      }
+    }
+  }
+}

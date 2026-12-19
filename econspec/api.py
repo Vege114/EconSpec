@@ -12,6 +12,7 @@ from . import (
     data_compute,
     optimization,
     policy,
+    policy_plan,
     production,
     propositions,
     replication,
@@ -20,6 +21,7 @@ from . import (
     static_schema,
 )
 from .analyses import BY_TOOL
+from .backends import BY_KIND, CHECKERS, FAMILIES
 from .experiments import (
     CONDITIONS,
     EFFECTS,
@@ -152,6 +154,7 @@ _SUPPORTED_MODEL = {
         optimization.MODEL_SCHEMA,
         _CAPACITY_MODEL,
         _POLICY_MODEL,
+        *(family.backend.MODEL_SCHEMA for family in FAMILIES),
     ]
 }
 
@@ -213,7 +216,7 @@ _PROPOSITION = {
 _TOOLS = {
     "example_model": ("Get a runnable two-household economy and a transfer from B to A.", {}),
     "validate_model": (
-        "Validate an exchange, static production, optimization, capacity, data-compute or innovation subsidy model. Fill omitted paper parameters from Table 1.",
+        "Validate the declared model kind and economic assumptions. Return canonical inputs with applicable defaults.",
         {"model": _SUPPORTED_MODEL},
     ),
     "compile_model": (
@@ -369,6 +372,11 @@ _TOOLS = {
         "Run bundled Lean proofs about Gamma, zero-privacy-cost allocation rankings, and four-decimal incompatibilities in tables 2 and 3. Does not certify the numeric solver.",
         {},
     ),
+    **{name: (info[0], info[1]) for name, info in CHECKERS.items()},
+    "plan_policies": (
+        "Draft a policy portfolio from a Chinese or English question. Check ready, issues and sources. Review the draft before solving.",
+        {"question": _QUESTION},
+    ),
 }
 
 
@@ -444,6 +452,8 @@ def call_tool(name: str, arguments: dict) -> dict:
         return example_model()
     if name == "data_compute_example":
         return {"model": data_compute.Parameters().to_dict()}
+    if name == "plan_policies":
+        return policy_plan.plan(arguments["question"])
     if name == "plan_research":
         return research.plan_research(arguments["question"])
     if name == "run_research":
@@ -473,6 +483,9 @@ def call_tool(name: str, arguments: dict) -> dict:
             data_compute.parse_spec(arguments["model"]), arguments["parameter"], arguments["values"]
         )
     obj = arguments["model"]
+    if name in CHECKERS:
+        _, _, parse, check = CHECKERS[name]
+        return check(parse(obj), arguments["candidate"])
     if name == "verify_policy":
         return research.solve_model(obj, name, arguments["candidate"])
     if name == "verify_optimization":
@@ -480,7 +493,10 @@ def call_tool(name: str, arguments: dict) -> dict:
     if name == "verify_capacity":
         return capacity.verify(capacity.parse(obj), arguments["candidate"])
     if name in ("validate_model", "compile_model", "solve_equilibrium") and isinstance(obj, dict):
-        if obj.get("kind") == policy.KIND:
+        kind = obj.get("kind")
+        if isinstance(kind, str) and kind in BY_KIND:
+            return BY_KIND[kind].run(name, obj)
+        if kind == policy.KIND:
             return research.solve_model(obj, name)
         for backend in (optimization, capacity):
             if obj.get("kind") == backend.KIND:

@@ -1,0 +1,10 @@
+{
+  "model": {
+    "kind": "policy.instrument_mix",
+    "base": {"kind": "data_compute.xie_wei_li_2026", "parameters": {}},
+    "subsidies": {"innovation_compute": 0.4}
+  },
+  "capacities": [null, 1.2, 1.0, 0.9, 0.5],
+  "upper": 0.9,
+  "steps": 36
+}

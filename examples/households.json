@@ -1,0 +1,34 @@
+{
+  "kind": "policy.households",
+  "base": {
+    "kind": "data_compute.xie_wei_li_2026",
+    "parameters": {
+      "eta1": 0.65,
+      "eta2": 0.65,
+      "chi_s": 0.2,
+      "chi_c": 0.2,
+      "gamma": 2.5,
+      "N": 1,
+      "theta": 0.85
+    }
+  },
+  "rate": 0.25,
+  "households": [
+    {
+      "id": "A",
+      "population": 0.4,
+      "labor_share": 0.35,
+      "profit_share": 0.25,
+      "tax_share": 0.85,
+      "phi": 0.2
+    },
+    {
+      "id": "B",
+      "population": 0.6,
+      "labor_share": 0.65,
+      "profit_share": 0.75,
+      "tax_share": 0.15,
+      "phi": 0.05
+    }
+  ]
+}

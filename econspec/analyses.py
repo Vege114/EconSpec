@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from . import choice, regions
+from . import choice, financing, portfolio, regions
 from .records import make_record
 
 
@@ -39,6 +39,24 @@ ANALYSES = (
         "optimum with the worst-case candidate across the supplied parameter perturbations.",
         choice.SCHEMA,
         choice.run,
+    ),
+    Analysis(
+        "portfolio",
+        "compare_portfolio",
+        "export_portfolio",
+        "Compare subsidies, data ownership, income taxes and permit rents under shocks. "
+        "Rank a finite policy menu under a gross or net fiscal cap.",
+        portfolio.SCHEMA,
+        portfolio.run,
+    ),
+    Analysis(
+        "finance",
+        "finance_policy",
+        "export_financing",
+        "Search for data-income tax rates that finance a subsidy with endogenous sales. "
+        "Compare welfare under lump-sum and distortionary finance at each capacity.",
+        financing.SCHEMA,
+        financing.run,
     ),
 )
 BY_COMMAND = {a.name: a for a in ANALYSES}
