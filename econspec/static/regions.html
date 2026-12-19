@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>算力补贴的有效区域 · EconSpec</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/research.css">
+  <link rel="stylesheet" href="/regions.css">
+  <script type="module" src="/regions.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="/"><img src="/mark.svg" width="32" height="32" alt="">EconSpec</a>
+      <nav aria-label="研究工具">
+        <a href="/">交换实验</a>
+        <a href="/data-compute">论文复现</a>
+        <a href="/research">政策研究</a>
+        <a href="/regions" aria-current="page">有效区域</a>
+      </nav>
+      <span class="local">本机计算</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading row">
+      <div>
+        <p class="eyebrow">政策研究 <span>/</span> 多参数比较</p>
+        <h1>创新算力补贴在哪些条件下有效？</h1>
+      </div>
+      <div class="actions" id="exports" hidden>
+        <button id="print" type="button">打印</button>
+        <button id="csv" type="button">下载 CSV</button>
+        <button id="json" type="button">导出复算记录</button>
+      </div>
+    </div>
+    <noscript>请启用 JavaScript，或在命令行运行 EconSpec 的区域扫描。</noscript>
+    <form class="panel" id="settings">
+      <fieldset id="controls" disabled>
+        <div class="toolbar">
+          <label id="fixed-rate">补贴率（%）<input id="rate" type="number" inputmode="decimal" min="0" max="100" step="any" required></label>
+          <p id="scanned-rate" class="fine" hidden></p>
+          <label>共享改善标准
+            <select id="sharing">
+              <option value="closer_to_planner">共享量更接近社会最优</option>
+              <option value="higher_quantity">共享量增加</option>
+            </select>
+          </label>
+          <label>财政预算（消费品）<input id="budget" type="number" step="any" min="0" inputmode="decimal" placeholder="不限"></label>
+          <button type="submit" id="run" class="primary">计算区域</button>
+        </div>
+        <div class="row setup-links">
+          <span class="fine" id="size"></span>
+          <div class="actions">
+            <button class="text" type="button" id="reset">恢复二维示例</button>
+            <button class="text" type="button" id="third-example">载入三维示例</button>
+          </div>
+        </div>
+        <details id="axes">
+          <summary>扫描轴与固定参数</summary>
+          <p class="fine" id="axis-note">每轴填写 2 至 101 个递增的小数，用逗号或空格分开。补贴率按百分数填写，25 表示 25%。总样本不超过 4096 个。</p>
+          <div id="dimensions"></div>
+          <div id="constants"></div>
+          <p class="fine">扫描轴上的值会替代相应固定参数。补贴率取 0 到 1 之间的比例参与计算，区间宽度也按比例计量。</p>
+        </details>
+      </fieldset>
+    </form>
+    <p role="status" id="progress"></p>
+    <div id="error" role="alert" hidden></div>
+    <article id="outcome" aria-busy="true" hidden>
+      <section class="panel">
+        <div class="row">
+          <h2 id="headline"></h2>
+          <span class="badge" id="verified"></span>
+        </div>
+        <p id="context" class="fine"></p>
+        <div class="row filters">
+          <label id="slice-label" hidden>第三维 <select id="slice"></select></label>
+          <label>着色指标
+            <select id="metric">
+              <option value="joint">同时改善</option>
+              <option value="delta_W">福利变化</option>
+              <option value="gap_gain">共享差距缩小量</option>
+              <option value="delta_d">共享量变化</option>
+              <option value="subsidy">政府补贴支出</option>
+            </select>
+          </label>
+          <label>临界曲线
+            <select id="contour">
+              <option value="">不显示</option>
+              <option value="delta_W">福利变化为零</option>
+              <option value="sharing_gain">共享改善为零</option>
+              <option value="budget_slack">支出等于预算</option>
+            </select>
+          </label>
+          <button id="zoom" type="button" aria-pressed="false">放大选区</button>
+        </div>
+        <div class="work">
+          <div class="plot">
+            <svg id="region-map" tabindex="0" role="img" aria-labelledby="map-label" aria-describedby="navigation"></svg>
+            <ul id="key" aria-label="图例"></ul>
+            <p class="fine" id="contour-note" hidden></p>
+            <p id="slice-count" class="fine"></p>
+            <p id="navigation" class="fine">每格对应一次计算，按取值顺序等距排列。点选方格、按方向键或用选点菜单查看数据。</p>
+          </div>
+          <section class="inspector" aria-label="网格点明细">
+            <div class="row">
+              <h3>当前网格点</h3>
+              <span class="badge" id="selected-status"></span>
+            </div>
+            <div id="point-axes">
+              <label><span id="x-title"></span><select id="x"></select></label>
+              <label><span id="y-title"></span><select id="y"></select></label>
+            </div>
+            <p class="sr-only" id="point-status" role="status"></p>
+            <dl class="ledger" id="numbers"></dl>
+            <p class="tint" id="explanation"></p>
+            <div class="actions" id="examples">
+              <button type="button" id="witness" hidden>查看同时改善样本</button>
+              <button type="button" id="counterexample" hidden>查看反例</button>
+            </div>
+            <p class="fine" id="sample-note"></p>
+          </section>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="row">
+          <h2>相邻样本间的变号区间</h2>
+          <div class="actions">
+            <select id="edge-axis" aria-label="按变动参数筛选"></select>
+            <select id="edge-metric" aria-label="按变号指标筛选"></select>
+          </div>
+        </div>
+        <p class="fine" id="coverage"></p>
+        <p class="tint caution" id="incomplete" hidden></p>
+        <div class="scroll" tabindex="0" role="region" aria-label="数值变号区间">
+          <table id="edges">
+            <thead><tr><th>变动参数</th><th>其他扫描条件</th><th>指标</th><th>方向</th><th>下端</th><th>上端</th><th>附近样本</th></tr></thead>
+            <tbody id="intervals"></tbody>
+          </table>
+        </div>
+        <div class="row">
+          <p class="fine" id="range" role="status"></p>
+          <div class="actions" id="paging">
+            <button type="button" id="prev">上一页</button>
+            <button type="button" id="next">下一页</button>
+          </div>
+        </div>
+        <p class="fine">区间来自相邻网格点之间的数值细化。端点同号时可能漏掉相切或多次穿越。附近样本仅指原网格中距离估计值最近的点。</p>
+      </section>
+      <section class="panel">
+        <h2>可以进一步检验的命题</h2>
+        <p id="claim"></p>
+        <ul id="obligations"></ul>
+        <p class="fine" id="assumptions"></p>
+        <p class="fine">扫描结果只适用于列出的样本，不能解释为成功概率。使用导出的 JSON 记录可在命令行运行 <code>python3 -m econspec replay regions.json</code> 复算全部切片。</p>
+      </section>
+    </article>
+    <footer>
+      <span>EconSpec · 政策有效区域</span>
+      <a href="/choose">预算内如何选择补贴率 ↗</a>
+      <a href="/research">返回单项政策研究 ↗</a>
+    </footer>
+  </main>
+</body>
+</html>

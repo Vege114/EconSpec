@@ -1,0 +1,1944 @@
+{
+  "format_version": "2",
+  "tool": "choose_policy",
+  "arguments": {
+    "model": {
+      "kind": "policy.innovation_compute",
+      "base": {
+        "kind": "data_compute.xie_wei_li_2026",
+        "parameters": {
+          "eta1": "0.65",
+          "eta2": "0.65",
+          "chi_s": "0.2",
+          "chi_c": "0.2",
+          "gamma": "2.5",
+          "N": "1.0",
+          "theta": "0.85",
+          "phi": "0.1"
+        }
+      },
+      "rate": "0.25",
+      "assumptions": {
+        "target": "innovation_compute",
+        "financing": "lump_sum",
+        "welfare": "log_consumption_less_privacy",
+        "comparison": "zero_subsidy",
+        "sharing": "closer_to_planner"
+      }
+    },
+    "budget": "0.2",
+    "domain": {
+      "lower": 0,
+      "upper": "0.8",
+      "steps": 16,
+      "precision": "1E-7"
+    },
+    "perturbations": [
+      {
+        "eta1": "0.55",
+        "eta2": "0.75",
+        "phi": "0.12"
+      },
+      {
+        "eta1": "0.78",
+        "eta2": "0.55",
+        "chi_c": "0.17"
+      }
+    ],
+    "require_sharing": false
+  },
+  "result": {
+    "budget": 0.2,
+    "domain": {
+      "lower": 0.0,
+      "upper": 0.8,
+      "steps": 16,
+      "precision": 1e-07
+    },
+    "assumptions": {
+      "target": "innovation_compute",
+      "financing": "lump_sum",
+      "welfare": "log_consumption_less_privacy",
+      "comparison": "zero_subsidy",
+      "sharing": "closer_to_planner"
+    },
+    "require_sharing": false,
+    "scenarios": [
+      {
+        "index": 0,
+        "model": {
+          "kind": "data_compute.xie_wei_li_2026",
+          "parameters": {
+            "eta1": 0.65,
+            "eta2": 0.65,
+            "chi_s": 0.2,
+            "chi_c": 0.2,
+            "gamma": 2.5,
+            "N": 1.0,
+            "theta": 0.85,
+            "phi": 0.1
+          }
+        },
+        "status": "verified",
+        "baseline": {
+          "L_s": 0.38129034888435503,
+          "L_c": 0.6187096511156449,
+          "kappa": 0.28303824294771374,
+          "d": 1.906451744421775,
+          "K_c": 3.0935482555782245,
+          "K_c1": 2.217955792845399,
+          "K_c2": 0.8755924627328255,
+          "delta_N": 1.4519527583080951,
+          "c": 6.547686648557094,
+          "log_c": 1.8791118038368073,
+          "privacy": -0.18172791269044145,
+          "W": 1.697383891146366,
+          "Y_v": 1.4685916568774633,
+          "p_v": 1.8183384917917962,
+          "pi": 1.0681586953698328,
+          "p_D1": 0.5462790920530008,
+          "p_D2": 0.5287809563415977,
+          "p_Kc": 0.6199466196001112,
+          "w": 3.0997330980005557,
+          "p_d": 1.2482848633068837,
+          "rate": 0.0,
+          "p_Kc1": 0.6199466196001112,
+          "p_Kc2": 0.6199466196001112,
+          "production_payment": 1.3750141961969897,
+          "production_subsidy": 0.0,
+          "compute_bill": 0.5428205874185515,
+          "entrant_payment": 0.5428205874185515,
+          "subsidy": 0.0,
+          "tax": 0.0,
+          "government_balance": 0.0,
+          "gross_profit": 2.6190746594228376,
+          "entry_cost": 1.5509159640530048,
+          "household_profit": 1.0681586953698328,
+          "residual": 5.551115123125783e-16
+        },
+        "market_checks": {
+          "valid": true,
+          "residual": 5.685624646108254e-16,
+          "tolerance": 1e-09,
+          "residuals": {
+            "labor": 0.0,
+            "storage": 0.0,
+            "compute": 0.0,
+            "compute_split": 0.0,
+            "innovation_share": 0.0,
+            "entry_8": 0.0,
+            "production_6": 0.0,
+            "ces_4": 0.0,
+            "consumption": 0.0,
+            "privacy": 0.0,
+            "welfare_13": 0.0,
+            "labor_foc_17": -1.5564222189313569e-16,
+            "compute_foc_18": 5.685624646108254e-16,
+            "budget_2": -1.3564766724074249e-16,
+            "supply_3": -1.4558761162899065e-16,
+            "final_demand_5": -1.2211401008523328e-16,
+            "profit_7": 0.0,
+            "firm_data": -2.1320619990320333e-16,
+            "firm_compute": 1.9797718562440308e-16,
+            "entrant_data": 0.0,
+            "entrant_compute": -4.0905708086900495e-16,
+            "entry_profit_9": 1.4316997830415174e-16,
+            "processor_10": 0.0,
+            "intermediary_12": -1.246848587755982e-16
+          }
+        },
+        "planner": {
+          "L_s": 0.4867101930004151,
+          "L_c": 0.5132898069995848,
+          "kappa": 0.4628253076541043,
+          "d": 2.4335509650020755,
+          "K_c": 2.566449034997924,
+          "K_c1": 1.378631470796431,
+          "K_c2": 1.1878175642014932,
+          "delta_N": 1.8932967957033688,
+          "c": 8.079117430961338,
+          "log_c": 2.089282637725681,
+          "privacy": -0.2961085149631266,
+          "W": 1.7931741227625544,
+          "Y_v": 1.3752308641254611,
+          "residual": 1.786252501034707e-16
+        }
+      },
+      {
+        "index": 1,
+        "model": {
+          "kind": "data_compute.xie_wei_li_2026",
+          "parameters": {
+            "eta1": 0.55,
+            "eta2": 0.75,
+            "chi_s": 0.2,
+            "chi_c": 0.2,
+            "gamma": 2.5,
+            "N": 1.0,
+            "theta": 0.85,
+            "phi": 0.12
+          }
+        },
+        "status": "verified",
+        "baseline": {
+          "L_s": 0.33403851557211073,
+          "L_c": 0.6659614844278893,
+          "kappa": 0.17204647940787504,
+          "d": 1.6701925778605535,
+          "K_c": 3.3298074221394462,
+          "K_c1": 2.7569257780541423,
+          "K_c2": 0.5728816440853037,
+          "delta_N": 1.2781774132006725,
+          "c": 5.698725368090321,
+          "log_c": 1.7402425302006292,
+          "privacy": -0.16737259482842887,
+          "W": 1.5728699353722004,
+          "Y_v": 1.4447692568987145,
+          "p_v": 1.7313772015564581,
+          "pi": 1.0005762211616398,
+          "p_D1": 0.4942396424224039,
+          "p_D2": 0.5742963160479031,
+          "p_Kc": 0.5581056485569882,
+          "w": 2.7905282427849407,
+          "p_d": 1.1421562575660127,
+          "rate": 0.0,
+          "p_Kc1": 0.5581056485569882,
+          "p_Kc2": 0.5581056485569882,
+          "production_payment": 1.5386558493843863,
+          "production_subsidy": 0.0,
+          "compute_bill": 0.3197284815186221,
+          "entrant_payment": 0.3197284815186221,
+          "subsidy": 0.0,
+          "tax": 0.0,
+          "government_balance": 0.0,
+          "gross_profit": 2.279490147236128,
+          "entry_cost": 1.2789139260744884,
+          "household_profit": 1.0005762211616398,
+          "residual": 3.3306690738754696e-16
+        },
+        "market_checks": {
+          "valid": true,
+          "residual": 4.4383346361608295e-16,
+          "tolerance": 1e-09,
+          "residuals": {
+            "labor": 0.0,
+            "storage": 0.0,
+            "compute": 0.0,
+            "compute_split": -1.3336783589866867e-16,
+            "innovation_share": 0.0,
+            "entry_8": 0.0,
+            "production_6": 0.0,
+            "ces_4": 0.0,
+            "consumption": 0.0,
+            "privacy": 0.0,
+            "welfare_13": 0.0,
+            "labor_foc_17": -1.4884427138866093e-16,
+            "compute_foc_18": 1.7022464108904364e-16,
+            "budget_2": 0.0,
+            "supply_3": 1.3848490678832695e-16,
+            "final_demand_5": 0.0,
+            "profit_7": -4.4383346361608295e-16,
+            "firm_data": -1.344949889745706e-16,
+            "firm_compute": -1.6438276430225301e-16,
+            "entrant_data": -1.1574644203855962e-16,
+            "entrant_compute": -1.7361966305783945e-16,
+            "entry_profit_9": 1.7361966305783945e-16,
+            "processor_10": 0.0,
+            "intermediary_12": -3.127647806212187e-16
+          }
+        },
+        "planner": {
+          "L_s": 0.4493115681420409,
+          "L_c": 0.5506884318579591,
+          "kappa": 0.30078885199107763,
+          "d": 2.2465578407102043,
+          "K_c": 2.7534421592897953,
+          "K_c1": 1.925237453173184,
+          "K_c2": 0.8282047061166115,
+          "delta_N": 1.7505423702693117,
+          "c": 7.177583681607359,
+          "log_c": 1.9709627918245827,
+          "privacy": -0.3028213278993897,
+          "W": 1.668141463925193,
+          "Y_v": 1.3292735573296823,
+          "residual": 3.450134735973749e-16
+        }
+      },
+      {
+        "index": 2,
+        "model": {
+          "kind": "data_compute.xie_wei_li_2026",
+          "parameters": {
+            "eta1": 0.78,
+            "eta2": 0.55,
+            "chi_s": 0.2,
+            "chi_c": 0.17,
+            "gamma": 2.5,
+            "N": 1.0,
+            "theta": 0.85,
+            "phi": 0.1
+          }
+        },
+        "status": "verified",
+        "baseline": {
+          "L_s": 0.4163475383819172,
+          "L_c": 0.5836524616180828,
+          "kappa": 0.469824824970506,
+          "d": 2.0817376919095856,
+          "K_c": 3.4332497742240164,
+          "K_c1": 1.820223799969189,
+          "K_c2": 1.6130259742548276,
+          "delta_N": 1.8559783909610676,
+          "c": 9.224125106735832,
+          "log_c": 2.221822346050823,
+          "privacy": -0.21668159089585243,
+          "W": 2.0051407551549705,
+          "Y_v": 1.6044775917929575,
+          "p_v": 2.0129667968750335,
+          "pi": 1.2919040474436945,
+          "p_D1": 0.7260894306633764,
+          "p_D2": 0.6334901378367933,
+          "p_Kc": 0.668920225144699,
+          "w": 3.9348248537923465,
+          "p_d": 1.920220890958151,
+          "rate": 0.0,
+          "p_Kc1": 0.668920225144699,
+          "p_Kc2": 0.668920225144699,
+          "production_payment": 1.2175845140891295,
+          "production_subsidy": 0.0,
+          "compute_bill": 1.0789856978627868,
+          "entrant_payment": 1.0789856978627868,
+          "subsidy": 0.0,
+          "tax": 0.0,
+          "government_balance": 0.0,
+          "gross_profit": 3.689650042694333,
+          "entry_cost": 2.397745995250638,
+          "household_profit": 1.2919040474436945,
+          "residual": 6.661338147750939e-16
+        },
+        "market_checks": {
+          "valid": true,
+          "residual": 1.0312434829710146e-15,
+          "tolerance": 1e-09,
+          "residuals": {
+            "labor": 0.0,
+            "storage": -1.333288805957518e-16,
+            "compute": 0.0,
+            "compute_split": 0.0,
+            "innovation_share": 0.0,
+            "entry_8": 0.0,
+            "production_6": 0.0,
+            "ces_4": -1.9987611099483657e-16,
+            "consumption": 0.0,
+            "privacy": 0.0,
+            "welfare_13": 0.0,
+            "labor_foc_17": -1.513133799986294e-16,
+            "compute_foc_18": 3.344390263650094e-16,
+            "budget_2": 1.925772708896893e-16,
+            "supply_3": 0.0,
+            "final_demand_5": 0.0,
+            "profit_7": -1.0312434829710146e-15,
+            "firm_data": -4.407023431500066e-16,
+            "firm_compute": -3.90622531428415e-16,
+            "entrant_data": 0.0,
+            "entrant_compute": -6.173703841436876e-16,
+            "entry_profit_9": 3.7042223048621255e-16,
+            "processor_10": 0.0,
+            "intermediary_12": -1.5759997270223126e-16
+          }
+        },
+        "planner": {
+          "L_s": 0.5067183977582467,
+          "L_c": 0.4932816022417533,
+          "kappa": 0.6720418810450209,
+          "d": 2.5335919887912333,
+          "K_c": 2.901656483775019,
+          "K_c1": 0.951621802272374,
+          "K_c2": 1.9500346815026453,
+          "delta_N": 2.252030268371789,
+          "c": 11.24847714789892,
+          "log_c": 2.4202327548566034,
+          "privacy": -0.32095441828335586,
+          "W": 2.0992783365732475,
+          "Y_v": 1.5758060556971627,
+          "residual": 3.310060497968853e-16
+        }
+      }
+    ],
+    "grid": [
+      {
+        "rate": 0.0,
+        "nominal": {
+          "rate": 0.0,
+          "status": "feasible",
+          "objective": 0.0,
+          "worst_scenario": 0,
+          "max_subsidy": 0.0,
+          "budget_slack": 0.2,
+          "min_sharing_gain": 0.0
+        },
+        "robust": {
+          "rate": 0.0,
+          "status": "feasible",
+          "objective": 0.0,
+          "worst_scenario": 0,
+          "max_subsidy": 0.0,
+          "budget_slack": 0.2,
+          "min_sharing_gain": 0.0
+        },
+        "cases": [
+          {
+            "index": 0,
+            "status": "feasible",
+            "delta_W": 0.0,
+            "sharing_gain": 0.0,
+            "subsidy": 0.0,
+            "budget_slack": 0.2,
+            "residual": 5.551115123125783e-16
+          },
+          {
+            "index": 1,
+            "status": "feasible",
+            "delta_W": 0.0,
+            "sharing_gain": 0.0,
+            "subsidy": 0.0,
+            "budget_slack": 0.2,
+            "residual": 3.3306690738754696e-16
+          },
+          {
+            "index": 2,
+            "status": "feasible",
+            "delta_W": 0.0,
+            "sharing_gain": 0.0,
+            "subsidy": 0.0,
+            "budget_slack": 0.2,
+            "residual": 6.661338147750939e-16
+          }
+        ]
+      },
+      {
+        "rate": 0.05,
+        "nominal": {
+          "rate": 0.05,
+          "status": "feasible",
+          "objective": 0.004429370009175537,
+          "worst_scenario": 0,
+          "max_subsidy": 0.028828422132237293,
+          "budget_slack": 0.17117157786776271,
+          "min_sharing_gain": -0.0040110426566879465
+        },
+        "robust": {
+          "rate": 0.05,
+          "status": "feasible",
+          "objective": 0.003092341982307234,
+          "worst_scenario": 1,
+          "max_subsidy": 0.05723383139864682,
+          "budget_slack": 0.1427661686013532,
+          "min_sharing_gain": -0.007350130798052135
+        },
+        "cases": [
+          {
+            "index": 0,
+            "status": "feasible",
+            "delta_W": 0.004429370009175537,
+            "sharing_gain": -0.0040110426566879465,
+            "subsidy": 0.028828422132237293,
+            "budget_slack": 0.17117157786776271,
+            "residual": 2.220446049250313e-16
+          },
+          {
+            "index": 1,
+            "status": "feasible",
+            "delta_W": 0.003092341982307234,
+            "sharing_gain": -0.0014781647728305813,
+            "subsidy": 0.016956387960254043,
+            "budget_slack": 0.18304361203974598,
+            "residual": 2.220446049250313e-16
+          },
+          {
+            "index": 2,
+            "status": "feasible",
+            "delta_W": 0.005055041974328933,
+            "sharing_gain": -0.007350130798052135,
+            "subsidy": 0.05723383139864682,
+            "budget_slack": 0.1427661686013532,
+            "residual": 4.440892098500626e-16
+          }
+        ]
+      },
+      {
+        "rate": 0.1,
+        "nominal": {
+          "rate": 0.1,
+          "status": "feasible",
+          "objective": 0.008604674372101107,
+          "worst_scenario": 0,
+          "max_subsidy": 0.061395053339364826,
+          "budget_slack": 0.1386049466606352,
+          "min_sharing_gain": -0.008583455962383635
+        },
+        "robust": {
+          "rate": 0.1,
+          "status": "feasible",
+          "objective": 0.006017794742092075,
+          "worst_scenario": 1,
+          "max_subsidy": 0.12171372726129404,
+          "budget_slack": 0.07828627273870598,
+          "min_sharing_gain": -0.0155479619358605
+        },
+        "cases": [
+          {
+            "index": 0,
+            "status": "feasible",
+            "delta_W": 0.008604674372101107,
+            "sharing_gain": -0.008583455962383635,
+            "subsidy": 0.061395053339364826,
+            "budget_slack": 0.1386049466606352,
+            "residual": 3.3306690738754696e-16
+          },
+          {
+            "index": 1,
+            "status": "feasible",
+            "delta_W": 0.006017794742092075,
+            "sharing_gain": -0.003238809023498934,
+            "subsidy": 0.03606692285830954,
+            "budget_slack": 0.16393307714169048,
+            "residual": 3.3306690738754696e-16
+          },
+          {
+            "index": 2,
+            "status": "feasible",
+            "delta_W": 0.009756486904377581,
+            "sharing_gain": -0.0155479619358605,
+            "subsidy": 0.12171372726129404,
+            "budget_slack": 0.07828627273870598,
+            "residual": 2.220446049250313e-16
+          }
+        ]
+      },
+      {
+        "rate": 0.15,
+        "nominal": {
+          "rate": 0.15,
+          "status": "feasible",
+          "objective": 0.012449893433560844,
+          "worst_scenario": 0,
+          "max_subsidy": 0.09833137723049194,
+          "budget_slack": 0.10166862276950807,
+          "min_sharing_gain": -0.013814817218295694
+        },
+        "robust": {
+          "rate": 0.15,
+          "status": "feasible",
+          "objective": 0.008720891965542155,
+          "worst_scenario": 1,
+          "max_subsidy": 0.19460970464279614,
+          "budget_slack": 0.005390295357203867,
+          "min_sharing_gain": -0.024730170069652058
+        },
+        "cases": [
+          {
+            "index": 0,
+            "status": "feasible",
+            "delta_W": 0.012449893433560844,
+            "sharing_gain": -0.013814817218295694,
+            "subsidy": 0.09833137723049194,
+            "budget_slack": 0.10166862276950807,
+            "residual": 3.3306690738754696e-16
+          },
+          {
+            "index": 1,
+            "status": "feasible",
+            "delta_W": 0.008720891965542155,
+            "sharing_gain": -0.00533592907935021,
+            "subsidy": 0.057706043494405855,
+            "budget_slack": 0.14229395650559415,
+            "residual": 3.3306690738754696e-16
+          },
+          {
+            "index": 2,
+            "status": "feasible",
+            "delta_W": 0.014017695501627347,
+            "sharing_gain": -0.024730170069652058,
+            "subsidy": 0.19460970464279614,
+            "budget_slack": 0.005390295357203867,
+            "residual": 4.440892098500626e-16
+          }
+        ]
+      },
+      {
+        "rate": 0.2,
+        "nominal": {
+          "rate": 0.2,
+          "status": "feasible",
+          "objective": 0.015868604572372602,
+          "worst_scenario": 0,
+          "max_subsidy": 0.1404087843838953,
+          "budget_slack": 0.0595912156161047,
+          "min_sharing_gain": -0.019825605946548475
+        },
+        "robust": {
+          "rate": 0.2,
+          "status": "infeasible",
+          "objective": 0.011130276806769368,
+          "worst_scenario": 1,
+          "max_subsidy": 0.277340894453369,
+          "budget_slack": -0.077340894453369,
+          "min_sharing_gain": -0.035064019918067846
+        },
+        "cases": [
+          {
+            "index": 0,
+            "status": "feasible",
+            "delta_W": 0.015868604572372602,
+            "sharing_gain": -0.019825605946548475,
+            "subsidy": 0.1404087843838953,
+            "budget_slack": 0.0595912156161047,
+            "residual": 2.220446049250313e-16
+          },
+          {
+            "index": 1,
+            "status": "feasible",
+            "delta_W": 0.011130276806769368,
+            "sharing_gain": -0.007837016926635965,
+            "subsidy": 0.08233501607300983,
+            "budget_slack": 0.11766498392699018,
+            "residual": 2.220446049250313e-16
+          },
+          {
+            "index": 2,
+            "status": "infeasible",
+            "delta_W": 0.01773050816071864,
+            "sharing_gain": -0.035064019918067846,
+            "subsidy": 0.277340894453369,
+            "budget_slack": -0.077340894453369,
+            "residual": 4.440892098500626e-16
+          }
+        ]
+      },
+      {
+        "rate": 0.25,
+        "nominal": {
+          "rate": 0.25,
+          "status": "feasible",
+          "objective": 0.0187373817747587,
+          "worst_scenario": 0,
+          "max_subsidy": 0.18857818349352504,
+          "budget_slack": 0.011421816506474974,
+          "min_sharing_gain": -0.02676624479233114
+        },
+        "robust": {
+          "rate": 0.25,
+          "status": "infeasible",
+          "objective": 0.013153311537000612,
+          "worst_scenario": 1,
+          "max_subsidy": 0.37164402122974116,
+          "budget_slack": -0.17164402122974115,
+          "min_sharing_gain": -0.04675642965317106
+        },
+        "cases": [
+          {
+            "index": 0,
+            "status": "feasible",
+            "delta_W": 0.0187373817747587,
+            "sharing_gain": -0.02676624479233114,
+            "subsidy": 0.18857818349352504,
+            "budget_slack": 0.011421816506474974,
+            "residual": 6.661338147750939e-16
+          },
+          {
+            "index": 1,
+            "status": "feasible",
+            "delta_W": 0.013153311537000612,
+            "sharing_gain": -0.01082742516941404,
+            "subsidy": 0.11052783848251613,
+            "budget_slack": 0.08947216151748388,
+            "residual": 3.3306690738754696e-16
+          },
+          {
+            "index": 2,
+            "status": "infeasible",
+            "delta_W": 0.020758475698559486,
+            "sharing_gain": -0.04675642965317106,
+            "subsidy": 0.37164402122974116,
+            "budget_slack": -0.17164402122974115,
+            "residual": 5.551115123125783e-16
+          }
+        ]
+      },
+      {
+        "rate": 0.3,
+        "nominal": {
+          "rate": 0.3,
+          "status": "infeasible",
+          "objective": 0.02089653735700603,
+          "worst_scenario": 0,
+          "max_subsidy": 0.24402361921892632,
+          "budget_slack": -0.04402361921892631,
+          "min_sharing_gain": -0.03482689684835383
+        },
+        "robust": {
+          "rate": 0.3,
+          "status": "infeasible",
+          "objective": 0.014668445908812888,
+          "worst_scenario": 1,
+          "max_subsidy": 0.47966558181970603,
+          "budget_slack": -0.279665581819706,
+          "min_sharing_gain": -0.06006647485111305
+        },
+        "cases": [
+          {
+            "index": 0,
+            "status": "infeasible",
+            "delta_W": 0.02089653735700603,
+            "sharing_gain": -0.03482689684835383,
+            "subsidy": 0.24402361921892632,
+            "budget_slack": -0.04402361921892631,
+            "residual": 5.551115123125783e-16
+          },
+          {
+            "index": 1,
+            "status": "feasible",
+            "delta_W": 0.014668445908812888,
+            "sharing_gain": -0.014416519106482006,
+            "subsidy": 0.14300682504664736,
+            "budget_slack": 0.056993174953352654,
+            "residual": 4.440892098500626e-16
+          },
+          {
+            "index": 2,
+            "status": "infeasible",
+            "delta_W": 0.02292736286720709,
+            "sharing_gain": -0.06006647485111305,
+            "subsidy": 0.47966558181970603,
+            "budget_slack": -0.279665581819706,
+            "residual": 5.551115123125783e-16
+          }
+        ]
+      },
+      {
+        "rate": 0.35,
+        "nominal": {
+          "rate": 0.35,
+          "status": "infeasible",
+          "objective": 0.022136874185643585,
+          "worst_scenario": 0,
+          "max_subsidy": 0.30823596962007743,
+          "budget_slack": -0.10823596962007742,
+          "min_sharing_gain": -0.04425136560709775
+        },
+        "robust": {
+          "rate": 0.35,
+          "status": "infeasible",
+          "objective": 0.015514200162590086,
+          "worst_scenario": 1,
+          "max_subsidy": 0.6040878067333921,
+          "budget_slack": -0.4040878067333921,
+          "min_sharing_gain": -0.0753229619560809
+        },
+        "cases": [
+          {
+            "index": 0,
+            "status": "infeasible",
+            "delta_W": 0.022136874185643585,
+            "sharing_gain": -0.04425136560709775,
+            "subsidy": 0.30823596962007743,
+            "budget_slack": -0.10823596962007742,
+            "residual": 2.220446049250313e-16
+          },
+          {
+            "index": 1,
+            "status": "feasible",
+            "delta_W": 0.015514200162590086,
+            "sharing_gain": -0.018746525918906798,
+            "subsidy": 0.1806923176637624,
+            "budget_slack": 0.019307682336237614,
+            "residual": 4.440892098500626e-16
+          },
+          {
+            "index": 2,
+            "status": "infeasible",
+            "delta_W": 0.024011536846294756,
+            "sharing_gain": -0.0753229619560809,
+            "subsidy": 0.6040878067333921,
+            "budget_slack": -0.4040878067333921,
+            "residual": 3.3306690738754696e-16
+          }
+        ]
+      },
+      {
+        "rate": 0.4,
+        "nominal": {
+          "rate": 0.4,
+          "status": "infeasible",
+          "objective": 0.022180291597097224,
+          "worst_scenario": 0,
+          "max_subsidy": 0.3831159746888856,
+          "budget_slack": -0.18311597468888557,
+          "min_sharing_gain": -0.05535725240085099
+        },
+        "robust": {
+          "rate": 0.4,
+          "status": "infeasible",
+          "objective": 0.015472904245316998,
+          "worst_scenario": 1,
+          "max_subsidy": 0.7483036464345059,
+          "budget_slack": -0.5483036464345059,
+          "min_sharing_gain": -0.09294965454952098
+        },
+        "cases": [
+          {
+            "index": 0,
+            "status": "infeasible",
+            "delta_W": 0.022180291597097224,
+            "sharing_gain": -0.05535725240085099,
+            "subsidy": 0.3831159746888856,
+            "budget_slack": -0.18311597468888557,
+            "residual": 3.3306690738754696e-16
+          },
+          {
+            "index": 1,
+            "status": "infeasible",
+            "delta_W": 0.015472904245316998,
+            "sharing_gain": -0.02400556008054311,
+            "subsidy": 0.22477344459536464,
+            "budget_slack": -0.024773444595364624,
+            "residual": 4.440892098500626e-16
+          },
+          {
+            "index": 2,
+            "status": "infeasible",
+            "delta_W": 0.023713974212322242,
+            "sharing_gain": -0.09294965454952098,
+            "subsidy": 0.7483036464345059,
+            "budget_slack": -0.5483036464345059,
+            "residual": 4.440892098500626e-16
+          }
+        ]
+      },
+      {
+        "rate": 0.45,
+        "nominal": {
+          "rate": 0.45,
+          "status": "infeasible",
+          "objective": 0.020650634382009425,
+          "worst_scenario": 0,
+          "max_subsidy": 0.4711210050247307,
+          "budget_slack": -0.2711210050247307,
+          "min_sharing_gain": -0.06856592678930928
+        },
+        "robust": {
+          "rate": 0.45,
+          "status": "infeasible",
+          "objective": 0.014246076517471007,
+          "worst_scenario": 1,
+          "max_subsidy": 0.9166642809507336,
+          "budget_slack": -0.7166642809507335,
+          "min_sharing_gain": -0.11350236567850835
+        },
+        "cases": [
+          {
+            "index": 0,
+            "status": "infeasible",
+            "delta_W": 0.020650634382009425,
+            "sharing_gain": -0.06856592678930928,
+            "subsidy": 0.4711210050247307,
+            "budget_slack": -0.2711210050247307,
+            "residual": 3.3306690738754696e-16
+          },
+          {
+            "index": 1,
+            "status": "infeasible",
+            "delta_W": 0.014246076517471007,
+            "sharing_gain": -0.030447306880501124,
+            "subsidy": 0.2768109776163519,
+            "budget_slack": -0.07681097761635192,
+            "residual": 3.3306690738754696e-16
+          },
+          {
+            "index": 2,
+            "status": "infeasible",
+            "delta_W": 0.021636056578237195,
+            "sharing_gain": -0.11350236567850835,
+            "subsidy": 0.9166642809507336,
+            "budget_slack": -0.7166642809507335,
+            "residual": 5.551115123125783e-16
+          }
+        ]
+      },
+      {
+        "rate": 0.5,
+        "nominal": {
+          "rate": 0.5,
+          "status": "infeasible",
+          "objective": 0.017028504895995944,
+          "worst_scenario": 0,
+          "max_subsidy": 0.5754785562485343,
+          "budget_slack": -0.37547855624853427,
+          "min_sharing_gain": -0.08444838317500092
+        },
+        "robust": {
+          "rate": 0.5,
+          "status": "infeasible",
+          "objective": 0.01141601843386808,
+          "worst_scenario": 1,
+          "max_subsidy": 1.1148361170568628,
+          "budget_slack": -0.9148361170568629,
+          "min_sharing_gain": -0.1377250210619516
+        },
+        "cases": [
+          {
+            "index": 0,
+            "status": "infeasible",
+            "delta_W": 0.017028504895995944,
+            "sharing_gain": -0.08444838317500092,
+            "subsidy": 0.5754785562485343,
+            "budget_slack": -0.37547855624853427,
+            "residual": 5.551115123125783e-16
+          },
+          {
+            "index": 1,
+            "status": "infeasible",
+            "delta_W": 0.01141601843386808,
+            "sharing_gain": -0.03842168325519424,
+            "subsidy": 0.3388904380104455,
+            "budget_slack": -0.13889043801044548,
+            "residual": 3.3306690738754696e-16
+          },
+          {
+            "index": 2,
+            "status": "infeasible",
+            "delta_W": 0.017230425255287507,
+            "sharing_gain": -0.1377250210619516,
+            "subsidy": 1.1148361170568628,
+            "budget_slack": -0.9148361170568629,
+            "residual": 2.220446049250313e-16
+          }
+        ]
+      },
+      {
+        "rate": 0.55,
+        "nominal": {
+          "rate": 0.55,
+          "status": "infeasible",
+          "objective": 0.010578616588841738,
+          "worst_scenario": 0,
+          "max_subsidy": 0.7005040826737956,
+          "budget_slack": -0.5005040826737956,
+          "min_sharing_gain": -0.10379778129623363
+        },
+        "robust": {
+          "rate": 0.55,
+          "status": "infeasible",
+          "objective": 0.0063837707689742285,
+          "worst_scenario": 1,
+          "max_subsidy": 1.350326555531684,
+          "budget_slack": -1.150326555531684,
+          "min_sharing_gain": -0.16663714310665778
+        },
+        "cases": [
+          {
+            "index": 0,
+            "status": "infeasible",
+            "delta_W": 0.010578616588841738,
+            "sharing_gain": -0.10379778129623363,
+            "subsidy": 0.7005040826737956,
+            "budget_slack": -0.5005040826737956,
+            "residual": 4.440892098500626e-16
+          },
+          {
+            "index": 1,
+            "status": "infeasible",
+            "delta_W": 0.0063837707689742285,
+            "sharing_gain": -0.04842431704595174,
+            "subsidy": 0.413856226221439,
+            "budget_slack": -0.21385622622143902,
+            "residual": 2.220446049250313e-16
+          },
+          {
+            "index": 2,
+            "status": "infeasible",
+            "delta_W": 0.009724519834067191,
+            "sharing_gain": -0.16663714310665778,
+            "subsidy": 1.350326555531684,
+            "budget_slack": -1.150326555531684,
+            "residual": 3.3306690738754696e-16
+          }
+        ]
+      },
+      {
+        "rate": 0.6,
+        "nominal": {
+          "rate": 0.6,
+          "status": "infeasible",
+          "objective": 0.00022778663743272531,
+          "worst_scenario": 0,
+          "max_subsidy": 0.8520863457154997,
+          "budget_slack": -0.6520863457154997,
+          "min_sharing_gain": -0.12774878667503176
+        },
+        "robust": {
+          "rate": 0.6,
+          "status": "infeasible",
+          "objective": -0.0020092060846494952,
+          "worst_scenario": 2,
+          "max_subsidy": 1.6332750920542805,
+          "budget_slack": -1.4332750920542805,
+          "min_sharing_gain": -0.20167556922396224
+        },
+        "cases": [
+          {
+            "index": 0,
+            "status": "infeasible",
+            "delta_W": 0.00022778663743272531,
+            "sharing_gain": -0.12774878667503176,
+            "subsidy": 0.8520863457154997,
+            "budget_slack": -0.6520863457154997,
+            "residual": 4.440892098500626e-16
+          },
+          {
+            "index": 1,
+            "status": "infeasible",
+            "delta_W": -0.0017354171207462077,
+            "sharing_gain": -0.06117980338358642,
+            "subsidy": 0.5056808543660775,
+            "budget_slack": -0.30568085436607745,
+            "residual": 2.220446049250313e-16
+          },
+          {
+            "index": 2,
+            "status": "infeasible",
+            "delta_W": -0.0020092060846494952,
+            "sharing_gain": -0.20167556922396224,
+            "subsidy": 1.6332750920542805,
+            "budget_slack": -1.4332750920542805,
+            "residual": 8.881784197001252e-16
+          }
+        ]
+      },
+      {
+        "rate": 0.65,
+        "nominal": {
+          "rate": 0.65,
+          "status": "infeasible",
+          "objective": -0.015651193976581768,
+          "worst_scenario": 0,
+          "max_subsidy": 1.0384489537622315,
+          "budget_slack": -0.8384489537622315,
+          "min_sharing_gain": -0.15798332343162524
+        },
+        "robust": {
+          "rate": 0.65,
+          "status": "infeasible",
+          "objective": -0.019686037960750635,
+          "worst_scenario": 2,
+          "max_subsidy": 1.9776676955462056,
+          "budget_slack": -1.7776676955462056,
+          "min_sharing_gain": -0.24493447034907945
+        },
+        "cases": [
+          {
+            "index": 0,
+            "status": "infeasible",
+            "delta_W": -0.015651193976581768,
+            "sharing_gain": -0.15798332343162524,
+            "subsidy": 1.0384489537622315,
+            "budget_slack": -0.8384489537622315,
+            "residual": 8.881784197001252e-16
+          },
+          {
+            "index": 1,
+            "status": "infeasible",
+            "delta_W": -0.014297464538704618,
+            "sharing_gain": -0.07778901317693876,
+            "subsidy": 0.620068189986185,
+            "budget_slack": -0.42006818998618495,
+            "residual": 3.3306690738754696e-16
+          },
+          {
+            "index": 2,
+            "status": "infeasible",
+            "delta_W": -0.019686037960750635,
+            "sharing_gain": -0.24493447034907945,
+            "subsidy": 1.9776676955462056,
+            "budget_slack": -1.7776676955462056,
+            "residual": 3.3306690738754696e-16
+          }
+        ]
+      },
+      {
+        "rate": 0.7,
+        "nominal": {
+          "rate": 0.7,
+          "status": "infeasible",
+          "objective": -0.039648728571599845,
+          "worst_scenario": 0,
+          "max_subsidy": 1.2713776947584412,
+          "budget_slack": -1.0713776947584412,
+          "min_sharing_gain": -0.19710613775381636
+        },
+        "robust": {
+          "rate": 0.7,
+          "status": "infeasible",
+          "objective": -0.046055711321838944,
+          "worst_scenario": 2,
+          "max_subsidy": 2.4032253637527403,
+          "budget_slack": -2.20322536375274,
+          "min_sharing_gain": -0.2995943295285488
+        },
+        "cases": [
+          {
+            "index": 0,
+            "status": "infeasible",
+            "delta_W": -0.039648728571599845,
+            "sharing_gain": -0.19710613775381636,
+            "subsidy": 1.2713776947584412,
+            "budget_slack": -1.0713776947584412,
+            "residual": 6.661338147750939e-16
+          },
+          {
+            "index": 1,
+            "status": "infeasible",
+            "delta_W": -0.033479970147139326,
+            "sharing_gain": -0.10000628902060904,
+            "subsidy": 0.7654797022679141,
+            "budget_slack": -0.5654797022679141,
+            "residual": 2.220446049250313e-16
+          },
+          {
+            "index": 2,
+            "status": "infeasible",
+            "delta_W": -0.046055711321838944,
+            "sharing_gain": -0.2995943295285488,
+            "subsidy": 2.4032253637527403,
+            "budget_slack": -2.20322536375274,
+            "residual": 2.220446049250313e-16
+          }
+        ]
+      },
+      {
+        "rate": 0.75,
+        "nominal": {
+          "rate": 0.75,
+          "status": "infeasible",
+          "objective": -0.07616180481187684,
+          "worst_scenario": 0,
+          "max_subsidy": 1.568237762270559,
+          "budget_slack": -1.368237762270559,
+          "min_sharing_gain": -0.2493808369786339
+        },
+        "robust": {
+          "rate": 0.75,
+          "status": "infeasible",
+          "objective": -0.08583660451524233,
+          "worst_scenario": 2,
+          "max_subsidy": 2.9383098946084765,
+          "budget_slack": -2.7383098946084763,
+          "min_sharing_gain": -0.37074131846417124
+        },
+        "cases": [
+          {
+            "index": 0,
+            "status": "infeasible",
+            "delta_W": -0.07616180481187684,
+            "sharing_gain": -0.2493808369786339,
+            "subsidy": 1.568237762270559,
+            "budget_slack": -1.368237762270559,
+            "residual": 2.220446049250313e-16
+          },
+          {
+            "index": 1,
+            "status": "infeasible",
+            "delta_W": -0.06300198968648152,
+            "sharing_gain": -0.13080307184445994,
+            "subsidy": 0.9549612463695143,
+            "budget_slack": -0.7549612463695143,
+            "residual": 6.661338147750939e-16
+          },
+          {
+            "index": 2,
+            "status": "infeasible",
+            "delta_W": -0.08583660451524233,
+            "sharing_gain": -0.37074131846417124,
+            "subsidy": 2.9383098946084765,
+            "budget_slack": -2.7383098946084763,
+            "residual": 5.551115123125783e-16
+          }
+        ]
+      },
+      {
+        "rate": 0.8,
+        "nominal": {
+          "rate": 0.8,
+          "status": "infeasible",
+          "objective": -0.13334007237809486,
+          "worst_scenario": 0,
+          "max_subsidy": 1.9552501197652217,
+          "budget_slack": -1.7552501197652217,
+          "min_sharing_gain": -0.32231026250586736
+        },
+        "robust": {
+          "rate": 0.8,
+          "status": "infeasible",
+          "objective": -0.14790205236292997,
+          "worst_scenario": 2,
+          "max_subsidy": 3.623970506705088,
+          "budget_slack": -3.423970506705088,
+          "min_sharing_gain": -0.46706969212528704
+        },
+        "cases": [
+          {
+            "index": 0,
+            "status": "infeasible",
+            "delta_W": -0.13334007237809486,
+            "sharing_gain": -0.32231026250586736,
+            "subsidy": 1.9552501197652217,
+            "budget_slack": -1.7552501197652217,
+            "residual": 8.881784197001252e-16
+          },
+          {
+            "index": 1,
+            "status": "infeasible",
+            "delta_W": -0.10977507457183533,
+            "sharing_gain": -0.1756354382709604,
+            "subsidy": 1.2095492326456703,
+            "budget_slack": -1.0095492326456703,
+            "residual": 3.3306690738754696e-16
+          },
+          {
+            "index": 2,
+            "status": "infeasible",
+            "delta_W": -0.14790205236292997,
+            "sharing_gain": -0.46706969212528704,
+            "subsidy": 3.623970506705088,
+            "budget_slack": -3.423970506705088,
+            "residual": 1.1102230246251565e-15
+          }
+        ]
+      }
+    ],
+    "reference": {
+      "rate": 0.25,
+      "nominal": {
+        "rate": 0.25,
+        "status": "feasible",
+        "objective": 0.0187373817747587,
+        "worst_scenario": 0,
+        "max_subsidy": 0.18857818349352504,
+        "budget_slack": 0.011421816506474974,
+        "min_sharing_gain": -0.02676624479233114
+      },
+      "robust": {
+        "rate": 0.25,
+        "status": "infeasible",
+        "objective": 0.013153311537000612,
+        "worst_scenario": 1,
+        "max_subsidy": 0.37164402122974116,
+        "budget_slack": -0.17164402122974115,
+        "min_sharing_gain": -0.04675642965317106
+      },
+      "cases": [
+        {
+          "index": 0,
+          "status": "feasible",
+          "delta_W": 0.0187373817747587,
+          "sharing_gain": -0.02676624479233114,
+          "subsidy": 0.18857818349352504,
+          "budget_slack": 0.011421816506474974,
+          "residual": 6.661338147750939e-16
+        },
+        {
+          "index": 1,
+          "status": "feasible",
+          "delta_W": 0.013153311537000612,
+          "sharing_gain": -0.01082742516941404,
+          "subsidy": 0.11052783848251613,
+          "budget_slack": 0.08947216151748388,
+          "residual": 3.3306690738754696e-16
+        },
+        {
+          "index": 2,
+          "status": "infeasible",
+          "delta_W": 0.020758475698559486,
+          "sharing_gain": -0.04675642965317106,
+          "subsidy": 0.37164402122974116,
+          "budget_slack": -0.17164402122974115,
+          "residual": 5.551115123125783e-16
+        }
+      ],
+      "in_domain": true
+    },
+    "comparison": {
+      "nominal": {
+        "rate": 0.2609010696411133,
+        "nominal": {
+          "rate": 0.2609010696411133,
+          "status": "feasible",
+          "objective": 0.019274982612633718,
+          "worst_scenario": 0,
+          "max_subsidy": 0.1999999630152975,
+          "budget_slack": 3.6984702522779855e-08,
+          "min_sharing_gain": -0.028420668087908885
+        },
+        "robust": {
+          "rate": 0.2609010696411133,
+          "status": "infeasible",
+          "objective": 0.013531820684194562,
+          "worst_scenario": 1,
+          "max_subsidy": 0.3939420608061022,
+          "budget_slack": -0.1939420608061022,
+          "min_sharing_gain": -0.04951024926836434
+        },
+        "cases": [
+          {
+            "index": 0,
+            "status": "feasible",
+            "delta_W": 0.019274982612633718,
+            "sharing_gain": -0.028420668087908885,
+            "subsidy": 0.1999999630152975,
+            "budget_slack": 3.6984702522779855e-08,
+            "residual": 4.440892098500626e-16
+          },
+          {
+            "index": 1,
+            "status": "feasible",
+            "delta_W": 0.013531820684194562,
+            "sharing_gain": -0.011554547391683823,
+            "subsidy": 0.11721518763440764,
+            "budget_slack": 0.08278481236559238,
+            "residual": 3.3306690738754696e-16
+          },
+          {
+            "index": 2,
+            "status": "infeasible",
+            "delta_W": 0.02131147528716104,
+            "sharing_gain": -0.04951024926836434,
+            "subsidy": 0.3939420608061022,
+            "budget_slack": -0.1939420608061022,
+            "residual": 5.551115123125783e-16
+          }
+        ]
+      },
+      "robust": {
+        "rate": 0.15346002578735354,
+        "nominal": {
+          "rate": 0.15346002578735354,
+          "status": "feasible",
+          "objective": 0.012701455432922337,
+          "worst_scenario": 0,
+          "max_subsidy": 0.10106776704710961,
+          "budget_slack": 0.0989322329528904,
+          "min_sharing_gain": -0.014204122912585104
+        },
+        "robust": {
+          "rate": 0.15346002578735354,
+          "status": "feasible",
+          "objective": 0.008898012766693775,
+          "worst_scenario": 1,
+          "max_subsidy": 0.1999999997481948,
+          "budget_slack": 2.5180521556755764e-10,
+          "min_sharing_gain": -0.025406056990195935
+        },
+        "cases": [
+          {
+            "index": 0,
+            "status": "feasible",
+            "delta_W": 0.012701455432922337,
+            "sharing_gain": -0.014204122912585104,
+            "subsidy": 0.10106776704710961,
+            "budget_slack": 0.0989322329528904,
+            "residual": 2.220446049250313e-16
+          },
+          {
+            "index": 1,
+            "status": "feasible",
+            "delta_W": 0.008898012766693775,
+            "sharing_gain": -0.005495126521665172,
+            "subsidy": 0.059308195367620935,
+            "budget_slack": 0.14069180463237907,
+            "residual": 3.3306690738754696e-16
+          },
+          {
+            "index": 2,
+            "status": "feasible",
+            "delta_W": 0.014293676898306185,
+            "sharing_gain": -0.025406056990195935,
+            "subsidy": 0.1999999997481948,
+            "budget_slack": 2.5180521556755764e-10,
+            "residual": 3.3306690738754696e-16
+          }
+        ]
+      }
+    },
+    "method": {
+      "objective": "W(rate) - W(0) within each calibration",
+      "robust": "Maximize the minimum gain including the nominal case, subject to every constraint.",
+      "tie_break": "lower_rate",
+      "refinement": "Midpoints, bisection of observed constraint crossings, local golden-section search.",
+      "max_evaluations_per_search": 512,
+      "global_optimum_proved": false
+    },
+    "nominal": {
+      "status": "candidate",
+      "scope": "numerical_search",
+      "grid_best": {
+        "rate": 0.25,
+        "status": "feasible",
+        "objective": 0.0187373817747587,
+        "worst_scenario": 0,
+        "max_subsidy": 0.18857818349352504,
+        "budget_slack": 0.011421816506474974,
+        "min_sharing_gain": -0.02676624479233114
+      },
+      "candidate": {
+        "rate": 0.2609010696411133,
+        "status": "feasible",
+        "objective": 0.019274982612633718,
+        "worst_scenario": 0,
+        "max_subsidy": 0.1999999630152975,
+        "budget_slack": 3.6984702522779855e-08,
+        "min_sharing_gain": -0.028420668087908885,
+        "source": "budget",
+        "cases": [
+          {
+            "index": 0,
+            "status": "feasible",
+            "delta_W": 0.019274982612633718,
+            "sharing_gain": -0.028420668087908885,
+            "subsidy": 0.1999999630152975,
+            "budget_slack": 3.6984702522779855e-08,
+            "residual": 4.440892098500626e-16,
+            "model": {
+              "kind": "policy.innovation_compute",
+              "base": {
+                "kind": "data_compute.xie_wei_li_2026",
+                "parameters": {
+                  "eta1": 0.65,
+                  "eta2": 0.65,
+                  "chi_s": 0.2,
+                  "chi_c": 0.2,
+                  "gamma": 2.5,
+                  "N": 1.0,
+                  "theta": 0.85,
+                  "phi": 0.1
+                }
+              },
+              "rate": 0.2609010696411133,
+              "assumptions": {
+                "target": "innovation_compute",
+                "financing": "lump_sum",
+                "welfare": "log_consumption_less_privacy",
+                "comparison": "zero_subsidy",
+                "sharing": "closer_to_planner"
+              }
+            },
+            "candidate": {
+              "L_s": 0.37560621526677324,
+              "L_c": 0.6243937847332268,
+              "kappa": 0.3547589845996342,
+              "d": 1.8780310763338661,
+              "K_c": 3.121968923666134,
+              "K_c1": 2.0144223983547236,
+              "K_c2": 1.1075465253114105,
+              "delta_N": 1.5611099650622149,
+              "c": 6.639315759714809,
+              "log_c": 1.8930089099427867,
+              "privacy": -0.17635003618378697,
+              "W": 1.7166588737589996,
+              "Y_v": 1.3848719339484126,
+              "p_v": 1.8719122396297403,
+              "pi": 1.036943489391097,
+              "p_D1": 0.5383403474504518,
+              "p_D2": 0.5602723206666369,
+              "p_Kc": 0.6921370168832846,
+              "w": 3.4606850844164225,
+              "p_d": 1.2468841322337605,
+              "rate": 0.2609010696411133,
+              "p_Kc1": 0.6921370168832846,
+              "p_Kc2": 0.5115577288402263,
+              "production_payment": 1.39425630954011,
+              "production_subsidy": 0.0,
+              "compute_bill": 0.7665739480884869,
+              "entrant_payment": 0.5665739850731893,
+              "subsidy": 0.1999999630152975,
+              "tax": 0.1999999630152975,
+              "government_balance": 0.0,
+              "gross_profit": 2.6557263038859236,
+              "entry_cost": 1.6187828144948266,
+              "household_profit": 1.036943489391097,
+              "residual": 4.440892098500626e-16
+            },
+            "checks": {
+              "valid": true,
+              "residual": 4.440892098500626e-16,
+              "tolerance": 1e-09,
+              "residuals": {
+                "policy_rate": 0.0,
+                "net_rate": 0.0,
+                "labor": 0.0,
+                "storage": 0.0,
+                "compute": 0.0,
+                "compute_split": 0.0,
+                "innovation_share": 0.0,
+                "entry_8": 0.0,
+                "production_6": 0.0,
+                "ces_4": -1.1102230246251565e-16,
+                "consumption": 0.0,
+                "privacy": 0.0,
+                "welfare_13": 0.0,
+                "labor_17_policy": -1.1102230246251565e-16,
+                "compute_18_policy": -2.220446049250313e-16,
+                "supply_3": 1.1102230246251565e-16,
+                "final_demand_5": 0.0,
+                "final_revenue": 2.220446049250313e-16,
+                "profit_7": -3.3306690738754696e-16,
+                "line_profit": 0.0,
+                "firm_data": -4.440892098500626e-16,
+                "firm_compute": -2.220446049250313e-16,
+                "entrant_data": 0.0,
+                "entrant_compute": 2.220446049250313e-16,
+                "entry_profit_9": -1.1102230246251565e-16,
+                "processor_10": 0.0,
+                "intermediary_12": -4.440892098500626e-16,
+                "production_price": 0.0,
+                "production_payment": 0.0,
+                "production_subsidy": 0.0,
+                "innovation_price": 0.0,
+                "innovation_gross": 0.0,
+                "innovation_net": 0.0,
+                "subsidy_formula": -1.1102230246251565e-16,
+                "innovation_settlement": -1.1102230246251565e-16,
+                "processor_receipts": 0.0,
+                "government_budget": 0.0,
+                "government_balance": 0.0,
+                "balanced_budget": 0.0,
+                "gross_profit": 0.0,
+                "entry_cost": 0.0,
+                "profit_ownership": 0.0,
+                "profit_distribution": 0.0,
+                "budget_2_policy": -1.1102230246251565e-16
+              }
+            }
+          }
+        ]
+      },
+      "evaluations": 54,
+      "refinements": [
+        {
+          "kind": "budget",
+          "lower": 0.2609010696411133,
+          "upper": 0.260901165008545,
+          "width": 9.536743167393169e-08,
+          "lower_margin": 3.6984702522779855e-08,
+          "upper_margin": -6.44862691578929e-08
+        },
+        {
+          "kind": "welfare",
+          "lower": 0.2609009967868784,
+          "upper": 0.2609010696411133,
+          "width": 7.285423492264798e-08
+        }
+      ],
+      "unsolved": [],
+      "unresolved_intervals": []
+    },
+    "robust": {
+      "status": "candidate",
+      "scope": "numerical_search",
+      "grid_best": {
+        "rate": 0.15,
+        "status": "feasible",
+        "objective": 0.008720891965542155,
+        "worst_scenario": 1,
+        "max_subsidy": 0.19460970464279614,
+        "budget_slack": 0.005390295357203867,
+        "min_sharing_gain": -0.024730170069652058
+      },
+      "candidate": {
+        "rate": 0.15346002578735354,
+        "status": "feasible",
+        "objective": 0.008898012766693775,
+        "worst_scenario": 1,
+        "max_subsidy": 0.1999999997481948,
+        "budget_slack": 2.5180521556755764e-10,
+        "min_sharing_gain": -0.025406056990195935,
+        "source": "budget",
+        "cases": [
+          {
+            "index": 0,
+            "status": "feasible",
+            "delta_W": 0.012701455432922337,
+            "sharing_gain": -0.014204122912585104,
+            "subsidy": 0.10106776704710961,
+            "budget_slack": 0.0989322329528904,
+            "residual": 2.220446049250313e-16,
+            "model": {
+              "kind": "policy.innovation_compute",
+              "base": {
+                "kind": "data_compute.xie_wei_li_2026",
+                "parameters": {
+                  "eta1": 0.65,
+                  "eta2": 0.65,
+                  "chi_s": 0.2,
+                  "chi_c": 0.2,
+                  "gamma": 2.5,
+                  "N": 1.0,
+                  "theta": 0.85,
+                  "phi": 0.1
+                }
+              },
+              "rate": 0.15346002578735354,
+              "assumptions": {
+                "target": "innovation_compute",
+                "financing": "lump_sum",
+                "welfare": "log_consumption_less_privacy",
+                "comparison": "zero_subsidy",
+                "sharing": "closer_to_planner"
+              }
+            },
+            "candidate": {
+              "L_s": 0.378449524301838,
+              "L_c": 0.621550475698162,
+              "kappa": 0.32166808126026425,
+              "d": 1.89224762150919,
+              "K_c": 3.10775237849081,
+              "K_c1": 2.1080876338696486,
+              "K_c2": 0.9996647446211613,
+              "delta_N": 1.5135079649983514,
+              "c": 6.613515774212851,
+              "log_c": 1.8891153996346475,
+              "privacy": -0.17903005305535935,
+              "W": 1.7100853465792882,
+              "Y_v": 1.4233071053479194,
+              "p_v": 1.8486449575867079,
+              "pi": 1.052475801359506,
+              "p_D1": 0.5422989542494898,
+              "p_D2": 0.5471825244445864,
+              "p_Kc": 0.6588143160041781,
+              "w": 3.29407158002089,
+              "p_d": 1.2514409493567777,
+              "rate": 0.15346002578735354,
+              "p_Kc1": 0.6588143160041781,
+              "p_Kc2": 0.5577126540810993,
+              "production_payment": 1.3888383125846986,
+              "production_subsidy": 0.0,
+              "compute_bill": 0.6585934449610817,
+              "entrant_payment": 0.5575256779139721,
+              "subsidy": 0.10106776704710961,
+              "tax": 0.10106776704710961,
+              "government_balance": 0.0,
+              "gross_profit": 2.6454063096851406,
+              "entry_cost": 1.5929305083256349,
+              "household_profit": 1.052475801359506,
+              "residual": 2.220446049250313e-16
+            },
+            "checks": {
+              "valid": true,
+              "residual": 2.220446049250313e-16,
+              "tolerance": 1e-09,
+              "residuals": {
+                "policy_rate": 0.0,
+                "net_rate": 0.0,
+                "labor": 0.0,
+                "storage": 0.0,
+                "compute": 0.0,
+                "compute_split": 0.0,
+                "innovation_share": 0.0,
+                "entry_8": 0.0,
+                "production_6": 0.0,
+                "ces_4": 0.0,
+                "consumption": 0.0,
+                "privacy": 0.0,
+                "welfare_13": 0.0,
+                "labor_17_policy": 0.0,
+                "compute_18_policy": 2.220446049250313e-16,
+                "supply_3": 1.1102230246251565e-16,
+                "final_demand_5": 0.0,
+                "final_revenue": 0.0,
+                "profit_7": 2.220446049250313e-16,
+                "line_profit": 0.0,
+                "firm_data": 0.0,
+                "firm_compute": 2.220446049250313e-16,
+                "entrant_data": 0.0,
+                "entrant_compute": 0.0,
+                "entry_profit_9": 0.0,
+                "processor_10": 0.0,
+                "intermediary_12": -2.220446049250313e-16,
+                "production_price": 0.0,
+                "production_payment": 0.0,
+                "production_subsidy": 0.0,
+                "innovation_price": 0.0,
+                "innovation_gross": 0.0,
+                "innovation_net": 0.0,
+                "subsidy_formula": 1.1102230246251565e-16,
+                "innovation_settlement": 0.0,
+                "processor_receipts": 0.0,
+                "government_budget": 0.0,
+                "government_balance": 0.0,
+                "balanced_budget": 0.0,
+                "gross_profit": 0.0,
+                "entry_cost": 0.0,
+                "profit_ownership": 0.0,
+                "profit_distribution": 2.220446049250313e-16,
+                "budget_2_policy": 0.0
+              }
+            }
+          },
+          {
+            "index": 1,
+            "status": "feasible",
+            "delta_W": 0.008898012766693775,
+            "sharing_gain": -0.005495126521665172,
+            "subsidy": 0.059308195367620935,
+            "budget_slack": 0.14069180463237907,
+            "residual": 3.3306690738754696e-16,
+            "model": {
+              "kind": "policy.innovation_compute",
+              "base": {
+                "kind": "data_compute.xie_wei_li_2026",
+                "parameters": {
+                  "eta1": 0.55,
+                  "eta2": 0.75,
+                  "chi_s": 0.2,
+                  "chi_c": 0.2,
+                  "gamma": 2.5,
+                  "N": 1.0,
+                  "theta": 0.85,
+                  "phi": 0.12
+                }
+              },
+              "rate": 0.15346002578735354,
+              "assumptions": {
+                "target": "innovation_compute",
+                "financing": "lump_sum",
+                "welfare": "log_consumption_less_privacy",
+                "comparison": "zero_subsidy",
+                "sharing": "closer_to_planner"
+              }
+            },
+            "candidate": {
+              "L_s": 0.3329394902677777,
+              "L_c": 0.6670605097322223,
+              "kappa": 0.19950351264517407,
+              "d": 1.6646974513388884,
+              "K_c": 3.335302548661111,
+              "K_c1": 2.669897974468818,
+              "K_c2": 0.6654045741922933,
+              "delta_N": 1.323649291354021,
+              "c": 5.743340469640887,
+              "log_c": 1.7480410044085457,
+              "privacy": -0.16627305626965144,
+              "W": 1.5817679481388942,
+              "Y_v": 1.4089002994655362,
+              "p_v": 1.7543398170244244,
+              "pi": 0.9886759574280104,
+              "p_D1": 0.4899735169427266,
+              "p_D2": 0.5895937258940703,
+              "p_Kc": 0.5808094322823534,
+              "w": 2.904047161411767,
+              "p_d": 1.1473109090379214,
+              "rate": 0.15346002578735354,
+              "p_Kc1": 0.5808094322823534,
+              "p_Kc2": 0.49167840182676525,
+              "production_payment": 1.5507019268030393,
+              "production_subsidy": 0.0,
+              "compute_bill": 0.3864732529747069,
+              "entrant_payment": 0.327165057607086,
+              "subsidy": 0.059308195367620935,
+              "tax": 0.059308195367620935,
+              "government_balance": 0.0,
+              "gross_profit": 2.2973361878563545,
+              "entry_cost": 1.308660230428344,
+              "household_profit": 0.9886759574280104,
+              "residual": 3.3306690738754696e-16
+            },
+            "checks": {
+              "valid": true,
+              "residual": 3.3306690738754696e-16,
+              "tolerance": 1e-09,
+              "residuals": {
+                "policy_rate": 0.0,
+                "net_rate": 0.0,
+                "labor": 0.0,
+                "storage": 0.0,
+                "compute": 0.0,
+                "compute_split": 0.0,
+                "innovation_share": -1.1102230246251565e-16,
+                "entry_8": 0.0,
+                "production_6": 0.0,
+                "ces_4": 1.1102230246251565e-16,
+                "consumption": 0.0,
+                "privacy": 0.0,
+                "welfare_13": 0.0,
+                "labor_17_policy": 0.0,
+                "compute_18_policy": 1.1102230246251565e-16,
+                "supply_3": 1.1102230246251565e-16,
+                "final_demand_5": -1.1102230246251565e-16,
+                "final_revenue": -3.3306690738754696e-16,
+                "profit_7": 2.220446049250313e-16,
+                "line_profit": 0.0,
+                "firm_data": 2.220446049250313e-16,
+                "firm_compute": 3.3306690738754696e-16,
+                "entrant_data": -1.1102230246251565e-16,
+                "entrant_compute": -2.220446049250313e-16,
+                "entry_profit_9": 2.220446049250313e-16,
+                "processor_10": 0.0,
+                "intermediary_12": -3.3306690738754696e-16,
+                "production_price": 0.0,
+                "production_payment": 0.0,
+                "production_subsidy": 0.0,
+                "innovation_price": 0.0,
+                "innovation_gross": 0.0,
+                "innovation_net": 0.0,
+                "subsidy_formula": 0.0,
+                "innovation_settlement": 0.0,
+                "processor_receipts": -2.220446049250313e-16,
+                "government_budget": 0.0,
+                "government_balance": 0.0,
+                "balanced_budget": 0.0,
+                "gross_profit": 0.0,
+                "entry_cost": 0.0,
+                "profit_ownership": 0.0,
+                "profit_distribution": -2.220446049250313e-16,
+                "budget_2_policy": 0.0
+              }
+            }
+          },
+          {
+            "index": 2,
+            "status": "feasible",
+            "delta_W": 0.014293676898306185,
+            "sharing_gain": -0.025406056990195935,
+            "subsidy": 0.1999999997481948,
+            "budget_slack": 2.5180521556755764e-10,
+            "residual": 3.3306690738754696e-16,
+            "model": {
+              "kind": "policy.innovation_compute",
+              "base": {
+                "kind": "data_compute.xie_wei_li_2026",
+                "parameters": {
+                  "eta1": 0.78,
+                  "eta2": 0.55,
+                  "chi_s": 0.2,
+                  "chi_c": 0.17,
+                  "gamma": 2.5,
+                  "N": 1.0,
+                  "theta": 0.85,
+                  "phi": 0.1
+                }
+              },
+              "rate": 0.15346002578735354,
+              "assumptions": {
+                "target": "innovation_compute",
+                "financing": "lump_sum",
+                "welfare": "log_consumption_less_privacy",
+                "comparison": "zero_subsidy",
+                "sharing": "closer_to_planner"
+              }
+            },
+            "candidate": {
+              "L_s": 0.41126632698387794,
+              "L_c": 0.5887336730161221,
+              "kappa": 0.514738525323037,
+              "d": 2.0563316349193896,
+              "K_c": 3.463139253036012,
+              "K_c1": 1.6805280609399313,
+              "K_c2": 1.7826111920960808,
+              "delta_N": 1.9283094041370483,
+              "c": 9.307862021573913,
+              "log_c": 2.230859421691789,
+              "privacy": -0.2114249896385125,
+              "W": 2.0194344320532767,
+              "Y_v": 1.552941155840565,
+              "p_v": 2.0468120958117506,
+              "pi": 1.27143149674334,
+              "p_D1": 0.7234119370283492,
+              "p_D2": 0.6557513869061712,
+              "p_Kc": 0.7311022144792813,
+              "w": 4.30060126164283,
+              "p_d": 1.914005112842718,
+              "rate": 0.15346002578735354,
+              "p_Kc1": 0.7311022144792813,
+              "p_Kc2": 0.6189072497920995,
+              "production_payment": 1.2286377868477563,
+              "production_subsidy": 0.0,
+              "compute_bill": 1.303270990096996,
+              "entrant_payment": 1.1032709903488014,
+              "subsidy": 0.1999999997481948,
+              "tax": 0.1999999997481948,
+              "government_balance": 0.0,
+              "gross_profit": 3.7231448086295655,
+              "entry_cost": 2.4517133118862255,
+              "household_profit": 1.27143149674334,
+              "residual": 3.3306690738754696e-16
+            },
+            "checks": {
+              "valid": true,
+              "residual": 3.3306690738754696e-16,
+              "tolerance": 1e-09,
+              "residuals": {
+                "policy_rate": 0.0,
+                "net_rate": 0.0,
+                "labor": 0.0,
+                "storage": 0.0,
+                "compute": 0.0,
+                "compute_split": 0.0,
+                "innovation_share": 0.0,
+                "entry_8": 0.0,
+                "production_6": 0.0,
+                "ces_4": 2.220446049250313e-16,
+                "consumption": 0.0,
+                "privacy": 0.0,
+                "welfare_13": 0.0,
+                "labor_17_policy": 0.0,
+                "compute_18_policy": 0.0,
+                "supply_3": 0.0,
+                "final_demand_5": 0.0,
+                "final_revenue": 0.0,
+                "profit_7": 3.3306690738754696e-16,
+                "line_profit": 0.0,
+                "firm_data": 1.1102230246251565e-16,
+                "firm_compute": 1.1102230246251565e-16,
+                "entrant_data": 0.0,
+                "entrant_compute": 0.0,
+                "entry_profit_9": 0.0,
+                "processor_10": 0.0,
+                "intermediary_12": 1.1102230246251565e-16,
+                "production_price": 0.0,
+                "production_payment": 0.0,
+                "production_subsidy": 0.0,
+                "innovation_price": 0.0,
+                "innovation_gross": 0.0,
+                "innovation_net": 0.0,
+                "subsidy_formula": 0.0,
+                "innovation_settlement": 0.0,
+                "processor_receipts": 2.220446049250313e-16,
+                "government_budget": 0.0,
+                "government_balance": 0.0,
+                "balanced_budget": 0.0,
+                "gross_profit": 0.0,
+                "entry_cost": 0.0,
+                "profit_ownership": 0.0,
+                "profit_distribution": 0.0,
+                "budget_2_policy": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "evaluations": 51,
+      "refinements": [
+        {
+          "kind": "budget",
+          "lower": 0.15346002578735354,
+          "upper": 0.1534601211547852,
+          "width": 9.536743164617612e-08,
+          "lower_margin": 2.5180521556755764e-10,
+          "upper_margin": -1.4897106737077337e-07
+        }
+      ],
+      "unsolved": [],
+      "unresolved_intervals": []
+    }
+  }
+}

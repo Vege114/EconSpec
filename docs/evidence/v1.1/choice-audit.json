@@ -1,0 +1,16 @@
+{
+  "status": "matched",
+  "precision": 60,
+  "tolerance": 1e-11,
+  "checked": 63,
+  "max_absolute_error": 4.621283146417939e-15,
+  "worst_field": "grid[16].cases[2].budget_slack",
+  "max_decimal_residual": 1.108184824765397e-45,
+  "unsolved": [],
+  "mismatches": [],
+  "scope": "grid_candidates_and_constraint_brackets",
+  "rates": {
+    "nominal": 0.2609010696411133,
+    "robust": 0.15346002578735354
+  }
+}

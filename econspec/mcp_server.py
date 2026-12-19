@@ -58,6 +58,8 @@ async def _serve() -> None:
             "assumptions, provenance and proposed rates to the researcher. Only use confirmed=true after "
             "their approval. Use export_research for a portable, independently replayable study. "
             "Report focus_answer first and distinguish it from evidence for other grid points. "
+            "Use scan_regions for joint parameter sweeps, choose_policy for budget-constrained "
+            "numerical choices under specified scenarios. Neither proves global optimality. "
             "Start with example_model for a complete exchange economy. "
             "Include the model object in each subsequent call. Use strings for decimals, "
             "fractions and large integers. Keep exact prices and allocations when checking "

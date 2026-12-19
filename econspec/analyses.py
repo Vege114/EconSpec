@@ -1,0 +1,45 @@
+"""Registrations shared by the CLI, tool registry, report writer and replay."""
+
+from collections.abc import Callable
+from dataclasses import dataclass
+
+from . import choice, regions
+from .records import make_record
+
+
+@dataclass(frozen=True, slots=True)
+class Analysis:
+    name: str
+    tool: str
+    export: str
+    description: str
+    schema: dict
+    run: Callable[[dict], dict]
+
+    def call(self, spec: dict, *, record: bool) -> dict:
+        result = self.run(spec)
+        return make_record(self.tool, spec, result) if record else result
+
+
+ANALYSES = (
+    Analysis(
+        "regions",
+        "scan_regions",
+        "export_regions",
+        "Scan two or three policy axes. Inspect verified witnesses and bracketed sign changes. "
+        "Revised claims concern only the sampled grid.",
+        regions.SCHEMA,
+        regions.run,
+    ),
+    Analysis(
+        "choose",
+        "choose_policy",
+        "export_choice",
+        "Numerically select a subsidy rate subject to a budget. Compare the baseline "
+        "optimum with the worst-case candidate across the supplied parameter perturbations.",
+        choice.SCHEMA,
+        choice.run,
+    ),
+)
+BY_COMMAND = {a.name: a for a in ANALYSES}
+BY_TOOL = {name: a for a in ANALYSES for name in (a.tool, a.export)}

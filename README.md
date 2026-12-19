@@ -1,6 +1,6 @@
 # EconSpec
 
-**EconSpec 1.0.1** 让研究者用一份模型描述推导均衡、检验命题并交付可复算的证据。在本地网页、命令行或 MCP 中，可以从一个政策问题开始，也可以直接写模型、检查候选解或复算论文。
+**EconSpec 1.1.0** 让研究者用一份模型描述推导均衡、检验命题并交付可复算的证据。在本地网页、命令行或 MCP 中，可以从一个政策问题开始，也可以直接写模型、检查候选解或复算论文。
 
 [开发路线图](ROADMAP.md) · [版本记录](CHANGELOG.md) · [政策研究指南](docs/research.md) · [论文复现基准](docs/benchmarks.md) · [接入 AI 客户端](docs/mcp.md)
 
@@ -37,6 +37,18 @@ python3 -m econspec verify-study output/study
 打开 `output/study/index.html` 离线阅读。安装 [Lean 4.24.0](formal/README.md) 后可给第一条命令加 `--check`。网页下载的 ZIP 也可直接交给 `verify-study`。[完整示例包](docs/evidence/v1.0/)含 60 个样本、三幅图和 13 条定理的核验记录。详见[研究指南](docs/research.md)、[模型推导](docs/policy.md)与[财政证明](docs/fiscal.md)。
 
 先看 `focus_answer` 中主设定和同一补贴率下的比较，再看覆盖全部正补贴率的 `answer` 与 `claim`。[旧研究包仍可复核](docs/records.md)。
+
+## 政策在什么条件下有效
+
+打开[有效区域](http://127.0.0.1:8765/regions)查看哪些参数下福利与共享同时改善。示例 361 组里有 42 组缩小共享差距，其中 33 组共享量也增加。在[预算选择](http://127.0.0.1:8765/choose)中把支出上限设为 0.2，只考虑主设定和兼顾三个情景的候选率分别约为 26.09% 和 15.35%。
+
+```sh
+python3 -m econspec regions examples/policy_regions.json --output output/regions
+python3 -m econspec choose examples/budget_choice.json --output output/choice
+python3 -m econspec verify-report output/choice
+```
+
+两份报告均可离线阅读。样本计数不代表成功概率，数值搜索不保证全局最优。[扫描方法](docs/regions.md) · [预算选择](docs/choice.md) · [独立复算](docs/policy-audit.md)
 
 ## 其他研究入口
 

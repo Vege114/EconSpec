@@ -19,6 +19,7 @@ from . import (
     static_model,
     static_schema,
 )
+from .analyses import BY_TOOL
 from .experiments import (
     CONDITIONS,
     EFFECTS,
@@ -388,6 +389,14 @@ def tool_definitions() -> list[dict]:
             "inputSchema": _object(deepcopy(props), _OPTIONAL.get(name, ())),
         }
         for name, (desc, props) in _TOOLS.items()
+    ] + [
+        {
+            "name": name,
+            "description": task.description
+            + (" Include the original inputs for replay." if name == task.export else ""),
+            "inputSchema": deepcopy(task.schema),
+        }
+        for name, task in BY_TOOL.items()
     ]
 
 
@@ -407,6 +416,9 @@ def _verify(model: Economy, prices: dict, allocations: dict) -> dict:
 
 def call_tool(name: str, arguments: dict) -> dict:
     """Invoke only an allowlisted, stateless operation on JSON data."""
+    if isinstance(name, str) and name in BY_TOOL:
+        analysis = BY_TOOL[name]
+        return analysis.call(arguments, record=name == analysis.export)
     if not isinstance(name, str) or name not in _TOOLS:
         raise SpecError("unknown_tool", "name", "Select a tool from tool_definitions().")
     optional = _OPTIONAL.get(name, ())

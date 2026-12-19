@@ -5,12 +5,14 @@ from __future__ import annotations
 import math
 from decimal import Decimal
 
+from .analyses import ANALYSES
 from .api import call_tool
 from .model import SpecError, fields
 from .policy import CANDIDATE_FIELDS
 from .records import validate_record
 
 _SUPPORTED = (
+    *(entry.tool for entry in ANALYSES),
     "run_model",
     "run_research",
     "check_fiscal_lean",
@@ -46,10 +48,12 @@ _EXACT_COORDINATES = {
     "N",
     "production_subsidy",
     "government_balance",
+    "budget",
+    "precision",
 }
 # Unit-free residuals and signed log utilities can have cancellation near zero.
 # Prices, quantities and transfers may genuinely be many orders below one.
-_LEVELS = set(CANDIDATE_FIELDS) - {"log_c", "W"}
+_LEVELS = (set(CANDIDATE_FIELDS) | {"max_subsidy"}) - {"log_c", "W"}
 
 
 def _compare(saved, computed, path: str) -> None:
@@ -62,8 +66,16 @@ def _compare(saved, computed, path: str) -> None:
         and -1e308 <= saved <= 1e308
     ):
         key = path.rsplit(".", 1)[-1]
+        if key == "budget_slack" and (saved > 0, saved < 0) != (computed > 0, computed < 0):
+            # Subtracting nearly equal amounts loses relative accuracy. The monetary
+            # levels are still checked separately, and the side of the cap matters.
+            raise SpecError("replay_mismatch", path, "The budget margin changed sign.")
         level = key in _LEVELS and ".differences." not in path and ".residuals." not in path
-        if key in _EXACT_COORDINATES or (level and computed == 0):
+        if (
+            key in _EXACT_COORDINATES
+            or (level and computed == 0)
+            or (path.startswith("record.result.axes[") and ".values[" in path)
+        ):
             if Decimal(str(saved)) == Decimal(str(computed)):
                 return
         elif math.isclose(

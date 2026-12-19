@@ -132,6 +132,19 @@ def check_install(work, version, wheel, evidence, check_lean):
             raise SystemExit(f"Replay failed: {rel}")
         print(f"Replayed {rel}")
 
+    for rel, count in (("v1.1/regions", 5), ("v1.1/choice", 3)):
+        result = json.loads(run(cli, "verify-report", evidence / rel))
+        if result["status"] != "reproduced" or result["verified_files"] != count:
+            raise SystemExit(f"Unexpected report result for {rel}: {result}")
+        audit = json.loads(
+            run(
+                python, "-I", "-m", "econspec.controls.policy_audit", evidence / rel / "record.json"
+            )
+        )
+        if audit["status"] != "matched" or audit["unsolved"]:
+            raise SystemExit(f"Independent audit failed for {rel}: {audit}")
+        print(f"Verified {rel}: {count} files, {audit['checked']} independent checks")
+
     expected = "checked" if check_lean else "unchecked"
     bundle = wheel.parent / f"econspec-{version}-study.zip"
     bundle.write_bytes(run(python, "-I", "-c", EXPORT_STUDY, expected))

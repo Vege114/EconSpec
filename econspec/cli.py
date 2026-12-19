@@ -6,6 +6,7 @@ from fractions import Fraction
 from pathlib import Path
 
 from . import __version__
+from .analyses import ANALYSES, BY_COMMAND
 from .api import call_tool, example_model, tool_definitions
 from .experiments import CONDITIONS, EFFECTS
 from .jsonio import MAX_INPUT, decode_json, encode_json
@@ -41,6 +42,16 @@ def _parser() -> argparse.ArgumentParser:
         "--open", action="store_true", help="Open the local lab in your default browser."
     )
     commands.add_parser("tools", help="Print the machine-readable tool catalog.")
+    for analysis in ANALYSES:
+        experiment = commands.add_parser(analysis.name, help=analysis.description)
+        experiment.add_argument("input", help="Experiment JSON file or - for stdin.")
+        output = experiment.add_mutually_exclusive_group()
+        output.add_argument("--record", action="store_true", help="Include replayable inputs.")
+        output.add_argument("--output", type=Path, help="Save a new offline report directory.")
+    report = commands.add_parser(
+        "verify-report", help="Replay and verify an offline analysis report."
+    )
+    report.add_argument("directory", type=Path)
     paper = commands.add_parser(
         "reproduce", help="Recompute the tables and figures of Xie, Wei & Li (2026)."
     )
@@ -187,6 +198,19 @@ def _execute(args: argparse.Namespace) -> dict | list | str | None:
         return None
     if cmd == "tools":
         return tool_definitions()
+    if cmd == "verify-report":
+        from .analysis_report import verify_report
+
+        return verify_report(args.directory)
+    if cmd in BY_COMMAND:
+        from .analysis_report import save_report as save_analysis
+
+        entry = BY_COMMAND[cmd]
+        if args.output and args.output.exists():
+            raise SpecError("output_exists", "--output", "Choose a new report directory.")
+        tool = entry.export if args.record or args.output else entry.tool
+        result = call_tool(tool, _read(args.input))
+        return save_analysis(args.output, result) if args.output else result
     if cmd == "reproduce":
         from .report import describe, lab_data, save_report
 

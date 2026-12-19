@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>预算与补贴率 · EconSpec</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/research.css">
+  <link rel="stylesheet" href="/choose.css">
+  <script type="module" src="/choose.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="/"><img src="/mark.svg" width="32" height="32" alt="">EconSpec</a>
+      <nav aria-label="研究工具">
+        <a href="/">交换实验</a><a href="/research">政策研究</a>
+        <a href="/regions">有效区域</a><a href="/choose" aria-current="page">预算选择</a>
+      </nav>
+      <span class="local">本机计算</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading row">
+      <div>
+        <p class="eyebrow">政策研究 <span>/</span> 创新算力补贴</p>
+        <h1>预算内，补贴率选多少？</h1>
+      </div>
+      <div class="actions">
+        <button id="reset" disabled>恢复示例</button>
+        <button id="download" hidden>导出记录</button>
+      </div>
+    </div>
+    <noscript>请启用 JavaScript，或使用命令行的 choose 命令。</noscript>
+    <form class="panel" id="design">
+      <fieldset id="inputs" disabled>
+        <div class="settings">
+          <label>支出上限（消费品单位）<input id="budget" type="number" min="0" step="any" required></label>
+          <label>共享约束<select id="constraint">
+            <option value="none">不附加约束</option>
+            <option value="closer_to_planner">与社会最优的差距不扩大</option>
+            <option value="higher_quantity">共享量不降低</option>
+          </select></label>
+          <label>参考补贴率（%）<input id="reference" type="number" step="any" min="0" max="100" required></label>
+          <button class="primary" id="run" type="submit">比较两种方案</button>
+        </div>
+        <p class="fine">支出由当期定额税筹集。福利为消费的对数减去隐私成本。每个情景都与自身的零补贴均衡比较。</p>
+        <details id="advanced">
+          <summary>调整搜索范围与参数情景 <span id="count"></span></summary>
+          <div class="domain">
+            <label>最低补贴率（%）<input type="number" step="any" id="lower" min="0" max="100" required></label>
+            <label>最高补贴率（%）<input type="number" step="any" id="upper" min="0" max="100" required></label>
+            <label>初始区间数<input type="number" step="1" id="steps" min="2" max="80" required></label>
+            <label>细化精度（比例）<input type="number" step="any" id="precision" min="1e-12" max="0.01" required></label>
+          </div>
+          <div class="row">
+            <h3>主设定与扰动</h3>
+            <button class="text" id="add" type="button">＋ 添加情景</button>
+          </div>
+          <p class="fine">最多添加五种扰动。每行独立替换主设定中的参数，留空的项沿用主设定。请给每种扰动填入至少一个不同的值。</p>
+          <div id="scenarios"></div>
+        </details>
+      </fieldset>
+    </form>
+    <p role="status" id="progress">正在读取示例…</p>
+    <p role="alert" id="error" hidden></p>
+    <div id="results" hidden>
+      <div class="columns">
+        <section class="panel" id="nominal">
+          <div class="row"><h2>只考虑主设定</h2><span class="badge"></span></div>
+          <p class="fine">在主设定下尽量提高福利。</p>
+          <div class="choice"></div><p class="takeaway"></p>
+        </section>
+        <section class="panel" id="robust">
+          <div class="row"><h2>兼顾全部情景</h2><span class="badge"></span></div>
+          <p class="fine">每种情景都满足约束，尽量提高最小福利增益。</p>
+          <div class="choice"></div><p class="takeaway"></p>
+        </section>
+      </div>
+      <section class="panel">
+        <div class="row">
+          <h2>同一补贴率，在其他情景还可行吗？</h2>
+          <select id="metric" aria-label="纵轴指标"><option value="max_subsidy">财政支出</option><option value="objective">福利增益</option><option value="min_sharing_gain">共享改善</option></select>
+        </div>
+        <div class="key"><span>主设定</span><span id="worst"></span><span id="guide"></span></div>
+        <svg id="plot" role="img" aria-label="随补贴率变化的抽样指标，完整数据见下表"></svg>
+        <div class="cursor">
+          <label for="rate">补贴率</label>
+          <input type="range" id="rate" min="0" step="1">
+          <output for="rate" id="position"></output>
+        </div>
+        <div class="row">
+          <h3>逐情景复核</h3>
+          <select id="inspect" aria-label="复核方案">
+            <option value="nominal">主设定候选</option><option value="robust">稳健候选</option>
+            <option value="reference">参考补贴率</option><option value="grid">网格选点</option>
+          </select>
+        </div>
+        <div class="scroll" tabindex="0" role="region" aria-label="各情景预算和福利">
+          <table><thead><tr><th>情景</th><th>补贴率</th><th>福利增益</th><th>支出</th><th>预算余量</th><th>共享改善</th><th>判定</th></tr></thead>
+          <tbody id="cases"></tbody></table>
+        </div>
+        <p class="fine" id="definition"></p>
+        <details>
+          <summary>查看全部初始网格点</summary>
+          <div class="scroll" tabindex="0" role="region" aria-label="网格数据">
+            <table><thead><tr><th>补贴率</th><th>主设定支出</th><th>最高支出</th><th>主设定增益</th><th>最小增益</th><th>全部情景</th></tr></thead>
+            <tbody id="points"></tbody></table>
+          </div>
+        </details>
+      </section>
+      <section class="panel">
+        <h2>如何解读候选率</h2>
+        <p id="scope"></p><p class="fine">显示的补贴率经过舍入。接近预算上限时，请用导出记录中的原数值复核。图中各点来自初始网格、区间内的参考率和已选方案，折线仅用于辅助阅读。未求解点保留空缺。搜索会细化观察到的约束边界和局部高点，仍可能遗漏狭窄的可行区间或其他峰值。结果只覆盖列出的情景，连续域的全局最优性尚未证明。</p>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap"><span>EconSpec · 政策研究</span><a href="/regions">在哪些条件下福利和共享同时改善？ →</a></footer>
+</body>
+</html>

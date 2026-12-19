@@ -43,6 +43,22 @@ class OptionalDependencyTests(unittest.TestCase):
 
 @unittest.skipUnless(HAS_MCP, "Install .[mcp] to run the stdio integration tests.")
 class StdioTests(unittest.IsolatedAsyncioTestCase):
+    async def test_grid_and_budget_analyses(self):
+        async with asyncio.timeout(45), Client(SERVER) as client:
+            for tool, path in (
+                ("export_regions", "policy_regions"),
+                ("export_choice", "budget_choice"),
+            ):
+                spec = json.loads((ROOT / f"examples/{path}.json").read_text())
+                if "axes" in spec:
+                    for axis in spec["axes"]:
+                        axis["values"] = [0.2, 0.8]
+                expected = call_tool(tool, spec)
+                record = (await client.call_tool(tool, spec)).structured_content
+                self.assertEqual(record, expected)
+                check = await client.call_tool("replay_experiment", {"record": record})
+                self.assertEqual(check.structured_content["status"], "reproduced")
+
     async def test_research_requires_consent_and_exports_verified_evidence(self):
         async with asyncio.timeout(45), Client(SERVER) as client:
             draft = await client.call_tool(

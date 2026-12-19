@@ -1,0 +1,128 @@
+fieldset {border:0;min-width:0;padding:0;margin:0}
+h1 {font-size:clamp(24px,3.6vw,32px)}
+label {font-weight:520;min-width:0}
+label input,label select {display:block;margin-top:5px;width:100%;height:40px}
+input[type=text] {min-width:0;width:100%;font:inherit;padding:8px 10px;border:1px solid #c9d6d0;border-radius:8px}
+.sr-only {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.toolbar {display:grid;grid-template-columns:1fr 1.65fr 1.15fr minmax(126px,.85fr);align-items:end;gap:12px 18px}
+#scanned-rate {line-height:40px;background:var(--canvas);border-radius:8px;text-align:center}
+.setup-links {margin-top:10px}
+.setup-links .actions {gap:17px}
+#axes {margin-top:10px;border-top:1px solid var(--line);padding-top:12px}
+#dimensions>div,#constants {display:grid;gap:9px 14px;margin-top:12px}
+#dimensions>div {grid-template-columns:minmax(155px,230px) minmax(0,1fr)}
+#dimensions input {font-family:Menlo,Consolas,monospace}
+#constants {grid-template-columns:repeat(5,minmax(0,1fr))}
+#constants label:has(:disabled) {color:var(--muted)}
+#constants input:disabled {background:var(--canvas)}
+#outcome .panel {margin-top:18px}
+#outcome p,#outcome h2,#point-axes span {overflow-wrap:anywhere}
+#outcome .fine,#outcome .tint,#claim {margin-top:9px}
+.filters {margin:17px 0 15px;gap:12px 18px;justify-content:flex-start;border-top:1px solid var(--line);padding-top:16px}
+.filters label {display:flex;align-items:center;gap:8px;white-space:nowrap}
+.filters select {height:35px;margin:0;width:auto}
+#zoom {margin-left:auto}
+.work {display:grid;grid-template-columns:minmax(0,1.68fr) minmax(320px,1fr);align-items:start;gap:20px}
+.plot {min-width:0}
+#region-map {display:block;width:100%;touch-action:pan-y;font-size:12px;user-select:none}
+#region-map text {fill:var(--muted);pointer-events:none}
+#region-map .axis {fill:var(--ink);font-weight:570}
+#region-map .cell {cursor:crosshair}
+#region-map .contour {pointer-events:none;stroke:#84315d;stroke-width:2.5;stroke-linecap:round}
+#region-map .halo {stroke:white;stroke-width:5}
+#contour-note {color:#84315d}
+#region-map .selected {pointer-events:none;stroke:var(--ink);stroke-width:2.2;fill:none}
+#region-map .selected-inner {pointer-events:none;stroke:white;stroke-width:1.2;fill:none}
+#region-map .glyph {font-weight:620}
+#region-map .gain {fill:white}
+#region-map .loss {fill:var(--ink)}
+#key {display:flex;flex-wrap:wrap;align-items:center;gap:7px 18px;padding:0;margin:12px 0 0;list-style:none}
+#key li {display:flex;align-items:center;gap:6px;font-size:13px;margin:0}
+#key b {display:inline-grid;place-items:center;line-height:1;font-weight:600;width:17px;height:17px;border-radius:3px;font-size:12px}
+.rise {background:#137764;fill:#137764;color:white}
+.fall {background:#355a91;fill:#355a91;color:white}
+.over {background:#ecdff7;fill:#ecdff7}
+.lost {background:#f9dfcd;fill:#f9dfcd}
+.no {background:#e5edeb;fill:#e5edeb}
+.uncertain {background:#f6edc9;fill:#f6edc9}
+.failed {background:#f6edc9;fill:#f6edc9}
+.legend-low {background:#ae4f29;color:white}
+.legend-zero {background:#e8f0eb}
+.legend-high {background:#106757;color:white}
+.inspector {padding:18px 20px;background:var(--canvas);border-radius:11px}
+#point-axes {display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:13px;margin-top:12px}
+#point-axes select {height:36px}
+.ledger dd {overflow-wrap:anywhere;font-family:Menlo,Consolas,monospace}
+#examples {margin-top:13px;gap:8px}
+#witness {margin-top:0}
+#examples button,#paging button {height:34px;font-size:13px;padding-inline:10px}
+#examples:empty,#sample-note:empty {display:none}
+#outcome .inspector .fine {font-size:12px}
+.inspector .tint {background:#dfefe6}
+.inspector .tint.caution {background:var(--cream)}
+.inspector .ledger div:last-child dd {font-weight:520;color:inherit}
+#edges td,#edges th {text-align:left}
+#edges td:nth-child(5),#edges td:nth-child(6) {font-family:Menlo,Consolas,monospace;font-size:12px}
+#edges button {height:28px}
+#outcome .scroll+.row {margin:10px 0}
+#outcome .scroll+.row .fine {margin:0}
+#outcome .scroll {margin-top:12px}
+#obligations {font-size:13px}
+@media(max-width:980px) {
+  .work {grid-template-columns:minmax(0,1.3fr) minmax(284px,1fr);gap:15px}
+  .inspector {padding:15px}
+  .toolbar {gap:12px}
+  #constants {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:790px) {
+  .work {grid-template-columns:minmax(0,1fr)}
+  .toolbar {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filters {gap:10px 12px;font-size:13px}
+  .inspector {padding:15px 18px}
+}
+@media(max-width:640px) {
+  #outcome .panel {margin-top:14px}
+  #constants {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #dimensions>div {grid-template-columns:minmax(0,1fr);gap:4px;border-top:1px solid var(--line);padding-top:11px}
+  #dimensions input,label input,#constants input {font-size:16px}
+  .toolbar {grid-template-columns:minmax(0,1fr) minmax(112px,1fr);font-size:13px}
+  .toolbar label:nth-of-type(2) {grid-row:2;grid-column:1/-1}
+  #run {grid-column:1/-1}
+  .setup-links {gap:5px}
+  .filters {justify-content:space-between;gap:8px}
+  .filters label {gap:6px}
+  #slice-label {width:100%}
+  #slice {flex:1;min-width:0}
+  #zoom {height:34px;font-size:12px;padding-inline:8px}
+  .filters select {padding-inline:5px;font-size:13px}
+  #key {gap:6px 10px}
+  #key li {font-size:12px}
+  .inspector {padding:12px 13px}
+  .inspector .ledger {margin:10px 0}
+  #point-axes {gap:8px}
+  #examples button {padding-inline:8px;font-size:12px}
+  #outcome select {max-width:100%}
+}
+@media(max-width:370px) {
+  #point-axes {grid-template-columns:minmax(0,1fr)}
+  #zoom {margin:0}
+  .inspector {padding:12px}
+  .toolbar {font-size:12px}
+}
+@media print {
+  #settings,#progress,#exports,#zoom,.filters,#examples,#navigation,#paging,#sample-note,#point-axes {display:none}
+  .heading {margin:14px 0 8px}
+  h1 {font-size:20px}
+  #outcome .panel {margin-top:8px}
+  .work {display:block}
+  #region-map {max-height:350px}
+  #key li {font-size:11px}
+  .inspector {margin-top:10px;padding:9px}
+  .inspector .ledger {display:grid;grid-template-columns:1fr 1fr;column-gap:20px;margin:6px 0}
+  .inspector .ledger>div {padding:3px 0}
+  .inspector .sr-only {position:static;width:auto;height:auto;clip-path:none;white-space:normal}
+  #edges {white-space:normal;overflow-wrap:anywhere}
+  #edges td:nth-child(5),#edges td:nth-child(6) {font-size:10px}
+  #edges td:last-child,#edges th:last-child {display:none}
+  #obligations {font-size:11px}
+}

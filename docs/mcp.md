@@ -31,6 +31,14 @@ codex mcp add econspec -- "$PWD/.venv/bin/econspec-mcp"
 
 MCP 不写入文件。将 `export_research` 的返回对象保存为 `research.json`，用 `python3 -m econspec research research.json --output study` 复验并生成[完整研究包](research.md)。网页也提供 ZIP 下载。
 
+## 参数区域与预算选择
+
+把[参数网格](../examples/policy_regions.json)的完整对象直接交给 `scan_regions` 或 `export_regions`。先看 `summary` 的样本覆盖，再对照 `witness`、`counterexample` 与 `boundary_coverage`，明确给出 `sharing` 所用的口径。[修订猜想](regions.md)只覆盖列出的网格点。
+
+把[预算与扰动](../examples/budget_choice.json)交给 `choose_policy` 或 `export_choice`。比较 `comparison.nominal.robust` 和 `comparison.robust.robust`，即可看到在相同情景中两种选择的支出与最差福利增益。缺少候选时相应比较项为 `null`。有未决区间时需同时给出范围。[解读数值候选](choice.md)
+
+两个导出工具都返回可交给 `replay_experiment` 的记录。把结果原样保存为 JSON 后，可用[独立程序](policy-audit.md)核查数值。
+
 ## 优化问题、互补条件与容量上限
 
 使用 [optimization.separable 或 equilibrium.capacity](optimization.md) 作为模型，仍可校验、编译、求解和导出。分别调用 `verify_optimization`、`verify_capacity`，传入 `model` 和求解结果的 `candidate`。调用 `audit_branches` 时传入与 `solve_extension` 相同的转售或合成 `scenario`。

@@ -1,0 +1,16 @@
+{
+  "status": "matched",
+  "precision": 60,
+  "tolerance": 1e-11,
+  "checked": 361,
+  "max_absolute_error": 3.678529921875571e-15,
+  "worst_field": "points[343].subsidy",
+  "max_decimal_residual": 9.89702542331439e-45,
+  "unsolved": [],
+  "mismatches": [],
+  "scope": "grid_points",
+  "joint_improvements": {
+    "closer_to_planner": 42,
+    "higher_quantity": 33
+  }
+}
