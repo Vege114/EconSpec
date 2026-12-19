@@ -25,6 +25,10 @@ python3 -m econspec serve --open
 
 运行 `python3 -m econspec claim examples/privacy_claim.json` 检验市场是否总是过量共享数据。加 `--record` 可保存带完整反例的重放记录。同一接口可检查价格方向和容量切换。[命题语法与结果解释](docs/propositions.md)
 
+## 模型绑定与 Lean 证明
+
+运行 `python3 -m econspec certificate examples/production.json --check` 可检查最优性、市场出清和编译等价性。加 `--output 新目录` 导出可在干净环境复验的源码和记录。[证书用法与证明范围](docs/certificates.md)
+
 ## 从生产技术到均衡
 
 ```sh

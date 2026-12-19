@@ -28,6 +28,10 @@ codex mcp add econspec -- "$PWD/.venv/bin/econspec-mcp"
 
 `test_proposition` 和 `export_proposition` 直接接受[命题文件](../examples/privacy_claim.json)的内容。前者返回搜索结果，后者连同原始输入生成可交给 `replay_experiment` 的记录。[参数与证据范围](propositions.md)
 
+## 模型绑定与 Lean 证明
+
+`export_certificate` 导出未检查的实例，`check_certificate` 在本地重新生成实例并检查 Lean 版本与公理。生产和零成本模型传 `model`，两商品交换另传 `transfer`。[三类证明的范围](certificates.md)
+
 ## 声明式建模与重放
 
 按[静态模型约定](static.md)组织 `model`，可直接传给 `validate_model`、`compile_model`、`solve_equilibrium`。核验生产模型时向 `verify_equilibrium` 传入原模型和求解输出的 `prices`、`allocations`、`firms`。纯交换无需 `firms`。

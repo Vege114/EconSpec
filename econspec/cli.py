@@ -54,6 +54,12 @@ def _parser() -> argparse.ArgumentParser:
     paper.add_argument(
         "--json", action="store_true", help="Write a compact, machine-readable summary to stdout."
     )
+    certificate = commands.add_parser("certificate", help="Export a model-bound Lean record.")
+    certificate.add_argument("input", help="Model JSON or {model, transfer}.")
+    certificate.add_argument("--check", action="store_true", help="Run Lean and audit axioms.")
+    certificate.add_argument(
+        "--output", type=Path, help="Create a new directory with sources and the record."
+    )
     claim = commands.add_parser(
         "claim", help="Test a cross-model proposition on its declared grid."
     )
@@ -162,6 +168,30 @@ def _execute(args: argparse.Namespace) -> dict | list | str | None:
         return describe(data) + (
             f"\n离线报告    {(args.output / 'index.html').resolve()}" if args.output else ""
         )
+    if cmd == "certificate":
+        from .static_model import portable
+
+        raw = portable(_read(args.input))
+        inputs = raw if "model" in raw else {"model": raw}
+        tool = "check_certificate" if args.check else "export_certificate"
+        result = call_tool(tool, inputs)
+        record = {"tool": tool, "arguments": inputs, "result": result}
+        if args.output:
+            directory = args.output
+            directory.mkdir(parents=True, exist_ok=False)
+            for name, content in {
+                "lean-toolchain": result["toolchain"] + "\n",
+                result["library"] + ".lean": result["library_source"],
+                "Instance.lean": result["source"],
+                "certificate.json": encode_json(record, pretty=True) + "\n",
+            }.items():
+                (directory / name).write_text(content, encoding="utf-8")
+            return {
+                "path": str(directory / "certificate.json"),
+                "status": result["status"],
+                "theorem": result["theorem"],
+            }
+        return record
     if cmd == "claim":
         return call_tool(
             "export_proposition" if args.record else "test_proposition", _read(args.input)

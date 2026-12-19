@@ -8,6 +8,7 @@ from copy import deepcopy
 from . import (
     branches,
     capacity,
+    certificates,
     data_compute,
     optimization,
     production,
@@ -245,6 +246,14 @@ _TOOLS = {
         ),
         {**_SCENARIO, "claim": _CLAIM, "grid": _array(_NUMBER, 1, MAX_GRID, unique=True)},
     ),
+    "export_certificate": (
+        "Bind a two-good transfer, one-firm production or zero-privacy model to an unchecked Lean instance and library.",
+        {"model": {"oneOf": [_MODEL, _STATIC_MODEL, _PAPER_MODEL]}, "transfer": _TRANSFER},
+    ),
+    "check_certificate": (
+        "Generate and verify the model certificate in Lean with axiom audits.",
+        {"model": {"oneOf": [_MODEL, _STATIC_MODEL, _PAPER_MODEL]}, "transfer": _TRANSFER},
+    ),
     "check_lean": (
         (
             "Run local Lean on a generated two-household, two-good transfer certificate and audit axioms. "
@@ -295,6 +304,8 @@ _TOOLS = {
 
 
 _OPTIONAL = {
+    "check_certificate": ("transfer",),
+    "export_certificate": ("transfer",),
     "verify_equilibrium": ("firms",),
     "test_proposition": ("transfer",),
     "export_proposition": ("transfer",),
@@ -332,6 +343,8 @@ def call_tool(name: str, arguments: dict) -> dict:
         raise SpecError("unknown_tool", "name", "Select a tool from tool_definitions().")
     optional = _OPTIONAL.get(name, ())
     fields(arguments, "arguments", tuple(k for k in _TOOLS[name][1] if k not in optional), optional)
+    if name in ("check_certificate", "export_certificate"):
+        return certificates.certificate(arguments, check=name == "check_certificate")
     if name == "test_proposition":
         return propositions.run(arguments)
     if name == "export_proposition":

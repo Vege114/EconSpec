@@ -1,5 +1,9 @@
 # EconSpec 的 Lean 证明
 
+## 按模型生成证书
+
+[统一导出与核验](../docs/certificates.md)将模型输入、方程、假设、变量映射、定理、实例和公理报告装入可重放记录。新增的 [Production.lean](Production.lean) 证明单户单企的原始优化、市场与求解方程等价，给出有理数均衡的存在条件和唯一性。参见[证明细节](../docs/production-lean.md)。
+
 ## 《数据与算力经济》
 
 运行 `lean formal/DataCompute.lean` 可独立检查 Γ 的取值、零隐私成本下的配置排序和两项舍入区间的代数结论。也可以在项目根目录运行 `python3 -m econspec reproduce --check`，同时复算论文数值并审计 Lean 的公理依赖。

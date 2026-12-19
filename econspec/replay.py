@@ -17,6 +17,8 @@ _SUPPORTED = (
     "solve_equilibrium",
     "compile_model",
     "check_lean",
+    "check_certificate",
+    "export_certificate",
     "scan_data_compute",
     "solve_extension",
     "check_paper_lean",
@@ -60,7 +62,7 @@ def replay(record: dict) -> dict:
         )
     computed = call_tool(name, args)
     report = {"status": "reproduced", "tool": name}
-    if name in ("check_lean", "check_paper_lean"):
+    if name in ("check_lean", "check_paper_lean", "check_certificate"):
         # The Lean version string contains a platform-specific target. Verify the
         # proof, bindings and axiom reports, and disclose both toolchain strings.
         if not isinstance(saved, dict) or not isinstance(saved.get("lean"), str):

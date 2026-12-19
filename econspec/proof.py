@@ -186,7 +186,40 @@ def _compile_and_audit(lean: str, proof: dict, *, paper: bool = False) -> dict:
             return output
 
         version = run("--version")
-        if paper:
+        if "library" in proof:
+            # These identifiers and library filenames are fixed by the package.
+            library = proof["library"]
+            audits = {
+                "Production": [
+                    "EconSpec.Production." + suffix
+                    for suffix in (
+                        "firm_optimal_iff",
+                        "household_optimal_iff",
+                        "firm_equations_iff",
+                        "active_iff_equilibrium",
+                        "compiled_iff_equilibrium",
+                        "equilibrium_exists_iff",
+                        "certify",
+                    )
+                ],
+                "EconSpec": ["EconSpec.certify"],
+                "DataCompute": ["EconSpec.DataCompute.zero_privacy"],
+            }[library]
+            expected = proof["toolchain"].split(":v")[-1]
+            if not re.search(r"version " + re.escape(expected) + r"[, )]", version):
+                raise SpecError(
+                    "lean_version", "lean", f"Expected Lean {expected}, found {version}."
+                )
+            base = run("-o", str(Path(tmp, library + ".olean")), library + ".lean")
+            check = run(str(instance))
+            axioms = {name: _audit(base, name) for name in audits}
+            for name in (
+                ["checked"]
+                if library == "DataCompute"
+                else ["checked", "coefficients", "quantities"]
+            ):
+                axioms[name] = _audit(check, name)
+        elif paper:
             check = run(str(instance))
             axioms = {
                 name: _audit(check, name)
