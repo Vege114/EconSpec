@@ -27,8 +27,8 @@
 运行 `python3 -m econspec serve --open`，选择[政策研究](http://127.0.0.1:8765/research)。本地服务只监听回环地址，不保存输入和结果。
 
 1. 输入中英文研究问题，点击**生成研究计划**。在示例上修改问题会使先前的确认失效。
-2. 阅读补贴对象、财政来源、福利标准、比较基准和共享标准。核对关注补贴率、主设定及弹性对照后，点击**确认假设并求解**。
-3. 在福利、共享量、差距和局部变化方向间切换。选择弹性组合，移动滑块或点选图表。点击**放大选点附近**可看清关注点周围的差异。转到反例可检查当时的税额、算力账单及家庭分红。
+2. 阅读补贴对象、财政来源、福利标准、比较基准和共享标准。展开初始设定来源，核对哪些参数来自问题、哪些取了默认值。核对关注补贴率、主设定及弹性对照后，点击**确认假设并求解**。
+3. 先读主设定在关注补贴率下的判断，再比较同一补贴率下的各组弹性，最后看全部补贴率的探索结果。选择指标和弹性组合，移动滑块或点选图表。点击**放大选点附近**可看清关注点周围的差异。转到反例可检查当时的税额、算力账单及家庭分红。
 4. **导出记录**下载单个 JSON，**下载研究包**得到含报告、源码及数据的 ZIP。默认不运行 Lean，可以勾选本机核验。用 `python3 -m econspec verify-study econspec-study.zip` 直接复验 ZIP，或解压后打开 `index.html`。
 
 ![待确认的政策计划与实验参数](research.png)
@@ -41,7 +41,7 @@
 python3 -m econspec plan '政府只补贴创新部门使用的算力，能否改善数据共享并提高福利？' > draft.json
 ```
 
-输出的 `questions` 是五项待确认问题，`plan` 是实际求解输入。请查看并按研究目的修改 `plan`。默认 `confirmed` 为 `false`，未确认的研究会以 `confirmation_required` 退出。核对完毕后再运行以下命令。
+输出的 `questions` 列出五项待确认问题。`provenance` 列出每项假设、八个参数及关注补贴率的初始值和来源。每项的 `path` 相对于 `plan`，`source` 为 `explicit` 时，`evidence` 保留识别出的原文片段。取默认值时，`source` 为 `default`。实际求解只读取 `plan`，修改计划不会改写这些初始来源。默认 `confirmed` 为 `false`，未确认的研究会以 `confirmation_required` 退出。核对完毕后再运行以下命令。
 
 ```sh
 python3 -m econspec research draft.json --confirm --output output/new-study
@@ -56,6 +56,15 @@ python3 -m econspec replay output/new-study/study.json
 ### 输入边界
 
 本地解析用规则识别创新部门的算力补贴，最长 500 个可打印字符。它能识别一个关注补贴率以及明确赋值的模型参数，例如 `创新算力补贴23%，η₁=1/5，η₂=80%，φ=0.1，能否增加数据共享量并提高福利？`。也可以使用 `Will a 25% subsidy for innovation computing improve data sharing and welfare?`。核对拟定计划是必要步骤。自然语言中的隐含条件可能未被识别。
+
+| 问题片段 | 处理方式 |
+| --- | --- |
+| 生产数据弹性20%，政府只补贴创新部门的算力 | 生产数据弹性为 0.20。问题未指定补贴率，关注点默认取 25% |
+| 创新算力补贴能让福利提高20%吗？ | 20% 描述的是预期效果，程序返回 `ambiguous_rate`。请单独指定补贴率和待比较指标 |
+| 创新算力补贴如何筹资？ | `ambiguous_financing` 提醒核对税制。写明向家庭征收当期定额税后可继续 |
+| 创新算力补贴由发行国债融资 | `unsupported_policy` 指出该筹资方式超出当前模型 |
+
+遇到这类问题，先澄清条件再生成计划。补贴率、模型参数或共享标准在问题中已明确指定时，实际计划须与之相符，否则会收到 `question_mismatch`。如果问题只写“改善数据共享”，可在确认前选择下列任一共享标准。
 
 - 模板仅支持创新部门算力采购补贴、当期定额税、固定福利口径和同参数无政策参照。若要研究生产部门补贴、举债或所得税，需要另建模型。更广泛的问题可交给 [MCP 客户端](mcp.md)转成支持的结构化模型。
 - `assumptions.sharing` 可取 `closer_to_planner` 或 `higher_quantity`。前者要求 $|d_0-d^*|-|d_\tau-d^*|>0$，后者要求 $d_\tau-d_0>0$。两者都要求 $W_\tau-W_0>0$。
@@ -104,6 +113,18 @@ assert not call_tool("verify_policy", inputs)["valid"]
 | `Fiscal.lean`、`lean-toolchain`、`proof.json` | 定理源码、工具链版本、变量映射、证明状态和公理依赖 |
 | `REPLAY.md` | 复算命令和字段说明 |
 
+### 区分关注点和整个网格
+
+例如，问“政府只补贴创新部门 95% 的算力支出，能否同时改善数据共享并提高福利？”时，三组弹性下的福利都下降。研究记录分三层回答这个问题。
+
+| 结果字段 | 覆盖范围 | 95% 示例 |
+| --- | --- | --- |
+| `focus_answer.primary` | 主设定在关注补贴率下的一个点 | `not_improved`，共享和福利未同时改善 |
+| `focus_answer.scenarios` | 同一补贴率下的主设定及所有弹性对照 | 0 组同时改善，3 组未同时改善，0 组待定 |
+| `answer`、`claim` | 所有弹性组合和所有正补贴率组成的网格 | 其他补贴率下有成功样本，全称命题也有反例 |
+
+`focus_answer` 中的 `based_on` 指向各自的逐点记录。未求解或变化接近容差时，主设定可为 `undetermined`，这类样本计入同一补贴率下的待定组。历史 [v1.0 记录](evidence/v1.0/study.json)保留原有问题解析方式和字段，复验时可在 `findings` 查看关注点的判断。
+
 `answer` 检验是否**存在**同时改善的情形，`claim` 检验**所有**正补贴样本是否都改善。`witness` 与 `counterexample` 各保留一个经核验的样本。两者可以同时出现。判断符号使用 $10^{-10}$ 的容差，未确定的结论以 `null` 表示。若任一指标明确恶化，联合判据为假。变号定位的目标区间宽度为 $10^{-9}$。`sharing_slope` 只给出导数方向，不能读成导数大小。
 
 默认 60 个样本全部通过，57 个正补贴样本中有 14 个同时改善，按弹性组合分别为 0、8 和 6 个。这是网格计数，不能解释为政策成功概率。当前政策模型只检查内点分支，不含外生容量约束。容量切换可另用[容量实验](optimization.md)检验。
@@ -119,7 +140,7 @@ repo="$PWD"
 work=$(mktemp -d)
 python3 -m pip wheel --no-deps --no-build-isolation --wheel-dir "$work" .
 python3 -m venv "$work/env"
-"$work/env/bin/python" -m pip install --no-index --no-deps "$work"/econspec-1.0.0-*.whl
+"$work/env/bin/python" -m pip install --no-index --no-deps "$work"/econspec-*.whl
 cd "$work"
 env/bin/econspec --version
 env/bin/econspec verify-study "$repo/docs/evidence/v1.0"

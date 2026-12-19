@@ -14,6 +14,7 @@ from pathlib import Path
 from .api import call_tool
 from .jsonio import MAX_INPUT, decode_json, encode_json
 from .model import SpecError, fields
+from .records import make_record, validate_record
 from .replay import replay
 from .research import QUESTIONS
 
@@ -127,7 +128,7 @@ def _assumptions(result):
     return {k: {"choice": v, "meaning": text[k]} for k, v in result["assumptions"].items()}
 
 
-def _html(result, proof):
+def _html(result, proof, template):
     summary = result["summary"]
     focus = result["focus_rate"]
     legend = []
@@ -236,6 +237,13 @@ def _html(result, proof):
         if result["assumptions"]["sharing"] == "closer_to_planner"
         else "共享量增加"
     )
+    lead = escape(result["answer"]["text"])
+    if template == "2":
+        lead = (
+            escape(result["focus_answer"]["text"])
+            + "</p>\n<h2>全部补贴率的探索结果</h2>\n<p>"
+            + lead
+        )
     return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
@@ -257,7 +265,7 @@ code,small{{color:#4a6464;font-size:13px;overflow-wrap:anywhere}}a{{color:#10645
 </style></head><body><main>
 <header><b>EconSpec</b><span>政策研究记录　/　创新算力补贴</span></header>
 <h1>{escape(result["question"])}</h1>
-<p class="lead">{escape(result["answer"]["text"])}在 {summary["positive_rates"]} 个正补贴样本中，{summary["joint_improvements"]} 个点同时满足{interpretation}和福利提高，{summary["joint_rejections"]} 个未同时改善，{summary["undetermined_positive"]} 个待定。</p>
+<p class="lead">{lead}在 {summary["positive_rates"]} 个正补贴样本中，{summary["joint_improvements"]} 个点同时满足{interpretation}和福利提高，{summary["joint_rejections"]} 个未同时改善，{summary["undetermined_positive"]} 个待定。</p>
 <p>计入每组弹性的零补贴基准，共尝试 {summary["attempted"]} 个点，核验通过 {summary["verified"]} 个，未求解 {summary["unsolved"]} 个。计数反映所选网格，不能解释为政策成功概率。</p>
 <h2>补贴率 {focus:.2%} 下的比较</h2>
 <div class="table"><table><thead><tr><th>生产 / 创新弹性</th><th>基准共享</th><th>补贴后共享</th><th>最优共享</th><th>差距缩小量</th><th>福利变化</th><th>结论</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
@@ -283,13 +291,17 @@ code,small{{color:#4a6464;font-size:13px;overflow-wrap:anywhere}}a{{color:#10645
 
 
 def _files(study, proof):
+    version = validate_record(study)
+    if validate_record(proof) != version:
+        raise SpecError("study_mismatch", "proof.json", "Inconsistent evidence formats.")
+    template = study.get("template_version", "1")
     data = study["result"]
     audit = proof["result"]
     files = {
         "points.csv": _csv(data),
         "Fiscal.lean": audit["source"],
         "lean-toolchain": audit["toolchain"] + "\n",
-        "index.html": _html(data, audit),
+        "index.html": _html(data, audit, template),
         "REPLAY.md": """# EconSpec 1.0 研究复算
 
 使用 Python 3.11 或以上版本和 EconSpec 1.0.0。打开 index.html 阅读报告。
@@ -316,6 +328,15 @@ python3 -m econspec research STUDY/plan.json --output NEW_STUDY
 """,
         **{metric + ".svg": _figure(data, metric) for metric in _METRICS},
     }
+    findings = ("answer", "claim", "findings", "open_questions")
+    if template == "2":
+        findings = ("focus_answer", *findings)
+        files["REPLAY.md"] = (
+            files["REPLAY.md"]
+            .replace("EconSpec 1.0 研究复算", "EconSpec 研究复算（记录格式 2，报告模板 2）")
+            .replace("和 EconSpec 1.0.0。", "和支持格式 2 的 EconSpec（自 1.0.1 起）。")
+            + "- 先阅读 `focus_answer.primary` 的主设定判断，再看 `focus_answer.scenarios` 的同一补贴率比较。\n"
+        )
     for key, value in (
         ("study", study),
         ("proof", proof),
@@ -323,7 +344,7 @@ python3 -m econspec research STUDY/plan.json --output NEW_STUDY
         ("plan", study["arguments"]["plan"]),
         ("assumptions", _assumptions(data)),
         ("equations", data["compiled"]),
-        ("findings", {k: data[k] for k in ("answer", "claim", "findings", "open_questions")}),
+        ("findings", {k: data[k] for k in findings}),
     ):
         files[key + ".json"] = encode_json(value, pretty=True) + "\n"
     return files
@@ -331,7 +352,9 @@ python3 -m econspec research STUDY/plan.json --output NEW_STUDY
 
 def _bundle(record: dict, *, check: bool):
     name = "check_fiscal_lean" if check else "export_fiscal_lean"
-    proof = {"tool": name, "arguments": {}, "result": call_tool(name, {})}
+    proof = make_record(name, {}, call_tool(name, {}))
+    if validate_record(record) == "1":
+        proof.pop("format_version")
     return _files(record, proof), proof["result"]["status"]
 
 
@@ -366,6 +389,11 @@ def save_study(path: Path, record: dict, *, check: bool) -> dict:
         raise SpecError("io_error", "--output", str(exc)) from exc
     return {
         "path": str(path / "index.html"),
+        **(
+            {"focus_answer": record["result"]["focus_answer"]}
+            if "template_version" in record
+            else {}
+        ),
         "summary": record["result"]["summary"],
         "proof": status,
         "files": len(files),
@@ -422,6 +450,8 @@ def _verify_files(read, check):
         status = call_tool("check_fiscal_lean", {})["status"]
     return {
         "status": "reproduced",
+        "format_version": study.get("format_version", "1"),
+        "template_version": study.get("template_version", "1"),
         "proof": status,
         "verified_files": len(files),
         "summary": study["result"]["summary"],

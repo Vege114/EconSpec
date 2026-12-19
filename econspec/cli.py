@@ -11,7 +11,8 @@ from .experiments import CONDITIONS, EFFECTS
 from .jsonio import MAX_INPUT, decode_json, encode_json
 from .model import SpecError, parse_model
 from .proof import check_lean
-from .replay import replay
+from .records import make_record
+from .replay import replay, restore_research
 
 _SIMPLE = {
     "export": "export_experiment",
@@ -207,21 +208,20 @@ def _execute(args: argparse.Namespace) -> dict | list | str | None:
         from .research_report import save_study
 
         raw = _read(args.input)
-        if raw.get("tool") == "run_research":
-            # Regenerate a report from a browser/MCP record only if the saved
-            # experiment itself verifies. A flag must never repair stale consent.
-            replay(raw)
-            raw = raw["arguments"]["plan"]
-        elif "plan" in raw:
-            fields(raw, "input", ("plan",), ("questions", "status"))
-            raw = raw["plan"]
-        if args.confirm and isinstance(raw, dict):
-            raw = {**raw, "confirmed": True}
         if args.check and not args.output:
             raise SpecError(
                 "missing_output", "--output", "Provide a new study directory for the checked proof."
             )
-        record = call_tool("export_research", {"plan": raw})
+        if raw.get("tool") == "run_research":
+            # A flag cannot retroactively confirm an invalid record.
+            record = restore_research(raw)
+        else:
+            if "plan" in raw:
+                fields(raw, "input", ("plan",), ("questions", "status", "provenance"))
+                raw = raw["plan"]
+            if args.confirm and isinstance(raw, dict):
+                raw = {**raw, "confirmed": True}
+            record = call_tool("export_research", {"plan": raw})
         return save_study(args.output, record, check=args.check) if args.output else record
     if cmd == "verify-study":
         from .research_report import verify_study
@@ -230,16 +230,14 @@ def _execute(args: argparse.Namespace) -> dict | list | str | None:
     if cmd == "benchmark":
         result = call_tool("run_benchmarks", {})
         if args.record:
-            return {"tool": "run_benchmarks", "arguments": {}, "result": result}
+            return make_record("run_benchmarks", {}, result)
         return result
     if cmd == "certificate":
-        from .static_model import portable
-
         raw = _read(args.input)
         inputs = raw if "model" in raw else {"model": raw}
         tool = "check_certificate" if args.check else "export_certificate"
         result = call_tool(tool, inputs)
-        record = {"tool": tool, "arguments": portable(inputs), "result": result}
+        record = make_record(tool, inputs, result)
         if args.output:
             directory = args.output
             directory.mkdir(parents=True, exist_ok=False)

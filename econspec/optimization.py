@@ -445,29 +445,56 @@ def _near_linear_kkt(problem: Problem, values, multipliers) -> bool:
     return _near_feasible(problem, values, {c.id for c in active})
 
 
-def _tangent_error(problem: Problem, multipliers, nonlinear) -> float:
-    """Test derivatives along the face, after cancelling its linear terms exactly.
+def _tangent_error(problem: Problem, active, nonlinear) -> tuple[float, dict]:
+    """Check directional derivatives without the potentially cancelling multipliers.
 
-    E.g. for x + y + log(x) subject to x + y = 0, the only derivative that
-    matters is 1/x. Scaling it by both unit linear coefficients hides ascent.
+    For a feasible direction d, equalities stay fixed and active slacks may
+    increase. Scale by |linear·d| plus the absolute nonlinear contributions.
+    Within each orthant and sign of linear·d, both slope and scale are linear.
+    Thus any violation occurs on an extreme ray, obtained by fixing n-1
+    independent rows. Testing a basis alone can miss combinations of directions.
     """
-    active = [c for c in problem.constraints if c.sense == "=" or multipliers[c.id]]
-    if not active or not any(v.linear for v in problem.variables):
-        return 0.0
-    pivots = _pivots([*c.coefficients, Fraction()] for c in active)
+    equalities = [c.coefficients for c in problem.constraints if c.sense == "="]
+    limits = [
+        tuple(c.sign * a for a in c.coefficients) for c in problem.constraints if c.id in active
+    ]
+    if not equalities and not limits:
+        return 0.0, {}  # Already covered by coordinate stationarity.
     n = len(problem.variables)
-    error = 0.0
-    for i in range(n):
-        if i in pivots:
+    rank = len(_pivots([*row, Fraction()] for row in equalities))
+    if rank == n:
+        return 0.0, {}
+    units = [tuple(Fraction(i == j) for j in range(n)) for i in range(n)]
+    linear = tuple(v.linear for v in problem.variables)
+    facets = dict.fromkeys([*limits, *units])
+    if any(linear):
+        facets[linear] = None
+    # Keep the original rational normals and the computed slopes exact during
+    # projection. A small surviving component may otherwise round to zero.
+    slopes = [tuple(map(Fraction, row)) for row in nonlinear]
+    error, witness = 0.0, {}
+    for face in combinations(facets, n - 1 - rank):
+        pivots = _pivots([*row, Fraction()] for row in (*equalities, *face))
+        if len(pivots) != n - 1:
             continue
-        direction = _affine_point(pivots, [Fraction(i == j) for j in range(n)])
-        scale = max(map(abs, direction))
-        linear = sum(d * v.linear for d, v in zip(direction, problem.variables))
-        terms = [float(linear / scale)]
-        for d, row in zip(direction, nonlinear):
-            terms.extend(float(d / scale) * term for term in row)
-        error = max(error, _relative(fsum(terms), terms))
-    return error
+        free = next(i for i in range(n) if i not in pivots)
+        direction = _affine_point(pivots, units[free])
+        parts = [sum(a * d for a, d in zip(linear, direction))]
+        for d, row in zip(direction, slopes):
+            parts.extend(d * term for term in row)
+        slope = sum(parts)
+        if not slope:
+            continue
+        sign = 1 if slope > 0 else -1
+        if any(sign * sum(a * d for a, d in zip(row, direction)) < 0 for row in limits):
+            continue
+        relative = float(abs(slope) / sum(map(abs, parts)))
+        if relative > error:
+            error = relative
+            witness = {k: str(sign * d) for k, d in zip(problem.names, direction)}
+            if error == 1:
+                break
+    return error, witness
 
 
 def verify(problem: Problem, candidate: dict) -> dict:
@@ -553,21 +580,28 @@ def verify(problem: Problem, candidate: dict) -> dict:
     if differentiable:
         residuals.extend(map(abs, stationarity.values()))
         residuals.extend(relative.values())
-    if not linear and feasible and differentiable and max(residuals) <= TOLERANCE:
-        tangent = _tangent_error(problem, multipliers, nonlinear)
-        if tangent > TOLERANCE:
-            residuals.append(tangent)
-            extra["relative_tangent_error"] = tangent
     maximum = max(residuals) if differentiable else None
     valid = feasible and differentiable and not any(dual.values()) and maximum <= TOLERANCE
     if valid and linear and not _near_linear_kkt(problem, values, multipliers):
         valid = False
         extra["reason"] = "inconsistent_linear_kkt"
-    if valid and not linear and tight > 1:
-        forced = {k for k in binding if multipliers[k]}
-        if forced and not _near_feasible(problem, values, forced):
+    if valid and not linear:
+        active = {k for k in binding if multipliers[k]}
+        if tight > 1 and active and not _near_feasible(problem, values, active):
             valid = False
             extra["reason"] = "inconsistent_active_rows"
+        else:
+            # A binding inequality can prevent ascent even if its price rounds
+            # to zero. Add nearby rows only if they can bind on the same face.
+            for k in sorted(binding, key=lambda k: abs(slacks[k])):
+                if k not in active and _near_feasible(problem, values, active | {k}):
+                    active.add(k)
+            tangent, direction = _tangent_error(problem, active, nonlinear)
+            if tangent > TOLERANCE:
+                valid = False
+                maximum = tangent
+                extra["relative_tangent_error"] = tangent
+                extra["ascent_direction"] = direction
     score = float(sum(objective)) if linear else fsum(objective)
     return {
         "valid": valid,

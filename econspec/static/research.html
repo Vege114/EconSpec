@@ -48,10 +48,10 @@
           <button class="text" id="example" type="button">恢复示例</button>
         </div>
         <div class="question-row">
-          <textarea id="question" rows="2" maxlength="500" required aria-describedby="scope">政府只补贴创新部门使用的算力，能否改善数据共享并提高福利？</textarea>
+          <textarea id="question" rows="2" maxlength="500" required aria-describedby="scope" aria-errormessage="error">政府只补贴创新部门使用的算力，能否改善数据共享并提高福利？</textarea>
           <button type="submit" id="prepare">生成研究计划<svg aria-hidden="true"><use href="#arrow"/></svg></button>
         </div>
-        <p class="fine" id="scope">当前支持创新算力的从价补贴。生成计划后，请核对经济假设再求解。</p>
+        <p class="fine" id="scope">当前支持创新算力补贴，由当期定额税筹资。写明“补贴率为 25%”可指定关注点。若要更改问题中指定的值，请修改问题并重新生成计划。</p>
       </form>
       <p id="progress" role="status"></p>
       <div id="error" role="alert" hidden></div>
@@ -65,22 +65,43 @@
               <div><dt>福利标准</dt><dd>消费的对数减去隐私成本，<i>W = ln c − φd²/2</i>。</dd></div>
               <div><dt>比较基准</dt><dd>其他参数相同、补贴率为零的市场均衡。</dd></div>
               <div><dt><label for="sharing">共享改善</label></dt><dd>
-                <select id="sharing">
+                <select id="sharing" aria-describedby="source-sharing">
                   <option value="closer_to_planner">共享量更接近社会最优</option>
                   <option value="higher_quantity">共享量增加</option>
                 </select>
+                <span class="source" id="source-sharing"></span>
               </dd></div>
             </dl>
             <div class="tint" id="criterion"></div>
             <details id="proposals"><summary>查看研究计划中的待确认项</summary><dl id="questions"></dl></details>
+            <details id="origins">
+              <summary id="origin-title">查看初始设定来源</summary>
+              <dl id="provenance"></dl>
+            </details>
           </section>
           <section class="panel">
             <div class="row"><h2>实验参数</h2><button class="text" type="button" id="reset">重置参数</button></div>
             <div class="params">
-              <label>生产数据弹性 <i>η₁</i><input id="eta1" type="number" step="any" min="0" max="1" inputmode="decimal" required></label>
-              <label>创新数据弹性 <i>η₂</i><input id="eta2" type="number" step="any" min="0" max="1" inputmode="decimal" required></label>
-              <label>隐私成本系数 <i>φ</i><input id="phi" type="number" step="any" min="0" inputmode="decimal" required></label>
-              <label>关注的补贴率 <i>τ</i>（%）<input id="focus" type="number" step="any" min="0" max="100" inputmode="decimal" required></label>
+              <div>
+                <label for="eta1">生产数据弹性 <i>η₁</i></label>
+                <input id="eta1" type="number" step="any" min="0" max="1" inputmode="decimal" required aria-describedby="source-eta1">
+                <span class="source" id="source-eta1"></span>
+              </div>
+              <div>
+                <label for="eta2">创新数据弹性 <i>η₂</i></label>
+                <input id="eta2" type="number" step="any" min="0" max="1" inputmode="decimal" required aria-describedby="source-eta2">
+                <span class="source" id="source-eta2"></span>
+              </div>
+              <div>
+                <label for="phi">隐私成本系数 <i>φ</i></label>
+                <input id="phi" type="number" step="any" min="0" inputmode="decimal" required aria-describedby="source-phi">
+                <span class="source" id="source-phi"></span>
+              </div>
+              <div>
+                <label for="focus">关注的补贴率 <i>τ</i>（%）</label>
+                <input id="focus" type="number" step="any" min="0" max="100" inputmode="decimal" required aria-describedby="source-focus">
+                <span class="source" id="source-focus"></span>
+              </div>
             </div>
             <p class="fine" id="grid-note"></p>
             <details>
@@ -99,7 +120,12 @@
     <article id="report" hidden>
       <section class="panel lead">
         <div class="row"><h2 id="study-title" tabindex="-1">研究结论</h2><span id="summary" class="badge"></span></div>
-        <p id="asked"></p>
+        <p id="asked" class="fine"></p>
+        <div class="focus-verdict">
+          <p id="primary-answer"></p>
+          <p id="scenario-answer"></p>
+        </div>
+        <p id="grid-answer"></p>
         <ul id="findings"></ul>
         <p class="fine" id="basis"></p>
         <div class="archive">
@@ -122,11 +148,13 @@
               <option value="delta_W">福利变化 ΔW</option>
               <option value="gap_gain">共享差距缩小量</option>
               <option value="delta_d">共享量变化 Δd</option>
+              <option value="sharing_slope">共享量变化方向</option>
             </select>
             <button id="zoom" aria-pressed="false">放大选点附近</button>
             <button id="go-focus" class="text">回到关注点</button>
           </div>
         </div>
+        <p id="slope-note" class="fine" hidden>判据为正表示提高补贴率会使共享量在该点附近增加，为负表示减少。数值只表示方向，不能用来比较变化幅度。</p>
         <div id="legend" role="group" aria-label="弹性组合"></div>
         <div id="chart-container">
           <svg id="chart" role="img" aria-labelledby="chart-title chart-description"></svg>

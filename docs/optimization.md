@@ -63,7 +63,11 @@ python3 -m econspec replay consumer-record.json
 
 核验器从原始变量值与乘子重算目标、每个约束的松弛量与违反量、对偶符号、互补乘积和一阶条件。不等式乘子不能为负。只要乘子非零，约束的绝对与相对松弛量都必须通过检查，防止极小乘子掩盖非绑定约束。数值残差容差为 $10^{-8}$。原始约束违反量与一阶条件还会除以各项绝对值之和做相对误差检查，防止把无界问题中趋近于零的梯度误判为驻点。
 
-即使单行残差很小，也要检查约束是否共同可行、乘子能否同时支持这个点。若 `checks.reason` 为 `no_nearby_feasible_point`，表示候选附近找不到共同可行点。`inconsistent_linear_kkt` 表示线性目标无法通过有理系数的 KKT 检查，`inconsistent_active_rows` 表示要求同时绑定的约束不相容。线性项抵消时，核验器还检查沿可行方向的导数，失败时给出 `relative_tangent_error`。[精度回归样例](../tests/test_optimization_precision.py)涵盖几乎平行的约束和退化边界。
+即使单行残差很小，也要检查约束是否共同可行、乘子能否同时支持这个点。若 `checks.reason` 为 `no_nearby_feasible_point`，表示候选附近找不到共同可行点。`inconsistent_linear_kkt` 表示线性目标无法通过有理系数的 KKT 检查，`inconsistent_active_rows` 表示要求同时绑定的约束不相容。
+
+对于非线性目标，核验器还用原始有理系数构造方向，保持等式成立，允许绑定的不等式向松弛一侧移动。它会同时考察多个变量联动的方向。若某个方向上的正导数超过相对容差，`checks.ascent_direction` 给出该方向的分数坐标，`checks.relative_tangent_error` 给出相对误差。计算时先精确合并线性项，再用合并后线性项和各非线性项对方向导数贡献的绝对值之和作分母。非线性项的导数仍按浮点数计算。
+
+例如，最大化 $\ln x$，满足 $x+y+(1+10^{-15})z=1$ 和 $y+z=0$。在 $(1,0,0)$ 处，逐项一阶条件的残差可以小到 $10^{-15}$。沿 $(10^{-15},1,-1)$ 移动却能一直提高目标值。核验器会拒绝该候选，求解器返回 `not_converged`。若再加上 $z\ge 0$，这个方向被排除，$x=1$ 就是可达到的最大值。一般情况下，找到局部上升方向只说明候选未通过核验。更多例子见[精度回归测试](../tests/test_optimization_precision.py)。
 
 ```python
 import json

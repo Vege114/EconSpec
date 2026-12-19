@@ -1,6 +1,6 @@
 # EconSpec
 
-**EconSpec 1.0** 让研究者用一份模型描述推导均衡、检验命题并交付可复算的证据。在本地网页、命令行或 MCP 中，可以从一个政策问题开始，也可以直接写模型、检查候选解或复算论文。
+**EconSpec 1.0.1** 让研究者用一份模型描述推导均衡、检验命题并交付可复算的证据。在本地网页、命令行或 MCP 中，可以从一个政策问题开始，也可以直接写模型、检查候选解或复算论文。
 
 [开发路线图](ROADMAP.md) · [版本记录](CHANGELOG.md) · [政策研究指南](docs/research.md) · [论文复现基准](docs/benchmarks.md) · [接入 AI 客户端](docs/mcp.md)
 
@@ -27,7 +27,7 @@ python3 -m econspec serve --open
 python3 -m econspec plan '政府只补贴创新部门使用的算力，能否改善数据共享并提高福利？' > draft.json
 ```
 
-阅读 `draft.json`，检查五项假设、参数与补贴率。确认后，在同一目录执行以下命令。`--output` 使用尚不存在的新目录。
+阅读 `draft.json`，从 `provenance` 区分原问题和默认假设，检查五项假设、参数与补贴率。确认后，在同一目录执行以下命令。`--output` 使用尚不存在的新目录。
 
 ```sh
 python3 -m econspec research draft.json --confirm --output output/study
@@ -35,6 +35,8 @@ python3 -m econspec verify-study output/study
 ```
 
 打开 `output/study/index.html` 离线阅读。安装 [Lean 4.24.0](formal/README.md) 后可给第一条命令加 `--check`。网页下载的 ZIP 也可直接交给 `verify-study`。[完整示例包](docs/evidence/v1.0/)含 60 个样本、三幅图和 13 条定理的核验记录。详见[研究指南](docs/research.md)、[模型推导](docs/policy.md)与[财政证明](docs/fiscal.md)。
+
+先看 `focus_answer` 中主设定和同一补贴率下的比较，再看覆盖全部正补贴率的 `answer` 与 `claim`。[旧研究包仍可复核](docs/records.md)。
 
 ## 其他研究入口
 
@@ -177,6 +179,8 @@ python3 -m econspec lean --check
 Lean 源码导出时标记为 `unchecked`，实际编译并审计公理后才返回 `checked`。具体定义和限制见 [Lean 证明与复验](formal/README.md)。多商品情形、论文的数值求根和 Python 程序本身尚未形式化。静态生产使用有限技术模板，超出范围的设定会收到字段级错误。
 
 ## 测试
+
+完整构建、浏览器验收和干净环境复验见[测试指南](docs/testing.md)。
 
 ```sh
 python3 -m unittest discover -v

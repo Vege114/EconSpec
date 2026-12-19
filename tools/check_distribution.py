@@ -1,0 +1,198 @@
+"""Run source acceptance tests and check a wheel built from a fresh sdist."""
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import tomllib
+import unittest
+import venv
+from pathlib import Path
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def source_tests(full):
+    sys.path.insert(0, str(ROOT))
+    files = sorted((ROOT / "tests").rglob("*.py"))
+    browsers = [p for p in files if p.name.endswith("browser.py")]
+    core = [p for p in files if p.name.startswith("test_") and p not in browsers]
+    if not core or (full and not browsers):
+        raise SystemExit("Missing source test suite.")
+    suite = unittest.TestSuite()
+    for path in core + (browsers if full else []):
+        name = ".".join(path.relative_to(ROOT).with_suffix("").parts)
+        tests = unittest.defaultTestLoader.loadTestsFromName(name)
+        if not tests.countTestCases():
+            raise SystemExit(f"No tests found in {path.name}.")
+        suite.addTests(tests)
+    result = unittest.TextTestRunner(verbosity=2).run(suite)
+    if not result.wasSuccessful():
+        raise SystemExit("Source tests failed.")
+    for test, reason in result.skipped:
+        if full or not reason.startswith(("Install Lean ", "Install .[mcp] ")):
+            raise SystemExit(f"Unexpected skip in {test}: {reason}")
+
+
+def build(source, out, kind):
+    # Invoke the configured setuptools backend with the local build dependencies.
+    # Run in a copy so stale egg-info and builds cannot affect the release.
+    subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            f"import sys, setuptools.build_meta as backend\nbackend.build_{kind}(sys.argv[1])",
+            out,
+        ],
+        cwd=source,
+        stdout=subprocess.DEVNULL,
+        check=True,
+    )
+
+
+def distributions(work, version):
+    source, out = work / "src", work / "dist"
+    source.mkdir()
+    out.mkdir()
+    for name in ("econspec", "examples", "formal", "docs", "tests", "tools"):
+        shutil.copytree(
+            ROOT / name,
+            source / name,
+            ignore=shutil.ignore_patterns(
+                "__pycache__", "*.olean*", "*.ilean", ".lake", ".DS_Store"
+            ),
+        )
+    for pattern in ("*.md", "pyproject.toml", "MANIFEST.in", "LICENSE*", "CITATION.cff"):
+        for path in ROOT.glob(pattern):
+            shutil.copy2(path, source)
+    build(source, out, "sdist")
+    base = f"econspec-{version}"
+    sdist = out / f"{base}.tar.gz"
+    unpacked = work / base
+    with tarfile.open(sdist) as archive:
+        archive.extractall(work, filter="data")
+    for rel in ("tools/check_distribution.py", "docs/testing.md", "tests/test_release.py"):
+        if not (unpacked / rel).is_file():
+            raise SystemExit(f"Missing in sdist: {rel}")
+    build(unpacked, out, "wheel")
+    (wheel,) = out.glob(f"{base}-*.whl")
+    with ZipFile(wheel) as package:
+        for pattern in (
+            "econspec/static/*",
+            "examples/*.json",
+            "formal/*.lean",
+            "formal/lean-toolchain",
+        ):
+            for path in source.glob(pattern):
+                rel = path.relative_to(source).as_posix()
+                key = rel if rel.startswith("econspec/") else "econspec/" + rel
+                if path.is_file() and package.read(key) != path.read_bytes():
+                    raise SystemExit(f"Wheel resource mismatch: {key}")
+    print(f"Built {sdist.name} → {wheel.name}", flush=True)
+    return wheel, unpacked / "docs/evidence"
+
+
+# Run with the isolated interpreter to exercise the same ZIP exporter as the web app.
+EXPORT_STUDY = """
+import json, sys
+from econspec.research_report import study_zip
+from econspec.resources import bundled_dir
+plan = json.loads((bundled_dir("examples") / "innovation_study.json").read_bytes())
+sys.stdout.buffer.write(study_zip({"plan": plan, "check": sys.argv[1] == "checked"}))
+"""
+
+
+def check_install(work, version, wheel, evidence, check_lean):
+    env = work / "env"
+    venv.create(env, with_pip=True)
+    bindir = env / ("Scripts" if os.name == "nt" else "bin")
+    python = bindir / "python"
+    cli = bindir / "econspec"
+    clean = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "PYTHONHOME")}
+
+    def run(*args):
+        return subprocess.check_output(args, cwd=work, env=clean)
+
+    run(python, "-I", "-m", "pip", "install", "--no-cache-dir", "--no-index", "--no-deps", wheel)
+    if run(cli, "--version").decode().strip() != version:
+        raise SystemExit("Installed CLI version does not match pyproject.toml.")
+    for rel in (
+        "v0.3/heldout.json",
+        "v0.3/heldout_change.json",
+        "v0.7/benchmark.json",
+        "v1.0/study.json",
+    ):
+        replay = json.loads(run(cli, "replay", evidence / rel))
+        if replay["status"] != "reproduced":
+            raise SystemExit(f"Replay failed: {rel}")
+        print(f"Replayed {rel}")
+
+    expected = "checked" if check_lean else "unchecked"
+    bundle = wheel.parent / f"econspec-{version}-study.zip"
+    bundle.write_bytes(run(python, "-I", "-c", EXPORT_STUDY, expected))
+    studies = [evidence / "v1.0", bundle] if check_lean else [bundle]
+    for study in studies:
+        result = json.loads(run(cli, "verify-study", study))
+        summary = result["summary"]
+        if (
+            result["status"] != "reproduced"
+            or result["proof"] != expected
+            or result["verified_files"] != 15
+            or summary["verified"] != 60
+            or summary["joint_improvements"] != 14
+        ):
+            raise SystemExit(f"Unexpected study result for {study.name}: {result}")
+        print(
+            f"{study.name}: 15 files, 60 verified samples, 14 joint improvements, Lean {expected}"
+        )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--stdlib", action="store_true", help="Run core source tests only.")
+    mode.add_argument(
+        "--check-lean", action="store_true", help="Check archived and new Lean proofs."
+    )
+    mode.add_argument("--full", action="store_true", help="Add all source tests and require Lean.")
+    parser.add_argument("--output", type=Path, help="Keep verified artifacts in a new directory.")
+    args = parser.parse_args()
+    if args.stdlib:
+        if args.output:
+            parser.error("--stdlib does not build artifacts.")
+        source_tests(full=False)
+        return
+    if args.output and args.output.exists():
+        parser.error("Choose a new output directory.")
+    check_lean = args.check_lean or args.full
+    if check_lean:
+        # Keep a venv-local Lean visible when running the isolated, installed CLI.
+        os.environ["PATH"] = str(Path(sys.executable).parent) + os.pathsep + os.environ["PATH"]
+        if not shutil.which("lean"):
+            parser.error("Install the Lean toolchain in formal/lean-toolchain.")
+    if args.full:
+        source_tests(full=True)
+    version = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"][
+        "version"
+    ]
+    with tempfile.TemporaryDirectory(prefix="econspec-check-") as tmp:
+        work = Path(tmp).resolve()
+        if work.is_relative_to(ROOT):
+            parser.error("Choose a temporary directory outside the repository with TMPDIR.")
+        wheel, evidence = distributions(work, version)
+        check_install(work, version, wheel, evidence, check_lean)
+        if args.output:
+            args.output.mkdir(parents=True)
+            for artifact in wheel.parent.iterdir():
+                if check_lean or artifact.suffix != ".zip":
+                    shutil.copy2(artifact, args.output)
+            print(f"Saved verified artifacts in {args.output}")
+
+
+if __name__ == "__main__":
+    main()

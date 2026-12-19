@@ -42,6 +42,7 @@ from .model import (
     rational,
 )
 from .proof import check_lean, check_paper_lean, export_lean, fiscal_proof
+from .records import make_record
 from .resources import bundled_dir
 from .solver import compile_model, solve_equilibrium, verify_equilibrium
 from .static_compile import compile_static
@@ -330,11 +331,11 @@ _TOOLS = {
         {"scenario": _extension_schema()},
     ),
     "plan_research": (
-        "Draft an innovation compute subsidy study from a Chinese or English question. Present the assumptions to the researcher for confirmation.",
+        "Draft an innovation compute subsidy study. Present assumptions and provenance for review. Clarify ambiguous numbers before proceeding.",
         {"question": _QUESTION},
     ),
     "run_research": (
-        "Run only a confirmed study. Compare zero policy, subsidized markets and planners across subsidy rates and elasticity pairs.",
+        "Run a confirmed study. Report focus_answer for the requested rate first. answer and claim cover all positive rates on the grid.",
         {"plan": _PLAN},
     ),
     "export_research": (
@@ -415,23 +416,13 @@ def call_tool(name: str, arguments: dict) -> dict:
     if name == "test_proposition":
         return propositions.run(arguments)
     if name == "export_proposition":
-        inputs = static_model.portable(arguments)
-        return {
-            "tool": "test_proposition",
-            "arguments": inputs,
-            "result": propositions.run(arguments),
-        }
+        return make_record("test_proposition", arguments, propositions.run(arguments))
     if name == "replay_experiment":
         from .replay import replay
 
         return replay(arguments["record"])
     if name == "export_experiment":
-        inputs = static_model.portable(arguments)
-        return {
-            "tool": "run_model",
-            "arguments": inputs,
-            "result": call_tool("run_model", arguments),
-        }
+        return make_record("run_model", arguments, call_tool("run_model", arguments))
     if name == "run_model":
         return {
             "compiled": call_tool("compile_model", arguments),
@@ -446,12 +437,7 @@ def call_tool(name: str, arguments: dict) -> dict:
     if name == "run_research":
         return research.run(arguments["plan"])
     if name == "export_research":
-        inputs = static_model.portable(arguments)
-        return {
-            "tool": "run_research",
-            "arguments": inputs,
-            "result": research.run(arguments["plan"]),
-        }
+        return make_record("run_research", arguments, research.run(arguments["plan"]))
     if name in ("check_fiscal_lean", "export_fiscal_lean"):
         return fiscal_proof(check=name == "check_fiscal_lean")
     if name == "run_benchmarks":

@@ -19,11 +19,12 @@ const errorNames = {
   invalid_number: '请输入有限小数或分数，例如 0.25 或 1/4。',
   duplicate_agent: '消费者编号不能重复。',
 }
-async function call(name, args, signal) {
+async function call(name, args, signal, keepText = false) {
   const response = await fetch('/api/' + name, {
     method: 'POST', headers: {'Content-Type': 'application/json'},
     body: typeof args === 'string' ? args : JSON.stringify(args), signal,
   })
+  if (response.ok && keepText) return response.text()
   const data = await response.json()
   if (!response.ok) {
     const {path, message, code} = data.error
@@ -221,7 +222,7 @@ for (const [i, key] of ['decimal','exact'].entries()) {
   }
 }
 $('save').onclick = () => download('EconSpec-transfer.json', {
-  tool: 'counterfactual', arguments: experiment.args, result: experiment.trial, comparative_statics: experiment.curve,
+  format_version: '2', tool: 'counterfactual', arguments: experiment.args, result: experiment.trial, comparative_statics: experiment.curve,
 })
 
 schedule(0)
@@ -274,7 +275,7 @@ $('show-proof').onclick = async () => {
         state.textContent = '核验通过。公理依赖为 ' + dependencies.join('、') + '。'
         state.className = 'positive'
         button.textContent = '下载检查记录'
-        button.onclick = () => download('EconSpec-lean.json', {tool: 'check_lean', arguments: args, result: report})
+        button.onclick = () => download('EconSpec-lean.json', {format_version: '2', tool: 'check_lean', arguments: args, result: report})
       } catch (error) {
         state.textContent = describe(error)
         state.className = 'error'
@@ -290,12 +291,17 @@ $('help').onclick = () => dialog('使用 EconSpec', `
   <h3>读懂交换盒</h3>
   <p>盒子的宽和高分别等于 x、y 的总禀赋。A 从左下角读数，B 从右上角反向读数。青绿与橙色曲线分别是两人的无差异曲线。虚线为预算线，穿过转移后的禀赋点 ω 和均衡消费点 E。若初始配置已是当前价格下的最优选择，两点重合。</p>
   <h3>检验命题、修改模型</h3>
-  <p>在命题检验页改变偏好条件，搜索相反结论。网格未命中只能说明这些取值下没有反例。模型编辑器支持 1 至 32 位消费者、2 至 12 种商品。</p>
+  <p>在命题检验页改变偏好条件，搜索相反结论。网格未命中只能说明这些取值下没有反例。模型编辑器可加载不同类型的模型。纯交换模型支持 1 至 32 位消费者、2 至 12 种商品。</p>
   <h3>复现与自动化</h3>
   <p>“导出实验”保存模型、转移、两组精确解与曲线数据。点击“Lean 证书”可检查当前实例并下载源码和核验记录。用 <code>python3 -m econspec replay 文件名.json</code> 可复算下载记录。运行 <code>python3 -m econspec tools</code> 可查看 AI 工具的输入格式。</p>
   <p class="tip">实验只在本机运行。刷新会恢复默认参数，请先导出需要保留的结果。</p>`)
 $('model-schema').onclick = () => dialog('模型格式', `
+  <p>模型的 <code>kind</code> 指定求解方式。请粘贴单个模型，研究计划和导出记录有各自的入口。</p>
   <p>“数据与算力”载入论文表 1。调整 parameters 可同时求解社会最优和市场均衡。计算采用浮点数，个别参数省略时使用表 1 的值。<a href="/data-compute">查看图表与核验记录</a>。</p>
+  <p><code>policy.innovation_compute</code> 求解给定补贴率的市场均衡。要比较不同补贴率，可前往<a href="/research">政策研究</a>。</p>
+  <p><code>static.competitive</code> 支持声明家庭、企业和市场。<code>equilibrium.capacity</code> 另有生产容量上限。</p>
+  <p><code>optimization.separable</code> 描述单个主体的优化问题。求解时请区分最优解、一阶条件候选点和未收敛三种结果。</p>
+  <h3>纯交换模型</h3>
   <p>纯交换模型采用 Cobb–Douglas 偏好和精确分数。编辑不会更改实验页的参数。</p>
   <p><code>goods</code> 列出 2 至 12 种商品。<code>numeraire</code> 是其中一种，价格固定为 1。</p>
   <p><code>agents</code> 包含 1 至 32 位消费者，每人有唯一的 <code>id</code>。<code>shares</code> 和 <code>endowment</code> 必须显式列出全部商品。</p>
@@ -348,7 +354,7 @@ async function runSearch() {
   try {
     const report = await call('search_counterexample', args, signal)
     if (signal.aborted) return
-    lastSearch = {tool: 'search_counterexample', arguments: args, result: report}
+    lastSearch = {format_version: '2', tool: 'search_counterexample', arguments: args, result: report}
     showSearch(report)
     $('save-search').hidden = false
   } catch (error) {
@@ -378,12 +384,77 @@ function clearEditor() {
   editorJob?.abort()
   editorOutput = null
   $('save-editor').hidden = true
-  $('result').innerHTML = '<p class="empty">编辑完模型后，点击“求解均衡”或“编译方程”。</p>'
+  set('result-heading', '计算结果')
+  $('result').innerHTML = '<p class="empty">编辑完模型后，点击“求解模型”或“编译方程”。</p>'
 }
 function loadEditor(value) {
   clearEditor()
   $('spec').value = value
   $('spec').scrollTop = 0
+}
+function compiledSummary(kind) {
+  switch (kind) {
+    case 'exchange.cobb_douglas':
+      return ['归一化价格方程', 'matrix × p = rhs，商品顺序见 goods。market_matrix 保留所有市场的出清条件。']
+    case 'static.competitive':
+      return ['静态竞争经济方程', 'equations 列出原始条件与来源。diagnostics 中的结构秩仅用于检查方程与变量的对应关系。']
+    case 'optimization.separable':
+      return ['KKT 条件', 'constraints 给出松弛量和乘子，stationarity 给出一阶条件。求解后还要检查可行性和最优性。']
+    case 'equilibrium.capacity':
+      return ['容量约束与均衡条件', 'allocation 给出资源配置的 KKT 条件，recovery 说明如何恢复工资、利润和影子价格。']
+    case 'policy.innovation_compute':
+      return ['创新算力补贴方程', 'equations 列出部门决策、财政收支和家庭预算，derivation 说明化简步骤。']
+    case 'data_compute.xie_wei_li_2026':
+      return ['式（15）至（18）', '社会最优和市场均衡共用技术与福利函数，决策权重见 weights。']
+    default:
+      return ['编译结果', '已生成模型条件。请另行求解并核对结果。']
+  }
+}
+function solutionSummary(kind, result) {
+  // A successful HTTP request can carry a failed solve or an unverified candidate.
+  const {checks, status, converged} = result
+  if (status === 'not_converged' || converged === false) {
+    return ['求解未收敛', '本次未得到通过核验的解。请检查约束、变量尺度和起点。未收敛无法判定问题是否有解。', true]
+  }
+  const valid = kind === 'data_compute.xie_wei_li_2026' ?
+    checks?.planner?.valid && checks?.market?.valid : checks?.valid
+  if (valid === false) {
+    return ['核验未通过', '请查看 checks 中未满足的条件和残差。当前结果不能作为已核验的解。', true]
+  }
+  if (valid !== true) return ['求解结果', '缺少完整的核验状态，请查看下方记录。', true]
+  switch (kind) {
+    case 'optimization.separable':
+      if (status === 'candidate') {
+        return ['一阶条件候选点', '数值 KKT 核验通过，但缺少最优性充分条件。这个点可能是极小值。', true]
+      }
+      if (status !== 'optimal' || checks.status !== 'optimal') {
+        return ['优化结果', '请核对一阶条件和最优性判定。', true]
+      }
+      return result.solver?.method === 'active_set_rational' ?
+        ['线性最优解', '使用有理数精确求解线性 KKT 系统，可行性与乘子通过核验。显示的小数可能经过舍入。'] :
+        ['数值最优解', '数值 KKT 核验通过且满足凹性充分条件。尚未检验最优解的唯一性。']
+    case 'equilibrium.capacity':
+      return ['容量约束下的均衡', '家庭与企业的 KKT 条件和市场出清通过数值核验。容量约束' +
+        (result.capacity_binding ? '已绑定。' : '有余量。')]
+    case 'policy.innovation_compute':
+      return ['创新算力补贴均衡', '内点解通过数值核验。checks 包含政府收支、部门决策和家庭预算的残差。']
+    case 'data_compute.xie_wei_li_2026':
+      return ['社会最优与市场均衡', '两种制度均通过数值核验。checks 包含数量、价格和最优条件的回代残差。']
+    case 'static.competitive':
+      if (result.arithmetic === 'mixed') {
+        return ['生产均衡', '价格、配置和企业决策通过数值核验。部分平方根采用浮点近似，相对容差为 ' +
+          checks.relative_tolerance + '。']
+      }
+      if (result.arithmetic === 'exact') {
+        return ['生产均衡', '价格、配置和企业决策通过精确核验。']
+      }
+      // A static model without firms uses the exact exchange backend.
+      if (result.firms) break
+      // fall through
+    case 'exchange.cobb_douglas':
+      return ['纯交换均衡', '价格与配置通过精确核验，计价物价格为 1。']
+  }
+  return ['求解结果', '请在 checks 中查看已核验的条件和精度。']
 }
 async function editRun(name) {
   clearEditor()
@@ -391,22 +462,23 @@ async function editRun(name) {
   const signal = editorJob.signal
   const source = $('spec').value
   const solve = name === 'solve_equilibrium'
-  set('result-heading', solve ? '均衡解' : '归一化方程组')
+  set('result-heading', solve ? '求解结果' : '编译结果')
   set('result','正在计算…')
   try {
     // Preserve the input lexemes, including long decimals and any duplicate keys.
-    const result = await call(name, '{"model":' + source + '}', signal)
+    const raw = await call(name, '{"model":' + source + '}', signal, true)
     if (signal.aborted) return
-    const paper = result.model?.kind === 'data_compute.xie_wei_li_2026'
-    if (paper) set('result-heading', solve ? '社会最优与市场均衡' : '式（15）至（18）')
-    const header = paper ? (solve ? '采用浮点数求解。checks 包含数量、价格和最优条件的回代残差。' : '两种制度共用技术与福利函数，决策权重见 weights。') :
-      solve ? '价格与配置通过精确核验，计价物价格为 1。' :
-      'matrix × p = rhs，商品顺序见 goods。market_matrix 保留所有市场的出清条件。'
+    const result = JSON.parse(raw)
+    // The policy compiler returns the underlying model, so use the requested kind.
+    const kind = JSON.parse(source).kind ?? 'exchange.cobb_douglas'
+    const [heading, header, caution] = solve ? solutionSummary(kind, result) : compiledSummary(kind)
+    set('result-heading', heading)
     $('result').innerHTML = '<p class="tip"></p><pre></pre>'
     $('result').querySelector('p').textContent = header
+    $('result').querySelector('p').classList.toggle('error', !!caution)
     $('result').querySelector('pre').textContent = pretty(result)
-    // Keep the original decimal tokens, including those beyond JS double precision.
-    editorOutput = `{"tool":"${name}","arguments":{"model":${source}},"result":${pretty(result)}}\n`
+    // Preserve the original numbers on both sides of the record for lossless replay.
+    editorOutput = `{"format_version":"2","tool":"${name}","arguments":{"model":${source}},"result":${raw}}\n`
     $('save-editor').hidden = false
   } catch (error) {
     if (signal.aborted) return
@@ -430,6 +502,7 @@ $('load-three').onclick = async () => {
   } catch (error) { alertUser(describe(error)) }
 }
 $('spec').oninput = clearEditor
+window.addEventListener('beforeprint', () => set('print-spec', $('spec').value))
 $('solve').onclick = () => editRun('solve_equilibrium')
 $('compile').onclick = () => editRun('compile_model')
 $('save-editor').onclick = () => download('EconSpec-result.json', editorOutput)

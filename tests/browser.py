@@ -41,6 +41,7 @@ class BrowserFlow(unittest.TestCase):
             with page.expect_download() as info:
                 click(key)
             record = json.loads(Path(info.value.path()).read_bytes())
+            self.assertEqual(record["format_version"], "2")
             self.assertEqual(replay(record)["status"], "reproduced")
             return record["result"]
 
@@ -111,6 +112,8 @@ class BrowserFlow(unittest.TestCase):
         expect(element("spec")).to_have_value(re.compile("food"))
         click("solve")
         expect(element("result")).to_contain_text("528/593")
+        expect(element("result-heading")).to_have_text("纯交换均衡")
+        expect(page.locator("#result .tip")).to_contain_text("精确核验")
         self.assertTrue(save("save-editor")["checks"]["valid"])
         click("compile")
         expect(element("result")).to_contain_text("market_matrix")
@@ -118,7 +121,71 @@ class BrowserFlow(unittest.TestCase):
         element("spec").fill('{"goods":1,"goods":2}')
         click("solve")
         expect(element("result")).to_contain_text("Repeated key")
+        expect(element("save-editor")).to_be_hidden()
+        self.check_editor(page)
         self.assertEqual(errors, [])
+
+    def check_editor(self, page):
+        """HTTP success, KKT status and the numeric backend have different meanings."""
+        examples = Path(__file__).resolve().parents[1] / "examples"
+        source = page.locator("#spec")
+        heading = page.locator("#result-heading")
+        note = page.locator("#result .tip")
+        for filename, compiled, solved, evidence in (
+            ("heldout", "静态竞争经济方程", "纯交换均衡", "精确核验"),
+            ("production", "静态竞争经济方程", "生产均衡", "精确核验"),
+            ("two_sectors", "静态竞争经济方程", "生产均衡", "数值核验"),
+            ("optimization_consumer", "KKT 条件", "数值最优解", "数值 KKT"),
+            ("capacity", "容量约束与均衡条件", "容量约束下的均衡", "数值核验"),
+            ("innovation_policy", "创新算力补贴方程", "创新算力补贴均衡", "数值核验"),
+            ("data_compute", "式（15）至（18）", "社会最优与市场均衡", "数值核验"),
+        ):
+            with self.subTest(filename=filename):
+                source.fill((examples / (filename + ".json")).read_text())
+                page.locator("#compile").click()
+                expect(heading).to_have_text(compiled)
+                expect(note).not_to_contain_text("market_matrix")
+                page.locator("#solve").click()
+                expect(heading).to_have_text(solved)
+                expect(note).to_contain_text(evidence)
+
+        page.set_viewport_size({"width": 320, "height": 880})
+        for term, bounds, title, text in (
+            ("linear", {"upper": 1}, "线性最优解", "有理数精确求解"),
+            ("quadratic", {"lower": -1, "upper": 1}, "一阶条件候选点", "可能是极小值"),
+            ("linear", {}, "求解未收敛", "未得到通过核验的解"),
+        ):
+            model = {
+                "kind": "optimization.separable",
+                "variables": [{"id": "x", "start": 0, **bounds}],
+                "objective": {"x": {term: 1}},
+                "constraints": [],
+            }
+            source.fill(json.dumps(model))
+            page.locator("#solve").click()
+            expect(heading).to_have_text(title)
+            expect(note).to_contain_text(text)
+            expect(note).not_to_contain_text("价格与配置")
+            self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), 320)
+        with page.expect_download() as event:
+            page.locator("#save-editor").click()
+        record = json.loads(event.value.path().read_text())
+        self.assertEqual(record["result"]["status"], "not_converged")
+        self.assertEqual(replay(record)["status"], "reproduced")
+
+        # A failed check must override a positive status in a response.
+        page.route(
+            "**/api/solve_equilibrium",
+            lambda route: route.fulfill(json={"status": "optimal", "checks": {"valid": False}}),
+        )
+        page.locator("#solve").click()
+        expect(heading).to_have_text("核验未通过")
+        page.unroute("**/api/solve_equilibrium")
+        page.emulate_media(media="print")
+        page.evaluate("window.dispatchEvent(new Event('beforeprint'))")
+        expect(page.locator("#print-spec")).to_have_text(source.input_value())
+        expect(page.locator("#print-spec")).to_be_visible()
+        self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), 320)
 
 
 if __name__ == "__main__":

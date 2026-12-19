@@ -622,7 +622,7 @@ async function start() {
   $('loading').hidden=true
   overview(data.baseline)
   controls()
-  $('export-result').onclick=()=>saveJSON('data-compute.json',{tool:'solve_equilibrium',arguments:{model:current.model},result:current})
+  $('export-result').onclick=()=>saveJSON('data-compute.json',{format_version:'2',tool:'solve_equilibrium',arguments:{model:current.model},result:current})
   window.addEventListener('hashchange',navigate)
   window.addEventListener('beforeprint',printPages)
   $('print').onclick=()=>window.print()

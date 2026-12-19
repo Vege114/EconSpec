@@ -1,0 +1,35 @@
+# 如何复核不同版本的实验
+
+单个实验交给 `replay`，整份研究目录或网页下载的 ZIP 交给 `verify-study`。以下命令核对仓库中保留的原版结果。最后一条需要 Lean 4.24.0，因为原研究包已经记录了内核核验结果。
+
+```sh
+python3 -m econspec replay docs/evidence/v0.3/heldout.json
+python3 -m econspec replay docs/evidence/v0.7/benchmark.json
+python3 -m econspec replay docs/evidence/v1.0/study.json
+python3 -m econspec verify-study docs/evidence/v1.0
+```
+
+## 记录和报告的两个版本号
+
+| 输入 | 如何读取 |
+| --- | --- |
+| 没有格式字段的历史记录 | 视作格式 1。历史研究问题用原来的规则核对，报告按模板 1 重建 |
+| `format_version` 为字符串 `"2"` | 自 v1.0.1 起导出的记录。研究记录另有 `template_version`，值为字符串 `"2"` |
+| 未知版本、缺少要求的模板版本或混合新旧证明记录 | 复验失败。保留原始文件，使用支持其版本的程序验证 |
+
+引擎版本由 `python3 -m econspec --version` 报告。格式版本描述记录的结构，模板版本决定如何重建派生文件。兼容的发布沿用同一编号。升级程序不会自动改写历史资料。
+
+每个实验包含工具名 `tool`、参数 `arguments` 和结果 `result`。复核时按白名单调用本机实现，逐项比较计算结果、核验状态和证明绑定。浮点量按字段尺度使用容差，输入坐标及按构造应为零的财政数值严格比较。整包复核还要依照经核对的记录重建 CSV、报告、图表与其余文件，逐字节比较。记录中附带的代码不会执行。
+
+## 恢复旧报告或开展新研究
+
+手上只有 `study.json` 时，以下命令会先核对旧实验，再按原模板生成一份未运行 Lean 的包。若要一并核对证明，给第一条命令加 `--check`。输出路径必须尚未存在。
+
+```sh
+python3 -m econspec research docs/evidence/v1.0/study.json --output output/recovered
+python3 -m econspec verify-study output/recovered
+```
+
+要使用新的解读方式，先核对问题、参数与假设，然后用 `plan.json` 开展新研究，写到另一个目录。格式 1 的 `answer` 只判断整个网格上是否有成功样本。格式 2 增加 `focus_answer`，将主设定的结论、相同补贴率下各组的比较与全网格发现分开。对于旧版可能误读的百分比，建议重新写明具体参数名和单位。
+
+重放成功表示记录与重算结果一致。它无法确认作者身份，也无法替代经济学假设审查。若更严格的核验器拒绝旧候选，应保留原件、报告差异并重新评估结论。不要手工改动版本字段或删除差异。

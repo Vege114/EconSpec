@@ -6,10 +6,15 @@ const titles = {
   delta_W: '福利变化 ΔW',
   delta_d: '共享量变化 Δd',
   gap_gain: '共享差距缩小量',
-  sharing_slope: '共享量随补贴率的变化方向',
+  sharing_slope: '共享方向判据',
 }
 const common = ['eta1', 'eta2', 'phi']
-let draft, experiment, rawRecord, preparedQuestions
+const editablePaths = {
+  focus: 'focus_rate',
+  sharing: 'assumptions.sharing',
+  ...Object.fromEntries(common.map(id => [id, 'model.parameters.' + id])),
+}
+let draft, experiment, rawRecord, preparedQuestions, origins
 let scenario = 0
 let busy = false
 let zoom = null
@@ -47,9 +52,10 @@ function svg(tag, attrs, text) {
   if (text != null) el.textContent = text
   return el
 }
-function showError(message) {
+function showError(message, path) {
   $('error').textContent = message
   $('error').hidden = !message
+  $('question').setAttribute('aria-invalid', String(!!message && path === 'question'))
   if (message) $('error').scrollIntoView({block: 'nearest'})
 }
 async function post(endpoint, data, message) {
@@ -68,7 +74,8 @@ async function post(endpoint, data, message) {
     const result = JSON.parse(raw)
     if (!response.ok || result.error) {
       const {path, message, code} = result.error || {}
-      showError([path, message || code || '请求未完成，请检查研究计划。'].filter(Boolean).join(' · '))
+      const label = path === 'question' ? '请核对研究问题' : path
+      showError([label, message || code || '请求未完成，请检查研究计划。'].filter(Boolean).join(' · '), path)
       return
     }
     return {raw, result}
@@ -92,9 +99,46 @@ function rates(focus) {
   const regular = draft.rates.filter(r => r !== draft.focus_rate || Number.isInteger(r * 20))
   return [...new Set([...regular, focus])].sort((a,b) => a-b)
 }
+function percentInput(rate) {
+  const value = Number((rate * 100).toPrecision(14))
+  return value === 100 && rate < 1 ? rate * 100 : value
+}
 function focusRate() {
   const x = $('focus').valueAsNumber
-  return x === Number((draft.focus_rate * 100).toPrecision(14)) ? draft.focus_rate : x / 100
+  return x === percentInput(draft.focus_rate) ? draft.focus_rate : x / 100
+}
+function initialValue({path, value}) {
+  if (path === 'focus_rate') return percentInput(value) + '%'
+  if (path === 'assumptions.sharing') return modeText(value)
+  const question = preparedQuestions.find(q => path === 'assumptions.' + q.key)
+  return question ? question.proposal : String(value)
+}
+function renderOrigins(items) {
+  origins = new Map(items.map(item => [item.path, item]))
+  const explicit = items.filter(item => item.source === 'explicit').length
+  $('origin-title').textContent = '查看初始设定来源（' + explicit + ' 项来自问题，' +
+    (items.length - explicit) + ' 项为默认值）'
+  $('provenance').replaceChildren(...items.map(item => {
+    const source = item.source === 'explicit' ? '问题指定“' + item.evidence + '”' : '默认值'
+    return line(item.label, initialValue(item) + ' · ' + source)
+  }))
+}
+function describeSources() {
+  for (const [id, path] of Object.entries(editablePaths)) {
+    const item = origins.get(path)
+    const input = $(id)
+    const value = id === 'focus' ? focusRate() : id === 'sharing' ? input.value : input.valueAsNumber
+    const changed = !Number.isNaN(value) && value !== item.value
+    const specified = item.source === 'explicit'
+    const mismatch = changed && specified
+    const label = $('source-' + id)
+    const source = specified ? '问题指定' : '默认值'
+    label.textContent = mismatch ? '与问题指定的' + initialValue(item) + '不符，请修改问题或重置参数。' :
+      changed ? '已修改 · ' + source + ' ' + initialValue(item) : source
+    label.classList.toggle('specified', specified)
+    label.classList.toggle('down', mismatch)
+    input.setCustomValidity(mismatch ? label.textContent : '')
+  }
 }
 function describeGrid() {
   const focus = focusRate()
@@ -109,7 +153,7 @@ function describeGrid() {
 function resetParameters() {
   const p = draft.model.parameters
   for (const id of common) $(id).value = p[id]
-  $('focus').value = Number((draft.focus_rate * 100).toPrecision(14))
+  $('focus').value = percentInput(draft.focus_rate)
   $('sharing').value = draft.assumptions.sharing
   $('other-params').textContent = '家庭禀赋 1 单位劳动。存储成本 ' + p.chi_s + '，算力成本 ' + p.chi_c +
     '，替代弹性 ' + p.gamma + '，初始品种数 ' + p.N + '，知识溢出参数 ' + p.theta + '。'
@@ -133,15 +177,18 @@ function resetParameters() {
   }))
   updateCriterion()
   describeGrid()
+  describeSources()
 }
 async function prepare() {
   if (busy) return
+  draft = null
   $('study').hidden = true
   const question = $('question').value.trim().replace(/[\r\n]+/g, ' ')
   const response = await post('plan_research', {question}, '正在读取问题与待确认项…')
   if (!response) return
   draft = response.result.plan
   preparedQuestions = response.result.questions
+  renderOrigins(response.result.provenance)
   resetParameters()
   $('study').hidden = false
 }
@@ -186,17 +233,22 @@ async function solve() {
 }
 
 function renderReport() {
-  const {summary, question, series, findings, assumptions, open_questions} = experiment
+  const {summary, question, series, findings, assumptions, open_questions, focus_answer} = experiment
   $('verify-lean').checked = false
   $('bundle-progress').textContent = ''
   $('bundle-error').hidden = true
-  $('asked').textContent = question + '　' + experiment.answer.text
+  $('asked').textContent = question
+  $('primary-answer').textContent = focus_answer.primary.text
+  $('scenario-answer').textContent = focus_answer.scenarios.text
+  $('grid-answer').textContent = '全部正补贴样本 · ' + experiment.answer.text + '共 ' +
+    summary.positive_rates + ' 个样本，' + summary.joint_improvements + ' 个同时改善，' +
+    summary.joint_rejections + ' 个未同时改善，' + summary.undetermined_positive + ' 个待定。'
   $('summary').textContent = summary.verified + ' / ' + summary.attempted + ' 个样本通过核验'
   $('summary').classList.toggle('caution', !!summary.unsolved)
   $('findings').replaceChildren(...findings.map(f => node('li', f.text)))
   $('basis').textContent = '仅补贴创新部门的算力，以当期定额税筹资。以无政策市场为基准，按“' +
     modeText(assumptions.sharing) + '”判定共享改善，福利取对数消费减隐私成本。' +
-    summary.joint_improvements + ' 个样本同时改善，' + summary.unsolved + ' 个样本未求解。'
+    '计入无补贴基准后，' + summary.unsolved + ' 个样本未求解。网格计数不能解释为政策成功概率。'
   $('questions-open').replaceChildren(...open_questions.map(q => node('li', q)))
   $('scenario').replaceChildren(...series.map((s,i) => new Option(caseLabel(s,i), i)))
   $('legend').replaceChildren(...series.map((s,i) => {
@@ -279,7 +331,7 @@ function renderWitnesses() {
     const i = experiment.series.findIndex(s => s.eta1 === eta1 && s.eta2 === eta2)
     const j = experiment.series[i].points.findIndex(p => p.rate === witness.rate)
     const item = node('div')
-    item.append(node('h3',name),node('p',caseLabel(experiment.series[i],i) + '，补贴率 ' + pct(witness.rate) + '。'),
+    item.append(node('h3','全部正补贴样本中的' + name),node('p',caseLabel(experiment.series[i],i) + '，补贴率 ' + pct(witness.rate) + '。'),
       button('查看该样本', () => {
         $('cursor').value = j
         chooseCase(i)
@@ -345,6 +397,7 @@ function drawChart() {
   if (!experiment || $('report').hidden) return
   const chart = $('chart')
   const key = $('metric').value
+  $('slope-note').hidden = key !== 'sharing_slope'
   const {width,left,right,top,bottom,first,last,minRate,maxRate} = chartLayout()
   $('zoom').setAttribute('aria-pressed', Boolean(zoom))
   $('zoom').textContent = zoom ? '显示全部' : '放大选点附近'
@@ -437,7 +490,10 @@ $('study').addEventListener('submit', e => e.preventDefault())
 $('run').addEventListener('click', () => {
   if ($('study').reportValidity()) solve()
 })
-$('study').addEventListener('input', () => showError(''))
+$('study').addEventListener('input', () => {
+  showError('')
+  describeSources()
+})
 $('reset').addEventListener('click', () => {
   showError('')
   resetParameters()

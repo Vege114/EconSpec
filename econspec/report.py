@@ -10,6 +10,7 @@ from pathlib import Path
 from .data_compute import METRICS
 from .jsonio import encode_json
 from .model import SpecError
+from .records import make_record
 from .replication import reproduce
 from .resources import bundled_dir
 
@@ -81,11 +82,7 @@ def artifacts(data: dict) -> dict[str, str]:
                                 "W_plotted": row[fig["evaluated_keys"].get("W", "W")],
                             }
                         )
-    record = {
-        "tool": "solve_equilibrium",
-        "arguments": {"model": data["model"]},
-        "result": data["baseline"],
-    }
+    record = make_record("solve_equilibrium", {"model": data["model"]}, data["baseline"])
     return {
         "index.html": offline_html(data),
         "baseline.json": encode_json(record, pretty=True) + "\n",

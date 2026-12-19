@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "econspec"
-version = "1.0.0"
+version = "1.0.1"
 description = "Model competitive equilibria, test economic claims, and reproduce policy studies with numerical checks and Lean proofs."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -12,20 +12,23 @@ dependencies = []
 
 [project.optional-dependencies]
 mcp = ["mcp>=2.3,<3"]
+test = ["setuptools>=68", "wheel"]
+browser = ["playwright>=1.50,<2"]
 
 [project.scripts]
 econspec = "econspec.cli:main"
 econspec-mcp = "econspec.mcp_server:main"
 
 [tool.setuptools]
-packages = ["econspec", "econspec.controls", "econspec.formal", "econspec.examples"]
+packages = ["econspec", "econspec.controls", "econspec.static", "econspec.formal", "econspec.examples"]
 
 [tool.setuptools.package-dir]
 "econspec.formal" = "formal"
 "econspec.examples" = "examples"
 
 [tool.setuptools.package-data]
-econspec = ["static/*", "figure_refs.json", "paper_tables.json"]
+econspec = ["figure_refs.json", "paper_tables.json"]
+"econspec.static" = ["*.html", "*.css", "*.js", "*.svg"]
 "econspec.formal" = ["*.lean", "lean-toolchain"]
 "econspec.examples" = ["*.json"]
 

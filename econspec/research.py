@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import re
-from dataclasses import replace
+from dataclasses import dataclass, replace
+from decimal import Decimal
 from itertools import pairwise
 
 from . import data_compute as dc
@@ -76,16 +77,143 @@ _LABELS = {
 }
 
 
-def _specified(question: str) -> tuple[str, float | None, dict]:
+# Keep the v1.0 grammar above for replay only. New plans also accept a named
+# coordinate next to its value, e.g. “生产数据弹性20%” without an equals sign.
+_PLAN_LABELS = {
+    **_LABELS,
+    "eta1": _LABELS["eta1"] + r"|production(?:[- ]sector)?[- ]data[- ]elasticity",
+    "eta2": _LABELS["eta2"]
+    + r"|研发(?:部门)?(?:的)?数据弹性|innovation(?:[- ]sector)?[- ]data[- ]elasticity",
+    "phi": _LABELS["phi"] + r"|privacy cost(?: coefficient)?",
+    "rate": r"subsidy\s+rate|(?:^|(?<=[,，；;]))\s*rate(?=\s*=)|tau|τ|补[贴助](?:率|比例)",
+}
+_PARAMETER_NAMES = {
+    "eta1": "生产数据弹性",
+    "eta2": "创新数据弹性",
+    "phi": "隐私成本系数",
+    "chi_s": "存储成本",
+    "chi_c": "算力成本",
+    "gamma": "替代弹性",
+    "N": "初始品种数",
+    "theta": "知识溢出参数",
+}
+_LUMP_SUM = re.compile(
+    r"(?:当期)?(?:定额税|总额税|一次总付税)|lump[- ]sum\s+(?:tax(?:es|ation)?|levy)", re.IGNORECASE
+)
+_SHARING = {
+    "higher_quantity": (
+        r"(?:增加|提高|提升|扩大|促进)(?:数据)?共享(?:量|规模)|"
+        r"more data|increase data sharing|higher sharing quantity"
+    ),
+    "closer_to_planner": (
+        r"(?:更|更加)?接近(?:社会)?最优|缩小共享差距|closer to (?:the )?(?:social optimum|planner)"
+    ),
+}
+
+
+def _assumption_evidence(question: str) -> tuple[str | None, dict]:
+    """Reject unsupported instruments before proposing any financing default."""
+    financing = _LUMP_SUM.search(question)
+    other = _LUMP_SUM.sub("\x00", question)
+    if re.search(
+        r"国债|债券|发债|借债|负债|债务|借款|贷款|借贷|赤字|印钞|税|财政拨款|一般公共预算|"
+        r"(?:不|非|无需|免征|取消|未来|下期)[^，,。？?；;]{0,8}\x00|"
+        r"\b(?:without|not|instead of|no|next period)\s+(?:(?:a|the|using|any)\s+)*\x00|"
+        r"\b(?:debts?|bonds?|borrow(?:ing|ed)?|loans?|deficits?|tax(?:es|ation)?|vat|levy)\b|"
+        r"生产(?:部门|企业|行业)(?:和|与|及|、)?(?:创新|研发|算力补贴)|"
+        r"(?:创新|研发)(?:部门|企业|行业)(?:和|与|及|、)生产|"
+        r"补[贴助](?:给)?(?:生产|两(?:个)?部门)|生产部门也(?:获得|享受)补贴|"
+        r"production (?:compute|computing|and innovation|and research|subsid)|innovation and production",
+        other,
+        re.IGNORECASE,
+    ):
+        raise SpecError(
+            "unsupported_policy",
+            "question",
+            "仅支持创新算力补贴和家庭当期定额税，请核对补贴对象与筹资方式。",
+        )
+    if not financing and re.search(
+        r"融资|筹资|资金来源|财政来源|谁出钱|谁买单|\b(?:financ|fund)(?:e[ds]?|ing|ed|s)?\b",
+        question,
+        re.IGNORECASE,
+    ):
+        raise SpecError(
+            "ambiguous_financing",
+            "question",
+            "请明确是否向家庭征收当期定额税。其他筹资方式需另建模型。",
+        )
+    evidence = {}
+    for key, pattern in {
+        "target": r"(?:创新|研发)[^，。？,?]{0,20}?(?:算力|计算资源)|(?:innovation|r&d|research).{0,32}?comput(?:e|ing)",
+        "financing": _LUMP_SUM.pattern,
+        "comparison": r"无政策市场|无补贴市场|零补贴(?:市场)?|zero[- ]subsidy|no subsidy",
+        "welfare": r"(?:对数消费|消费的对数)(?:减去?|扣除)隐私成本|log consumption (?:less|minus) privacy cost",
+    }.items():
+        if match := re.search(pattern, question, re.IGNORECASE):
+            evidence[key] = match[0]
+    sharing = None
+    for criterion, pattern in _SHARING.items():
+        if match := re.search(pattern, question, re.IGNORECASE):
+            if sharing:
+                raise SpecError(
+                    "ambiguous_sharing",
+                    "question",
+                    "请指定一个共享标准，选择共享量增加或更接近社会最优。",
+                )
+            sharing = criterion
+            evidence["sharing"] = match[0]
+    return sharing, evidence
+
+
+def _rate_evidence(text: str, match: re.Match) -> str:
+    """A percentage needs an adjacent subsidy phrase, not just one in the question."""
+    left, right = text[: match.start()], text[match.end() :]
+    prefix = re.search(
+        r"(?:补[贴助](?:给)?(?:(?:创新|研发)(?:部门|企业|行业)?)?(?:使用|购买|采购)?的?"
+        r"(?:算力|计算资源)?(?:采购|使用)?(?:支出|费用|成本|账单|投入)?(?:的|为|是|占)?|"
+        r"\bsubsid(?:y|ies|i[sz](?:e|es|ing))(?:\s+(?:of|at|is))?)\s*$",
+        left,
+        re.IGNORECASE,
+    )
+    if prefix and not re.search(r"(?:增加|提高|降低|减少)\s*$", left[: prefix.start()]):
+        return prefix[0] + match[0]
+    suffix = re.match(
+        r"\s*(?:的?(?:(?:创新|研发)(?:部门)?)?(?:算力|计算资源)?(?:支出|成本|费用)?"
+        r"(?:给予|提供)?(?:财政)?补[贴助]|(?:(?:innovation|r&d)\s+)?(?:comput(?:e|ing)\s+)?subsid(?:y|ies)\b)",
+        right,
+        re.IGNORECASE,
+    )
+    if suffix:
+        return match[0] + suffix[0]
+    raise SpecError(
+        "ambiguous_rate", "question", f"无法确定“{match[0]}”对应的量。请写明补贴率或模型参数名。"
+    )
+
+
+@dataclass(frozen=True)
+class _Intent:
+    question: str
+    rate: float | None
+    parameters: dict
+    sharing: str | None
+    evidence: dict
+
+
+def _specified(question: str, *, legacy: bool = False) -> _Intent:
     """Extract explicit coordinates without reusing a parameter as a subsidy."""
     question = _question(question)
-    remaining = question.casefold()
+    remaining = question.casefold() if legacy else question
+    sharing, evidence = (None, {}) if legacy else _assumption_evidence(question)
+    assign = r"(?:=|＝|为|是|取|设为|is)" if legacy else r"(?:=|＝|为|是|取|设为|is|of|at|:|：)?"
+    unit = r"[%％]" if legacy else r"[%％]|percent(?![a-z])"
+    end = r"(?![a-z0-9_./]|\s*/)" if legacy else r"(?![a-z0-9_/]|\.[0-9]|\s*/)"
+    flags = 0 if legacy else re.IGNORECASE
     overrides = {}
     rates = []
-    for key, label in _LABELS.items():
+    for key, label in (_LABELS if legacy else _PLAN_LABELS).items():
         pattern = re.compile(
-            rf"(?<![a-z0-9_])(?:{label})\s*(?:=|＝|为|是|取|设为|is)\s*"
-            rf"({_NUMBER})(?![a-z0-9_./]|\s*/)(?:\s*([%％]))?"
+            rf"(?<![a-z0-9_])(?:{label})\s*{assign}\s*({_NUMBER}){end}(?:\s*({unit}))?",
+            flags,
         )
         for match in pattern.finditer(remaining):
             value = rational(re.sub(r"\s+", "", match[1]), "question", digits=400)
@@ -99,43 +227,72 @@ def _specified(question: str) -> tuple[str, float | None, dict]:
                 )
             else:
                 overrides[key] = value
-        remaining = pattern.sub(" ", remaining)
+            evidence[key] = match[0]
+        # Do not let the words on either side of a consumed assignment meet.
+        remaining = pattern.sub(" " if legacy else "\x00", remaining)
 
     # Disallow unknown or broken assignments instead of guessing which
     # parameter they refer to, and never take just the denominator of a fraction.
     if re.search(r"[=＝]", remaining):
         raise SpecError("unsupported_parameter", "question", "请用模型参数名和完整数值指定参数。")
-    percent = re.compile(rf"(?<![a-z0-9_./+-])({_NUMBER})\s*[%％]")
+    percent = re.compile(rf"(?<![a-z0-9_./+-])({_NUMBER})\s*(?:{unit})", flags)
     for match in percent.finditer(remaining):
+        if not legacy:
+            evidence["rate"] = _rate_evidence(remaining, match)
         rates.append(rational(re.sub(r"\s+", "", match[1]), "question", digits=400) / 100)
-    if len(rates) > 1 or re.search(r"[%％]", percent.sub("", remaining)):
+    rest = percent.sub("", remaining)
+    if len(rates) > 1 or re.search(unit, rest, flags):
         raise SpecError(
             "ambiguous_rate", "question", "请只指定一个关注补贴率，其余取值在计划的 rates 中设置。"
         )
+    if not legacy and re.search(
+        r"(?:补[贴助](?:率|比例)?|subsidy(?: rate)?)\s*(?:为|是|of|at)?\s*\.?[0-9]",
+        rest,
+        re.IGNORECASE,
+    ):
+        raise SpecError("ambiguous_rate", "question", "请写明补贴率，例如 25% 或补贴率=0.25。")
     focus = policy.policy_rate(rates[0]) if rates else None
     if focus == 0:
         raise SpecError("invalid_rate", "question", "关注补贴率必须为正。无政策基准已自动包含。")
     if overrides:
         parsed = dc.Parameters(**overrides)
         overrides = {k: getattr(parsed, k) for k in overrides}
-    return question, focus, overrides
+    return _Intent(question, focus, overrides, sharing, evidence)
+
+
+def _provenance(intent: _Intent, assumptions: dict, base: dc.Parameters, focus: float) -> list:
+    def field(path, key, label, value):
+        evidence = intent.evidence.get(key, "")
+        return {
+            "path": path,
+            "label": label,
+            "value": value,
+            "source": "explicit" if evidence else "default",
+            "evidence": evidence,
+        }
+
+    return [
+        field("focus_rate", "rate", "关注补贴率", focus),
+        *(field(f"assumptions.{k}", k, QUESTIONS[k][0], v) for k, v in assumptions.items()),
+        *(
+            field(f"model.parameters.{k}", k, name, getattr(base, k))
+            for k, name in _PARAMETER_NAMES.items()
+        ),
+    ]
 
 
 def plan_research(question: str) -> dict:
-    question, specified_rate, overrides = _specified(question)
-    focus = 0.25 if specified_rate is None else specified_rate
-    base = dc.Parameters(**overrides)
+    intent = _specified(question)
+    focus = 0.25 if intent.rate is None else intent.rate
+    base = dc.Parameters(**intent.parameters)
     alternatives = [
         {"eta1": a, "eta2": b}
         for a, b in ((0.2, 0.8), (0.9, 0.1))
         if (a, b) != (base.eta1, base.eta2)
     ]
     assumptions = dict(ASSUMPTIONS)
-    if re.search(
-        r"(增加|提高|提升|扩大|促进)(数据)?共享(量|规模)|more data|increase data sharing",
-        question.casefold(),
-    ):
-        assumptions["sharing"] = "higher_quantity"
+    if intent.sharing:
+        assumptions["sharing"] = intent.sharing
     questions = [
         {
             "key": k,
@@ -151,8 +308,9 @@ def plan_research(question: str) -> dict:
     return {
         "status": "needs_confirmation",
         "questions": questions,
+        "provenance": _provenance(intent, assumptions, base, focus),
         "plan": {
-            "question": question,
+            "question": intent.question,
             "assumptions": assumptions,
             "confirmed": False,
             "model": base.to_dict(),
@@ -171,7 +329,7 @@ def validate_assumptions(raw: dict, path="plan.assumptions"):
             raise SpecError("unsupported_assumption", f"{path}.{k}", f"Choose from {allowed}.")
 
 
-def _validate(plan: dict):
+def _validate(plan: dict, *, legacy: bool = False):
     fields(
         plan,
         "plan",
@@ -185,7 +343,7 @@ def _validate(plan: dict):
             "alternative_elasticities",
         ),
     )
-    _, requested, overrides = _specified(plan["question"])
+    intent = _specified(plan["question"], legacy=legacy)
     validate_assumptions(plan["assumptions"])
     if plan["confirmed"] is not True:
         raise SpecError(
@@ -193,13 +351,19 @@ def _validate(plan: dict):
         )
     base = dc.parse_spec(plan["model"])
     focus = policy.policy_rate(plan["focus_rate"])
-    if requested is not None and requested != focus:
+    if intent.sharing and intent.sharing != plan["assumptions"]["sharing"]:
+        raise SpecError(
+            "question_mismatch",
+            "plan.assumptions.sharing",
+            "共享标准与问题中明确指定的口径不同，请同步修改问题或标准。",
+        )
+    if intent.rate is not None and intent.rate != focus:
         raise SpecError(
             "question_mismatch",
             "plan.focus_rate",
             "关注补贴率与问题中写明的百分比不同，请同步修改问题或参数。",
         )
-    for key, value in overrides.items():
+    for key, value in intent.parameters.items():
         if getattr(base, key) != value:
             raise SpecError(
                 "question_mismatch",
@@ -459,8 +623,47 @@ def _witness(p, series, row):
     }
 
 
-def run(plan: dict) -> dict:
-    cases, rates, focus = _validate(plan)
+def _focus_answer(series: list, index: int) -> dict:
+    """Compare a single rate across cases, independently of the rest of the grid."""
+    points = [case["points"][index] for case in series]
+    paths = [f"series[{i}].points[{index}]" for i in range(len(points))]
+    main = points[0]
+    rate = main["rate"]
+    percent = format((Decimal(str(rate)) * 100).normalize(), "f")
+    joint = main.get("joint")
+    status, verdict = {
+        True: ("improved", "共享和福利同时改善"),
+        False: ("not_improved", "共享和福利未同时改善"),
+        None: (
+            "undetermined",
+            "该点未求解，结论待定" if main["status"] == "unsolved" else "变化接近容差，结论待定",
+        ),
+    }[joint]
+    primary = f"补贴率为 {percent}% 时，主设定下{verdict}。"
+    improved = sum(p.get("joint") is True for p in points)
+    rejected = sum(p.get("joint") is False for p in points)
+    unknown = len(points) - improved - rejected
+    scenarios = (
+        f"同一补贴率下共 {len(points)} 组弹性，{improved} 组同时改善，"
+        f"{rejected} 组未同时改善，{unknown} 组待定。"
+    )
+    return {
+        "rate": rate,
+        "text": primary + scenarios,
+        "primary": {"status": status, "joint": joint, "text": primary, "based_on": paths[0]},
+        "scenarios": {
+            "total": len(points),
+            "improved": improved,
+            "not_improved": rejected,
+            "undetermined": unknown,
+            "text": scenarios,
+            "based_on": paths,
+        },
+    }
+
+
+def run(plan: dict, *, legacy: bool = False) -> dict:
+    cases, rates, focus = _validate(plan, legacy=legacy)
     definition = plan["assumptions"]["sharing"]
     series = []
     findings = []
@@ -535,6 +738,7 @@ def run(plan: dict) -> dict:
     return {
         "question": plan["question"],
         "focus_rate": focus,
+        **({} if legacy else {"focus_answer": _focus_answer(series, rates.index(focus))}),
         "assumptions": dict(plan["assumptions"]),
         "model": model,
         "compiled": solve_model(model, "compile_model"),

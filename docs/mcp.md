@@ -24,8 +24,8 @@ codex mcp add econspec -- "$PWD/.venv/bin/econspec-mcp"
 
 > 政府只补贴创新部门使用的算力，能否改善数据共享并提高福利？请先列出需要我决定的假设，等我确认后再开始求解。给出同时改善的例子和反例，报告未求解范围并解释每项证明适用的条件。
 
-1. 向 `plan_research` 提交 `{"question":"创新部门的算力补贴能否改善数据共享和福利？"}`。将返回的 `questions` 和 `plan` 展示给研究者。核对补贴对象、筹资、福利、无补贴参照、共享标准和扫描参数。
-2. 研究者确认后，才在 `plan` 上设置 `confirmed: true`。把 `{"plan": ...}` 传给 `run_research` 或 `export_research`。后者包含原始参数，可作为 `replay_experiment` 的 `record`。在 `result` 中，`answer` 回答是否存在成功样本，`claim` 检验较强的全称命题。
+1. 向 `plan_research` 提交 `{"question":"创新部门的算力补贴能否改善数据共享和福利？"}`。展示 `questions` 和 `plan`，对照 `provenance` 的原文与默认值，核对补贴对象、筹资、福利、无补贴参照、共享标准和扫描参数。
+2. 研究者确认后，才在 `plan` 上设置 `confirmed: true`。把 `{"plan": ...}` 传给 `run_research` 或 `export_research`。后者包含原始参数，可作为 `replay_experiment` 的 `record`。先报告 `focus_answer.primary` 的主设定结果和 `focus_answer.scenarios` 的同一补贴率比较。再解读全网格的 `answer`（存在）和 `claim`（全称）。
 3. 将 `result.model` 和对应弹性、补贴率的 `solution` 分别作为 `verify_policy` 的 `model` 与 `candidate`。要核查其他点，需同步修改 `model.base` 和 `model.rate`。模型也支持 `validate_model`、`compile_model`、`solve_equilibrium` 和 `export_experiment`。
 4. 向 `export_fiscal_lean` 或 `check_fiscal_lean` 传空对象，取得未核验源码或 13 条定理的公理报告。证明前提独立列出，不能把它当作有限补贴的数值证书。
 

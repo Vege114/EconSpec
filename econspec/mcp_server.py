@@ -55,8 +55,9 @@ async def _serve() -> None:
         version=__version__,
         instructions=(
             "For innovation compute subsidy questions, begin with plan_research. Present the "
-            "assumptions and proposed rates to the researcher. Only use confirmed=true after "
+            "assumptions, provenance and proposed rates to the researcher. Only use confirmed=true after "
             "their approval. Use export_research for a portable, independently replayable study. "
+            "Report focus_answer first and distinguish it from evidence for other grid points. "
             "Start with example_model for a complete exchange economy. "
             "Include the model object in each subsequent call. Use strings for decimals, "
             "fractions and large integers. Keep exact prices and allocations when checking "

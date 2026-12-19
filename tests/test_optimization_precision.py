@@ -190,3 +190,99 @@ class LinearPrecisionTests(unittest.TestCase):
         result = self.check_solution(model)
         self.assertAlmostEqual(result["candidate"]["values"]["x"], 1)
         self.assertAlmostEqual(result["candidate"]["values"]["y"], 2)
+
+    def test_unbounded_log_ray_with_nearly_dependent_constraints(self):
+        # y = t, z = -t gives x = 1 + (a-1)t. Even when float(a) rounds to 1,
+        # log(x) grows without bound. Row and objective scales must not matter.
+        for a, scale, weight in (
+            ("1.000000000000001", 1, 1),
+            ("1.0000000000000000000000001", 10**8, "1e-9"),
+            ("1.0000000000000000000000001", "1e-8", 10**8),
+        ):
+            with self.subTest(a=a, scale=scale, weight=weight):
+                model = linear(0, 0, 0)
+                model["variables"][0]["start"] = 1
+                model["objective"]["x"] = {"log": weight}
+                model["constraints"] = [
+                    equation("budget", 1, x=1, y=1, z=a),
+                    equation("balance", 0, y=scale, z=scale),
+                ]
+                p = opt.parse(model)
+                point = {
+                    "values": {"x": 1, "y": 0, "z": 0},
+                    "multipliers": {
+                        "budget": weight,
+                        "balance": -Fraction(weight) / Fraction(scale),
+                    },
+                }
+                check = opt.verify(p, point)
+                self.assertTrue(check["feasible"])
+                self.assertFalse(check["valid"])
+                self.assertEqual(check["relative_tangent_error"], 1)
+                dx, dy, dz = (Fraction(check["ascent_direction"][k]) for k in "xyz")
+                self.assertGreater(dx, 0)
+                self.assertEqual(dx + dy + Fraction(a) * dz, 0)
+                self.assertEqual(dy + dz, 0)
+                self.assertEqual(opt.solve(p)["status"], "not_converged")
+
+    def test_one_sided_ascent_and_genuine_constrained_optimum(self):
+        model = linear(0, 0, 0)
+        model["variables"][0]["start"] = 1
+        model["objective"]["x"] = {"sqrt": 2}
+        model["constraints"] = [
+            {**equation("budget", 1, x=1, y=1, z="1.000000000000001"), "sense": "<="},
+            {**equation("balance", 0, y=1, z=1), "sense": ">="},
+        ]
+        for bound in ("upper", "lower"):
+            with self.subTest(bound=bound):
+                model["variables"][2] = {"id": "z", "start": 0, bound: 0}
+                # With all rows treated as equations this face is a singleton.
+                # z <= 0 allows ascent by reducing z, whereas z >= 0 caps x at 1.
+                point = {
+                    "values": {"x": 1, "y": 0, "z": 0},
+                    "multipliers": {"budget": 1, "balance": 1, f"{bound}.z": "1e-15"},
+                }
+                p = opt.parse(model)
+                check = opt.verify(p, point)
+                if bound == "upper":
+                    self.assertFalse(check["valid"])
+                    self.assertEqual(check["relative_tangent_error"], 1)
+                    self.assertFalse(opt.solve(p)["converged"])
+                else:
+                    self.assertTrue(check["valid"])
+                    self.assertEqual(self.check_solution(model)["candidate"]["values"]["x"], 1)
+
+    def test_weakly_binding_limit_can_prevent_ascent(self):
+        # The multiplier on z >= 1 can round to zero. A nearby, looser floor
+        # cannot bind simultaneously and should not displace the tighter one.
+        model = linear(0, 0, 0)
+        model["variables"][0]["start"] = 1
+        model["variables"][2].update(start=1, lower=1)
+        model["objective"]["x"] = {"log": 1}
+        a = "1.0000000000000000000000001"
+        model["constraints"] = [
+            equation("budget", str(1 + Fraction(a)), x=1, y=1, z=a),
+            equation("balance", 1, y=1, z=1),
+            {**equation("loose", "0.999999999", z=1), "sense": ">="},
+        ]
+        self.assertEqual(self.check_solution(model)["candidate"]["values"]["z"], 1)
+
+    def test_ascent_can_require_combining_two_free_directions(self):
+        model = linear(0, 0, 0, 0)
+        for v in model["variables"][:2]:
+            v["start"] = 1
+            model["objective"][v["id"]] = {"log": 1}
+        model["constraints"] = [
+            equation("first", 1, x=1, z="1/2", w="1/2"),
+            equation("second", 1, y=1, z="-1/2", w="-0.500000000000001"),
+        ]
+        # Moving z or w alone nearly offsets the two utilities. Moving z = -t,
+        # w = t holds x at 1 and increases y without limit.
+        record = call_tool("export_experiment", {"model": model})
+        result = record["result"]["solution"]
+        self.assertEqual(result["status"], "not_converged")
+        self.assertEqual(result["checks"]["relative_tangent_error"], 1)
+        self.assertEqual(replay(json.loads(json.dumps(record)))["status"], "reproduced")
+        # A genuinely redundant direction leaves x + y = 2, so x = y = 1 is optimal.
+        model["constraints"][1]["coefficients"]["w"] = "-1/2"
+        self.check_solution(model)

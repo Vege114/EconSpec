@@ -8,6 +8,7 @@ from decimal import Decimal
 from .api import call_tool
 from .model import SpecError, fields
 from .policy import CANDIDATE_FIELDS
+from .records import validate_record
 
 _SUPPORTED = (
     "run_model",
@@ -86,9 +87,8 @@ def _compare(saved, computed, path: str) -> None:
     raise SpecError("replay_mismatch", path, "Saved output differs from the recomputed result.")
 
 
-def replay(record: dict) -> dict:
-    """Recompute economics and certificates. Matching records do not establish authorship."""
-    fields(record, "record", ("tool", "arguments", "result"), ("comparative_statics",))
+def _recompute(record: dict) -> tuple[dict, dict]:
+    version = validate_record(record)
     name, args, saved = record["tool"], record["arguments"], record["result"]
     if name not in _SUPPORTED:
         raise SpecError("unsupported_replay", "record.tool", "Use a record exported by the lab.")
@@ -96,7 +96,14 @@ def replay(record: dict) -> dict:
         raise SpecError(
             "unexpected_field", "record.comparative_statics", "Expected a transfer experiment."
         )
-    computed = call_tool(name, args)
+    if name == "run_research" and version == "1":
+        # Historical releases did not distinguish the focus from the entire grid.
+        from .research import run
+
+        fields(args, "arguments", ("plan",))
+        computed = run(args["plan"], legacy=True)
+    else:
+        computed = call_tool(name, args)
     report = {"status": "reproduced", "tool": name}
     if name in ("check_lean", "check_paper_lean", "check_certificate", "check_fiscal_lean"):
         # The Lean version string contains a platform-specific target. Verify the
@@ -120,4 +127,19 @@ def replay(record: dict) -> dict:
         )
         _compare(curve, scan, "record.comparative_statics")
         report["points"] = len(amounts)
-    return report
+    return report, computed
+
+
+def replay(record: dict) -> dict:
+    """Recompute economics and certificates. Matching records do not establish authorship."""
+    return _recompute(record)[0]
+
+
+def restore_research(record: dict) -> dict:
+    """Rebuild a study from verified inputs using its original interpretation and template."""
+    from .static_model import portable
+
+    if record.get("tool") != "run_research":
+        raise SpecError("unsupported_replay", "record.tool", "Expected a research record.")
+    _, result = _recompute(record)
+    return {**record, "arguments": portable(record["arguments"]), "result": result}
