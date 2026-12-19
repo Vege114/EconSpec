@@ -29,6 +29,28 @@ def equilibrium(spec):
 
 
 class TradeTests(unittest.TestCase):
+    def test_cross_platform_rounding_applies_to_audit_not_allocations(self):
+        raw = example()
+        record = call_tool("export_experiment", {"model": raw})
+        data = record["result"]["solution"]
+        for regime, report in data["reference_checks"].items():
+            with self.subTest(regime=regime):
+                # A few ulps in exp/log can change a zero residual to 2e-16.
+                residuals = report["residuals"]
+                residuals["labor_demand.North"] += 2.22e-16
+                report["residual"] += 2.22e-16
+                self.assertEqual(replay(record)["status"], "reproduced")
+                invalid = deepcopy(record)
+                audit = invalid["result"]["solution"]["reference_checks"][regime]
+                audit["residuals"]["labor_demand.North"] += 1e-8
+                with self.assertRaises(SpecError):
+                    replay(invalid)
+        # A nonzero import duty in a tariff-free benchmark is still a change.
+        data["duty_free"]["countries"]["North"]["tariff_revenue"] = 2.22e-16
+        with self.assertRaises(SpecError) as err:
+            replay(record)
+        self.assertTrue(err.exception.path.endswith("duty_free.countries.North.tariff_revenue"))
+
     def test_compilation_sources_and_record(self):
         raw = example()
         raw["countries"][0]["source"] = "Teaching notes, scenario A"

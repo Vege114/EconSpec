@@ -82,6 +82,25 @@ _ALLOCATION_ROOTS = {
 }
 
 
+def _allocation_level(kind, path):
+    # Scope by the actual result structure: e.g. "open.countries" contains
+    # quantities, whereas "reference_checks.open" contains residuals.
+    relative = path.removeprefix("record.result.").removeprefix("solution.")
+    parts = relative.split(".")
+    if kind == heckscher.KIND:
+        if parts[0] == "autarky":
+            parts = parts[1:]
+        elif parts[0] == "counterfactuals":
+            parts = parts[2:]
+    if not parts or parts[0] not in _ALLOCATION_ROOTS[kind]:
+        return False
+    if kind == network.KIND:
+        return True
+    if kind == heckscher.KIND and parts[1:2] == ["prices"]:
+        return True
+    return parts[-1] not in ("W", "net_exports", "residual")
+
+
 def _compare(saved, computed, path: str, *, model=None) -> None:
     """Find a discrepancy, keeping JSON booleans distinct from integers."""
     # A browser serializes 1.0 as 1, and the CLI parses decimals losslessly.
@@ -121,12 +140,7 @@ def _compare(saved, computed, path: str, *, model=None) -> None:
             and not funding_gap
         )
         if kind in _ALLOCATION_ROOTS:
-            # Names inside these vectors may be user-defined good or factor IDs.
-            level = any(f".{root}." in path for root in _ALLOCATION_ROOTS[kind]) and key not in (
-                "W",
-                "net_exports",
-                "residual",
-            )
+            level = _allocation_level(kind, path)
         if user_field:
             level = ".values." in path and any(
                 v["id"] == key and v["domain"] == "positive" for v in model["variables"]
