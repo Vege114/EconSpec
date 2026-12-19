@@ -178,3 +178,15 @@ MCP 不写入文件。将 `export_research` 的返回对象保存为 `research.j
 2. `verify_box` 和 `audit_box` 接收 `{"spec": 输入, "certificate": 证书}`。前者检查完整切分和给出的根，后者增加分数、整数和对数级数核验。存在未决叶子时不能确认全域结论。
 3. `export_cover` 与 `check_cover` 接收 `{"spec": 输入}`。只有后者执行 Lean。要报告全域结果，同时注明[局部区间前提](cover-proof.md)和证据状态。
 4. `export_certificate` 和 `check_certificate` 也接受 `{"model": 组合政策模型}`，可用正租金的 [instrument_mix](../examples/instrument_mix.json) 查看[财政与租金定理](mix-proof.md)。
+
+## 动态一般均衡
+
+`plan_growth` 可接收 `{"question":"创新算力补贴率25%，第3期开始，持续4期，如何影响长期增长率？"}`，返回日历、假设和参数来源。先看 `ready` 和 `issues`，缺少日历时先补齐信息。核对教学参数和完全预见假设后，将 `model` 交给 `export_experiment` 保存方程、路径和核验结果。
+
+| 模型库 id | 只核对候选的工具 | 需要说明的区别 |
+| --- | --- | --- |
+| [knowledge_growth](knowledge-growth.md) | `verify_knowledge_growth` | 给定的政策日历与其他五种对照，知识水平与长期净增长率，展示窗口与终身效用 |
+| [ramsey](ramsey.md) | `verify_ramsey` | 有限期最优路径与假设最终生产率永久维持的参考稳态 |
+| [generations](olg.md) | `verify_olg` | 初代老人、各出生队列、稳态一代，按各自消费口径比较 |
+
+三种核对工具均接收同一模型和该模型的 `candidate`。由 `export_experiment` 取得的候选位于 `result.solution.candidate`，由 `solve_equilibrium` 取得的候选直接位于 `candidate`。代际模型的候选本身包含改革与基准两条路径。对知识模型，可用 `check_certificate` 检查[平衡增长条件](growth-proof.md)，检查成功仍需核对各项 `viable`。

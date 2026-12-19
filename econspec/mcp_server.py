@@ -54,7 +54,11 @@ async def _serve() -> None:
         "econspec",
         version=__version__,
         instructions=(
-            "For innovation compute subsidy questions, begin with plan_research. Present the "
+            "To draft a timed innovation subsidy use plan_growth. Review assumptions, rates and dates. "
+            "For long-run knowledge, intertemporal saving or pension questions, start with "
+            "search_library using id knowledge_growth, ramsey or generations. Use export_experiment "
+            "to save dynamic inputs, equations and paths. Check timing and terminal assumptions. "
+            "For static innovation compute subsidy questions, begin with plan_research. Present the "
             "assumptions, provenance and proposed rates to the researcher. Only use confirmed=true after "
             "their approval. Use export_research for a portable, independently replayable study. "
             "Report focus_answer first and distinguish it from evidence for other grid points. "
@@ -63,6 +67,8 @@ async def _serve() -> None:
             "only on a reviewed spec. Call finance_policy to solve for a data-income tax. "
             "Use scan_regions for joint parameter sweeps, choose_policy for budget-constrained "
             "numerical choices under specified scenarios. Neither proves global optimality. "
+            "Use certify_box for continuous parameter intervals, audit_box to check local estimates "
+            "and check_cover for conditional coverage claims. Treat unresolved regions separately. "
             "Start with example_model for a complete exchange economy. "
             "Include the model object in each subsequent call. Use strings for decimals, "
             "fractions and large integers. Keep exact prices and allocations when checking "

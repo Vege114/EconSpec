@@ -1,4 +1,4 @@
-include ROADMAP.md CHANGELOG.md
+include ROADMAP.md CHANGELOG.md README.en.md
 include formal/README.md
 recursive-include docs *.py *.md *.png *.json *.svg *.html *.csv *.lean lean-toolchain
 recursive-include tests *.py

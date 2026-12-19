@@ -1,6 +1,7 @@
 """Version and evidence contracts that should also hold in the source distribution."""
 
 import json
+import re
 import tomllib
 import unittest
 import xml.etree.ElementTree as ET
@@ -17,6 +18,18 @@ STUDY = EVIDENCE / "v1.0"
 
 
 class PublishedEvidence(unittest.TestCase):
+    def test_entry_guides_and_linked_local_resources_are_in_the_source_tree(self):
+        for name in ("README.md", "README.en.md", "docs/guide.md"):
+            path = ROOT / name
+            text = path.read_text(encoding="utf-8")
+            if name.startswith("README"):
+                self.assertIn(econspec.__version__, text)
+            for link in re.findall(r"\]\(([^)]+)\)", text):
+                target = link.partition("#")[0]
+                if target and "://" not in target:
+                    with self.subTest(name=name, link=link):
+                        self.assertTrue((path.parent / target).exists())
+
     def test_release_metadata(self):
         version = econspec.__version__
         project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]

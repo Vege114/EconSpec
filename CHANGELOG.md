@@ -1,5 +1,13 @@
 # 版本记录
 
+## v2.0.0
+
+- [跨期路径](docs/paths.md)新增[知识积累](docs/knowledge-growth.md)、[有限期 Ramsey 储蓄](docs/ramsey.md)和[两期代际交叠](docs/olg.md)。可用 [`/paths`](docs/paths-web.md) 改变政策日历和初值，检查每期约束与稳态，导出逐期表和实验记录。
+- `plan-growth` 从中英文模板提取补贴率、生效期和持续时间，列出未识别条件。用 `paths` 读中文摘要，`--output` 导出可离线复验的报告。模型库共 58 个案例，启动本地实验室时可用 `serve --page` 指定页面。
+- [独立现值核算](docs/growth-audit.md)枚举研发启停日历。[宏观对照](docs/macro-checks.md)重建终身预算，检验价格、遗赠与代际效应。[长期增长证明](docs/growth-proof.md)增加 29 项 Lean 审计。[安装包复验](docs/testing.md)覆盖三套报告与长期证明，保留旧版记录兼容性。
+- 重放时将存档的 Ramsey 路径代回经济方程，核对带符号的投资、储蓄率和稳态。离线图表和网页可区分近似相等的缴费率，并减小舍入误差对图形的影响。
+- 更新[中文入门](README.md)、[英文入门](README.en.md)和[使用手册](docs/guide.md)，列出如何启动、怎样读结果及证据的适用范围。
+
 ## v1.5.0
 
 - [连续区域](docs/enclosures.md)支持 2 到 4 个参数的闭区间和有理二分。可在[网页](docs/boxes-web.md)检查各块上下界、分割预算与未决原因，或用 `enclose --output` 导出离线报告。

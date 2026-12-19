@@ -67,3 +67,7 @@ $$
 ## 政策组合与连续参数
 
 [InstrumentMix.lean](InstrumentMix.lean) 证明[容量满额、租金分配与税收](../docs/mix-proof.md)的条件结论。[PolicyCover.lean](PolicyCover.lean) 核对[闭区域切分、汇总界和条件推理](../docs/cover-proof.md)。后者只在每个局部变化量估计逐点成立的前提下推出全域结论。两套实例可从[归档记录](../docs/evidence/v1.5/)直接重放。
+
+## 知识积累
+
+[KnowledgeGrowth.lean](KnowledgeGrowth.lean) 将[长期增长条件](../docs/growth-proof.md)化为有理数比较。默认[已核对实例](../docs/evidence/v2.0/tail.json)报告 29 项公理审计，涵盖主政策、无补贴、立即永久和矫正补贴。用户可将自己的 `growth.knowledge_compute` 模型传给 `certificate --check`。正整数次根的存在性是尾部存在定理的前提，过渡期和福利求和采用[另一套核算](../docs/growth-audit.md)。

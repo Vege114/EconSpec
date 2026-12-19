@@ -43,6 +43,24 @@ class OptionalDependencyTests(unittest.TestCase):
 
 @unittest.skipUnless(HAS_MCP, "Install .[mcp] to run the stdio integration tests.")
 class StdioTests(unittest.IsolatedAsyncioTestCase):
+    async def test_review_timed_subsidy_before_solving(self):
+        async with asyncio.timeout(45), Client(SERVER) as client:
+
+            async def draft(q):
+                result = await client.call_tool("plan_growth", {"question": q})
+                return result.structured_content
+
+            self.assertFalse((await draft("创新算力补贴，能否提高增长率10%？"))["ready"])
+            result = await draft("从第3期开始，创新算力补贴率25%，持续4期")
+            self.assertTrue(result["ready"])
+            solution = (
+                await client.call_tool("solve_equilibrium", {"model": result["model"]})
+            ).structured_content
+            self.assertEqual(solution["candidate"]["tail"]["start"], 7)
+            self.assertEqual(
+                solution["candidate"]["long_run_growth"], solution["baseline"]["long_run_growth"]
+            )
+
     async def test_uniform_boxes_and_fiscal_lean_exports(self):
         spec = json.loads((ROOT / "examples/policy_box.json").read_bytes())
         spec["boxes"] = spec["boxes"][:1]
@@ -62,6 +80,11 @@ class StdioTests(unittest.IsolatedAsyncioTestCase):
             for tool, args, library in (
                 ("export_cover", {"spec": spec}, "PolicyCover"),
                 ("export_certificate", {"model": mix}, "InstrumentMix"),
+                (
+                    "export_certificate",
+                    {"model": json.loads((ROOT / "examples/knowledge_growth.json").read_bytes())},
+                    "KnowledgeGrowth",
+                ),
             ):
                 result = (await client.call_tool(tool, args)).structured_content
                 self.assertEqual(result["library"], library)
@@ -91,6 +114,9 @@ class StdioTests(unittest.IsolatedAsyncioTestCase):
     async def test_custom_and_template_equilibria(self):
         async with asyncio.timeout(45), Client(SERVER) as client:
             for stem, verifier in (
+                ("knowledge_growth", "verify_knowledge_growth"),
+                ("generations", "verify_olg"),
+                ("ramsey", "verify_ramsey"),
                 ("economic_system", "verify_system"),
                 ("cournot", "verify_system"),
                 ("production_network", "verify_network"),

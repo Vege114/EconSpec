@@ -8,7 +8,7 @@ from decimal import Decimal
 from itertools import pairwise
 
 from . import data_compute as dc
-from . import policy
+from . import growth_plan, policy
 from .model import SpecError, fields, rational
 
 QUESTION = "政府只补贴创新部门使用的算力，能否改善数据共享并提高福利？"
@@ -98,7 +98,9 @@ _PARAMETER_NAMES = {
     "theta": "知识溢出参数",
 }
 _LUMP_SUM = re.compile(
-    r"(?:当期)?(?:定额税|总额税|一次总付税)|lump[- ]sum\s+(?:tax(?:es|ation)?|levy)", re.IGNORECASE
+    r"(?:当期\s*(?:征收的?\s*)?)?(?:定额税|总额税|一次总付税)|"
+    r"lump[- ]sum\s+(?:tax(?:es|ation)?|levy)",
+    re.IGNORECASE,
 )
 _SHARING = {
     "higher_quantity": (
@@ -175,7 +177,7 @@ def _rate_evidence(text: str, match: re.Match) -> str:
         left,
         re.IGNORECASE,
     )
-    if prefix and not re.search(r"(?:增加|提高|降低|减少)\s*$", left[: prefix.start()]):
+    if prefix and not growth_plan.ambiguous_rate_prefix(left[: prefix.start()]):
         return prefix[0] + match[0]
     suffix = re.match(
         r"\s*(?:的?(?:(?:创新|研发)(?:部门)?)?(?:算力|计算资源)?(?:支出|成本|费用)?"
@@ -183,7 +185,7 @@ def _rate_evidence(text: str, match: re.Match) -> str:
         right,
         re.IGNORECASE,
     )
-    if suffix:
+    if suffix and not growth_plan.ambiguous_rate_prefix(left):
         return match[0] + suffix[0]
     raise SpecError(
         "ambiguous_rate", "question", f"无法确定“{match[0]}”对应的量。请写明补贴率或模型参数名。"
@@ -202,6 +204,22 @@ class _Intent:
 def _specified(question: str, *, legacy: bool = False) -> _Intent:
     """Extract explicit coordinates without reusing a parameter as a subsidy."""
     question = _question(question)
+    if not legacy and (
+        # A contemporaneous lump-sum tax alone does not date the subsidy.
+        growth_plan.mentions_schedule(_LUMP_SUM.sub(" ", question))
+        or re.search(
+            r"长期|短期|知识积累|增长率|跨期|预告|第\s*\d+\s*期|"
+            r"\b(?:(?:long|short)[- ](?:run|term)|knowledge accumulation|growth rate|"
+            r"temporary|temporarily|period\s+\d+|\d+\s+periods?)\b",
+            question,
+            flags=re.IGNORECASE,
+        )
+    ):
+        raise SpecError(
+            "dynamic_question",
+            "question",
+            "该问题涉及政策时序或增长。请用 plan-growth 拟定时间表，或在 /paths 查看知识积累模型。",
+        )
     remaining = question.casefold() if legacy else question
     sharing, evidence = (None, {}) if legacy else _assumption_evidence(question)
     assign = r"(?:=|＝|为|是|取|设为|is)" if legacy else r"(?:=|＝|为|是|取|设为|is|of|at|:|：)?"
@@ -220,6 +238,12 @@ def _specified(question: str, *, legacy: bool = False) -> _Intent:
             if match[2]:
                 value /= 100
             if key == "rate":
+                if not legacy and growth_plan.ambiguous_rate_prefix(remaining[: match.start()]):
+                    raise SpecError(
+                        "ambiguous_rate",
+                        "question",
+                        "请指定补贴率水平，避免将政策变动或目标增幅当作补贴率。",
+                    )
                 rates.append(value)
             elif key in overrides:
                 raise SpecError(

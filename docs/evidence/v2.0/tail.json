@@ -1,0 +1,659 @@
+{
+  "format_version": "2",
+  "tool": "check_certificate",
+  "arguments": {
+    "model": {
+      "kind": "growth.knowledge_compute",
+      "source": "EconSpec 自拟的无限期知识积累情景，参数为教学假设。",
+      "parameters": {
+        "beta": "0.96",
+        "sigma": 2,
+        "alpha": "0.45",
+        "productivity": "0.35",
+        "innovation_efficiency": 1,
+        "depreciation": "0.08",
+        "initial_knowledge": 1
+      },
+      "policy": {
+        "rate": "1/4",
+        "delay": 3,
+        "duration": 4,
+        "timing": "announced_temporary"
+      },
+      "periods": 16
+    }
+  },
+  "result": {
+    "library": "KnowledgeGrowth",
+    "library_source": "import Std\n\n/-!\n# Knowledge investment and long-run growth\n\nFor σ = m/n > 0 the auxiliary variable z = g^σ is specified by z > 0\nand z^n = g^m. Prices and growth need not be rational. Necessity uses only\nordered-field laws. Sufficiency takes a separate root-existence assumption.\n-/\n\nnamespace EconSpec.KnowledgeGrowth\nopen Lean.Grind\n\nvariable {F : Type u} [Field F] [LE F] [LT F] [Std.IsLinearOrder F]\n  [Std.LawfulOrderLT F] [OrderedRing F]\n\nprivate theorem pos_pow {x : F} (hx : 0 < x) (k : Nat) : 0 < x^k := by\n  induction k with\n  | zero => rw [Semiring.pow_zero]; grind\n  | succ k ih => rw [Semiring.pow_succ]; exact OrderedRing.mul_pos ih hx\n\nprivate theorem strict_pow {x y : F} (hx : 0 ≤ x) (h : x < y) (k : Nat) :\n    x^(k+1) < y^(k+1) := by\n  induction k with\n  | zero => simp only [Semiring.pow_succ, Semiring.pow_zero]; grind\n  | succ k ih =>\n    rw [Semiring.pow_succ x (k+1), Semiring.pow_succ y (k+1)]\n    have := OrderedRing.mul_le_mul_of_nonneg_right (show x^(k+1) ≤ y^(k+1) by grind) hx\n    have := OrderedRing.mul_lt_mul_of_pos_left h (pos_pow (show 0 < y by grind) (k+1))\n    grind\n\nprivate theorem power_lt {x y : F} {k : Nat} (hk : 0 < k) (hx : 0 ≤ x) (hy : 0 ≤ y) :\n    x^k < y^k ↔ x < y := by\n  obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show k ≠ 0 by omega)\n  refine ⟨fun hp => ?_, fun h => strict_pow hx h j⟩\n  by_cases h : y < x\n  · have := strict_pow hy h j\n    grind\n  · grind\n\nomit [LE F] [LT F] [Std.IsLinearOrder F] [Std.LawfulOrderLT F] [OrderedRing F] in\nprivate theorem one_power (k : Nat) : (1 : F)^k = 1 := by\n  induction k with\n  | zero => rw [Semiring.pow_zero]\n  | succ k ih => rw [Semiring.pow_succ, ih]; grind\n\nprivate theorem scale_lt {x y c : F} (hc : 0 < c) :\n    x * c < y * c ↔ x < y := by\n  refine ⟨fun hp => ?_, fun h => OrderedRing.mul_lt_mul_of_pos_right h hc⟩\n  by_cases h : y < x\n  · have := OrderedRing.mul_lt_mul_of_pos_right h hc\n    grind\n  · by_cases e : x = y <;> grind\n\nprivate theorem scale_eq {x y c : F} (hc : 0 < c) :\n    x * c = y * c ↔ x = y := by\n  have := scale_lt (x := x) (y := y) hc\n  have := scale_lt (x := y) (y := x) hc\n  grind\n\nprivate theorem divide {x c : F} (hc : 0 < c) : x / c * c = x := by\n  rw [Field.div_eq_mul_inv]\n  have := Field.mul_inv_cancel (show c ≠ 0 by grind)\n  grind\n\n/-- ω is survival. M is the social gross return. cutoff may be negative. -/\nstructure Base (F : Type u) where\n  β : F\n  ω : F\n  α : F\n  A : F\n  ξ : F\n  M : F\n  cutoff : F\n\ndef Base.Valid (b : Base F) : Prop :=\n  0 < b.β ∧ b.β < 1 ∧ 0 ≤ b.ω ∧ b.ω ≤ 1 ∧ 0 < b.α ∧ b.α < 1 ∧\n  0 < b.A ∧ 0 < b.ξ ∧ b.M = b.ω + b.A * b.ξ ∧\n  (1 - b.cutoff) * (1 - b.β * b.ω) = b.β * (b.α * b.A * b.ξ)\n\n/-- r uses the replacement price. In the idle regime the traded price may be lower. -/\ndef Base.Policy (b : Base F) (τ r : F) : Prop :=\n  0 ≤ τ ∧ τ < 1 ∧ (r - b.ω) * (1 - τ) = b.α * b.A * b.ξ\n\n/-- Balanced growth, nonnegative research, free entry and the household Euler equation.\nWe test positive consumption and discounting separately from these conditions. -/\nstructure Tail (b : Base F) (τ : F) (m n : Nat) (g z p : F) : Prop where\n  growth : 0 < g\n  power : 0 < z\n  rational : z^n = g^m\n  investment : b.ω ≤ g\n  price : 0 < p\n  cap : b.ξ * p ≤ 1 - τ\n  entry : (g - b.ω) * (1 - τ - b.ξ * p) = 0\n  euler : p * z = b.β * (b.α * b.A + b.ω * p)\n\n/-- C/K = (M-g)/ξ and the transversality ratio is βg/z. -/\ndef Viable (b : Base F) (τ : F) (m n : Nat) : Prop :=\n  ∃ g z p, Tail b τ m n g z p ∧ g < b.M ∧ b.β * g < z\n\nvariable {b : Base F} {τ r g z p : F} {m n : Nat}\n\ntheorem returns (hb : b.Valid) (hr : b.Policy τ r) :\n    b.ω < b.M ∧ b.ω < r ∧ 0 < 1 - b.β * b.ω ∧ 0 < b.β * r := by\n  obtain ⟨hβ, _, _, _, hα, _, hA, hξ, _, _⟩ := hb\n  obtain ⟨_, _, _⟩ := hr\n  have := OrderedRing.mul_pos hA hξ\n  have := OrderedRing.mul_pos (OrderedRing.mul_pos hα hA) hξ\n  have := OrderedRing.mul_le_mul_of_nonneg_left (show b.ω ≤ 1 by grind) (show 0 ≤ b.β by grind)\n  have := scale_lt (x := 0) (y := r - b.ω) (show 0 < 1 - τ by grind)\n  have g : b.ω < r := by grind\n  have := OrderedRing.mul_pos hβ (show 0 < r by grind)\n  grind\n\n/-- The exact net growth threshold, including the unit-return equality. -/\ntheorem threshold (hb : b.Valid) (hr : b.Policy τ r) :\n    (1 < b.β * r ↔ b.cutoff < τ) ∧ (b.β * r = 1 ↔ τ = b.cutoff) := by\n  have denom := (returns hb hr).2.2.1\n  have h := congrArg (fun v => b.β * v) hr.2.2\n  have net : 0 < 1 - τ := by have := hr.2.1; grind\n  have ⟨_, _, _, _, _, _, _, _, _, hcut⟩ := hb\n  have := scale_lt (x := 1) (y := b.β * r) net\n  have := scale_lt (x := b.cutoff) (y := τ) denom\n  have := scale_eq (x := b.β * r) (y := 1) net\n  have := scale_eq (x := τ) (y := b.cutoff) denom\n  grind\n\n/-- Exact correction is unique for equalizing replacement and social returns. -/\ntheorem correction (hb : b.Valid) (hr : b.Policy τ r) :\n    (r = b.M ↔ τ = 1 - b.α) ∧ (b.M < r ↔ 1 - b.α < τ) := by\n  obtain ⟨_, _, _, _, _, _, hA, hξ, hm, _⟩ := hb\n  obtain ⟨_, _, _⟩ := hr\n  have h := congrArg (fun v => v * (1 - τ)) hm\n  have a := OrderedRing.mul_pos hA hξ\n  have net : 0 < 1 - τ := by grind\n  have := scale_lt (x := b.M) (y := r) net\n  have := scale_eq (x := r) (y := b.M) net\n  have := scale_lt (x := 1 - b.α) (y := τ) a\n  have := scale_eq (x := τ) (y := 1 - b.α) a\n  grind\n\n/-- Complementarity in growth and discounted return, with the price eliminated. -/\nstructure Reduced (b : Base F) (r : F) (m n : Nat) (g z : F) : Prop where\n  growth : 0 < g\n  power : 0 < z\n  rational : z^n = g^m\n  floor : b.ω ≤ g\n  lower : b.β * r ≤ z\n  branch : g = b.ω ∨ z = b.β * r\n\nprivate theorem price_balance (hr : b.Policy τ r)\n    (he : p * z = b.β * (b.α * b.A + b.ω * p)) :\n    (z - b.β * r) * (b.ξ * p) = (1 - τ - b.ξ * p) * (b.β * (r - b.ω)) := by\n  have := congrArg (fun v => v * b.ξ) he\n  have := congrArg (fun v => v * b.β) hr.2.2\n  grind\n\ntheorem reduce_tail (hb : b.Valid) (hr : b.Policy τ r) (t : Tail b τ m n g z p) :\n    Reduced b r m n g z := by\n  have balance := price_balance hr t.euler\n  have k := OrderedRing.mul_pos hb.1 (show 0 < r - b.ω by have := returns hb hr; grind)\n  have ⟨_, _, _, _, _, _, _, hξ, _, _⟩ := hb\n  have d := OrderedRing.mul_pos hξ t.price\n  have := OrderedRing.mul_nonneg (show 0 ≤ 1 - τ - b.ξ * p by have := t.cap; grind)\n    (show 0 ≤ b.β * (r - b.ω) by grind)\n  have := scale_lt (x := z - b.β * r) (y := 0) d\n  refine ⟨t.growth, t.power, t.rational, t.investment, by grind, ?_⟩\n  by_cases h : g = b.ω\n  · exact .inl h\n  · have := scale_eq (x := 1 - τ - b.ξ * p) (y := 0)\n      (show 0 < g - b.ω by have := t.investment; grind)\n    have := t.entry\n    have hs : 1 - τ - b.ξ * p = 0 := by grind\n    rw [hs] at balance\n    have := scale_eq (x := z - b.β * r) (y := 0) d\n    grind\n\ntheorem recover_price (hb : b.Valid) (hr : b.Policy τ r) (h : Reduced b r m n g z) :\n    Tail b τ m n g z (b.β * (b.α * b.A) / (z - b.β * b.ω)) := by\n  let u := b.β * (b.α * b.A) / (z - b.β * b.ω)\n  have k := OrderedRing.mul_pos hb.1 (show 0 < r - b.ω by have := returns hb hr; grind)\n  have d : 0 < z - b.β * b.ω := by have := h.lower; grind\n  have e : u * (z - b.β * b.ω) = b.β * (b.α * b.A) := divide d\n  have ⟨_, _, _, _, hα, _, hA, hξ, _, _⟩ := hb\n  have pay := OrderedRing.mul_pos hb.1 (OrderedRing.mul_pos hα hA)\n  have pos : 0 < u := by have := scale_lt (x := 0) (y := u) d; grind\n  have euler : u * z = b.β * (b.α * b.A + b.ω * u) := by grind\n  have balance := price_balance hr euler\n  have := OrderedRing.mul_pos hξ pos\n  have := OrderedRing.mul_nonneg (show 0 ≤ z - b.β * r by have := h.lower; grind)\n    (show 0 ≤ b.ξ * u by grind)\n  have := scale_lt (x := 1 - τ - b.ξ * u) (y := 0) k\n  refine ⟨h.growth, h.power, h.rational, h.floor, pos, ?_, ?_, euler⟩\n  · change b.ξ * u ≤ 1 - τ\n    grind\n  · change (g - b.ω) * (1 - τ - b.ξ * u) = 0\n    rcases h.branch with h0|h1\n    · rw [h0]; grind\n    · rw [h1] at balance\n      have := scale_eq (x := 1 - τ - b.ξ * u) (y := 0) k\n      have hs : 1 - τ - b.ξ * u = 0 := by grind\n      rw [hs]; grind\n\nprivate theorem higher {x : F} (hb : b.Valid) (hr : b.Policy τ r)\n    (hm : 0 < m) (hn : 0 < n) (h : Reduced b r m n g z) (hx : b.ω ≤ x) :\n    x < g ↔ x^m < (b.β * r)^n := by\n  have hω := hb.2.2.1\n  have hd := (returns hb hr).2.2.2\n  have hpow := power_lt hm (show 0 ≤ x by grind) (show 0 ≤ g by have := h.growth; grind)\n  have bound : (b.β * r)^n ≤ g^m := by\n    rw [← h.rational, ← Std.not_lt, power_lt hn (show 0 ≤ z by have := h.power; grind)\n      (show 0 ≤ b.β * r by grind)]\n    exact Std.not_lt.mpr h.lower\n  constructor\n  · intro hxg\n    have hz : z = b.β * r := by have := h.branch; grind\n    rw [← hz, h.rational]\n    exact hpow.mpr hxg\n  · exact fun hxg => hpow.mp (Std.lt_of_lt_of_le hxg bound)\n\nprivate theorem lower {x : F} (hb : b.Valid) (hr : b.Policy τ r)\n    (hm : 0 < m) (hn : 0 < n) (h : Reduced b r m n g z) (hx : b.ω < x) :\n    g < x ↔ (b.β * r)^n < x^m := by\n  have hω := hb.2.2.1\n  have hd := (returns hb hr).2.2.2\n  have hpow := power_lt hm (show 0 ≤ g by have := h.growth; grind) (show 0 ≤ x by grind)\n  have bound : (b.β * r)^n ≤ g^m := by\n    rw [← h.rational, ← Std.not_lt, power_lt hn (show 0 ≤ z by have := h.power; grind)\n      (show 0 ≤ b.β * r by grind)]\n    exact Std.not_lt.mpr h.lower\n  constructor\n  · exact fun hgx => Std.lt_of_le_of_lt bound (hpow.mpr hgx)\n  · intro hgx\n    rcases h.branch with h0|h1\n    · rw [h0]; exact hx\n    · rw [← h1, h.rational] at hgx\n      exact hpow.mp hgx\n\n/-- Research, positive net growth, consumption and discounting. At equality\nthe strict condition fails, including when survival is zero or one. -/\ntheorem classify (hb : b.Valid) (hr : b.Policy τ r) (hm : 0 < m) (hn : 0 < n)\n    (t : Tail b τ m n g z p) :\n    (b.ω < g ↔ b.ω^m < (b.β * r)^n) ∧\n    (1 < g ↔ b.cutoff < τ) ∧\n    (g < b.M ↔ (b.β * r)^n < b.M^m) ∧\n    (b.β * g < z ↔ (b.β * r)^n < r^m) := by\n  have h := reduce_tail hb hr t\n  obtain ⟨hM, hi, _, hp⟩ := returns hb hr\n  refine ⟨higher hb hr hm hn h (by grind), ?_, lower hb hr hm hn h hM, ?_⟩\n  · rw [higher hb hr hm hn h hb.2.2.2.1, ← (threshold hb hr).1, one_power m]\n    have := power_lt hn (show (0 : F) ≤ 1 by grind) (show 0 ≤ b.β * r by grind)\n    rw [one_power] at this\n    exact this\n  · rw [← lower hb hr hm hn h hi]\n    have h1 := OrderedRing.mul_lt_mul_of_pos_left hi hb.1\n    have h2 := scale_lt (x := g) (y := r) hb.1\n    have := h.lower\n    rcases h.branch with h0|h3\n    · rw [h0]; grind\n    · rw [h3]; grind\n\n/-- With full survival a low return may leave growth exactly at one. -/\ntheorem growth_boundary (hb : b.Valid) (hr : b.Policy τ r) (hm : 0 < m) (hn : 0 < n)\n    (t : Tail b τ m n g z p) :\n    (g < 1 ↔ b.ω < 1 ∧ τ < b.cutoff) ∧\n    (g = 1 ↔ τ = b.cutoff ∨ (b.ω = 1 ∧ τ ≤ b.cutoff)) := by\n  have upper := (classify hb hr hm hn t).2.1\n  have lo := t.investment\n  have bound := hb.2.2.2.1\n  have hcut := threshold hb hr\n  by_cases h : b.ω < 1\n  · have hl := lower hb hr hm hn (reduce_tail hb hr t) h\n    have hp := (returns hb hr).2.2.2\n    have hd := power_lt hn (show 0 ≤ b.β * r by grind) (show (0 : F) ≤ 1 by grind)\n    rw [one_power] at hl hd\n    grind\n  · grind\n\n/-- The sole analytic hypothesis used for existence. The ordered field itself\nneed not supply logarithms, exponentials or arbitrary real powers. -/\ndef Roots (F : Type u) [Field F] [LT F] : Prop :=\n  ∀ (k : Nat) (x : F), 0 < k → 0 < x → ∃ y : F, 0 < y ∧ y^k = x\n\ntheorem exists_tail (hb : b.Valid) (hr : b.Policy τ r) (hm : 0 < m) (hn : 0 < n)\n    (roots : Roots F) : ∃ g z p, Tail b τ m n g z p := by\n  have hp := (returns hb hr).2.2.2\n  obtain ⟨g, hg, eq⟩ := roots m _ hm (pos_pow hp n)\n  by_cases h : b.ω < g\n  · have hred : Reduced b r m n g (b.β * r) :=\n      ⟨hg, hp, eq.symm, by grind, by grind, .inr rfl⟩\n    exact ⟨_, _, _, recover_price hb hr hred⟩\n  · have hw : 0 < b.ω := by grind\n    obtain ⟨z, hz, hzpow⟩ := roots n _ hn (pos_pow hw m)\n    have hlo : b.β * r ≤ z := by\n      rw [← Std.not_lt, ← power_lt hn (show 0 ≤ z by grind) (show 0 ≤ b.β * r by grind),\n        hzpow, ← eq, power_lt hm (show 0 ≤ b.ω by grind) (show 0 ≤ g by grind)]\n      exact h\n    have hred : Reduced b r m n b.ω z := ⟨hw, hz, hzpow, by grind, hlo, .inl rfl⟩\n    exact ⟨_, _, _, recover_price hb hr hred⟩\n\n/-- Uniqueness refers to a constant-policy balanced tail only. -/\ntheorem unique_tail {g' z' p' : F} (hb : b.Valid) (hr : b.Policy τ r)\n    (hm : 0 < m) (hn : 0 < n) (t : Tail b τ m n g z p) (t' : Tail b τ m n g' z' p') :\n    g = g' ∧ z = z' ∧ p = p' := by\n  have h := reduce_tail hb hr t\n  have h' := reduce_tail hb hr t'\n  have same : g = g' := by\n    have := higher hb hr hm hn h t.investment\n    have := higher hb hr hm hn h' t.investment\n    have := higher hb hr hm hn h t'.investment\n    have := higher hb hr hm hn h' t'.investment\n    grind\n  subst g'\n  have price : z = z' := by\n    have e : z^n = z'^n := t.rational.trans t'.rational.symm\n    have hp : 0 ≤ z := by have := t.power; grind\n    have hp' : 0 ≤ z' := by have := t'.power; grind\n    have := power_lt hn hp hp'\n    have := power_lt hn hp' hp\n    grind\n  subst z'\n  have k := OrderedRing.mul_pos hb.1 (show 0 < r - b.ω by have := returns hb hr; grind)\n  have d : 0 < z - b.β * b.ω := by have := h.lower; grind\n  refine ⟨rfl, rfl, (scale_eq d).mp ?_⟩\n  have := t.euler\n  have := t'.euler\n  grind\n\ntheorem necessary (hb : b.Valid) (hr : b.Policy τ r) (hm : 0 < m) (hn : 0 < n)\n    (h : Viable b τ m n) : (b.β * r)^n < b.M^m ∧ (b.β * r)^n < r^m := by\n  obtain ⟨_, _, _, t, good, finite⟩ := h\n  obtain ⟨consumption, ratio⟩ := (classify hb hr hm hn t).2.2\n  exact ⟨consumption.mp good, ratio.mp finite⟩\n\ntheorem viable_iff (hb : b.Valid) (hr : b.Policy τ r) (hm : 0 < m) (hn : 0 < n)\n    (roots : Roots F) :\n    Viable b τ m n ↔ (b.β * r)^n < b.M^m ∧ (b.β * r)^n < r^m := by\n  refine ⟨necessary hb hr hm hn, fun h => ?_⟩\n  obtain ⟨g, z, p, t⟩ := exists_tail hb hr hm hn roots\n  obtain ⟨consumption, ratio⟩ := (classify hb hr hm hn t).2.2\n  exact ⟨g, z, p, t, consumption.mpr h.1, ratio.mpr h.2⟩\n\n/-- A high return alone is insufficient for viable positive net growth. -/\ntheorem positive_growth_iff (hb : b.Valid) (hr : b.Policy τ r) (hm : 0 < m) (hn : 0 < n)\n    (roots : Roots F) :\n    (∃ g z p, Tail b τ m n g z p ∧ g < b.M ∧ b.β * g < z ∧ 1 < g) ↔\n    b.cutoff < τ ∧ (b.β * r)^n < b.M^m ∧ (b.β * r)^n < r^m := by\n  rw [← viable_iff hb hr hm hn roots]\n  constructor\n  · rintro ⟨g,z,p,t,c,d,grow⟩\n    exact ⟨(classify hb hr hm hn t).2.1.mp grow, g,z,p,t,c,d⟩\n  · rintro ⟨grow,g,z,p,t,c,d⟩\n    exact ⟨g,z,p,t,c,d,(classify hb hr hm hn t).2.1.mpr grow⟩\n\n/-- Planner shadow price s = p/α works on either side of the entry boundary. -/\ntheorem planner (hb : b.Valid) (t : Tail b (1 - b.α) m n g z p) :\n    0 < p / b.α ∧ b.ξ * (p / b.α) ≤ 1 ∧\n    (g - b.ω) * (1 - b.ξ * (p / b.α)) = 0 ∧\n    (p / b.α) * z = b.β * (b.A + b.ω * (p / b.α)) := by\n  have ⟨_, _, _, _, ha, _, _, _, _, _⟩ := hb\n  have e : p / b.α * b.α = p := divide ha\n  have := t.price\n  have := t.cap\n  have := t.entry\n  have := t.euler\n  have := scale_lt (x := 0) (y := p / b.α) ha\n  have := scale_lt (x := 1) (y := b.ξ * (p / b.α)) ha\n  have entry := scale_eq (x := (g - b.ω) * (1 - b.ξ * (p / b.α))) (y := 0) ha\n  have euler := scale_eq (x := p / b.α * z) (y := b.β * (b.A + b.ω * (p / b.α))) ha\n  have := congrArg (fun v => b.ξ * v) e\n  have := congrArg (fun v => (g - b.ω) * b.ξ * v) e\n  have := congrArg (fun v => (z - b.β * b.ω) * v) e\n  grind\n\n/-- For two steady policies, a higher subsidy raises growth strictly just\nwhen there is positive research under the higher subsidy. -/\ntheorem higher_rate {τ' r' g' z' p' : F} (hb : b.Valid) (hr : b.Policy τ r)\n    (hr' : b.Policy τ' r') (hm : 0 < m) (hn : 0 < n)\n    (t : Tail b τ m n g z p) (t' : Tail b τ' m n g' z' p') (hτ : τ < τ') :\n    g ≤ g' ∧ (g < g' ↔ b.ω < g') := by\n  have hi := (returns hb hr).2.1\n  have hret : r < r' := by\n    have := OrderedRing.mul_lt_mul_of_pos_left (show 1 - τ' < 1 - τ by grind)\n      (show 0 < r - b.ω by grind)\n    have := scale_lt (x := r) (y := r') (show 0 < 1 - τ' by have := hr'.2.1; grind)\n    have := hr.2.2\n    have := hr'.2.2\n    grind\n  have h := reduce_tail hb hr t\n  have h' := reduce_tail hb hr' t'\n  have hpow : (b.β * r)^n < (b.β * r')^n := by\n    rw [power_lt hn (show 0 ≤ b.β * r by have := returns hb hr; grind)\n      (show 0 ≤ b.β * r' by have := returns hb hr'; grind)]\n    exact OrderedRing.mul_lt_mul_of_pos_left hret hb.1\n  have lo := t.investment\n  have lo' := t'.investment\n  rcases h.branch with h0|h1\n  · rw [h0]; grind\n  · have eq : g^m = (b.β * r)^n := by rw [← h.rational, h1]\n    have inc : g < g' := (higher hb hr' hm hn h' lo).mpr (eq.symm ▸ hpow)\n    grind\n\n/-- The exact inequalities in the units of the model's tail diagnostics. -/\ntheorem ratios (hb : b.Valid) (t : Tail b τ m n g z p) :\n    (0 < (g - b.ω) / b.ξ ↔ b.ω < g) ∧\n    (0 < (b.M - g) / b.ξ ↔ g < b.M) ∧\n    (b.β * g / z < 1 ↔ b.β * g < z) := by\n  have ⟨_, _, _, _, _, _, _, hξ, _, _⟩ := hb\n  rw [← scale_lt (x := 0) (y := (g - b.ω) / b.ξ) hξ, divide hξ,\n    ← scale_lt (x := 0) (y := (b.M - g) / b.ξ) hξ, divide hξ,\n    ← scale_lt (x := b.β * g / z) (y := 1) t.power, divide t.power]\n  grind\n\n/-- Avoid specializing growth and price to rationals even for rational inputs. -/\nstructure Embed (F : Type u) [Field F] [LE F] [LT F] where\n  val : Rat → F\n  lt : ∀ x y, val x < val y ↔ x < y\n  le : ∀ x y, val x ≤ val y ↔ x ≤ y\n  zero : val 0 = 0\n  one : val 1 = 1\n  add : ∀ x y, val (x + y) = val x + val y\n  sub : ∀ x y, val (x - y) = val x - val y\n  mul : ∀ x y, val (x * y) = val x * val y\n\ndef Embed.lift (i : Embed F) (a : Base Rat) : Base F :=\n  ⟨i.val a.β, i.val a.ω, i.val a.α, i.val a.A, i.val a.ξ, i.val a.M, i.val a.cutoff⟩\n\nomit [Std.IsLinearOrder F] [Std.LawfulOrderLT F] [OrderedRing F] in\nprivate theorem Embed.pow (i : Embed F) (x : Rat) (k : Nat) :\n    i.val (x^k) = (i.val x)^k := by\n  induction k with\n  | zero => rw [Rat.pow_zero, Semiring.pow_zero, i.one]\n  | succ k ih => rw [Rat.pow_succ, Semiring.pow_succ (i.val x), i.mul, ih]\n\nomit [Std.IsLinearOrder F] [Std.LawfulOrderLT F] [OrderedRing F] in\ntheorem Embed.valid (i : Embed F) {a : Base Rat} (h : a.Valid) : (i.lift a).Valid := by\n  unfold Base.Valid at *\n  simp only [Embed.lift, ← i.zero, ← i.one, ← i.add, ← i.sub, ← i.mul, i.lt, i.le]\n  obtain ⟨h1,h2,h3,h4,h5,h6,h7,h8,h9,h10⟩ := h\n  exact ⟨h1,h2,h3,h4,h5,h6,h7,h8,congrArg i.val h9,congrArg i.val h10⟩\n\nomit [Std.IsLinearOrder F] [Std.LawfulOrderLT F] [OrderedRing F] in\ntheorem Embed.policy (i : Embed F) {a : Base Rat} {s R : Rat} (h : a.Policy s R) :\n    (i.lift a).Policy (i.val s) (i.val R) := by\n  unfold Base.Policy at *\n  simp only [Embed.lift, ← i.zero, ← i.one, ← i.sub, ← i.mul, i.lt, i.le]\n  exact ⟨h.1,h.2.1,congrArg i.val h.2.2⟩\n\nstructure Flags where\n  active : Bool\n  growing : Bool\n  consumption : Bool\n  discount : Bool\n  deriving DecidableEq\n\ndef Flags.viable (f : Flags) : Bool := f.consumption && f.discount\n\ndef tests (a : Base Rat) (R : Rat) (m n : Nat) : Flags :=\n  ⟨decide (a.ω^m < (a.β * R)^n), decide (1 < a.β * R),\n   decide ((a.β * R)^n < a.M^m), decide ((a.β * R)^n < R^m)⟩\n\n/-- A failed strict comparison rules out an admissible balanced path even\nwithout root assumptions. A positive result assumes the required roots. -/\ndef Certified (b : Base F) (τ : F) (m n : Nat) (f : Flags) : Prop :=\n  (∀ g z p, Tail b τ m n g z p →\n    (b.ω < g ↔ f.active = true) ∧\n    (1 < g ↔ f.growing = true) ∧\n    (g < b.M ↔ f.consumption = true) ∧\n    (b.β * g < z ↔ f.discount = true)) ∧\n  (f.viable = false → ¬Viable b τ m n) ∧\n  (Roots F → (Viable b τ m n ↔ f.viable = true)) ∧\n  (Roots F → ((∃ g z p, Tail b τ m n g z p ∧ g < b.M ∧ b.β * g < z ∧ 1 < g) ↔\n    (f.viable && f.growing) = true))\n\ntheorem certify (i : Embed F) {a : Base Rat} {s R : Rat} {f : Flags}\n    (ha : a.Valid) (hs : a.Policy s R) (hm : 0 < m) (hn : 0 < n)\n    (ok : tests a R m n = f) : Certified (i.lift a) (i.val s) m n f := by\n  have hb := i.valid ha\n  have hr := i.policy hs\n  have check : ∀ g z p, Tail (i.lift a) (i.val s) m n g z p →\n      ((i.lift a).ω < g ↔ f.active = true) ∧\n      (1 < g ↔ f.growing = true) ∧\n      (g < (i.lift a).M ↔ f.consumption = true) ∧\n      ((i.lift a).β * g < z ↔ f.discount = true) := by\n    intro g z p t\n    rw [← ok]\n    simp only [tests, decide_eq_true_eq]\n    have result := classify hb hr hm hn t\n    rw [← (threshold hb hr).1] at result\n    simp only [Embed.lift, ← i.mul, ← i.pow, ← i.one, i.lt] at *\n    exact result\n  have good : f.viable = true ↔\n      ((i.lift a).β * i.val R)^n < (i.lift a).M^m ∧\n      ((i.lift a).β * i.val R)^n < (i.val R)^m := by\n    rw [← ok]\n    simp only [tests, Flags.viable, Bool.and_eq_true, decide_eq_true_eq, Embed.lift,\n      ← i.mul, ← i.pow, i.lt]\n  have iff_ok := fun roots => (viable_iff hb hr hm hn roots).trans good.symm\n  refine ⟨check, ?_, iff_ok, ?_⟩\n  · intro failed h\n    have := good.mpr (necessary hb hr hm hn h)\n    grind\n  · intro roots\n    rw [Bool.and_eq_true, ← iff_ok roots]\n    constructor\n    · rintro ⟨g,z,p,t,c,d,gr⟩\n      exact ⟨⟨g,z,p,t,c,d⟩,(check g z p t).2.1.mp gr⟩\n    · rintro ⟨⟨g,z,p,t,c,d⟩,gr⟩\n      exact ⟨g,z,p,t,c,d,(check g z p t).2.1.mpr gr⟩\n\ninductive Timing where\n  | permanent | temporary | announced | announcedTemporary\n  deriving DecidableEq\n\nstructure Plan where\n  rate : Rat\n  delay : Nat\n  duration : Nat\n  timing : Timing\n\ndef Plan.first (a : Plan) : Nat :=\n  match a.timing with\n  | .announced | .announcedTemporary => a.delay\n  | _ => 0\n\ndef Plan.finite (a : Plan) : Bool :=\n  match a.timing with\n  | .temporary | .announcedTemporary => true\n  | _ => false\n\ndef Plan.rateAt (a : Plan) (t : Nat) : Rat :=\n  if a.first ≤ t ∧ (a.finite = false ∨ t < a.first + a.duration) then a.rate else 0\n\ndef Plan.start (a : Plan) : Nat :=\n  if a.rate = 0 then 0 else a.first + (if a.finite then a.duration else 0)\n\ndef Plan.tailRate (a : Plan) : Rat := if a.finite then 0 else a.rate\n\n/-- A finite subsidy is absent from every date of the tail. -/\ntheorem Plan.steady (a : Plan) (t : Nat) (ht : a.start ≤ t) : a.rateAt t = a.tailRate := by\n  unfold Plan.start at ht\n  unfold Plan.rateAt Plan.tailRate\n  cases hf : a.finite <;> simp only [hf] at ht <;> split <;> grind\n\nend EconSpec.KnowledgeGrowth\n\n#print axioms EconSpec.KnowledgeGrowth.returns\n#print axioms EconSpec.KnowledgeGrowth.threshold\n#print axioms EconSpec.KnowledgeGrowth.correction\n#print axioms EconSpec.KnowledgeGrowth.reduce_tail\n#print axioms EconSpec.KnowledgeGrowth.recover_price\n#print axioms EconSpec.KnowledgeGrowth.classify\n#print axioms EconSpec.KnowledgeGrowth.growth_boundary\n#print axioms EconSpec.KnowledgeGrowth.exists_tail\n#print axioms EconSpec.KnowledgeGrowth.unique_tail\n#print axioms EconSpec.KnowledgeGrowth.necessary\n#print axioms EconSpec.KnowledgeGrowth.viable_iff\n#print axioms EconSpec.KnowledgeGrowth.positive_growth_iff\n#print axioms EconSpec.KnowledgeGrowth.planner\n#print axioms EconSpec.KnowledgeGrowth.higher_rate\n#print axioms EconSpec.KnowledgeGrowth.ratios\n#print axioms EconSpec.KnowledgeGrowth.Embed.valid\n#print axioms EconSpec.KnowledgeGrowth.Embed.policy\n#print axioms EconSpec.KnowledgeGrowth.certify\n#print axioms EconSpec.KnowledgeGrowth.Plan.steady\n",
+    "source": "import KnowledgeGrowth\nopen Lean.Grind EconSpec.KnowledgeGrowth\n\ndef a : Base Rat := ⟨(24/25), (23/25), (9/20), (7/20), 1, (127/100), (-43/146)⟩\ndef plan : Plan := ⟨(1/4), 3, 4, .announcedTemporary⟩\ndef m : Nat := 2\ndef n : Nat := 1\ndef baselineR : Rat := (431/400)\ndef baselineFlags : Flags := ⟨true, true, true, true⟩\ndef permanentR : Rat := (113/100)\ndef permanentFlags : Flags := ⟨true, true, true, true⟩\ndef correctiveR : Rat := (127/100)\ndef correctiveFlags : Flags := ⟨true, true, true, true⟩\ndef candidateR : Rat := (431/400)\ndef candidateFlags : Flags := ⟨true, true, true, true⟩\n\ntheorem parameters :\n    0 < m ∧ 0 < n ∧ (m : Rat) / n = 2 ∧\n    a.β = (24/25) ∧ a.ω = 1 - (2/25) ∧ a.α = (9/20) ∧\n    a.A = (7/20) ∧ a.ξ = 1 ∧\n    0 < (1 : Rat) ∧\n    plan.rate = (1/4) ∧ plan.timing = .announcedTemporary ∧\n    plan.delay = 3 ∧ plan.duration = 4 ∧\n    plan.start = 7 ∧ plan.start < 16 := by\n  decide +kernel\n\ntheorem calibration : a.Valid := by\n  unfold Base.Valid\n  decide +kernel\n\ntheorem coefficients :\n    a.M = (127/100) ∧ a.cutoff = (-43/146) ∧\n    1 - a.α = (11/20) ∧ correctiveR = a.M ∧\n    0 = 0 ∧\n    a.β * baselineR = (1293/1250) ∧\n    baselineFlags.viable = true ∧\n    (baselineFlags.viable && baselineFlags.growing) = true ∧\n    plan.rate = (1/4) ∧\n    a.β * permanentR = (678/625) ∧\n    permanentFlags.viable = true ∧\n    (permanentFlags.viable && permanentFlags.growing) = true ∧\n    (1 - a.α) = (11/20) ∧\n    a.β * correctiveR = (762/625) ∧\n    correctiveFlags.viable = true ∧\n    (correctiveFlags.viable && correctiveFlags.growing) = true ∧\n    plan.tailRate = 0 ∧\n    a.β * candidateR = (1293/1250) ∧\n    candidateFlags.viable = true ∧\n    (candidateFlags.viable && candidateFlags.growing) = true := by\n  decide +kernel\n\ntheorem stationary (t : Nat) (ht : 7 ≤ t) :\n    plan.rateAt t = 0 := by\n  have start : plan.start = 7 := by decide +kernel\n  rw [plan.steady t (by rw [start]; exact ht)]\n  decide +kernel\n\nvariable {F : Type u} [Field F] [LE F] [LT F] [Std.IsLinearOrder F]\n  [Std.LawfulOrderLT F] [OrderedRing F]\n\ntheorem baseline (i : Embed F) :\n    Certified (i.lift a) (i.val 0) m n baselineFlags :=\n  certify (R := baselineR) i calibration (by unfold Base.Policy; decide +kernel)\n    parameters.1 parameters.2.1 (by decide +kernel)\n\ntheorem permanent (i : Embed F) :\n    Certified (i.lift a) (i.val plan.rate) m n permanentFlags :=\n  certify (R := permanentR) i calibration (by unfold Base.Policy; decide +kernel)\n    parameters.1 parameters.2.1 (by decide +kernel)\n\ntheorem corrective (i : Embed F) :\n    Certified (i.lift a) (i.val (1 - a.α)) m n correctiveFlags :=\n  certify (R := correctiveR) i calibration (by unfold Base.Policy; decide +kernel)\n    parameters.1 parameters.2.1 (by decide +kernel)\n\ntheorem checked (i : Embed F) :\n    Certified (i.lift a) (i.val plan.tailRate) m n candidateFlags :=\n  certify (R := candidateR) i calibration (by unfold Base.Policy; decide +kernel)\n    parameters.1 parameters.2.1 (by decide +kernel)\n\ntheorem growth_cutoff (i : Embed F) (τ r g z p : F)\n    (h : (i.lift a).Policy τ r) (t : Tail (i.lift a) τ m n g z p) :\n    1 < g ↔ i.val a.cutoff < τ :=\n  (classify (i.valid calibration) h parameters.1 parameters.2.1 t).2.1\n\ntheorem shadow_price (i : Embed F) (g z p : F)\n    (t : Tail (i.lift a) (1 - i.val a.α) m n g z p) :\n    0 < p / i.val a.α ∧ i.val a.ξ * (p / i.val a.α) ≤ 1 ∧\n    (g - i.val a.ω) * (1 - i.val a.ξ * (p / i.val a.α)) = 0 ∧\n    (p / i.val a.α) * z = i.val a.β * (i.val a.A + i.val a.ω * (p / i.val a.α)) :=\n  planner (i.valid calibration) t\n\n#print axioms parameters\n#print axioms calibration\n#print axioms coefficients\n#print axioms stationary\n#print axioms baseline\n#print axioms permanent\n#print axioms corrective\n#print axioms checked\n#print axioms growth_cutoff\n#print axioms shadow_price\n",
+    "toolchain": "leanprover/lean4:v4.24.0",
+    "status": "checked",
+    "evidence": {
+      "calculation": "verified",
+      "theorem": "proved_conditional"
+    },
+    "theorem": "EconSpec.KnowledgeGrowth.certify",
+    "binding": {
+      "model": {
+        "kind": "growth.knowledge_compute",
+        "parameters": {
+          "beta": "24/25",
+          "sigma": "2",
+          "alpha": "9/20",
+          "productivity": "7/20",
+          "innovation_efficiency": "1",
+          "depreciation": "2/25",
+          "initial_knowledge": "1"
+        },
+        "policy": {
+          "rate": "1/4",
+          "delay": 3,
+          "duration": 4,
+          "timing": "announced_temporary"
+        },
+        "periods": 16,
+        "source": "EconSpec 自拟的无限期知识积累情景，参数为教学假设。"
+      },
+      "theorems": [
+        "EconSpec.KnowledgeGrowth.returns",
+        "EconSpec.KnowledgeGrowth.threshold",
+        "EconSpec.KnowledgeGrowth.correction",
+        "EconSpec.KnowledgeGrowth.reduce_tail",
+        "EconSpec.KnowledgeGrowth.recover_price",
+        "EconSpec.KnowledgeGrowth.classify",
+        "EconSpec.KnowledgeGrowth.growth_boundary",
+        "EconSpec.KnowledgeGrowth.exists_tail",
+        "EconSpec.KnowledgeGrowth.unique_tail",
+        "EconSpec.KnowledgeGrowth.necessary",
+        "EconSpec.KnowledgeGrowth.viable_iff",
+        "EconSpec.KnowledgeGrowth.positive_growth_iff",
+        "EconSpec.KnowledgeGrowth.planner",
+        "EconSpec.KnowledgeGrowth.higher_rate",
+        "EconSpec.KnowledgeGrowth.ratios",
+        "EconSpec.KnowledgeGrowth.Embed.valid",
+        "EconSpec.KnowledgeGrowth.Embed.policy",
+        "EconSpec.KnowledgeGrowth.certify",
+        "EconSpec.KnowledgeGrowth.Plan.steady",
+        "parameters",
+        "calibration",
+        "coefficients",
+        "stationary",
+        "baseline",
+        "permanent",
+        "corrective",
+        "checked",
+        "growth_cutoff",
+        "shadow_price"
+      ],
+      "variables": {
+        "β": "beta",
+        "ω": "1-depreciation",
+        "α": "alpha",
+        "A": "productivity",
+        "ξ": "innovation_efficiency",
+        "m/n": "sigma",
+        "τ": "tail.rate",
+        "r": "replacement_return",
+        "M": "social_return",
+        "g": "tail.growth_factor",
+        "z": "g^sigma",
+        "p": "tail.asset_price"
+      }
+    },
+    "assumptions": [
+      "Stationary policy, common constant consumption and knowledge growth, constant patent price.",
+      "Euler and entry conditions with z > 0, z^n = g^m for sigma = m/n.",
+      "An ordered field embedding of the model's exact rational inputs. Existence uses positive integer roots.",
+      "Admissibility requires positive consumption and the discount ratio strictly below one."
+    ],
+    "claim": "The unique balanced tail satisfies exact tests for investment, net growth, consumption and discounting. Failing either admissibility test rules out a viable balanced tail. The corrective subsidy equalizes replacement and social returns and implements the planner's stationary first-order conditions. Transition paths, infinite sums and global welfare optimality are outside this proof.",
+    "compiled": {
+      "kind": "growth.knowledge_compute",
+      "model_origin": "original_extension",
+      "source": "EconSpec 自拟的无限期知识积累情景，参数为教学假设。",
+      "parameters": {
+        "beta": "24/25",
+        "sigma": "2",
+        "alpha": "9/20",
+        "productivity": "7/20",
+        "innovation_efficiency": "1",
+        "depreciation": "2/25",
+        "initial_knowledge": "1"
+      },
+      "policy": {
+        "rate": "1/4",
+        "delay": 3,
+        "duration": 4,
+        "timing": "announced_temporary"
+      },
+      "numeraire": "one unit of final output, also the gross price of one compute unit",
+      "horizon": "infinite, perfect foresight from date zero",
+      "objective": "maximize sum_t beta^t * u(C[t]) over consumption and nonnegative patent holdings",
+      "display_periods": 16,
+      "tail_start": 7,
+      "policy_path": [
+        "0",
+        "0",
+        "0",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "assumptions": [
+        "A continuum of price-taking households treats aggregate knowledge, prices and lump-sum taxes as given.",
+        "Each household supplies one unit of labor. Patent rights are tradable and holdings are nonnegative.",
+        "New patents first earn rents next period. Used patents can trade below replacement cost.",
+        "The stationary policy tail follows a balanced growth path and satisfies transversality."
+      ],
+      "definitions": {
+        "K": "knowledge at the start of a period",
+        "Kbar": "economy-wide knowledge per worker",
+        "Z": "new_knowledge",
+        "I": "innovation_compute",
+        "C": "consumption",
+        "Y": "output",
+        "w": "wage",
+        "r": "rental per patent",
+        "p": "ex-dividend asset_price",
+        "omega": "1-depreciation",
+        "xi": "innovation_efficiency",
+        "A": "productivity",
+        "M": "omega+xi*A",
+        "prime": "next date"
+      },
+      "variables": {
+        "knowledge": "positive",
+        "next_knowledge": "positive",
+        "output": "positive",
+        "consumption": "positive",
+        "asset_price": "positive",
+        "wage": "positive",
+        "rental": "positive",
+        "gross_return": "positive",
+        "knowledge_factor": "positive",
+        "consumption_factor": "positive",
+        "rate": "nonnegative",
+        "innovation_compute": "nonnegative",
+        "new_knowledge": "nonnegative",
+        "compute_payment": "nonnegative",
+        "subsidy": "nonnegative",
+        "tax": "nonnegative",
+        "government_balance": "real",
+        "utility": "real",
+        "continuation": "real"
+      },
+      "equations": [
+        {
+          "id": "initial",
+          "expression": "K[0] = initial_knowledge",
+          "variables": [
+            "knowledge"
+          ],
+          "used_for_closure": true,
+          "source": "EconSpec knowledge economy, docs/knowledge-growth.md"
+        },
+        {
+          "id": "production",
+          "expression": "Y = A*k^alpha*(Kbar*L)^(1-alpha), k=Kbar=K, L=1",
+          "variables": [
+            "knowledge",
+            "output"
+          ],
+          "used_for_closure": true,
+          "source": "EconSpec knowledge economy, docs/knowledge-growth.md"
+        },
+        {
+          "id": "capital_demand",
+          "expression": "r*K = alpha*Y",
+          "variables": [
+            "rental",
+            "knowledge",
+            "output"
+          ],
+          "used_for_closure": true,
+          "source": "EconSpec knowledge economy, docs/knowledge-growth.md"
+        },
+        {
+          "id": "labor_demand",
+          "expression": "w = (1-alpha)*Y",
+          "variables": [
+            "wage",
+            "output"
+          ],
+          "used_for_closure": true,
+          "source": "EconSpec knowledge economy, docs/knowledge-growth.md"
+        },
+        {
+          "id": "compute",
+          "expression": "payment = (1-rate)*I",
+          "variables": [
+            "compute_payment",
+            "rate",
+            "innovation_compute"
+          ],
+          "used_for_closure": true,
+          "source": "EconSpec knowledge economy, docs/knowledge-growth.md"
+        },
+        {
+          "id": "innovation",
+          "expression": "Z = xi*I",
+          "variables": [
+            "new_knowledge",
+            "innovation_compute"
+          ],
+          "used_for_closure": true,
+          "source": "EconSpec knowledge economy, docs/knowledge-growth.md"
+        },
+        {
+          "id": "free_entry",
+          "expression": "0 <= I perpendicular to 1-rate-xi*p >= 0",
+          "variables": [
+            "innovation_compute",
+            "rate",
+            "asset_price"
+          ],
+          "used_for_closure": true,
+          "source": "EconSpec knowledge economy, docs/knowledge-growth.md"
+        },
+        {
+          "id": "accumulation",
+          "expression": "K' = omega*K + Z",
+          "variables": [
+            "knowledge",
+            "next_knowledge",
+            "new_knowledge"
+          ],
+          "used_for_closure": true,
+          "source": "EconSpec knowledge economy, docs/knowledge-growth.md"
+        },
+        {
+          "id": "subsidy",
+          "expression": "subsidy = rate*I",
+          "variables": [
+            "subsidy",
+            "rate",
+            "innovation_compute"
+          ],
+          "used_for_closure": true,
+          "source": "EconSpec knowledge economy, docs/knowledge-growth.md"
+        },
+        {
+          "id": "government",
+          "expression": "tax = subsidy",
+          "variables": [
+            "tax",
+            "subsidy"
+          ],
+          "used_for_closure": true,
+          "source": "EconSpec knowledge economy, docs/knowledge-growth.md"
+        },
+        {
+          "id": "balance",
+          "expression": "government_balance = tax - subsidy",
+          "variables": [
+            "government_balance",
+            "tax",
+            "subsidy"
+          ],
+          "used_for_closure": true,
+          "source": "EconSpec knowledge economy, docs/knowledge-growth.md"
+        },
+        {
+          "id": "household",
+          "expression": "C + tax + p*K' = w + (r+omega*p)*K",
+          "variables": [
+            "consumption",
+            "tax",
+            "asset_price",
+            "next_knowledge",
+            "wage",
+            "rental",
+            "knowledge"
+          ],
+          "used_for_closure": true,
+          "source": "EconSpec knowledge economy, docs/knowledge-growth.md"
+        },
+        {
+          "id": "euler",
+          "expression": "p*C^(-sigma) = beta*(r'+omega*p')*(C')^(-sigma)",
+          "variables": [
+            "asset_price",
+            "consumption",
+            "rental"
+          ],
+          "used_for_closure": true,
+          "source": "EconSpec knowledge economy, docs/knowledge-growth.md"
+        },
+        {
+          "id": "utility",
+          "expression": "u = log C if sigma=1, else (C^(1-sigma)-1)/(1-sigma)",
+          "variables": [
+            "utility",
+            "consumption"
+          ],
+          "used_for_closure": true,
+          "source": "EconSpec knowledge economy, docs/knowledge-growth.md"
+        },
+        {
+          "id": "continuation",
+          "expression": "V = u + beta*V'",
+          "variables": [
+            "utility",
+            "continuation"
+          ],
+          "used_for_closure": true,
+          "source": "EconSpec knowledge economy, docs/knowledge-growth.md"
+        },
+        {
+          "id": "return",
+          "expression": "gross_return*p = r'+omega*p'",
+          "variables": [
+            "gross_return",
+            "asset_price",
+            "rental"
+          ],
+          "used_for_closure": true,
+          "source": "EconSpec knowledge economy, docs/knowledge-growth.md"
+        },
+        {
+          "id": "knowledge_factor",
+          "expression": "knowledge_factor*K = K'",
+          "variables": [
+            "knowledge_factor",
+            "knowledge",
+            "next_knowledge"
+          ],
+          "used_for_closure": true,
+          "source": "EconSpec knowledge economy, docs/knowledge-growth.md"
+        },
+        {
+          "id": "consumption_factor",
+          "expression": "consumption_factor*C = C'",
+          "variables": [
+            "consumption_factor",
+            "consumption"
+          ],
+          "used_for_closure": true,
+          "source": "EconSpec knowledge economy, docs/knowledge-growth.md"
+        },
+        {
+          "id": "balanced_tail",
+          "expression": "C'/C = K'/K = g, p'=p, beta*g^(1-sigma)<1",
+          "variables": [
+            "consumption_factor",
+            "knowledge_factor",
+            "asset_price"
+          ],
+          "used_for_closure": true,
+          "source": "EconSpec knowledge economy, docs/knowledge-growth.md"
+        },
+        {
+          "id": "output_market",
+          "expression": "C + I = Y",
+          "variables": [
+            "consumption",
+            "innovation_compute",
+            "output"
+          ],
+          "used_for_closure": false,
+          "source": "EconSpec knowledge economy, docs/knowledge-growth.md"
+        },
+        {
+          "id": "research_profit",
+          "expression": "p*Z = payment",
+          "variables": [
+            "asset_price",
+            "new_knowledge",
+            "compute_payment"
+          ],
+          "used_for_closure": false,
+          "source": "EconSpec knowledge economy, docs/knowledge-growth.md"
+        },
+        {
+          "id": "firm_profit",
+          "expression": "w + r*K = Y",
+          "variables": [
+            "wage",
+            "rental",
+            "knowledge",
+            "output"
+          ],
+          "used_for_closure": false,
+          "source": "EconSpec knowledge economy, docs/knowledge-growth.md"
+        },
+        {
+          "id": "transversality",
+          "expression": "lim beta^t*C^(-sigma)*p*K' = 0",
+          "variables": [
+            "asset_price",
+            "consumption",
+            "next_knowledge"
+          ],
+          "used_for_closure": false,
+          "source": "EconSpec knowledge economy, docs/knowledge-growth.md"
+        }
+      ],
+      "reduced_system": {
+        "method": "balanced_growth_tail_then_backward_induction",
+        "terminal_growth": "max(omega, (beta*(omega+alpha*A*xi/(1-rate)))^(1/sigma))",
+        "finite_conditions": [
+          "0 < g < M",
+          "beta*g^(1-sigma) < 1"
+        ],
+        "backward_step": "x=C/K. At the replacement cost, x=M*x'/(consumption_factor+xi*x'). If x>A, set I=0 and recover p from Euler.",
+        "corrective_rate": "11/20"
+      }
+    },
+    "solution": {
+      "scope": "balanced_growth_tail",
+      "omega": "23/25",
+      "social_return": "127/100",
+      "growth_cutoff": "-43/146",
+      "corrective_rate": "11/20",
+      "tail_start": 7,
+      "candidate": {
+        "rate": "0",
+        "replacement_return": "431/400",
+        "discounted_return": "1293/1250",
+        "active": true,
+        "growth_above_one": true,
+        "positive_consumption": true,
+        "discount_below_one": true,
+        "viable": true,
+        "viable_positive_growth": true
+      },
+      "baseline": {
+        "rate": "0",
+        "replacement_return": "431/400",
+        "discounted_return": "1293/1250",
+        "active": true,
+        "growth_above_one": true,
+        "positive_consumption": true,
+        "discount_below_one": true,
+        "viable": true,
+        "viable_positive_growth": true
+      },
+      "permanent": {
+        "rate": "1/4",
+        "replacement_return": "113/100",
+        "discounted_return": "678/625",
+        "active": true,
+        "growth_above_one": true,
+        "positive_consumption": true,
+        "discount_below_one": true,
+        "viable": true,
+        "viable_positive_growth": true
+      },
+      "corrective": {
+        "rate": "11/20",
+        "replacement_return": "127/100",
+        "discounted_return": "762/625",
+        "active": true,
+        "growth_above_one": true,
+        "positive_consumption": true,
+        "discount_below_one": true,
+        "viable": true,
+        "viable_positive_growth": true
+      }
+    },
+    "lean": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "axioms": {
+      "EconSpec.KnowledgeGrowth.returns": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.KnowledgeGrowth.threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.KnowledgeGrowth.correction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.KnowledgeGrowth.reduce_tail": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.KnowledgeGrowth.recover_price": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.KnowledgeGrowth.classify": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.KnowledgeGrowth.growth_boundary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.KnowledgeGrowth.exists_tail": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.KnowledgeGrowth.unique_tail": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.KnowledgeGrowth.necessary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.KnowledgeGrowth.viable_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.KnowledgeGrowth.positive_growth_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.KnowledgeGrowth.planner": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.KnowledgeGrowth.higher_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.KnowledgeGrowth.ratios": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.KnowledgeGrowth.Embed.valid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.KnowledgeGrowth.Embed.policy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.KnowledgeGrowth.certify": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.KnowledgeGrowth.Plan.steady": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "parameters": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "calibration": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coefficients": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stationary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "baseline": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "permanent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "corrective": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checked": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "growth_cutoff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "shadow_price": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

@@ -16,6 +16,9 @@ from .resources import bundled_dir
 
 _STATIC = Path(__file__).resolve().parent / "static"
 _ASSETS = {
+    "/paths": (_STATIC / "paths.html", "text/html"),
+    "/paths.js": (_STATIC / "paths.js", "text/javascript"),
+    "/paths.css": (_STATIC / "paths.css", "text/css"),
     "/boxes": (_STATIC / "boxes.html", "text/html"),
     "/boxes.js": (_STATIC / "boxes.js", "text/javascript"),
     "/boxes.css": (_STATIC / "boxes.css", "text/css"),
@@ -28,6 +31,9 @@ _ASSETS = {
     **{
         f"/{name}.json": (bundled_dir("examples") / f"{name}.json", "application/json")
         for name in (
+            "ramsey",
+            "knowledge_growth",
+            "generations",
             "policy_box",
             "varieties",
             "production_network",
@@ -76,6 +82,11 @@ _ASSETS = {
     "/three_goods.json": (bundled_dir("examples") / "three_goods.json", "application/json"),
     "/EconSpec.lean": (bundled_dir("formal") / "EconSpec.lean", "text/plain"),
 }
+
+
+PAGES = tuple(
+    path[1:] for path, (_, mime) in _ASSETS.items() if mime == "text/html" and path != "/"
+)
 
 
 @lru_cache(maxsize=1)
@@ -182,9 +193,11 @@ def make_server(port: int = 8765) -> ThreadingHTTPServer:
     return ThreadingHTTPServer(("127.0.0.1", port), _Handler)
 
 
-def serve(port: int, *, open_browser: bool = False) -> None:
+def serve(port: int, *, open_browser: bool = False, page: str = "") -> None:
+    if page != "" and page not in PAGES:
+        raise SpecError("invalid_page", "page", "Select a bundled lab page.")
     with make_server(port) as server:
-        url = f"http://127.0.0.1:{server.server_port}/"
+        url = f"http://127.0.0.1:{server.server_port}/{page}"
         print(f"EconSpec  ·  {url}  ·  Ctrl+C to stop", flush=True)
         if open_browser:
             webbrowser.open(url)

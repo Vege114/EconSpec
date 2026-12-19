@@ -3,9 +3,21 @@
 from __future__ import annotations
 
 import math
+from dataclasses import replace
 from decimal import Decimal
+from sys import float_info
 
-from . import heckscher, instruments, network, system, trade, varieties
+from . import (
+    heckscher,
+    instruments,
+    knowledge_growth,
+    network,
+    olg,
+    ramsey,
+    system,
+    trade,
+    varieties,
+)
 from .analyses import ANALYSES
 from .api import call_tool
 from .model import SpecError, fields
@@ -85,6 +97,13 @@ _ALLOCATION_ROOTS = {
     varieties.KIND: ("candidate", "baseline", "labor_barrier", "planner"),
     heckscher.KIND: ("candidate",),
 }
+_MAX_NUMBER = Decimal.from_float(float_info.max)
+
+
+def _in_float_range(value):
+    if type(value) is Decimal:
+        return value.is_finite() and value.copy_abs() <= _MAX_NUMBER
+    return type(value) in (float, int) and -float_info.max <= value <= float_info.max
 
 
 def _allocation_level(kind, path):
@@ -110,11 +129,7 @@ def _compare(saved, computed, path: str, *, model=None) -> None:
     """Find a discrepancy, keeping JSON booleans distinct from integers."""
     # A browser serializes 1.0 as 1, and the CLI parses decimals losslessly.
     # Only the numeric backend produces floats. Leave exact strings unchanged.
-    if (
-        isinstance(computed, float)
-        and type(saved) in (float, Decimal, int)
-        and -1e308 <= saved <= 1e308
-    ):
+    if isinstance(computed, float) and _in_float_range(saved):
         key = path.rsplit(".", 1)[-1]
         kind = model.get("kind") if isinstance(model, dict) else None
         user_field = kind == system.KIND and any(
@@ -144,6 +159,19 @@ def _compare(saved, computed, path: str, *, model=None) -> None:
             and ".residuals." not in path
             and not funding_gap
         )
+        # The two decimal dynamic backends publish deterministic levels.
+        # Near the income, investment and discount boundaries, accepting a
+        # small relative change in a gross factor can erase the net margin.
+        if kind in (knowledge_growth.KIND, olg.KIND):
+            if Decimal(str(saved)) == Decimal(str(computed)):
+                return
+            raise SpecError("replay_mismatch", path, "The published dynamic path changed.")
+        if kind == ramsey.KIND:
+            # The series include signed investment and saving. Even a tiny
+            # amount has an economically meaningful sign and may be exactly zero.
+            level = (key.endswith("]") and (".candidate." in path or ".baseline." in path)) or (
+                ".steady_state." in path and key != "euler_residual"
+            )
         if kind in _ALLOCATION_ROOTS:
             level = _allocation_level(kind, path)
         if user_field:
@@ -159,6 +187,10 @@ def _compare(saved, computed, path: str, *, model=None) -> None:
                 and ".residuals." not in path
             )
             or (user_field and ".parameters." in path)
+            or (
+                kind == ramsey.KIND
+                and (".compiled.model." in path or path.startswith("record.result.model."))
+            )
             or (level and computed == 0)
             or (path.startswith("record.result.axes[") and ".values[" in path)
         ):
@@ -183,6 +215,36 @@ def _compare(saved, computed, path: str, *, model=None) -> None:
         if not isinstance(computed, (list, dict)) and saved == computed:
             return
     raise SpecError("replay_mismatch", path, "Saved output differs from the recomputed result.")
+
+
+def _audit_ramsey(model, saved, path):
+    # A small relative perturbation of the capital stock can overwhelm net
+    # investment. Check the equations on the saved path as well as the new one.
+    m = ramsey.parse(model)
+    for side, scenario in (
+        ("candidate", m),
+        ("baseline", replace(m, productivity=m.baseline_productivity)),
+    ):
+        try:
+            if ramsey.verify(scenario, saved[side])["valid"]:
+                continue
+        except SpecError:
+            pass
+        raise SpecError(
+            "replay_mismatch", f"{path}.{side}", "The saved Ramsey path fails its own audit."
+        )
+    # Subtract the published binary64 levels, not a second platform's solve.
+    for key, series in saved["candidate"].items():
+        if not isinstance(series, list):
+            continue
+        diff = "delta_" + key
+        for i, (x, y) in enumerate(zip(series, saved["baseline"][key], strict=True)):
+            if float(saved["comparison"][diff][i]) != float(x) - float(y):
+                raise SpecError(
+                    "replay_mismatch",
+                    f"{path}.comparison.{diff}[{i}]",
+                    "The saved change does not match the two paths.",
+                )
 
 
 def _recompute(record: dict) -> tuple[dict, dict]:
@@ -217,6 +279,11 @@ def _recompute(record: dict) -> tuple[dict, dict]:
         report.update(recorded_lean=saved["lean"], current_lean=computed["lean"])
         saved = {**saved, "lean": computed["lean"]}
     _compare(saved, computed, "record.result", model=args.get("model"))
+    if name in ("run_model", "solve_equilibrium") and args["model"].get("kind") == ramsey.KIND:
+        if name == "run_model":
+            _audit_ramsey(args["model"], saved["solution"], "record.result.solution")
+        else:
+            _audit_ramsey(args["model"], saved, "record.result")
     if "comparative_statics" in record:
         curve = record["comparative_statics"]
         try:

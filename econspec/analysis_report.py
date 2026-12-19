@@ -667,7 +667,14 @@ def _boxes(r):
     }
 
 
+def _paths(result):
+    from .path_report import render
+
+    return render(result)
+
+
 _RENDERERS = {
+    "run_model": _paths,
     "certify_box": _boxes,
     "scan_regions": _regions,
     "choose_policy": _choice,

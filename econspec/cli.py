@@ -37,6 +37,14 @@ def _parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("demo", help="Run the two-household redistribution experiment.")
     lab = commands.add_parser("serve", help="Start the local interactive lab on 127.0.0.1.")
+    from .server import PAGES
+
+    lab.add_argument(
+        "--page",
+        choices=PAGES,
+        default="",
+        help="Start at a specific lab page, for example paths or library.",
+    )
     lab.add_argument("--port", type=int, default=8765, help="Use 0 to select an available port.")
     lab.add_argument(
         "--open", action="store_true", help="Open the local lab in your default browser."
@@ -66,6 +74,13 @@ def _parser() -> argparse.ArgumentParser:
         output = experiment.add_mutually_exclusive_group()
         output.add_argument("--record", action="store_true", help="Include replayable inputs.")
         output.add_argument("--output", type=Path, help="Save a new offline report directory.")
+    paths = commands.add_parser(
+        "paths", help="Summarize a dynamic model or save its trajectories and comparisons."
+    )
+    paths.add_argument("model", help="Dynamic model JSON or - for stdin.")
+    output = paths.add_mutually_exclusive_group()
+    output.add_argument("--record", action="store_true", help="Print a replayable model record.")
+    output.add_argument("--output", type=Path, help="Save an offline report in a new directory.")
     report = commands.add_parser(
         "verify-report", help="Replay and verify an offline analysis report."
     )
@@ -88,6 +103,15 @@ def _parser() -> argparse.ArgumentParser:
         "plan", help="Draft an innovation compute subsidy study without running it."
     )
     plan.add_argument("question", help="Chinese or English research question.")
+    growth = commands.add_parser(
+        "plan-growth", help="Draft a subsidy schedule for knowledge growth."
+    )
+    growth.add_argument(
+        "question", help="Specify a subsidy rate, start date and duration in Chinese or English."
+    )
+    growth.add_argument(
+        "--model", action="store_true", help="Print just the model for a complete question."
+    )
     mix = commands.add_parser(
         "plan-policies", help="Draft a policy portfolio for review, without solving."
     )
@@ -234,7 +258,7 @@ def _execute(args: argparse.Namespace) -> dict | list | str | None:
     if cmd == "serve":
         from .server import serve
 
-        serve(args.port, open_browser=args.open)
+        serve(args.port, open_browser=args.open, page=args.page)
         return None
     if cmd == "tools":
         return tool_definitions()
@@ -252,6 +276,21 @@ def _execute(args: argparse.Namespace) -> dict | list | str | None:
                 return result["arguments"]
             return call_tool("export_library", {"id": args.id})
         return result
+    if cmd == "paths":
+        from .analysis_report import save_report as save_paths
+        from .path_report import KINDS, render
+
+        model = _read(args.model)
+        if model.get("kind") not in KINDS:
+            raise SpecError(
+                "unsupported_report",
+                "model.kind",
+                "Select a Ramsey, overlapping generations or knowledge growth model.",
+            )
+        record = call_tool("export_experiment", {"model": model})
+        if args.output:
+            return save_paths(args.output, record)
+        return record if args.record else render(record["result"], brief=True)
     if cmd == "verify-report":
         from .analysis_report import verify_report
 
@@ -297,6 +336,17 @@ def _execute(args: argparse.Namespace) -> dict | list | str | None:
         return describe(data) + (
             f"\n离线报告    {(args.output / 'index.html').resolve()}" if args.output else ""
         )
+    if cmd == "plan-growth":
+        draft = call_tool("plan_growth", {"question": args.question})
+        if args.model:
+            if not draft["ready"]:
+                raise SpecError(
+                    "incomplete_plan",
+                    "question",
+                    " ".join(item["message"] for item in draft["issues"]),
+                )
+            return draft["model"]
+        return draft
     if cmd == "plan-policies":
         return call_tool("plan_policies", {"question": args.question})
     if cmd == "plan":
@@ -414,6 +464,11 @@ def _execute(args: argparse.Namespace) -> dict | list | str | None:
 
 
 def main() -> None:
+    # Redirected reports and JSON must round-trip through the UTF-8 reader
+    # even when the shell uses a legacy code page for pipes.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure") and not stream.isatty():
+            stream.reconfigure(encoding="utf-8")
     args = _parser().parse_args()
     try:
         result = _execute(args)

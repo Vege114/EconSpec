@@ -1,0 +1,666 @@
+{
+  "format_version": "2",
+  "tool": "run_model",
+  "arguments": {
+    "model": {
+      "kind": "growth.ramsey",
+      "parameters": {
+        "alpha": "1/3",
+        "beta": "0.96",
+        "delta": "0.08",
+        "sigma": 2,
+        "initial_capital": 3,
+        "bequest_weight": 1
+      },
+      "productivity": [
+        1,
+        1,
+        1,
+        1,
+        "1.1",
+        "1.1",
+        "1.1",
+        "1.1",
+        1,
+        1,
+        1,
+        1
+      ],
+      "baseline_productivity": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "result": {
+    "compiled": {
+      "kind": "growth.ramsey",
+      "model": {
+        "kind": "growth.ramsey",
+        "parameters": {
+          "alpha": 0.3333333333333333,
+          "beta": 0.96,
+          "delta": 0.08,
+          "sigma": 2.0,
+          "initial_capital": 3.0,
+          "bequest_weight": 1.0
+        },
+        "productivity": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.1,
+          1.1,
+          1.1,
+          1.1,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "baseline_productivity": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "periods": 12,
+      "numeraire": "current consumption good",
+      "reference": {
+        "title": "Cass–Koopmans planning problem, QuantEcon",
+        "url": "https://python.quantecon.org/cass_koopmans_1.html"
+      },
+      "assumptions": [
+        "Two separate perfect-foresight paths, each known at date zero, with identical preferences and initial capital.",
+        "Labor is fixed at one. Installed capital can be converted back into the consumption good.",
+        "No borrowing or aggregate uncertainty. Positive consumption and positive productive capital."
+      ],
+      "objective": "Maximize W over consumption and next-period capital given the resource constraints.",
+      "preferences": "u(z)=log(z) if sigma=1, otherwise (z^(1-sigma)-1)/(1-sigma).",
+      "terminal": "capital[T]^sigma = beta*bequest_weight*consumption[T-1]^sigma",
+      "variables": {
+        "capital": 13,
+        "consumption": 12,
+        "output": 12,
+        "investment": 12,
+        "saving_rate": 12,
+        "wage": 12,
+        "rental": 12,
+        "gross_return": 12,
+        "W": 1
+      },
+      "equations": [
+        {
+          "id": "initial",
+          "expression": "capital[0] = initial_capital",
+          "source": "Predetermined capital",
+          "first": 0,
+          "last": 0,
+          "count": 1,
+          "used_for_closure": true
+        },
+        {
+          "id": "production",
+          "expression": "output[t] = productivity[t]*capital[t]^alpha",
+          "source": "Competitive Cobb–Douglas production with one unit of labor",
+          "first": 0,
+          "last": 11,
+          "count": 12,
+          "used_for_closure": true
+        },
+        {
+          "id": "labor_price",
+          "expression": "wage[t] = (1-alpha)*output[t]",
+          "source": "Competitive Cobb–Douglas production with one unit of labor",
+          "first": 0,
+          "last": 11,
+          "count": 12,
+          "used_for_closure": true
+        },
+        {
+          "id": "capital_price",
+          "expression": "rental[t]*capital[t] = alpha*output[t]",
+          "source": "Competitive Cobb–Douglas production with one unit of labor",
+          "first": 0,
+          "last": 11,
+          "count": 12,
+          "used_for_closure": true
+        },
+        {
+          "id": "return",
+          "expression": "gross_return[t] = 1-delta+rental[t]",
+          "source": "Competitive Cobb–Douglas production with one unit of labor",
+          "first": 0,
+          "last": 11,
+          "count": 12,
+          "used_for_closure": true
+        },
+        {
+          "id": "goods",
+          "expression": "consumption[t] + investment[t] = output[t]",
+          "source": "EconSpec finite horizon, reversible investment and terminal preference",
+          "first": 0,
+          "last": 11,
+          "count": 12,
+          "used_for_closure": true
+        },
+        {
+          "id": "accumulation",
+          "expression": "capital[t+1] = (1-delta)*capital[t] + investment[t]",
+          "source": "EconSpec finite horizon, reversible investment and terminal preference",
+          "first": 0,
+          "last": 11,
+          "count": 12,
+          "used_for_closure": true
+        },
+        {
+          "id": "saving",
+          "expression": "saving_rate[t]*output[t] = investment[t]",
+          "source": "Gross investment share",
+          "first": 0,
+          "last": 11,
+          "count": 12,
+          "used_for_closure": true
+        },
+        {
+          "id": "euler",
+          "expression": "(consumption[t+1]/consumption[t])^sigma = beta*gross_return[t+1]",
+          "source": "Representative household with CRRA preferences and discounting",
+          "first": 0,
+          "last": 10,
+          "count": 11,
+          "used_for_closure": true
+        },
+        {
+          "id": "terminal",
+          "expression": "capital[T]^sigma = beta*bequest_weight*consumption[T-1]^sigma",
+          "source": "EconSpec finite horizon, reversible investment and terminal preference",
+          "first": 12,
+          "last": 12,
+          "count": 1,
+          "used_for_closure": true
+        },
+        {
+          "id": "welfare",
+          "expression": "W = sum(t=0..T-1, beta^t*u(consumption[t])) + beta^T*bequest_weight*u(capital[T])",
+          "source": "Representative household with CRRA preferences and discounting",
+          "first": 0,
+          "last": 0,
+          "count": 1,
+          "used_for_closure": true
+        },
+        {
+          "id": "factor_income",
+          "expression": "output[t] = wage[t] + rental[t]*capital[t]",
+          "source": "Competitive Cobb–Douglas production with one unit of labor",
+          "first": 0,
+          "last": 11,
+          "count": 12,
+          "used_for_closure": false
+        },
+        {
+          "id": "budget",
+          "expression": "consumption[t] + capital[t+1] = wage[t] + gross_return[t]*capital[t]",
+          "source": "Representative household with CRRA preferences and discounting",
+          "first": 0,
+          "last": 11,
+          "count": 12,
+          "used_for_closure": false
+        }
+      ],
+      "scope": "Terminal utility determines the endpoint. A separate stationary reference assumes permanent final productivity."
+    },
+    "solution": {
+      "status": "verified",
+      "converged": true,
+      "periods": 12,
+      "solver": {
+        "method": "log_path_newton",
+        "iterations": 5,
+        "log_residual": 2.220446049250313e-16,
+        "analytic_check": null
+      },
+      "candidate": {
+        "capital": [
+          3.0,
+          3.0112177575049186,
+          3.001699767401728,
+          2.9692003894422987,
+          2.910770138037043,
+          2.955637549284855,
+          2.970424870340254,
+          2.951583428374898,
+          2.8944175545709614,
+          2.6608342586284373,
+          2.3713817693485386,
+          2.0074332234227175,
+          1.538298862605872
+        ],
+        "consumption": [
+          1.1910318128024895,
+          1.212665548941476,
+          1.2348853030919005,
+          1.258191166803543,
+          1.2928579428055897,
+          1.3273773478636541,
+          1.3624513990621678,
+          1.3989327690606579,
+          1.4271574155406994,
+          1.4622965678621638,
+          1.507760948054338,
+          1.5700197022033804
+        ],
+        "output": [
+          1.4422495703074083,
+          1.444044979438678,
+          1.4425219065246093,
+          1.4372969465536714,
+          1.5705869650963642,
+          1.5786156728618421,
+          1.581243946724033,
+          1.5778935695267133,
+          1.4251275239638523,
+          1.3857108192725405,
+          1.3335229436764,
+          1.2614799992603523
+        ],
+        "investment": [
+          0.2512177575049186,
+          0.23137943049720272,
+          0.2076366034327091,
+          0.1791057797501282,
+          0.27772902229077523,
+          0.25123832499818766,
+          0.21879254766186434,
+          0.17896080046605517,
+          -0.002029891576847227,
+          -0.07658574858962366,
+          -0.17423800437793807,
+          -0.30853970294302807
+        ],
+        "saving_rate": [
+          0.1741846644831191,
+          0.160230071633325,
+          0.1439400001438847,
+          0.12461292718918335,
+          0.17683135570511693,
+          0.15915103930440683,
+          0.13836735825307112,
+          0.11341753583528082,
+          -0.0014243578505881934,
+          -0.05526820424901427,
+          -0.13065992242891594,
+          -0.2445854893648216
+        ],
+        "wage": [
+          0.9614997135382723,
+          0.9626966529591188,
+          0.9616812710164063,
+          0.9581979643691143,
+          1.0470579767309096,
+          1.0524104485745616,
+          1.0541626311493555,
+          1.0519290463511424,
+          0.9500850159759017,
+          0.9238072128483604,
+          0.8890152957842667,
+          0.8409866661735683
+        ],
+        "rental": [
+          0.1602499522563787,
+          0.15985171623004854,
+          0.16018945023419812,
+          0.1613562304141236,
+          0.17985926869461108,
+          0.17803442252741752,
+          0.17744307248353394,
+          0.1781974102846756,
+          0.16412369640232027,
+          0.17359352801713948,
+          0.18744668346431945,
+          0.2094681547463052
+        ],
+        "gross_return": [
+          1.0802499522563787,
+          1.0798517162300485,
+          1.0801894502341982,
+          1.0813562304141238,
+          1.0998592686946111,
+          1.0980344225274177,
+          1.097443072483534,
+          1.0981974102846757,
+          1.0841236964023202,
+          1.0935935280171396,
+          1.1074466834643195,
+          1.1294681547463052
+        ],
+        "W": 2.606495662918836
+      },
+      "checks": {
+        "valid": true,
+        "residual": 4.948189017918702e-16,
+        "tolerance": 1e-09,
+        "residuals": {
+          "initial": 0.0,
+          "production": 1.1875167200264682e-16,
+          "labor_price": 2.3171826498780205e-16,
+          "capital_price": 1.943223213893811e-16,
+          "return": 1.3963051869705969e-16,
+          "factor_income": 1.2588194444088483e-16,
+          "goods": 4.948189017918702e-16,
+          "accumulation": 7.438440185508498e-17,
+          "saving": 7.343789391722567e-17,
+          "budget": 2.5953486851971006e-16,
+          "euler": 2.99003781414319e-16,
+          "terminal": 3.8869089642206634e-17,
+          "welfare": 2.768120537852023e-16
+        },
+        "first_failure": {}
+      },
+      "baseline": {
+        "capital": [
+          3.0,
+          3.0356935430863166,
+          3.053513060391951,
+          3.0519976139756118,
+          3.029234264015841,
+          2.9827185030831194,
+          2.9091554435344174,
+          2.804165011450895,
+          2.661824691810101,
+          2.4739210715576356,
+          2.2286383102458815,
+          1.9080405996212961,
+          1.4825663909791829
+        ],
+        "consumption": [
+          1.1665560272210915,
+          1.1872719221080752,
+          1.208008947802544,
+          1.2291380427935639,
+          1.2510962440088407,
+          1.2744204558400913,
+          1.2998002635154513,
+          1.3281653779508555,
+          1.3608403756422283,
+          1.3998421047861473,
+          1.4485172261976735,
+          1.5131379865410763
+        ],
+        "output": [
+          1.4422495703074083,
+          1.4479469228606143,
+          1.450774546217561,
+          1.450534501951842,
+          1.446919224197386,
+          1.4394748765380394,
+          1.427542266914683,
+          1.410158259226133,
+          1.3858827307345707,
+          1.352473029199004,
+          1.3062105803927593,
+          1.2403070258686666
+        ],
+        "investment": [
+          0.27569354308631655,
+          0.2606750007525399,
+          0.24276559841501671,
+          0.22139645915827813,
+          0.1958229801885457,
+          0.16505442069794754,
+          0.12774200339923117,
+          0.08199288127527743,
+          0.025042355092342757,
+          -0.04736907558714323,
+          -0.1423066458049149,
+          -0.2728309606724096
+        ],
+        "saving_rate": [
+          0.19115522636457008,
+          0.1800307709052907,
+          0.16733516523842507,
+          0.15263095008106778,
+          0.1353378798993909,
+          0.11466293951229362,
+          0.0894838677353612,
+          0.058144453460332535,
+          0.018069606134040905,
+          -0.03502404452027953,
+          -0.10894617448445815,
+          -0.2199705032561019
+        ],
+        "wage": [
+          0.9614997135382723,
+          0.965297948573743,
+          0.9671830308117074,
+          0.9670230013012282,
+          0.9646128161315908,
+          0.9596499176920263,
+          0.9516948446097887,
+          0.9401055061507555,
+          0.9239218204897139,
+          0.9016486861326694,
+          0.870807053595173,
+          0.8268713505791111
+        ],
+        "rental": [
+          0.1602499522563787,
+          0.15899133671977106,
+          0.15837217848473178,
+          0.15842459982161627,
+          0.1592172694581911,
+          0.16086833482611143,
+          0.16356892285094723,
+          0.167626637931756,
+          0.1735504639603869,
+          0.18223068967292705,
+          0.19536751423318627,
+          0.21668075373847565
+        ],
+        "gross_return": [
+          1.0802499522563787,
+          1.078991336719771,
+          1.0783721784847318,
+          1.0784245998216164,
+          1.0792172694581912,
+          1.0808683348261114,
+          1.0835689228509473,
+          1.087626637931756,
+          1.093550463960387,
+          1.102230689672927,
+          1.1153675142331863,
+          1.1366807537384758
+        ],
+        "W": 2.340903508401624
+      },
+      "baseline_checks": {
+        "valid": true,
+        "residual": 5.367296998029683e-16,
+        "tolerance": 1e-09,
+        "residuals": {
+          "initial": 0.0,
+          "production": 8.349435749015575e-17,
+          "labor_price": 2.0374171150984057e-16,
+          "capital_price": 2.0928126081253745e-16,
+          "return": 1.400100956283794e-16,
+          "factor_income": 1.0842096588190283e-16,
+          "goods": 5.367296998029683e-16,
+          "accumulation": 8.124288406680828e-17,
+          "saving": 6.459794608163267e-17,
+          "budget": 2.2798186786649735e-16,
+          "euler": 2.5820333364897603e-16,
+          "terminal": 2.9724124834535466e-17,
+          "welfare": 2.0074708310245292e-16
+        },
+        "first_failure": {}
+      },
+      "baseline_solver": {
+        "method": "log_path_newton",
+        "iterations": 5,
+        "log_residual": 2.220446049250313e-16,
+        "analytic_check": null
+      },
+      "comparison": {
+        "delta_capital": [
+          0.0,
+          -0.024475785581397957,
+          -0.0518132929902233,
+          -0.08279722453331306,
+          -0.11846412597879796,
+          -0.027080953798264584,
+          0.06126942680583669,
+          0.14741841692400293,
+          0.23259286276086044,
+          0.18691318707080162,
+          0.14274345910265707,
+          0.09939262380142133,
+          0.05573247162668915
+        ],
+        "delta_consumption": [
+          0.024475785581397957,
+          0.02539362683340074,
+          0.0268763552893565,
+          0.02905312400997917,
+          0.04176169879674907,
+          0.052956892023562796,
+          0.06265113554671653,
+          0.07076739110980235,
+          0.06631703989847115,
+          0.06245446307601643,
+          0.05924372185666438,
+          0.056881715662304044
+        ],
+        "delta_output": [
+          0.0,
+          -0.0039019434219362825,
+          -0.008252639692951647,
+          -0.01323755539817073,
+          0.12366774089897814,
+          0.13914079632380272,
+          0.15370167980935,
+          0.1677353103005803,
+          0.03924479322928165,
+          0.033237790073536555,
+          0.027312363283640728,
+          0.021172973391685668
+        ],
+        "delta_investment": [
+          -0.024475785581397957,
+          -0.02929557025533719,
+          -0.03512899498230762,
+          -0.04229067940814993,
+          0.08190604210222954,
+          0.08618390430024012,
+          0.09105054426263318,
+          0.09696791919077774,
+          -0.027072246669189982,
+          -0.02921667300248043,
+          -0.03193135857302318,
+          -0.03570874227061849
+        ],
+        "delta_saving_rate": [
+          -0.01697056188145099,
+          -0.019800699271965705,
+          -0.02339516509454037,
+          -0.02801802289188443,
+          0.04149347580572604,
+          0.04448809979211321,
+          0.04888349051770992,
+          0.05527308237494828,
+          -0.0194939639846291,
+          -0.020244159728734737,
+          -0.021713747944457795,
+          -0.024614986108719705
+        ],
+        "delta_wage": [
+          0.0,
+          -0.0026012956146241883,
+          -0.005501759795301098,
+          -0.008825036932113894,
+          0.08244516059931883,
+          0.09276053088253522,
+          0.10246778653956679,
+          0.11182354020038687,
+          0.02616319548618773,
+          0.022158526715691074,
+          0.018208242189093782,
+          0.014115315594457223
+        ],
+        "delta_rental": [
+          0.0,
+          0.0008603795102774814,
+          0.0018172717494663315,
+          0.0029316305925073394,
+          0.02064199923641999,
+          0.017166087701306093,
+          0.013874149632586708,
+          0.010570772352919588,
+          -0.009426767558066623,
+          -0.008637161655787567,
+          -0.007920830768866821,
+          -0.007212598992170444
+        ],
+        "delta_gross_return": [
+          0.0,
+          0.0008603795102775091,
+          0.0018172717494664425,
+          0.0029316305925073394,
+          0.02064199923641996,
+          0.017166087701306232,
+          0.013874149632586708,
+          0.010570772352919588,
+          -0.009426767558066818,
+          -0.008637161655787429,
+          -0.007920830768866738,
+          -0.007212598992170527
+        ],
+        "delta_W": 0.2655921545172124,
+        "sign_tolerance": 2.6064956629188364e-09,
+        "welfare_direction": "higher",
+        "first_change": 4
+      },
+      "steady_state": {
+        "candidate": {
+          "available": true,
+          "productivity": 1.0,
+          "capital": 4.53482678686229,
+          "output": 1.655211777204736,
+          "consumption": 1.2924256342557525,
+          "saving_rate": 0.2191780821917808,
+          "gross_return": 1.0416666666666667,
+          "euler_residual": 3.30966419225117e-17
+        },
+        "baseline": {
+          "available": true,
+          "productivity": 1.0,
+          "capital": 4.53482678686229,
+          "output": 1.655211777204736,
+          "consumption": 1.2924256342557525,
+          "saving_rate": 0.2191780821917808,
+          "gross_return": 1.0416666666666667,
+          "euler_residual": 3.30966419225117e-17
+        }
+      }
+    }
+  }
+}

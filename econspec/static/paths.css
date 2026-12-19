@@ -1,0 +1,180 @@
+:root {--ref:#a7562b;--focus:#106757;--shade:#ecf2fa;--navy:#3d5b86}
+h1 {font-size:clamp(24px,3.4vw,32px);text-wrap:balance}
+p,h1,h2,h3,b,strong,dt,dd,code,span,label,option,#questions a {overflow-wrap:anywhere}
+#questions,#primary,#controls,#secondary,#facts,.work,.pager,#trial {display:grid;align-items:start;gap:14px}
+#questions {grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 16px}
+#questions a {display:block;height:100%;padding:15px 18px;background:white;border:1px solid var(--line);border-radius:11px;color:var(--ink)}
+#questions a:hover {border-color:#588e80;text-decoration:none}
+#questions a[aria-current=page] {border-color:var(--deep);background:var(--deep);color:white}
+#questions span {font-size:12px;letter-spacing:.04em;color:var(--muted)}
+#questions a[aria-current] span {color:#cce6dc}
+#questions b {display:block;margin-top:3px;font-size:16px;letter-spacing:-.01em}
+#settings .actions {gap:0 18px}
+#setup,#answer,#definition,#coverage,#horizon-guide {margin:8px 0 0}
+#setup {color:#314d46}
+#controls {grid-template-columns:minmax(0,1fr) minmax(140px,16%);align-items:end;margin-top:17px}
+#controls.manual {grid-template-columns:minmax(0,1fr)}
+#controls.manual #run {width:auto;justify-self:start}
+#primary {grid-template-columns:repeat(5,minmax(0,1fr));align-items:end}
+#primary.growth {grid-template-columns:1.65fr repeat(4,minmax(0,1fr))}
+#secondary {grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0}
+label {display:block;font-size:13px;font-weight:530;min-width:0}
+label input:not([type=checkbox]),label textarea,label select {display:block;width:100%;margin-top:5px;font-size:14px}
+label select,label input:not([type=checkbox]),#run {height:40px}
+label input[type=text] {min-width:0;padding:8px 11px;border:1px solid #c9d6d0;border-radius:8px;background:white}
+#run {font-size:14px}
+#input-guide,#limits,#table-guide,#period-note,#chart-help,#docs,#boundary {margin-top:9px}
+#custom {margin-top:9px;color:var(--deep)}
+#custom>label {display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+#manual {height:16px;width:16px;margin:0}
+#sequences label {margin-top:9px}
+#sequences textarea {min-height:62px;font:13px/1.55 Menlo,Consolas,monospace}
+#parameters,#checks>details {margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+#retry {margin-top:13px}
+#outcome>.panel {margin-top:17px}
+#answer {line-height:1.8;font-size:15px}
+#facts {grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:0;margin:18px 0}
+#facts>div {padding-inline:18px;border-left:1px solid var(--line)}
+#facts>div:first-child {padding-left:0;border-left:0}
+#facts span {font-size:13px;color:var(--muted)}
+#facts b {display:block;font-size:clamp(20px,2vw,26px);line-height:1.5;letter-spacing:-.025em}
+#warning {margin-bottom:15px}
+.filters {justify-content:flex-start;gap:8px 19px;margin-top:16px;padding-top:15px;border-top:1px solid var(--line)}
+.filters label {display:flex;align-items:center;gap:8px;white-space:nowrap}
+.filters select {min-width:0;margin:0;width:auto;height:36px;font-size:13px}
+#definition {color:var(--muted)}
+.work {grid-template-columns:minmax(0,1.95fr) minmax(290px,1fr);gap:22px;margin-top:16px}
+.visual {min-width:0}
+#legend {display:flex;align-items:center;margin:0 0 5px;font-size:13px;gap:4px 18px}
+#legend span {display:inline-flex;align-items:center;gap:7px}
+#legend .curve:before {content:"";width:24px;border-top:3px solid var(--focus)}
+#legend .reference:before {border-color:var(--ref);border-top-style:dashed}
+#legend .window:before {content:"";display:block;width:17px;height:12px;background:var(--shade);border:1px solid #bdcfe5}
+#path-chart {display:block;width:100%;font-size:12px;user-select:none;touch-action:pan-y;cursor:crosshair}
+#path-chart text {fill:var(--muted)}
+#path-chart .shade {fill:var(--shade)}
+#path-chart .axis {stroke:#e1eae4;stroke-width:1}
+#path-chart .zero {stroke:#829d91;stroke-dasharray:3 4}
+#path-chart .line {fill:none;stroke:var(--focus);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#path-chart .reference {stroke:var(--ref);stroke-dasharray:6 5;stroke-width:2.2}
+#path-chart .dot {fill:white;stroke:var(--focus);stroke-width:1.5}
+#path-chart .ref-dot {fill:white;stroke:var(--ref);stroke-width:1.5}
+#path-chart .marker {stroke:var(--ink);stroke-dasharray:3 4}
+#path-chart .tag {fill:var(--deep)}
+#path-chart .date {fill:white;font-weight:580}
+.pager {grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px}
+.pager button {height:31px;width:35px;padding:0}
+.pager input {display:block;width:100%;margin:0}
+button:disabled {cursor:default;opacity:.55}
+button[aria-busy=true] {cursor:progress}
+.inspector {background:#f3f7f5;border-radius:11px;border:1px solid #e5eee8;padding:18px 20px}
+#date {font-size:18px}
+#values {margin:13px 0}
+#values>div,#context-values>div {display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:13px;padding:7px 0;align-items:baseline}
+#values dd {font-size:17px;font-weight:600}
+#values>div:first-child dd {color:var(--focus)}
+#values>div.reference dd {color:var(--ref)}
+#context-values {border-top:1px solid var(--line);padding-top:9px}
+#context-values>div {border:0;padding:2px 0}
+#context-values dd {font-weight:550}
+#milestones {margin-top:12px;gap:6px}
+#milestones button {height:30px;padding:0 9px;font-size:12px}
+#milestones button[aria-pressed=true] {color:var(--deep);background:#e2f0ea;border-color:#96bda9}
+#paging button,#checks button {font-size:13px;height:35px;padding:0 11px}
+#paging {gap:8px}
+#observations tr.selected,#horizons tr.selected {background:#eaf5ef}
+#observations tr.selected td:first-child,#horizons tr.selected td:first-child {box-shadow:inset 3px 0 var(--green)}
+#horizons .off {color:var(--muted)}
+@media screen {
+  #observations tr>:first-child,#horizons tr>:first-child {position:sticky;left:0;box-shadow:1px 0 var(--line)}
+  #observations td:first-child,#horizons td:first-child {background:white}
+  #observations tr.selected td:first-child,#horizons tr.selected td:first-child {background:#eaf5ef}
+}
+#checks p {margin-top:10px}
+#trial {grid-template-columns:minmax(180px,1fr) auto auto auto;align-items:end;gap:10px;margin-top:12px}
+#trial input {max-width:380px;height:36px}
+#replay-status {font-size:13px}
+#test-error {margin-top:10px}
+.equations {white-space:normal;text-align:left;overflow-wrap:anywhere;font-size:12px}
+.equations td {vertical-align:top}
+.equations td:first-child {width:19%;font-weight:580}
+.equations td:nth-child(2) {width:47%}
+.equations td code {white-space:pre-wrap;padding:0;background:none}
+.equations .fine {display:block;font-size:11px}
+pre {white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:320px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#f8fbf9;color:#28493e;font:12px/1.65 Menlo,Consolas,monospace}
+@media(max-width:1000px) {
+  #questions,#controls,#primary,#secondary {gap:10px}
+  #questions a {padding:12px 14px}
+  #questions b {font-size:15px}
+  .work {grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:15px}
+  .inspector {padding:14px}
+  #controls {grid-template-columns:minmax(0,1fr) 114px}
+  #facts>div {padding-inline:12px}
+}
+@media(max-width:835px) {
+  #controls {grid-template-columns:minmax(0,1fr)}
+  #primary,#primary.growth {grid-template-columns:repeat(6,minmax(0,1fr))}
+  #primary label {grid-column:span 2}
+  #primary label:nth-child(n+4) {grid-column:span 3}
+  #secondary {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .work {grid-template-columns:minmax(0,1fr)}
+  #trial {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #trial label {grid-column:1/-1}
+  #trial input {max-width:none}
+  #facts {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 0}
+  #facts>div:nth-child(3) {padding-left:0;border-left:0}
+}
+@media(max-width:640px) {
+  #questions {grid-template-columns:minmax(0,1fr);gap:7px;margin-bottom:12px}
+  #questions a {display:flex;align-items:center;gap:10px;padding:11px 12px}
+  #questions a span {flex:0 0 87px;font-size:11px;letter-spacing:0}
+  #questions a b {font-size:13px;line-height:1.45;margin:0}
+  #exports {gap:6px}
+  #exports button {font-size:12px;padding-inline:8px}
+  #settings .row {gap:5px}
+  #setup,#answer,#coverage,#horizon-guide {font-size:13px}
+  #primary,#primary.growth,#secondary {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #primary label,#primary label:nth-child(n+4) {grid-column:span 1}
+  #primary label:first-child {grid-column:1/-1}
+  #controls label,#secondary label {font-size:12px}
+  label input[type=text],label select {padding-inline:7px}
+  .filters {gap:9px 14px}
+  .filters label {gap:5px;max-width:100%}
+  .filters select {font-size:13px}
+  #legend {font-size:12px;gap:4px 10px}
+  #path-chart {font-size:11px}
+  .inspector {padding:14px}
+  #facts>div {padding-inline:11px}
+  #facts span {font-size:12px}
+  #facts b {font-size:19px}
+  #paging button,#checks button {height:34px;padding-inline:8px;font-size:12px}
+  .equations {min-width:530px}
+  #trial {display:flex;flex-wrap:wrap;gap:7px}
+  #trial label {width:100%}
+  #trial button {flex:1}
+  footer {justify-content:flex-start}
+}
+@media(max-width:370px) {
+  #questions a {display:block;padding:8px 12px}
+  #questions b {margin-top:3px}
+  #facts b {font-size:17px}
+  #values dd {font-size:15px}
+}
+@media print {
+  #settings,#progress,#retry,#exports,#questions,#chart-help,#milestones,#paging,#checks details,#replay,#replay-status,.pager,#warning:empty {display:none}
+  #outcome>.panel {margin-top:12px}
+  .work {grid-template-columns:minmax(0,1fr) 200px;gap:12px;break-inside:avoid}
+  #path-chart {max-height:255px}
+  .inspector {padding:10px}
+  #values dd,#date,#facts b {font-size:14px}
+  #values>div,#context-values>div,#answer,#legend,#coverage {font-size:11px}
+  #facts {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #facts span {font-size:10px}
+  #facts>div {padding-inline:6px}
+  #facts>div:nth-child(3) {border-left:1px solid var(--line);padding-left:6px}
+  .filters select {height:auto;font-size:11px}
+  .scroll {overflow:visible}
+  table {white-space:normal;overflow-wrap:anywhere;table-layout:fixed}
+  .scroll th,.scroll td {font-size:10px}
+  #observations button.text,#horizons button.text {font-size:10px;padding:0;height:auto;white-space:normal}
+}

@@ -13,6 +13,7 @@ from . import (
     data_compute,
     enclosures,
     instruments,
+    knowledge_growth,
     optimization,
     policy,
     policy_plan,
@@ -216,7 +217,15 @@ _PROPOSITION = {
 }
 
 # Keep descriptions close to their schemas. Numeric strings preserve exact decimals.
-_PROOF_MODEL = {"oneOf": [_MODEL, _STATIC_MODEL, _PAPER_MODEL, instruments.MODEL_SCHEMA]}
+_PROOF_MODEL = {
+    "oneOf": [
+        _MODEL,
+        _STATIC_MODEL,
+        _PAPER_MODEL,
+        instruments.MODEL_SCHEMA,
+        knowledge_growth.MODEL_SCHEMA,
+    ]
+}
 _BOX_EVIDENCE = {"spec": enclosures.SCHEMA, "certificate": {"type": "object"}}
 _TOOLS = {
     "example_model": ("Get a runnable two-household economy and a transfer from B to A.", {}),
@@ -310,7 +319,7 @@ _TOOLS = {
         {"spec": enclosures.SCHEMA},
     ),
     "export_certificate": (
-        "Bind a two-good transfer, one-firm production, zero-privacy or policy mix model to an unchecked Lean instance and library.",
+        "Bind a two-good transfer, one-firm production, zero-privacy, policy mix or knowledge-growth model to an unchecked Lean instance and library.",
         {"model": _PROOF_MODEL, "transfer": _TRANSFER},
     ),
     "check_certificate": (
@@ -411,6 +420,10 @@ _TOOLS = {
         {},
     ),
     **{name: (info[0], info[1]) for name, info in CHECKERS.items()},
+    "plan_growth": (
+        "Draft an innovation compute subsidy schedule for knowledge accumulation. Specify a rate, start period, and duration or permanence. Review issues and assumptions before solving.",
+        {"question": _QUESTION},
+    ),
     "plan_policies": (
         "Draft a policy portfolio from a Chinese or English question. Check ready, issues and sources. Review the draft before solving.",
         {"question": _QUESTION},
@@ -507,6 +520,10 @@ def call_tool(name: str, arguments: dict) -> dict:
         return example_model()
     if name == "data_compute_example":
         return {"model": data_compute.Parameters().to_dict()}
+    if name == "plan_growth":
+        from . import growth_plan
+
+        return growth_plan.plan(arguments["question"])
     if name == "plan_policies":
         return policy_plan.plan(arguments["question"])
     if name == "plan_research":

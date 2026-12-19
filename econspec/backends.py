@@ -7,7 +7,18 @@ solver and portable experiment contracts. Candidate checkers do not solve.
 from dataclasses import dataclass
 from types import ModuleType
 
-from . import heckscher, incidence, instruments, network, system, trade, varieties
+from . import (
+    heckscher,
+    incidence,
+    instruments,
+    knowledge_growth,
+    network,
+    olg,
+    ramsey,
+    system,
+    trade,
+    varieties,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -30,6 +41,21 @@ class Family:
 
 
 FAMILIES = (
+    Family(
+        knowledge_growth,
+        "verify_knowledge_growth",
+        "Check a knowledge path, household, firm, asset and government accounts, investment corners, Euler equations, balanced tail and infinite utility.",
+    ),
+    Family(
+        ramsey,
+        "verify_ramsey",
+        "Check consumption, saving, prices, Euler equations, production, terminal preferences and finite-horizon welfare along the given productivity path.",
+    ),
+    Family(
+        olg,
+        "verify_olg",
+        "Check two overlapping-generation paths, pay-as-you-go budgets, savings, stationary allocations and welfare changes by cohort.",
+    ),
     Family(
         system,
         "verify_system",

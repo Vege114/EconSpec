@@ -76,9 +76,20 @@ def distributions(work, version):
     unpacked = work / base
     with tarfile.open(sdist) as archive:
         archive.extractall(work, filter="data")
-    for rel in ("tools/check_distribution.py", "docs/testing.md", "tests/test_release.py"):
-        if not (unpacked / rel).is_file():
-            raise SystemExit(f"Missing in sdist: {rel}")
+    for rel in (
+        "tools/check_distribution.py",
+        "tests/test_release.py",
+        "README.md",
+        "README.en.md",
+        "docs/guide.md",
+        "docs/paths-preview.png",
+        "docs/testing.md",
+    ):
+        if (
+            not (unpacked / rel).is_file()
+            or (unpacked / rel).read_bytes() != (source / rel).read_bytes()
+        ):
+            raise SystemExit(f"Missing or changed in sdist: {rel}")
     build(unpacked, out, "wheel")
     (wheel,) = out.glob(f"{base}-*.whl")
     with ZipFile(wheel) as package:
@@ -122,6 +133,16 @@ def check_install(work, version, wheel, evidence, check_lean):
     run(python, "-I", "-m", "pip", "install", "--no-cache-dir", "--no-index", "--no-deps", wheel)
     if run(cli, "--version").decode().strip() != version:
         raise SystemExit("Installed CLI version does not match pyproject.toml.")
+    if "29/25" not in run(cli, "demo").decode("utf-8"):
+        raise SystemExit("Installed demo did not reproduce the two-household trade.")
+    model = evidence.parent.parent / "examples/knowledge_growth.json"
+    if "1.7055%" not in run(cli, "paths", model).decode("utf-8"):
+        raise SystemExit("Installed CLI did not reproduce the announced subsidy example.")
+    example = work / "knowledge"
+    run(cli, "paths", model, "--output", example)
+    if json.loads(run(cli, "verify-report", example))["verified_files"] != 4:
+        raise SystemExit("The quickstart report was not reproducible after installation.")
+    print("Verified the quickstart demo and four-file research report")
     library = json.loads(run(cli, "library"))
     for item in library["items"]:
         result = json.loads(run(cli, "library", "--id", item["id"], "--arguments"))
@@ -154,6 +175,9 @@ def check_install(work, version, wheel, evidence, check_lean):
         ("v1.2/portfolio", 4),
         ("v1.2/funding", 3),
         ("v1.5/boxes", 3),
+        ("v2.0/ramsey", 4),
+        ("v2.0/generations", 4),
+        ("v2.0/knowledge_growth", 4),
     ):
         result = json.loads(run(cli, "verify-report", evidence / rel))
         if result["status"] != "reproduced" or result["verified_files"] != count:
@@ -174,8 +198,24 @@ def check_install(work, version, wheel, evidence, check_lean):
     if not audit["valid"] or audit["checked"] != 66 or audit["skipped"] or audit["failures"]:
         raise SystemExit(f"Interval audit failed: {audit}")
     print("Checked 66 policy leaves independently")
+    short = json.loads(
+        run(
+            python,
+            "-I",
+            "-m",
+            "econspec.controls.growth_audit",
+            model,
+        )
+    )
+    if (
+        short["calendars"] != 128
+        or short["demand_error"] > 1e-10
+        or short["present_value_gap"] > 1e-10
+    ):
+        raise SystemExit("Knowledge-market present-value control failed")
+    print("Checked 128 issuance calendars against lifetime budgets")
     if check_lean:
-        for rel in ("v1.5/mix.json", "v1.5/cover.json"):
+        for rel in ("v1.5/mix.json", "v1.5/cover.json", "v2.0/tail.json"):
             replay = json.loads(run(cli, "replay", evidence / rel))
             if replay["status"] != "reproduced" or "current_lean" not in replay:
                 raise SystemExit(f"Lean replay failed: {rel}")

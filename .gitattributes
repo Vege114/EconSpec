@@ -1,0 +1,2 @@
+# Reports and frozen trial inputs are checked byte for byte, including line endings.
+docs/evidence/** text=auto eol=lf

@@ -1,0 +1,13 @@
+{
+  "kind": "growth.ramsey",
+  "parameters": {
+    "alpha": "1/3",
+    "beta": 0.96,
+    "delta": 0.08,
+    "sigma": 2,
+    "initial_capital": 3,
+    "bequest_weight": 1
+  },
+  "productivity": [1, 1, 1, 1, 1.1, 1.1, 1.1, 1.1, 1, 1, 1, 1],
+  "baseline_productivity": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+}

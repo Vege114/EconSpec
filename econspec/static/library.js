@@ -87,6 +87,14 @@ function settings(example) {
   const axes = example.axes?.map(axis => axis.parameter) || [];
   if (axes.length) describe("扫描维度", axes.join("、"));
   if (example.policies) describe("备选政策数", example.policies.length);
+  if (example.periods) describe("展示期数", example.periods);
+  if (example.productivity?.length) describe("决策期数", example.productivity.length);
+  if (example.policy?.timing) {
+    describe("政策时序",example.policy.timing);
+    describe("创新补贴率",example.policy.rate);
+    describe("延迟期数",example.policy.delay);
+    describe("有限补贴期数",example.policy.duration);
+  }
   if (example.capacities) describe("容量情景数", example.capacities.length);
   const budget = {gross:"总额预算", net:"净额预算"}[example.budget_basis] || "预算";
   describe(budget, example.budget);
@@ -342,6 +350,16 @@ function solution(id, r) {
   }
   const status = "均衡已核验";
   switch (id) {
+    case "knowledge_growth":
+      return view(status, "长期增长率由恒定政策下的尾部决定，知识水平还取决于此前的投资。",
+        {"首期消费":fmt(c.path[0].consumption),"尾期起点":c.tail.start,"长期增长率":percent(c.long_run_growth),"终身效用":fmt(c.W)});
+    case "generations":
+      return view(status, "分别列出初期退休者、改革当期出生者以及两种稳态代表代的消费等价变化。",
+        {"初期退休者":percent(c.comparison.initial_old.consumption_equivalent),
+         "第 0 期出生":percent(c.comparison.cohorts[0].consumption_equivalent),"稳态":percent(c.comparison.steady.consumption_equivalent)});
+    case "ramsey":
+      return view(status, "完整生产率路径在第 0 期公布，期末资本由遗赠偏好决定。",
+        {"期数":r.periods,"首期消费":fmt(c.consumption[0]),"期末资本":fmt(c.capital.at(-1)),"效用变化":signed(d.delta_W)});
     case "capacity":
       return view(status, r.capacity_binding ? "企业达到产能上限。" : "企业尚有剩余产能。",
         {"劳动":fmt(c.labor), "工资":fmt(c.wage), "影子价格":fmt(c.shadow)});

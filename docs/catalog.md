@@ -9,7 +9,7 @@ python3 -m econspec library --paper xie_wei_li_2026 --category extension
 python3 -m econspec library --mechanism exchange --solver exact --proof lean
 ```
 
-第一条命令可以找到三种不同的研究设计。
+第一条命令可以找到下列研究设计。
 
 | 想回答的问题 | 可选条目 | 需要核对的前提 |
 | --- | --- | --- |
@@ -23,6 +23,10 @@ python3 -m econspec library --mechanism exchange --solver exact --proof lean
 python3 -m econspec library --id cournot --record > cournot-run.json
 python3 -m econspec replay cournot-run.json
 ```
+
+## 选择跨期案例
+
+输入“跨期决策”会找到三个[动态模型](paths.md)。`knowledge_growth` 比较补贴时序，`ramsey` 研究消费储蓄，`generations` 研究养老金。使用 `--solver transition` 也能找到它们。若要复算原论文附录中的人口与数据积累，选择[增长拓展](growth.md) `growth`。两个增长例的外部性和福利口径不同。
 
 ## 从检索结果运行一个例子
 
@@ -59,8 +63,8 @@ print(result["comparison"]["vs_open"])
 | `query` | 最多 200 个可打印字符。例如“算力补贴能否提高福利”或 `data income taxes` |
 | `category` | `model` 经济模型和主体优化问题，`experiment` 研究实验，`extension` 论文第四节的九个拓展 |
 | `mechanism` | 经济机制，例如 `exchange`、`trade`、`network`、`incidence`、`budget`、`capacity` |
-| `paper` | `xie_wei_li_2026`、`korpela_2019`、`courtault_2014`、`dixit_stiglitz_1977`、`miller_pazgal_2002` 或 `econspec` |
-| `solver` | `exact` 有理数、`linear` 线性系统、`closed_form` 闭式、`numerical` 数值求根、`kkt` 最优与互补条件、`branches` 分支、`grid` 网格、`interval` 连续区间、`optimization` 约束搜索、`audit` 独立核对 |
+| `paper` | `xie_wei_li_2026`、`korpela_2019`、`courtault_2014`、`dixit_stiglitz_1977`、`miller_pazgal_2002`、`diamond_1965` 或 `econspec` |
+| `solver` | `exact` 有理数、`linear` 线性系统、`closed_form` 闭式、`numerical` 数值求根、`kkt` 最优与互补条件、`branches` 分支、`grid` 网格、`interval` 连续区间、`transition` 跨期路径、`optimization` 约束搜索、`audit` 独立核对 |
 | `proof` | `lean` 有对应的 Lean 证明源码，`none` 没有直接对应的形式证明 |
 | `id` | 精确选择一个内置条目，例如 `production_network`、`economic_system` 或 `innovation_study`。不接受文件路径 |
 

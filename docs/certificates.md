@@ -7,6 +7,7 @@ python3 -m econspec certificate examples/transfer_certificate.json --check
 python3 -m econspec certificate examples/zero_privacy.json --check
 python3 -m econspec certificate examples/instrument_mix.json --check
 python3 -m econspec cover examples/policy_box.json --check
+python3 -m econspec certificate examples/knowledge_growth.json --check
 ```
 
 `--output` 需要一个新目录，以避免覆盖既有证据。省略时直接输出 JSON 记录。未安装 Lean 时省略 `--check`，仍可导出源码，但证明状态为 `unchecked`。证书目录包含记录、`lean-toolchain`、库源码和 `Instance.lean`。所有命令均可离线运行，检查证明需要 Lean 4.24.0 及标准库。
@@ -18,6 +19,7 @@ python3 -m econspec cover examples/policy_box.json --check
 | [零隐私成本](paper-lean.md) | 将 $N,\eta_1,\eta_2,\gamma,\phi$ 的有理值写入实例，核对 $\phi=0$ 及定理所需参数条件 | 在给定两组内点必要条件、共同单调技术函数的前提下证明排序。$\chi_s,\chi_c,\theta$ 记录在数值模型中，技术化简与求根过程仍需另行核验 |
 | [满额补贴与税收](mix-proof.md) | 三类补贴、收入权、容量、租金分配和政策变化 | 给定满足方程的满额配置，证明补贴归宿与财政约束。数值分支识别留在 Python |
 | [连续区域](cover-proof.md) | 由 `cover` 接收闭区间输入，绑定有理切分树、端点、判据、变化界 | 证明覆盖无遗漏。由每片局部估计推出整域结论。局部估计的经济推导和舍入仍需复核 |
+| [知识积累](growth-proof.md) | 政策日历、技术偏好、有理幂阈值及四种恒定政策尾部 | 有正整数次根时证明平衡增长尾部的存在条件、唯一性和矫正政策。过渡路径及终身福利求和另行计算 |
 
 ## 如何读证据
 

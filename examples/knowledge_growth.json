@@ -1,0 +1,20 @@
+{
+  "kind": "growth.knowledge_compute",
+  "source": "EconSpec 自拟的无限期知识积累情景，参数为教学假设。",
+  "parameters": {
+    "beta": 0.96,
+    "sigma": 2,
+    "alpha": 0.45,
+    "productivity": 0.35,
+    "innovation_efficiency": 1,
+    "depreciation": 0.08,
+    "initial_knowledge": 1
+  },
+  "policy": {
+    "rate": "1/4",
+    "delay": 3,
+    "duration": 4,
+    "timing": "announced_temporary"
+  },
+  "periods": 16
+}

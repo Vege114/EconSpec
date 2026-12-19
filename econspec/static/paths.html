@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>跨期路径 · EconSpec</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/research.css">
+  <link rel="stylesheet" href="/paths.css">
+  <script type="module" src="/paths.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="/"><img src="/mark.svg" width="32" height="32" alt="">EconSpec</a>
+      <nav aria-label="研究工具">
+        <a href="/library">模型库</a><a href="/research">政策研究</a>
+        <a href="/models">模型工作台</a><a href="/paths" aria-current="page">跨期路径</a>
+      </nav>
+      <span class="local">本机计算</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading row">
+      <div>
+        <p class="eyebrow">动态经济学 <span>/</span> 从第 0 期开始</p>
+        <h1>今天的选择，未来的结果</h1>
+      </div>
+      <div class="actions" id="exports" hidden>
+        <button id="print" type="button">打印</button>
+        <button id="download-model" type="button">下载模型</button>
+        <button id="download-data" type="button">下载逐期表</button>
+        <button id="download" type="button">导出复算记录</button>
+      </div>
+    </div>
+    <noscript>请启用 JavaScript，或在命令行运行 python3 -m econspec solve examples/ramsey.json。</noscript>
+    <div id="questions" role="group" aria-label="选择一个经济问题">
+      <a href="#knowledge_growth"><span>知识积累 · 无限期</span><b>补贴还没到，研发会先变吗？</b></a>
+      <a href="#ramsey"><span>消费储蓄 · 有限期</span><b>预见生产率上升，还会存那么多吗？</b></a>
+      <a href="#generations"><span>代际交叠 · 两期</span><b>养老金改革，哪一代受益？</b></a>
+    </div>
+    <form class="panel" id="settings" hidden>
+      <div class="row">
+        <h2 id="model-title"></h2>
+        <div class="actions">
+          <button class="text" id="variation" type="button"></button>
+          <button class="text" id="reset" type="button">恢复示例</button>
+        </div>
+      </div>
+      <p id="setup"></p>
+      <div id="controls">
+        <div id="primary"></div>
+        <button type="submit" class="primary" id="run">计算路径</button>
+      </div>
+      <p id="input-guide" class="fine"></p>
+      <div id="custom" hidden>
+        <label><input type="checkbox" id="manual"> 自行逐期填写两条生产率路径</label>
+        <div id="sequences" hidden>
+          <p class="fine">从第 0 期起，按时间顺序输入生产率水平，用空格或逗号分开。两行长度相同，允许 1 至 512 期。</p>
+          <label>基准路径<textarea id="baseline_productivity" rows="2" spellcheck="false"></textarea></label>
+          <label>冲击路径<textarea id="productivity" rows="2" spellcheck="false"></textarea></label>
+        </div>
+      </div>
+      <details id="parameters">
+        <summary>调整偏好、技术与初始条件</summary>
+        <div id="secondary"></div>
+        <p id="limits" class="fine"></p>
+      </details>
+    </form>
+    <p role="status" id="progress">正在读取示例…</p>
+    <div id="error" role="alert" hidden></div>
+    <button type="button" id="retry" hidden>重新加载</button>
+    <article id="outcome" hidden>
+      <section class="panel">
+        <div class="row">
+          <h2 id="answer-title"></h2>
+          <span class="badge" id="verified"></span>
+        </div>
+        <p id="answer"></p>
+        <div id="facts"></div>
+        <p class="tint caution" id="warning" hidden></p>
+        <div class="row filters">
+          <label id="scenario-label">情景<select id="scenario"></select></label>
+          <label>指标<select id="measure"></select></label>
+          <label>显示<select id="display">
+            <option value="levels">比较两条路径</option>
+            <option value="difference">只看差值</option>
+          </select></label>
+        </div>
+        <p class="fine" id="definition"></p>
+        <div class="work">
+          <div class="visual">
+            <div id="legend" aria-label="图例"></div>
+            <svg id="path-chart" tabindex="0" role="slider" aria-label="逐期查看路径" aria-describedby="chart-help" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></svg>
+            <div class="pager">
+              <button id="earlier" type="button" aria-label="上一期">←</button>
+              <input type="range" id="period" aria-label="查看期数" min="0" max="1" step="1" value="0">
+              <button id="later" type="button" aria-label="下一期">→</button>
+            </div>
+            <p id="chart-help" class="fine">在图中移动指针或点选日期，拖动滑块也可逐期查看。聚焦图形后用左右键切换，按 Home 或 End 跳到首尾。</p>
+          </div>
+          <section class="inspector" aria-label="本期读数">
+            <div class="row">
+              <h3 id="date" role="status"></h3><span class="badge" id="stage"></span>
+            </div>
+            <p id="period-note" class="fine"></p>
+            <dl id="values"></dl>
+            <dl id="context-values"></dl>
+            <div class="actions" id="milestones"></div>
+          </section>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="row">
+          <h2 id="table-title">逐期比较</h2>
+          <div class="actions" id="paging">
+            <button id="prev-page" type="button">上一页</button>
+            <span class="fine" id="page"></span>
+            <button id="next-page" type="button">下一页</button>
+          </div>
+        </div>
+        <p class="fine" id="table-guide"></p>
+        <div class="scroll" tabindex="0" aria-label="逐期比较，宽表可左右滚动">
+          <table id="observations">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel">
+        <h2 id="horizon-title"></h2>
+        <p id="horizon-guide"></p>
+        <div class="scroll" tabindex="0" aria-label="长期与跨情景对照">
+          <table id="horizons">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p id="boundary" class="fine"></p>
+      </section>
+      <section class="panel" id="checks">
+        <div class="row">
+          <h2>核对路径与假设</h2>
+          <div class="actions">
+            <button id="replay" type="button">重新计算并核对</button>
+            <span role="status" id="replay-status"></span>
+          </div>
+        </div>
+        <p id="coverage"></p>
+        <details id="audit">
+          <summary>试改一期消费，看看哪些条件不再成立</summary>
+          <p class="fine" id="audit-note"></p>
+          <div id="trial">
+            <label><span id="trial-label"></span><input id="trial-value" type="text" spellcheck="false"></label>
+            <button type="button" id="perturb">增加 1% 并核验</button>
+            <button type="button" id="verify">核验当前值</button>
+            <button type="button" id="restore">恢复原值</button>
+          </div>
+          <p id="audit-status" role="status"></p>
+          <div id="test-error" class="tint caution" role="alert" hidden></div>
+          <div class="scroll" id="audit-table" hidden>
+            <table>
+              <thead><tr><th>误差较大的条件</th><th>归一化残差</th></tr></thead>
+              <tbody id="residuals"></tbody>
+            </table>
+          </div>
+        </details>
+        <details>
+          <summary>模型方程、日期与来源</summary>
+          <div class="scroll" tabindex="0">
+            <table class="equations">
+              <thead><tr><th>条件</th><th>原始表达式</th><th>来源</th></tr></thead>
+              <tbody id="equations"></tbody>
+            </table>
+          </div>
+        </details>
+        <details>
+          <summary>查看输入与求解记录 JSON</summary>
+          <pre id="model-json" tabindex="0"></pre>
+          <details id="raw-details">
+            <summary>完整复算记录</summary>
+            <pre id="raw" tabindex="0"></pre>
+          </details>
+        </details>
+        <p class="fine" id="docs"></p>
+      </section>
+    </article>
+    <footer>
+      <span>EconSpec · 跨期路径</span>
+      <a href="/library">浏览全部案例 ↗</a>
+      <a href="/research">回到静态政策研究 ↗</a>
+    </footer>
+  </main>
+</body>
+</html>
