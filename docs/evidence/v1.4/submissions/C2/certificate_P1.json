@@ -1,0 +1,364 @@
+{
+  "format_version": "2",
+  "tool": "check_certificate",
+  "arguments": {
+    "model": {
+      "kind": "static.competitive",
+      "goods": [
+        "labor",
+        "good"
+      ],
+      "numeraire": "good",
+      "parameters": {
+        "a": {
+          "domain": "positive",
+          "value": "19/5"
+        },
+        "L": {
+          "domain": "positive",
+          "value": "9/4"
+        }
+      },
+      "resources": {
+        "labor": "$L"
+      },
+      "households": [
+        {
+          "id": "worker",
+          "endowment": {
+            "labor": "$L"
+          },
+          "preferences": {
+            "kind": "cobb_douglas",
+            "shares": {
+              "good": 1
+            }
+          }
+        }
+      ],
+      "firms": [
+        {
+          "id": "producer",
+          "technology": {
+            "kind": "sqrt",
+            "input": "labor",
+            "output": "good",
+            "productivity": "$a"
+          },
+          "owners": {
+            "worker": 1
+          }
+        }
+      ],
+      "markets": [
+        "labor",
+        "good"
+      ]
+    }
+  },
+  "result": {
+    "library": "Production",
+    "binding": {
+      "household": "worker",
+      "firm": "producer",
+      "factor": "labor",
+      "numeraire": "good",
+      "productivity": "19/5",
+      "endowment": "9/4",
+      "wage": "p.labor",
+      "input": "input.producer",
+      "output": "output.producer",
+      "profit": "profit.producer",
+      "income": "I.worker",
+      "consumption": "c.worker.good",
+      "leisure": "c.worker.labor"
+    },
+    "assumptions": [
+      "one price-taking firm with free disposal and y² ≤ A²L",
+      "A > 0",
+      "one household with full profit ownership",
+      "only final consumption valued",
+      "positive rational square factor endowment",
+      "price of final good equals one"
+    ],
+    "compiled": {
+      "goods": [
+        "labor",
+        "good"
+      ],
+      "numeraire": "good",
+      "parameters": {
+        "a": "19/5",
+        "L": "9/4"
+      },
+      "variables": {
+        "p.labor": "positive",
+        "p.good": "positive",
+        "I.worker": "positive",
+        "c.worker.labor": "nonnegative",
+        "c.worker.good": "positive",
+        "input.producer": "positive",
+        "output.producer": "positive",
+        "profit.producer": "positive"
+      },
+      "equations": [
+        {
+          "id": "income.worker",
+          "expression": "I.worker = (9/4)*p.labor + (1)*profit.producer",
+          "variables": [
+            "I.worker",
+            "p.labor",
+            "profit.producer"
+          ],
+          "source": "model.households[0]",
+          "used_for_closure": true
+        },
+        {
+          "id": "demand.worker.labor",
+          "expression": "p.labor*c.worker.labor = (0)*I.worker",
+          "variables": [
+            "p.labor",
+            "c.worker.labor"
+          ],
+          "source": "model.households[0]",
+          "used_for_closure": true
+        },
+        {
+          "id": "demand.worker.good",
+          "expression": "p.good*c.worker.good = (1)*I.worker",
+          "variables": [
+            "p.good",
+            "c.worker.good",
+            "I.worker"
+          ],
+          "source": "model.households[0]",
+          "used_for_closure": true
+        },
+        {
+          "id": "budget.worker",
+          "expression": "p.labor*c.worker.labor + p.good*c.worker.good = I.worker",
+          "variables": [
+            "I.worker",
+            "p.labor",
+            "c.worker.labor",
+            "p.good",
+            "c.worker.good"
+          ],
+          "source": "model.households[0]",
+          "used_for_closure": false
+        },
+        {
+          "id": "technology.producer",
+          "expression": "output.producer = (19/5)*sqrt(input.producer)",
+          "variables": [
+            "output.producer",
+            "input.producer"
+          ],
+          "source": "model.firms[0]",
+          "used_for_closure": true
+        },
+        {
+          "id": "optimality.producer",
+          "expression": "2*p.labor*output.producer = p.good*(19/5)^2",
+          "variables": [
+            "p.labor",
+            "output.producer",
+            "p.good"
+          ],
+          "source": "model.firms[0]",
+          "used_for_closure": true
+        },
+        {
+          "id": "profit.producer",
+          "expression": "profit.producer = p.good*output.producer - p.labor*input.producer",
+          "variables": [
+            "profit.producer",
+            "p.good",
+            "output.producer",
+            "p.labor",
+            "input.producer"
+          ],
+          "source": "model.firms[0]",
+          "used_for_closure": true
+        },
+        {
+          "id": "market.labor",
+          "expression": "c.worker.labor + input.producer = 9/4",
+          "variables": [
+            "c.worker.labor",
+            "input.producer"
+          ],
+          "source": "model.markets[0]",
+          "used_for_closure": false
+        },
+        {
+          "id": "market.good",
+          "expression": "c.worker.good = 0 + output.producer",
+          "variables": [
+            "c.worker.good",
+            "output.producer"
+          ],
+          "source": "model.markets[1]",
+          "used_for_closure": true
+        },
+        {
+          "id": "normalization",
+          "expression": "p.good = 1",
+          "variables": [
+            "p.good"
+          ],
+          "source": "model.numeraire",
+          "used_for_closure": true
+        }
+      ],
+      "reduced_system": {
+        "unknown": "sales_in_factor_units",
+        "goods": [
+          "good"
+        ],
+        "matrix": [
+          [
+            "1/2"
+          ]
+        ],
+        "rhs": [
+          "9/4"
+        ],
+        "productivity_squared": {
+          "good": "361/25"
+        },
+        "profit_shares": {
+          "worker": {
+            "good": "1"
+          }
+        },
+        "dropped_market": "labor"
+      },
+      "diagnostics": {
+        "unknowns": 8,
+        "active_equations": 8,
+        "structural_rank": 8,
+        "dropped_market": "labor",
+        "existence": "check_positive_solution",
+        "uniqueness": "at_most_one_positive_normalized_equilibrium",
+        "basis": "sales_feedback_column_sum_at_most_half"
+      }
+    },
+    "solution": {
+      "prices": {
+        "labor": "19/15",
+        "good": "1"
+      },
+      "allocations": {
+        "worker": {
+          "labor": "0",
+          "good": "57/10"
+        }
+      },
+      "incomes": {
+        "worker": "57/10"
+      },
+      "firms": {
+        "producer": {
+          "input": "9/4",
+          "output": "57/10",
+          "profit": "57/20"
+        }
+      },
+      "arithmetic": "exact",
+      "checks": {
+        "valid": true,
+        "relative_tolerance": 0.0,
+        "prices_positive": true,
+        "allocations_nonnegative": true,
+        "firms_positive": true,
+        "incomes_positive": true,
+        "numeraire_residual": "0",
+        "firm_residuals": {
+          "producer": {
+            "technology": "0",
+            "optimality": "0",
+            "profit": "0"
+          }
+        },
+        "ownership_residual": "0",
+        "budget_residuals": {
+          "worker": "0"
+        },
+        "share_residuals": {
+          "worker": {
+            "labor": "0",
+            "good": "0"
+          }
+        },
+        "market_residuals": {
+          "labor": "0",
+          "good": "0"
+        }
+      }
+    },
+    "source": "import Production\nopen EconSpec.Production\n\ndef model : Model := ⟨(19/5), (9/4)⟩\ndef solution : State := ⟨(19/15), 1, (9/4), (57/10), (57/20), (57/20), (57/10), 0, (57/10)⟩\ndef reduced : EconSpec.Production.System := ⟨(1/2), (9/4), (361/25), 1⟩\n\ntheorem coefficients : model.compile = reduced := by decide +kernel\ntheorem quantities : reduced.Holds solution := by decide +kernel\ntheorem checked : model.Certificate solution reduced :=\n  certify model solution reduced (by decide +kernel) coefficients quantities\n\n#print axioms checked\n#print axioms coefficients\n#print axioms quantities\n",
+    "theorem": "EconSpec.Production.certify",
+    "claim": "Unique rational equilibrium and equivalence of optimization, active equations and reduced system.",
+    "toolchain": "leanprover/lean4:v4.24.0",
+    "library_source": "import Std\n\n/-!\n# A competitive one-household production economy\n\nThe final good is the numeraire. The household owns the entire firm,\nhas an initial factor endowment and only values final consumption.\nAll variables are rational. The firm's feasible set includes every rational\npoint below the square-root frontier, even at nonsquare factor inputs.\n-/\n\nnamespace EconSpec.Production\n\nstructure Model where\n  productivity : Rat\n  endowment : Rat\n\ndef Model.Valid (m : Model) : Prop := 0 < m.productivity ∧ 0 < m.endowment\n\ninstance (m : Model) : Decidable m.Valid := by unfold Model.Valid; infer_instance\n\nstructure State where\n  wage : Rat\n  price : Rat\n  input : Rat\n  output : Rat\n  profit : Rat\n  dividend : Rat\n  income : Rat\n  leisure : Rat\n  consumption : Rat\n  deriving DecidableEq\n\n/-- Free disposal. For A > 0 the last inequality means y ≤ A √L. -/\ndef Feasible (A L y : Rat) : Prop := 0 ≤ L ∧ 0 ≤ y ∧ y * y ≤ A * A * L\n\ndef FirmOptimal (A w L y : Rat) : Prop :=\n  Feasible A L y ∧ ∀ K z, Feasible A K z → z - w * K ≤ y - w * L\n\ndef Affordable (w I l c : Rat) : Prop := 0 ≤ l ∧ 0 ≤ c ∧ w * l + c ≤ I\n\ndef HouseholdOptimal (w I l c : Rat) : Prop :=\n  Affordable w I l c ∧ ∀ k d, Affordable w I k d → d ≤ c\n\ndef Ownership (e : Rat) (x : State) : Prop :=\n  x.profit = x.output - x.wage * x.input ∧ x.dividend = x.profit ∧\n  x.income = x.wage * e + x.dividend\n\ndef Clears (e : Rat) (x : State) : Prop :=\n  x.leisure + x.input = e ∧ x.consumption = x.output\n\ndef Model.Equilibrium (m : Model) (x : State) : Prop :=\n  0 < x.wage ∧ x.price = 1 ∧\n  FirmOptimal m.productivity x.wage x.input x.output ∧\n  Ownership m.endowment x ∧\n  HouseholdOptimal x.wage x.income x.leisure x.consumption ∧\n  Clears m.endowment x\n\ntheorem household_optimal_iff (w I l c : Rat) (hw : 0 < w) :\n    HouseholdOptimal w I l c ↔ 0 ≤ I ∧ l = 0 ∧ c = I := by\n  constructor\n  · rintro ⟨⟨hl, hc, hb⟩, opt⟩\n    have hn := Rat.mul_nonneg (Rat.le_of_lt hw) hl\n    have hi : 0 ≤ I := by grind\n    have h := opt 0 I ⟨Rat.le_refl, hi, by grind⟩\n    have heq : w * l = 0 := by grind\n    exact ⟨hi, (Rat.mul_eq_zero.mp heq).resolve_left (Rat.ne_of_gt hw), by grind⟩\n  · rintro ⟨hi, rfl, rfl⟩\n    refine ⟨⟨Rat.le_refl, hi, by grind⟩, ?_⟩\n    rintro k d ⟨hk, _, hd⟩\n    have := Rat.mul_nonneg (Rat.le_of_lt hw) hk\n    grind\n\nprivate theorem square_nonneg (a : Rat) : 0 ≤ a * a := by\n  by_cases h : 0 ≤ a\n  · exact Rat.mul_nonneg h h\n  · have hn : 0 ≤ -a := by grind\n    have := Rat.mul_nonneg hn hn\n    rw [show a * a = -a * -a by grind]\n    exact this\n\nprivate theorem root_feasible (A t : Rat) (ha : 0 < A) (ht : 0 < t) :\n    Feasible A (t * t) (A * t) :=\n  ⟨square_nonneg t, Rat.le_of_lt (Rat.mul_pos ha ht), by grind⟩\n\n/-- At the stationary root t the profit gap splits into a square and\na nonnegative slack. Equality forces the same output and the same input. -/\nprivate theorem profit_bound (A w t K z : Rat) (ha : 0 < A) (hw : 0 < w)\n    (hf : 2 * w * t = A) (hk : Feasible A K z) :\n    z - w * K ≤ A * t - w * (t * t) ∧\n    (z - w * K = A * t - w * (t * t) → K = t * t ∧ z = A * t) := by\n  have sq := square_nonneg (A * t - z)\n  have slack := (Rat.le_iff_sub_nonneg _ _).mp hk.2.2\n  have hA := Rat.mul_pos ha ha\n  have gap :\n      A * A * (A * t - w * (t * t) - (z - w * K)) =\n      w * ((A * t - z) * (A * t - z) + (A * A * K - z * z)) := by\n    rw [← hf]\n    grind\n  constructor\n  · apply (Rat.le_iff_sub_nonneg _ _).mpr\n    apply Rat.le_of_mul_le_mul_left _ hA\n    rw [gap, Rat.mul_zero]\n    exact Rat.mul_nonneg (Rat.le_of_lt hw) (Rat.add_nonneg sq slack)\n  · intro same\n    rw [same] at gap\n    have h : w * ((A * t - z) * (A * t - z) + (A * A * K - z * z)) = 0 := by grind\n    have hs := (Rat.mul_eq_zero.mp h).resolve_left (Rat.ne_of_gt hw)\n    have hz : (A * t - z) * (A * t - z) = 0 := by grind\n    have hy : z = A * t := by have := Rat.mul_eq_zero.mp hz; grind\n    rw [hy] at same\n    have he : w * (K - t * t) = 0 := by grind\n    have := (Rat.mul_eq_zero.mp he).resolve_left (Rat.ne_of_gt hw)\n    exact ⟨by grind, hy⟩\n\nprivate theorem half_ratio (a b : Rat) (ha : 0 < a) (hb : 0 < b) :\n    0 < a / (2 * b) ∧ 2 * b * (a / (2 * b)) = a := by\n  have h := Rat.mul_pos (show (0 : Rat) < 2 by decide) hb\n  constructor\n  · rw [Rat.lt_div_iff h, Rat.zero_mul]\n    exact ha\n  · rw [Rat.mul_comm, Rat.div_mul_cancel (Rat.ne_of_gt h)]\n\n/-- Maximizing over the entire feasible set is equivalent to the interior\nfirst-order condition in the nonnegative root t = √L. -/\ntheorem firm_optimal_iff (A w L y : Rat) (ha : 0 < A) (hw : 0 < w) :\n    FirmOptimal A w L y ↔ ∃ t, 0 < t ∧ L = t * t ∧ y = A * t ∧ 2 * w * t = A := by\n  constructor\n  · intro opt\n    let t := A / (2 * w)\n    obtain ⟨ht, hf⟩ := half_ratio A w ha hw\n    obtain ⟨bound, eq⟩ := profit_bound A w t L y ha hw hf opt.1\n    have same := eq (Rat.le_antisymm bound (opt.2 _ _ (root_feasible _ _ ha ht)))\n    exact ⟨t, ht, same.1, same.2, hf⟩\n  · rintro ⟨t, ht, rfl, rfl, hf⟩\n    exact ⟨root_feasible _ _ ha ht, fun K z hk => (profit_bound _ _ _ K z ha hw hf hk).1⟩\n\nprivate theorem cancel {a x y : Rat} (ha : 0 < a) (h : a * x = a * y) : x = y := by\n  have hd : a * (x - y) = 0 := by grind\n  have := (Rat.mul_eq_zero.mp hd).resolve_left (Rat.ne_of_gt ha)\n  grind\n\n/-- These are the two residuals used in the independent production verifier. -/\ntheorem firm_equations_iff (A w L y : Rat) (ha : 0 < A) (hw : 0 < w) :\n    FirmOptimal A w L y ↔ y * y = A * A * L ∧ 2 * w * y = A * A := by\n  rw [firm_optimal_iff A w L y ha hw]\n  constructor\n  · rintro ⟨t, _, rfl, rfl, h⟩\n    rw [← h]\n    grind\n  · rintro ⟨ht, hf⟩\n    let t := A / (2 * w)\n    obtain ⟨hp, he⟩ := half_ratio A w ha hw\n    have h : 2 * w * t = A := he\n    have hy : y = A * t := by\n      apply cancel (Rat.mul_pos (show (0 : Rat) < 2 by decide) hw)\n      rw [hf, Rat.mul_comm A t, ← Rat.mul_assoc, h]\n    refine ⟨t, hp, ?_, hy, h⟩\n    apply cancel (Rat.mul_pos ha ha)\n    rw [← ht, hy]\n    grind\n\n/-- Active equations before reduction. The household's budget and the factor\nmarket are absent. Income includes the entire profit as a dividend. -/\ndef Model.ActiveRows (m : Model) (x : State) : Prop :=\n  0 < x.wage ∧ x.price = 1 ∧\n  x.output * x.output = m.productivity * m.productivity * x.input ∧\n  2 * x.wage * x.output = x.price * (m.productivity * m.productivity) ∧\n  x.profit = x.price * x.output - x.wage * x.input ∧\n  x.dividend = x.profit ∧ x.income = x.wage * m.endowment + x.dividend ∧\n  x.wage * x.leisure = 0 ∧ x.price * x.consumption = x.income ∧\n  x.consumption = x.output\n\ntheorem active_iff_equilibrium (m : Model) (x : State) (hv : m.Valid) :\n    m.ActiveRows x ↔ m.Equilibrium x := by\n  constructor\n  · rintro ⟨hw, hp, ht, hf, hπ, hd, hi, hz, hc, hg⟩\n    rw [hp, Rat.one_mul] at hf hπ hc\n    have opt := (firm_equations_iff _ _ _ _ hv.1 hw).mpr ⟨ht, hf⟩\n    have hl := (Rat.mul_eq_zero.mp hz).resolve_left (Rat.ne_of_gt hw)\n    have income : 0 ≤ x.income := by rw [← hc, hg]; exact opt.1.2.1\n    have labor : x.input = m.endowment := by apply cancel hw; grind\n    exact ⟨hw, hp, opt, ⟨hπ, hd, hi⟩, (household_optimal_iff _ _ _ _ hw).mpr ⟨income, hl, hc⟩,\n      ⟨by rw [hl, Rat.zero_add, labor], hg⟩⟩\n  · rintro ⟨hw, hp, firm, ⟨hπ, hd, hi⟩, opt, ⟨_, hg⟩⟩\n    obtain ⟨ht, hf⟩ := (firm_equations_iff _ _ _ _ hv.1 hw).mp firm\n    obtain ⟨_, hl, hc⟩ := (household_optimal_iff _ _ _ _ hw).mp opt\n    exact ⟨hw, hp, ht, by rw [hp, Rat.one_mul, hf], by rw [hp, Rat.one_mul, hπ], hd, hi,\n      by rw [hl, Rat.mul_zero], by rw [hp, Rat.one_mul, hc], hg⟩\n\n/-- Full column of the reduced one-sector system and its recovery constants. -/\nstructure System where\n  coefficient : Rat\n  rhs : Rat\n  productivitySquared : Rat\n  profitShare : Rat\n  deriving DecidableEq\n\ndef Model.compile (m : Model) : System :=\n  ⟨1 / 2, m.endowment, m.productivity * m.productivity, 1⟩\n\n/-- The row is coefficient × sales-in-factor-units = rhs.\nThe factor market is omitted, as is the final-good balance that was\nsubstituted into this row. The income and consumption rows recover demand. -/\ndef System.Holds (s : System) (x : State) : Prop :=\n  0 < x.wage ∧ x.price = 1 ∧\n  s.coefficient * (x.output / x.wage) = s.rhs ∧\n  x.output * x.output = s.productivitySquared * x.input ∧\n  2 * x.wage * x.output = s.productivitySquared ∧\n  x.profit = x.output - x.wage * x.input ∧\n  x.dividend = s.profitShare * x.profit ∧\n  x.income = x.wage * s.rhs + x.dividend ∧\n  x.leisure = 0 ∧ x.consumption = x.income\n\ninstance (s : System) (x : State) : Decidable (s.Holds x) := by\n  unfold System.Holds\n  infer_instance\n\ndef Model.Compiled (m : Model) (x : State) : Prop := m.compile.Holds x\n\nprivate theorem sales_row (w y e : Rat) (hw : 0 < w) :\n    1 / 2 * (y / w) = e ↔ y = 2 * w * e := by\n  have he : 2 * w * (1 / 2 * (y / w)) = y := by\n    have := Rat.div_mul_cancel (a := y) (Rat.ne_of_gt hw)\n    have h : (2 : Rat) * (1 / 2) = 1 := by decide +kernel\n    grind\n  constructor\n  · intro h\n    rw [h] at he\n    exact he.symm\n  · intro h\n    exact cancel (Rat.mul_pos (show (0 : Rat) < 2 by decide) hw) (he.trans h)\n\n/-- Profit, strictly positive output and the cost share follow from optimality. -/\ntheorem optimal_sales (A w L y : Rat) (ha : 0 < A) (hw : 0 < w)\n    (opt : FirmOptimal A w L y) :\n    0 < y ∧ y = 2 * w * L ∧ y - w * L = w * L := by\n  obtain ⟨t, ht, rfl, rfl, hf⟩ := (firm_optimal_iff _ _ _ _ ha hw).mp opt\n  refine ⟨Rat.mul_pos ha ht, ?_⟩\n  rw [← hf]\n  grind\n\n/-- The reduced system and the primitive optimization problems characterize\nexactly the same normalized equilibria. Both omitted markets are recovered. -/\ntheorem compiled_iff_equilibrium (m : Model) (x : State) (hv : m.Valid) :\n    m.Compiled x ↔ m.Equilibrium x := by\n  simp only [Model.Compiled, Model.compile, System.Holds, Rat.one_mul]\n  constructor\n  · rintro ⟨hw, hp, hs, ht, hf, hπ, hd, hi, hl, hc⟩\n    have firm := (firm_equations_iff _ _ _ _ hv.1 hw).mpr ⟨ht, hf⟩\n    obtain ⟨hy, hcost, _⟩ := optimal_sales _ _ _ _ hv.1 hw firm\n    have he := (sales_row _ _ _ hw).mp hs\n    have hL := cancel (Rat.mul_pos (show (0 : Rat) < 2 by decide) hw) (hcost.symm.trans he)\n    have income : x.income = x.output := by rw [hi, hd, hπ, hL]; grind\n    exact ⟨hw, hp, firm, ⟨hπ, hd, hi⟩,\n      (household_optimal_iff _ _ _ _ hw).mpr ⟨by rw [income]; exact Rat.le_of_lt hy, hl, hc⟩,\n      ⟨by rw [hl, Rat.zero_add, hL], hc.trans income⟩⟩\n  · rintro ⟨hw, hp, firm, ⟨hπ, hd, hi⟩, opt, ⟨labor, _⟩⟩\n    obtain ⟨ht, hf⟩ := (firm_equations_iff _ _ _ _ hv.1 hw).mp firm\n    obtain ⟨_, hl, hc⟩ := (household_optimal_iff _ _ _ _ hw).mp opt\n    obtain ⟨_, hcost, _⟩ := optimal_sales _ _ _ _ hv.1 hw firm\n    rw [hl, Rat.zero_add] at labor\n    rw [labor] at hcost\n    exact ⟨hw, hp, (sales_row _ _ _ hw).mpr hcost, ht, hf, hπ, hd, hi, hl, hc⟩\n\n/-- Candidate for a supplied positive rational square root of the endowment. -/\ndef Model.closedForm (m : Model) (r : Rat) : State :=\n  let w := m.productivity / (2 * r)\n  let y := m.productivity * r\n  let π := w * m.endowment\n  ⟨w, 1, m.endowment, y, π, π, y, 0, y⟩\n\ntheorem closed_form_equilibrium (m : Model) (r : Rat) (hv : m.Valid)\n    (hr : 0 < r) (he : r * r = m.endowment) :\n    m.Equilibrium (m.closedForm r) := by\n  let w := m.productivity / (2 * r)\n  obtain ⟨hw, hw'⟩ := half_ratio _ _ hv.1 hr\n  have h : 2 * w * r = m.productivity := by\n    calc\n      _ = 2 * r * w := by grind\n      _ = _ := hw'\n  have opt : FirmOptimal m.productivity w m.endowment (m.productivity * r) :=\n    (firm_optimal_iff _ _ _ _ hv.1 hw).mpr ⟨r, hr, he.symm, rfl, h⟩\n  obtain ⟨hy, hcost, hπ⟩ := optimal_sales _ _ _ _ hv.1 hw opt\n  have hbudget : m.productivity * r = w * m.endowment + w * m.endowment := by grind\n  exact ⟨hw, rfl, opt, ⟨hπ.symm, rfl, hbudget⟩,\n    (household_optimal_iff _ _ _ _ hw).mpr ⟨Rat.le_of_lt hy, rfl, rfl⟩, ⟨Rat.zero_add _, rfl⟩⟩\n\n/-- Every equilibrium supplies a rational root. The existence claim does not\nimplicitly assume all positive rationals are squares. -/\ntheorem equilibrium_root (m : Model) (x : State) (hv : m.Valid) (h : m.Equilibrium x) :\n    ∃ r, 0 < r ∧ r * r = m.endowment ∧ x = m.closedForm r := by\n  obtain ⟨hw, hp, firm, ⟨hπ, hd, hi⟩, opt, ⟨labor, hc⟩⟩ := h\n  obtain ⟨r, hr, hL, hy, hf⟩ := (firm_optimal_iff _ _ _ _ hv.1 hw).mp firm\n  obtain ⟨_, hl, hb⟩ := (household_optimal_iff _ _ _ _ hw).mp opt\n  rw [hl, Rat.zero_add] at labor\n  obtain ⟨_, _, profit⟩ := optimal_sales _ _ _ _ hv.1 hw firm\n  have hpr := hπ.trans profit\n  rw [labor] at hpr\n  have hw' : x.wage = m.productivity / (2 * r) := by\n    apply cancel (Rat.mul_pos (show (0 : Rat) < 2 by decide) hr)\n    rw [(half_ratio _ _ hv.1 hr).2, ← hf]\n    grind\n  have hin := hb.symm.trans hc\n  refine ⟨r, hr, hL.symm.trans labor, ?_⟩\n  cases x\n  simp only [Model.closedForm] at *\n  grind\n\ntheorem equilibrium_exists_iff (m : Model) (hv : m.Valid) :\n    (∃ x, m.Equilibrium x) ↔ ∃ r : Rat, 0 < r ∧ r * r = m.endowment := by\n  constructor\n  · rintro ⟨x, h⟩\n    obtain ⟨r, hr, he, _⟩ := equilibrium_root m x hv h\n    exact ⟨r, hr, he⟩\n  · rintro ⟨r, hr, he⟩\n    exact ⟨_, closed_form_equilibrium m r hv hr he⟩\n\ntheorem equilibrium_unique (m : Model) (x z : State) (hv : m.Valid)\n    (hx : m.Equilibrium x) (hz : m.Equilibrium z) : z = x := by\n  obtain ⟨r, hr, he, rfl⟩ := equilibrium_root _ _ hv hx\n  obtain ⟨s, hs, hf, rfl⟩ := equilibrium_root _ _ hv hz\n  have h : s = r := by apply cancel (show 0 < s + r by grind); grind\n  rw [h]\n\nstructure Model.Certificate (m : Model) (x : State) (s : System) : Prop where\n  valid : m.Valid\n  coefficients : m.compile = s\n  compiled : s.Holds x\n  equivalence : ∀ z, s.Holds z ↔ m.Equilibrium z\n  active_equivalence : ∀ z, m.ActiveRows z ↔ m.Equilibrium z\n  equilibrium : m.Equilibrium x\n  unique : ∀ z, m.Equilibrium z → z = x\n\ntheorem certify (m : Model) (x : State) (s : System)\n    (hv : m.Valid) (hs : m.compile = s) (hc : s.Holds x) :\n    m.Certificate x s := by\n  subst s\n  have eq := (compiled_iff_equilibrium _ _ hv).mp hc\n  exact ⟨hv, rfl, hc, fun z => compiled_iff_equilibrium _ z hv,\n    fun z => active_iff_equilibrium _ z hv, eq,\n    fun z => equilibrium_unique _ _ z hv eq⟩\n\nend EconSpec.Production\n\n#print axioms EconSpec.Production.firm_optimal_iff\n#print axioms EconSpec.Production.household_optimal_iff\n#print axioms EconSpec.Production.firm_equations_iff\n#print axioms EconSpec.Production.active_iff_equilibrium\n#print axioms EconSpec.Production.compiled_iff_equilibrium\n#print axioms EconSpec.Production.equilibrium_exists_iff\n#print axioms EconSpec.Production.certify\n",
+    "status": "checked",
+    "evidence": {
+      "calculation": "verified",
+      "theorem": "proved"
+    },
+    "lean": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "axioms": {
+      "EconSpec.Production.firm_optimal_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.Production.household_optimal_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.Production.firm_equations_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.Production.active_iff_equilibrium": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.Production.compiled_iff_equilibrium": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.Production.equilibrium_exists_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.Production.certify": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checked": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coefficients": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "quantities": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

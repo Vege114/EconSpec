@@ -1,6 +1,6 @@
 include ROADMAP.md CHANGELOG.md
 include formal/README.md
-recursive-include docs *.md *.png *.json *.svg *.html *.csv *.lean lean-toolchain
+recursive-include docs *.py *.md *.png *.json *.svg *.html *.csv *.lean lean-toolchain
 recursive-include tests *.py
 recursive-include tools *.py
-include econspec/figure_refs.json econspec/paper_tables.json
+include econspec/trial_data.json econspec/catalog.json econspec/figure_refs.json econspec/paper_tables.json

@@ -1,0 +1,12 @@
+{
+  "model": {
+    "kind": "exchange.cobb_douglas",
+    "goods": ["x", "y"],
+    "numeraire": "y",
+    "agents": [
+      {"id": "A", "shares": {"x": "2/5", "y": "3/5"}, "endowment": {"x": 2, "y": 7}},
+      {"id": "B", "shares": {"x": "3/4", "y": "1/4"}, "endowment": {"x": 8, "y": 3}}
+    ]
+  },
+  "transfer": {"from": "B", "to": "A", "good": "y", "amount": "5/4"}
+}

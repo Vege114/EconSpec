@@ -1,0 +1,174 @@
+{
+  "E": {
+    "values": {
+      "p0": 1.578125,
+      "norm0": 0.6121212121212121,
+      "xa0": 2.5742574257425743,
+      "yb0": 3.90625,
+      "ia0": 10.15625,
+      "p1": 1.44140625,
+      "norm1": 0.5904,
+      "xa1": 3.089430894308943,
+      "yb1": 3.3203125,
+      "ia1": 11.1328125
+    },
+    "claims": [
+      false,
+      true
+    ],
+    "assumptions": [
+      "A and B spend 2/5 and 3/4 on x. Their endowments are (2,7) and (8,3).",
+      "Before trade B gives A 5/4 of y only in state 1. The price of y is one."
+    ],
+    "status": "solved",
+    "checks": [
+      "Lean 4.24.0 checked EconSpec.certify, its axiom report, the unique rational equilibria, demands and the price effect.",
+      "Exact Python checks cover both markets, shares, post-transfer incomes, normalized budgets and the price change. Normalization and the gross x comparison are outside the Lean claim."
+    ]
+  },
+  "P": {
+    "values": {
+      "w0": 0.5510204081632653,
+      "y0": 6.0,
+      "profit0": 3.0,
+      "income0": 6.0,
+      "c0": 6.0,
+      "w1": 1.2666666666666666,
+      "y1": 5.7,
+      "profit1": 2.85,
+      "income1": 5.7,
+      "c1": 5.7
+    },
+    "claims": [
+      true,
+      false
+    ],
+    "assumptions": [
+      "The household supplies all labor, owns all profits and buys only consumption at price one.",
+      "The firm maximizes a sqrt(h) minus wages. (Labor, a) is (49/9, 18/7) then (9/4, 19/5)."
+    ],
+    "status": "solved",
+    "checks": [
+      "Lean 4.24.0 checked EconSpec.Production.certify and the axiom report for each state, including optimality, market clearing and uniqueness over rationals.",
+      "Exact Python checks cover fixed labor, technology, marginal product, profit, dividends, household budget and goods clearing. The cross-state comparisons are in Python."
+    ]
+  },
+  "Q": {
+    "values": {
+      "q1n": 0.15384615384615385,
+      "q2n": 0.38461538461538464,
+      "totaln": 0.5384615384615384,
+      "profit1n": 0.047337278106508875,
+      "profit2n": 0.16272189349112426,
+      "jointn": 0.21005917159763313,
+      "q1j": 0.041666666666666664,
+      "q2j": 0.4166666666666667,
+      "totalj": 0.4583333333333333,
+      "profit1j": 0.020833333333333332,
+      "profit2j": 0.20833333333333334,
+      "jointj": 0.22916666666666666
+    },
+    "claims": [
+      false,
+      true
+    ],
+    "assumptions": [
+      "Price equals one minus total output. Nonnegative quantities incur costs q1 squared and q2 squared divided by ten.",
+      "In n each firm holds its rival's output fixed. In j a coalition chooses both outputs. Operating profits exclude transfers."
+    ],
+    "status": "solved",
+    "checks": [
+      "EconSpec verified first-order candidates. Nearby rational values exactly satisfy demand, operating accounts and nonnegative quantity KKT conditions.",
+      "The negative marginal-profit Jacobian in n and negative joint Hessian in j have positive leading minors. This establishes strict own concavity and uniqueness in n, and a unique joint maximum in j. No Lean certificate."
+    ]
+  },
+  "S": {
+    "values": {
+      "p0": 1.1158798283261802,
+      "xa0": 7.176923076923077,
+      "ya0": 4.223175965665236,
+      "xb0": 2.8230769230769233,
+      "yb0": 7.776824034334764,
+      "p1": 1.2935323383084578,
+      "xa1": 7.2384615384615385,
+      "ya1": 3.2238805970149254,
+      "xb1": 2.7615384615384615,
+      "yb1": 8.776119402985074
+    },
+    "claims": [
+      true,
+      false
+    ],
+    "assumptions": [
+      "Endowments stay (2,10) and (8,2). The price of y is one.",
+      "Households maximize log utility in excess x and y with x weights 3/5 and 1/4. A's minimum rises from 3/2 to 7/2, B's stays 1/2. Budgets include the full cost of x."
+    ],
+    "status": "solved",
+    "checks": [
+      "EconSpec verified first-order candidates. Rational witnesses exactly satisfy strict subsistence, original budgets, both marginal rates of substitution and both gross clearing conditions.",
+      "Strict log concavity makes the household conditions sufficient. The coefficient of price in the linear value clearing equation is positive in both states, giving uniqueness. No Lean certificate."
+    ]
+  },
+  "V": {
+    "values": {
+      "nf": 24.696801112656466,
+      "outputf": 26.5625,
+      "pricef": 1.12,
+      "outsidef": 1306.1863699582755,
+      "rebatef": 67.91620305980528,
+      "Wf": 7.388698600149027,
+      "nr": 23.874957983193276,
+      "outputr": 26.5625,
+      "pricer": 1.12,
+      "outsider": 1262.72,
+      "rebater": 0.0,
+      "Wr": 7.3499815227342475
+    },
+    "claims": [
+      false,
+      true
+    ],
+    "assumptions": [
+      "The household supplies 1973 labor, owns all firms and spends 9/25 on the unnormalized CES sector. The wage and outside price are one.",
+      "A continuous mass of symmetric firms takes expenditure and the index as fixed. Elasticity is 7/2, fixed labor 9/2, unit labor 4/5 and compliance labor 5/4.",
+      "Rule f refunds all 11/4 per firm. Rule r replaces the fee with 11/4 more labor. Entry is free under both rules."
+    ],
+    "status": "solved",
+    "checks": [
+      "EconSpec verified both markets. Rational witnesses exactly satisfy markup, zero profit, fee refunds, household spending and labor clearing. With elasticity above one the price derivative of profit changes from positive to negative.",
+      "Python verified log CES quantity, price index and log utility within 1e-12. The welfare ordering also holds exactly for utility raised to 125. No Lean certificate."
+    ]
+  },
+  "G": {
+    "values": {
+      "g10": 2.6,
+      "g20": 2.8,
+      "g30": 0.0,
+      "G0": 6.4,
+      "c10": 6.4,
+      "g12": 0.6,
+      "g22": 4.8,
+      "g32": 0.0,
+      "G2": 6.4,
+      "c12": 6.4,
+      "g15": 0.0,
+      "g25": 7.0,
+      "g35": 0.0,
+      "G5": 8.0,
+      "c15": 4.0
+    },
+    "claims": [
+      true,
+      false
+    ],
+    "assumptions": [
+      "Each transfer of 0, 2 or 5 from the first person to the second starts from wealth (9,6,2).",
+      "Each chooses a nonnegative gift below own wealth. Utility is log remaining wealth plus (1,2,1/2) times log public provision respectively. One initial public unit is free."
+    ],
+    "status": "solved",
+    "checks": [
+      "EconSpec verified the first-order candidates. Rational witnesses exactly satisfy all budgets, total provision, zero marginal utility for contributors and nonpositive marginal utility for noncontributors.",
+      "Strict own concavity makes these best responses. Each implied gift max(0, wealth minus G/a) is nonincreasing in G, so the aggregate fixed point is unique. Equality claims use exact fractions. No Lean certificate."
+    ]
+  }
+}

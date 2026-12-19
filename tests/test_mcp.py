@@ -43,6 +43,27 @@ class OptionalDependencyTests(unittest.TestCase):
 
 @unittest.skipUnless(HAS_MCP, "Install .[mcp] to run the stdio integration tests.")
 class StdioTests(unittest.IsolatedAsyncioTestCase):
+    async def test_archived_trials_and_scoring(self):
+        async with asyncio.timeout(45), Client(SERVER) as client:
+            question = await client.call_tool("trial_brief", {})
+            self.assertIn("Six economics problems", question.structured_content["questions"])
+            blank = await client.call_tool("score_trial", {"submission": {}})
+            self.assertEqual(blank.structured_content["totals"]["abstentions"], 12)
+            result = await client.call_tool("run_trials", {})
+            self.assertEqual(result.structured_content["totals"]["tasks"], 36)
+
+    async def test_library_with_live_example_and_proof_scope(self):
+        async with asyncio.timeout(45), Client(SERVER) as client:
+            result = await client.call_tool(
+                "search_library", {"query": "Dixit Stiglitz", "category": "model"}
+            )
+            self.assertIn("varieties", [r["id"] for r in result.structured_content["items"]])
+            record = (
+                await client.call_tool("export_library", {"id": "cournot"})
+            ).structured_content
+            result = await client.call_tool("replay_experiment", {"record": record})
+            self.assertEqual(result.structured_content["status"], "reproduced")
+
     async def test_custom_and_template_equilibria(self):
         async with asyncio.timeout(45), Client(SERVER) as client:
             for stem, verifier in (

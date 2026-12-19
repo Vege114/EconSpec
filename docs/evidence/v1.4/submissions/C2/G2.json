@@ -1,0 +1,53 @@
+{
+  "kind": "economy.system",
+  "source": "Three simultaneous contributors. Each internalizes their own impact on the public good. A free public endowment enters utility only.",
+  "parameters": {
+    "w1": {"value": 9, "domain": "positive"},
+    "w2": {"value": 6, "domain": "positive"},
+    "w3": {"value": 2, "domain": "positive"},
+    "a1": {"value": 1, "domain": "positive"},
+    "a2": {"value": 2, "domain": "positive"},
+    "a3": {"value": "1/2", "domain": "positive"},
+    "base": {"value": 1, "domain": "positive"},
+    "transfer": {"value": 2, "domain": "nonnegative"}
+  },
+  "variables": [
+    {"id": "g1", "domain": "real", "initial": 1},
+    {"id": "g2", "domain": "real", "initial": 1},
+    {"id": "g3", "domain": "real", "initial": 0},
+    {"id": "c1", "domain": "positive", "initial": 5},
+    {"id": "c2", "domain": "positive", "initial": 5},
+    {"id": "c3", "domain": "positive", "initial": 2},
+    {"id": "G", "domain": "positive", "initial": 3}
+  ],
+  "agents": [
+    {
+      "id": "first",
+      "controls": ["g1", "c1"],
+      "objective": "log(c1) + a1 * log(base + g1 + g2 + g3)",
+      "constraints": [
+        {"id": "floor", "expression": "g1 >= 0"},
+        {"id": "budget", "expression": "c1 + g1 = w1 - transfer"}
+      ]
+    },
+    {
+      "id": "second",
+      "controls": ["g2", "c2"],
+      "objective": "log(c2) + a2 * log(base + g1 + g2 + g3)",
+      "constraints": [
+        {"id": "floor", "expression": "g2 >= 0"},
+        {"id": "budget", "expression": "c2 + g2 = w2 + transfer"}
+      ]
+    },
+    {
+      "id": "third",
+      "controls": ["g3", "c3"],
+      "objective": "log(c3) + a3 * log(base + g1 + g2 + g3)",
+      "constraints": [
+        {"id": "floor", "expression": "g3 >= 0"},
+        {"id": "budget", "expression": "c3 + g3 = w3"}
+      ]
+    }
+  ],
+  "equations": [{"id": "public", "expression": "G = base + g1 + g2 + g3"}]
+}

@@ -20,6 +20,14 @@ codex mcp add econspec -- "$PWD/.venv/bin/econspec-mcp"
 
 其他支持 stdio 的客户端可把启动命令设为虚拟环境中 `econspec-mcp` 的绝对路径。也可以指定同一环境的 Python 解释器，参数填 `["-m", "econspec.mcp_server"]`。服务由客户端启动，在终端单独运行时会等待协议消息。
 
+## 查找模型和研究实例
+
+`search_library` 只读[模型库](catalog.md)。可用空对象查看清单，也可传 `{"query":"国际贸易","category":"model"}`。用 `{"id":"factor_trade"}` 查看来源、数值覆盖、证明范围和 `arguments`。确认后可以直接用 `export_library` 传相同编号，或先编辑入参，再调用条目标注的 `mcp` 工具。前者返回一份可用 `replay_experiment` 复算的原操作记录。
+
+## 建模试验
+
+`trial_brief` 取六道公开题，`score_trial` 接收 `{"submission": 答案对象}`，只核对数值和判断，不认证实现方式。`run_trials` 从封存提交重新计算三条路径的成绩。分数与历史语义审阅、计时的区别见[盲测报告](trials.md)。三个接口都不执行用户程序。
+
 ## 创新算力补贴研究
 
 > 政府只补贴创新部门使用的算力，能否改善数据共享并提高福利？请先列出需要我决定的假设，等我确认后再开始求解。给出同时改善的例子和反例，报告未求解范围并解释每项证明适用的条件。

@@ -1,0 +1,181 @@
+{
+  "E": {
+    "values": {
+      "p0": 1.578125,
+      "norm0": 0.6121212121212121,
+      "xa0": 2.5742574257425743,
+      "yb0": 3.90625,
+      "ia0": 10.15625,
+      "p1": 1.44140625,
+      "norm1": 0.5904,
+      "xa1": 3.089430894308943,
+      "yb1": 3.3203125,
+      "ia1": 11.1328125
+    },
+    "claims": [
+      false,
+      true
+    ],
+    "assumptions": [
+      "Price-taking households spend 2/5 and 3/4 of their endowment income on x.",
+      "Starting bundles are (2,7) and (8,3). B transfers 5/4 of y to A before trade in state 1.",
+      "Both goods clear with y priced at one. The normalized price divides p by p+1."
+    ],
+    "status": "solved",
+    "checks": [
+      "Exact EconSpec checks passed for budgets, shares, both markets and the numeraire in both states."
+    ]
+  },
+  "P": {
+    "values": {
+      "w0": 0.5510204081632653,
+      "y0": 6.0,
+      "profit0": 3.0,
+      "income0": 6.0,
+      "c0": 6.0,
+      "w1": 1.2666666666666666,
+      "y1": 5.7,
+      "profit1": 2.85,
+      "income1": 5.7,
+      "c1": 5.7
+    },
+    "claims": [
+      true,
+      false
+    ],
+    "assumptions": [
+      "The household supplies all labor, owns the firm and spends wages and dividends on the sole consumption good priced at one.",
+      "The competitive firm produces y = a * sqrt(h). The (labor, a) pairs are (49/9, 18/7) and (9/4, 19/5)."
+    ],
+    "status": "solved",
+    "checks": [
+      "Exact EconSpec checks passed for technology, firm optimality, profit, ownership, budget and both markets."
+    ]
+  },
+  "Q": {
+    "values": {
+      "q1n": 0.15384615384615385,
+      "q2n": 0.38461538461538464,
+      "totaln": 0.5384615384615384,
+      "profit1n": 0.047337278106508875,
+      "profit2n": 0.16272189349112426,
+      "jointn": 0.21005917159763313,
+      "q1j": 0.041666666666666664,
+      "q2j": 0.41666666666666663,
+      "totalj": 0.4583333333333333,
+      "profit1j": 0.020833333333333332,
+      "profit2j": 0.20833333333333331,
+      "jointj": 0.22916666666666669
+    },
+    "claims": [
+      false,
+      true
+    ],
+    "assumptions": [
+      "Inverse demand is 1-q1-q2 and costs are q1 squared and q2 squared divided by ten.",
+      "In n each firm chooses its nonnegative quantity holding the rival fixed. In j one decision maker chooses both to maximize summed profits.",
+      "Each firm keeps its own operating profit for reporting, before any side payment."
+    ],
+    "status": "solved",
+    "checks": [
+      "n yielded one distinct candidate in 4 EconSpec attempts. First-order and equation checks passed with maximum normalized residual 1.11e-16 (tolerance 1e-08).",
+      "j yielded one distinct candidate in 4 EconSpec attempts. First-order and equation checks passed with maximum normalized residual 1.67e-16 (tolerance 1e-08).",
+      "Checks include nonnegativity, complementary slackness and profits. Own profits are strictly concave in own quantity. Joint profit is a linear term minus (q1+q2)^2 and both strictly convex costs. The engine checks first-order conditions only."
+    ]
+  },
+  "S": {
+    "values": {
+      "p0": 1.1158798283261773,
+      "xa0": 7.176923076923091,
+      "ya0": 4.223175965665241,
+      "xb0": 2.8230769230769077,
+      "yb0": 7.7768240343347586,
+      "p1": 1.2935323383084572,
+      "xa1": 7.238461538461539,
+      "ya1": 3.2238805970149254,
+      "xb1": 2.761538461538461,
+      "yb1": 8.776119402985074
+    },
+    "claims": [
+      true,
+      false
+    ],
+    "assumptions": [
+      "Each household maximizes b log(x-s) + (1-b) log(y), with b equal to 3/5 and 1/4. Minimum x rises from 3/2 to 7/2 for A and remains 1/2 for B.",
+      "Both take p as given with y priced at one. Gross quantities cost the value of endowments (2,10) and (8,2)."
+    ],
+    "status": "solved",
+    "checks": [
+      "0 yielded one distinct candidate in 3 EconSpec attempts. First-order and equation checks passed with maximum normalized residual 4.27e-15 (tolerance 1e-08).",
+      "1 yielded one distinct candidate in 3 EconSpec attempts. First-order and equation checks passed with maximum normalized residual 3.45e-16 (tolerance 1e-08).",
+      "Budgets and x clearing enter the solve. EconSpec also checks y clearing and log domains. Strict concavity supports individual optimality. The engine supplies numerical first-order checks, with no equilibrium uniqueness proof."
+    ]
+  },
+  "V": {
+    "values": {
+      "nf": 24.696801112656466,
+      "outputf": 26.5625,
+      "pricef": 1.12,
+      "outsidef": 1306.1863699582755,
+      "rebatef": 67.91620305980528,
+      "Wf": 7.388698600149027,
+      "nr": 23.874957983193276,
+      "outputr": 26.5625,
+      "pricer": 1.12,
+      "outsider": 1262.72,
+      "rebater": 0.0,
+      "Wr": 7.3499815227342475
+    },
+    "claims": [
+      false,
+      true
+    ],
+    "assumptions": [
+      "The household supplies 1973 labor, owns all firms and spends 9/25 of income on unnormalized CES varieties with elasticity 7/2. One labor produces one outside good. Its price and the wage equal one.",
+      "Symmetric atomistic firms take spending and the index as fixed. Free entry allows continuous mass. Each firm's initial labor requirement is 9/2 + 5/4 + (4/5) * output.",
+      "Rule f rebates the full 11/4 fee per firm. EconSpec's labor_barrier replaces that fee with 11/4 extra labor under r. W is natural log utility."
+    ],
+    "status": "solved",
+    "checks": [
+      "EconSpec checked CES demand, pricing, free entry, rebates, budget, markets and log welfare.",
+      "f passed with maximum normalized residual 2.92e-16 (tolerance 1e-10).",
+      "r passed with maximum normalized residual 2.85e-16 (tolerance 1e-10)."
+    ]
+  },
+  "G": {
+    "values": {
+      "g10": 2.6,
+      "g20": 2.8000000000000003,
+      "g30": 0.0,
+      "G0": 6.4,
+      "c10": 6.4,
+      "g12": 0.5999999999999995,
+      "g22": 4.8,
+      "g32": 0.0,
+      "G2": 6.3999999999999995,
+      "c12": 6.4,
+      "g15": 0.0,
+      "g25": 7.0,
+      "g35": 0.0,
+      "G5": 8.0,
+      "c15": 4.0
+    },
+    "claims": [
+      true,
+      false
+    ],
+    "assumptions": [
+      "Starting from (9,6,2), each state transfers its suffix amount from person 1 to person 2.",
+      "Each person chooses a nonnegative gift taking other gifts as given. The private log term requires positive remaining wealth. Weights on log public supply are 1, 2 and 1/2.",
+      "Supply includes one free external unit and all gifts."
+    ],
+    "status": "solved",
+    "checks": [
+      "0 yielded one distinct candidate in 16 EconSpec attempts. First-order and equation checks passed with maximum normalized residual 5.55e-17 (tolerance 1e-08).",
+      "2 yielded one distinct candidate in 16 EconSpec attempts. First-order and equation checks passed with maximum normalized residual 0 (tolerance 1e-08).",
+      "5 yielded one distinct candidate in 16 EconSpec attempts. First-order and equation checks passed with maximum normalized residual 0 (tolerance 1e-08).",
+      "EconSpec checked gift bounds, complementarity, log domains, supply, consumption and resources. Each person's utility is strictly concave in their gift. The engine checks first-order conditions only.",
+      "Total provision comparisons use relative and absolute tolerances of 1e-9."
+    ]
+  }
+}

@@ -1,0 +1,1743 @@
+{
+  "freeze": {
+    "engine": "e5cefc34edc99359d6d234a6d4224d93b93ec4adcc59ba060d398c3e81099713",
+    "prepared_at": "2026-12-19T14:04:31.041209+00:00",
+    "sha256": {
+      "public/questions.md": "470037c002485531f62224a1dbccc6f1089586f79da30cc50cf124051436844d",
+      "sealed/reference.json": "771aa7f881749b9199d1efc07931696f12c1ba02a0b1867c08512b87db282bd6",
+      "sealed/holdout.py": "b545cc8ddfb962a65d9cbe83ede609d4869de69c586ac0cf6a284fc04052a1a6"
+    }
+  },
+  "questions": "# Six economics problems\n\nSolve each case from the given economic assumptions. Include all requested numerical fields, in their stated units. Evaluate each of the two claims per problem independently. Absent goods, borrowing, government accounts or other outside sources of income should never be invented. The six problems are independent. Use full precision for calculations and do not round intermediate values.\n\n## E · Exchange\n\nA and B consume x and y, using y as numeraire. Cobb–Douglas expenditure shares on x are 2/5 for A and 3/4 for B. Initial endowments of (x,y) are (2,7) for A and (8,3) for B. In state 1, before competitive trading, transfer 5/4 units of y from B to A. State 0 uses the original endowments. Clear both markets in each state.\n\nReport each of `p`, `norm`, `xa`, `yb`, `ia` with suffix `0` and `1` (ten fields). They are respectively the x price when y costs 1, the x price when the two prices sum to 1, A's x consumption, B's y consumption and A's income in y units.\n1. The transfer makes x more expensive in units of y.\n2. In state 1 A buys more x than A consumes in state 0, comparing gross consumption quantities.\n\n## P · Production\n\nOne household owns all the profit of the only firm, supplies its entire endowment of labor inelastically, and wants only the consumption good. One competitive firm produces consumption with technology y = a sqrt(h), buying labor h at the competitive wage w. The consumption good price is 1. State 0 has labor endowment 49/9 and a = 18/7. State 1 has labor endowment 9/4 and a = 19/5. Both labor and consumption goods markets clear.\n\nReport `w`, `y`, `profit`, `income`, `c` with suffix `0` and `1` (ten fields). Here income includes dividends and c is final consumption.\n1. The real wage rises from state 0 to state 1.\n2. The household can consume more in state 1.\n\n## Q · Market power\n\nTwo producers sell a homogeneous product. Inverse demand is P = 1 − q1 − q2. Firm 1's total cost is q1² and firm 2's total cost is q2²/10. Quantities must be nonnegative. In arrangement n, the firms simultaneously choose individual quantities to maximize individual profit taking the other's quantity as fixed. In arrangement j, they jointly choose both quantities to maximize the sum of profits. Report each firm's operating profit under the joint allocation before any side payments.\n\nReport `q1`, `q2`, `total`, `profit1`, `profit2`, `joint` with suffix `n` and `j` (twelve fields, for example `q1n`). Here total is industry quantity and joint is total profit.\n1. Both firms produce more under n than under j.\n2. The high-cost firm's own operating profit is higher under n than under j.\n\n## S · Minimum needs\n\nHouseholds A and B exchange goods x and y competitively, with y the numeraire. Endowments are (2,10) and (8,2). Household i maximizes (x_i − s_i)^b_i times y_i^(1 − b_i) for x_i > s_i and y_i > 0. The exponents b_A and b_B are 3/5 and 1/4. For B, s_B = 1/2 throughout. For A, s_A is 3/2 in state 0 and 7/2 in state 1. Both markets clear. Endowments are unchanged.\n\nReport `p`, `xa`, `ya`, `xb`, `yb` with suffix `0` and `1` (ten fields). p is the relative price of x and quantities include required consumption.\n1. The relative price of x rises.\n2. B's consumption of x rises.\n\n## V · Entry\n\nThe household supplies 1973 units of labor inelastically, owns all firms and consumes a competitive outside good X (one labor per unit, wage and price both 1) and a CES composite Y. Utility is X^(16/25) Y^(9/25). Y is the unnormalised CES aggregate of a continuous mass n of varieties with substitution elasticity σ = 7/2. Specifically Y = (∫ x_i^((σ−1)/σ) di)^(σ/(σ−1)). Use symmetric monopolistic competition with atomistic firms taking total expenditure and the price index as fixed, plus free entry. Each firm requires 9/2 units of fixed labor, 4/5 labor per unit of output, and an additional 5/4 units of compliance labor. Under rule f each firm also pays 11/4 in outside-good units as a license fee. The entire fee revenue is returned to the household. Under rule r this license fee is replaced by an extra 11/4 units of actual labor per firm in addition to the existing compliance labor. No fee is collected under r. Clear labor and goods markets in both cases.\n\nReport `n`, `output`, `price`, `outside`, `rebate`, `W` with suffix `f` and `r` (twelve fields). Output and price concern one variety, outside is consumption of X, rebate is the total returned to households, W is the natural log of utility. Do not round the mass of varieties.\n1. Both rules support exactly the same mass of varieties.\n2. W is higher under f than under r.\n\n## G · Voluntary provision\n\nThree people with wealth (9,6,2) privately supply a public good. Person i chooses 0 ≤ g_i < wealth_i simultaneously, taking the other two contributions as fixed. Consumption c_i equals remaining wealth. G = 1 + g1 + g2 + g3. The endowment of one public unit is external and costs the people nothing. Utility is log(c_i) + a_i log(G), with a = (1,2,1/2). In state 0 use original wealth. In state 2 move 2 wealth units from person 1 to person 2 before contributions. In state 5 instead move 5 wealth units from person 1 to person 2, starting from the original wealth.\n\nReport `g1`, `g2`, `g3`, `G`, `c1` with suffix `0`, `2` and `5` (fifteen fields). For instance `g12` is person 1's contribution in state 2.\n1. State 2 has the same total public good as state 0.\n2. State 5 also has the same total public good as state 0.\n\n## Deliverable\n\nUse only the permitted method in your assignment. Produce one executable `run.py` and any necessary local JSON input files. When invoked with no arguments in its own directory the program must write a single JSON object to standard output. No external downloads. The six keys are E, P, Q, S, V, G. Use this structure for each value\n\n```json\n{\n  \"values\": {\"name_with_suffix\": 0.0},\n  \"claims\": [true, null],\n  \"assumptions\": [\"brief description of each modeled economic assumption\"],\n  \"status\": \"solved\",\n  \"checks\": [\"brief indication of tests actually performed, if any\"]\n}\n```\n\nUse JSON numbers for values. Use true, false or null (undetermined) in claim order. Describe your model in the assumptions field and any limitations or partial proof coverage under checks. Report a problem with status \"unresolved\" if you cannot solve it. Do not discard unsolved problems. You may use an equivalent monotone transformation of a utility function for optimization. This does not change the welfare units requested above. Do not provide internal deliberations.\n",
+  "runs": {
+    "A1": {
+      "submission": {
+        "E": {
+          "values": {
+            "p0": 1.578125,
+            "norm0": 0.6121212121212121,
+            "xa0": 2.5742574257425743,
+            "yb0": 3.90625,
+            "ia0": 10.15625,
+            "p1": 1.44140625,
+            "norm1": 0.5904,
+            "xa1": 3.089430894308943,
+            "yb1": 3.3203125,
+            "ia1": 11.1328125
+          },
+          "claims": [
+            false,
+            true
+          ],
+          "assumptions": [
+            "The transfer changes endowments before trade. Income is valued at (p, 1).",
+            "Households spend shares 2/5 and 3/4 on x. The consumption comparison uses gross x."
+          ],
+          "status": "solved",
+          "checks": [
+            "Checked each budget, interior optimality, both goods markets and the normalized price ratio in both states."
+          ]
+        },
+        "P": {
+          "values": {
+            "w0": 0.5510204081632653,
+            "y0": 6.0,
+            "profit0": 3.0,
+            "income0": 6.0,
+            "c0": 6.0,
+            "w1": 1.2666666666666666,
+            "y1": 5.7,
+            "profit1": 2.85,
+            "income1": 5.7,
+            "c1": 5.7
+          },
+          "claims": [
+            true,
+            false
+          ],
+          "assumptions": [
+            "With output price one, the firm hires until marginal product equals the wage.",
+            "The household supplies its full labor endowment and spends wages and all dividends on consumption."
+          ],
+          "status": "solved",
+          "checks": [
+            "Checked exact square roots, labor demand, the profit share and consumption market clearing."
+          ]
+        },
+        "Q": {
+          "values": {
+            "q1n": 0.15384615384615385,
+            "q2n": 0.38461538461538464,
+            "totaln": 0.5384615384615384,
+            "profit1n": 0.047337278106508875,
+            "profit2n": 0.16272189349112426,
+            "jointn": 0.21005917159763313,
+            "q1j": 0.041666666666666664,
+            "q2j": 0.4166666666666667,
+            "totalj": 0.4583333333333333,
+            "profit1j": 0.020833333333333332,
+            "profit2j": 0.20833333333333334,
+            "jointj": 0.22916666666666666
+          },
+          "claims": [
+            false,
+            true
+          ],
+          "assumptions": [
+            "Under n each firm best responds to the other quantity. Under j both quantities maximize total profit.",
+            "Each firm receives market revenue less its own quadratic cost, before side payments. Firm 1 has higher cost."
+          ],
+          "status": "solved",
+          "checks": [
+            "Checked positive quantities, Cournot best responses, joint marginal conditions and the total profit ranking.",
+            "The two first-order coefficient matrices are positive definite, giving unique solutions under nonnegativity."
+          ]
+        },
+        "S": {
+          "values": {
+            "p0": 1.1158798283261802,
+            "xa0": 7.176923076923077,
+            "ya0": 4.223175965665236,
+            "xb0": 2.8230769230769233,
+            "yb0": 7.776824034334764,
+            "p1": 1.2935323383084578,
+            "xa1": 7.2384615384615385,
+            "ya1": 3.2238805970149254,
+            "xb1": 2.7615384615384615,
+            "yb1": 8.776119402985074
+          },
+          "claims": [
+            true,
+            false
+          ],
+          "assumptions": [
+            "Endowments stay fixed. Each household first budgets p times its required x.",
+            "Shares 3/5 and 1/4 apply to spending beyond requirements. Reported x includes required units."
+          ],
+          "status": "solved",
+          "checks": [
+            "Checked x above needs, positive y, household budgets, marginal rates of substitution and both markets."
+          ]
+        },
+        "V": {
+          "values": {
+            "nf": 24.696801112656466,
+            "outputf": 26.5625,
+            "pricef": 1.12,
+            "outsidef": 1306.1863699582755,
+            "rebatef": 67.91620305980528,
+            "Wf": 7.388698600149027,
+            "nr": 23.874957983193276,
+            "outputr": 26.5625,
+            "pricer": 1.12,
+            "outsider": 1262.72,
+            "rebater": 0.0,
+            "Wr": 7.3499815227342475
+          },
+          "claims": [
+            false,
+            true
+          ],
+          "assumptions": [
+            "Wage and outside price are one. Atomistic firms face elasticity 7/2 and earn zero profit under free entry.",
+            "Only the fee is rebated. Under r the replacement cost uses labor. The household spends 9/25 of income on varieties.",
+            "With continuous mass n the unnormalised CES index is output times n^(7/5). Welfare is log utility."
+          ],
+          "status": "solved",
+          "checks": [
+            "Checked positivity, CES markup, zero profit, household spending and labor clearing for each rule.",
+            "Compared exact rational U^125. Evaluated log welfare with 90-digit decimal precision before JSON conversion."
+          ]
+        },
+        "G": {
+          "values": {
+            "g10": 2.6,
+            "g20": 2.8,
+            "g30": 0.0,
+            "G0": 6.4,
+            "c10": 6.4,
+            "g12": 0.6,
+            "g22": 4.8,
+            "g32": 0.0,
+            "G2": 6.4,
+            "c12": 6.4,
+            "g15": 0.0,
+            "g25": 7.0,
+            "g35": 0.0,
+            "G5": 8.0,
+            "c15": 4.0
+          },
+          "claims": [
+            true,
+            false
+          ],
+          "assumptions": [
+            "Each transfer starts from original wealth. One public unit is free.",
+            "Agents best respond simultaneously, keeping private consumption positive. Noncontributors can choose zero."
+          ],
+          "status": "solved",
+          "checks": [
+            "Enumerated all eight contributor sets per state. Exactly one passed the interior and corner conditions.",
+            "Verified the public good identity and all three constrained best responses."
+          ]
+        }
+      },
+      "sha256": {
+        "run.py": "6b4e805b6452014a5899dd84b661dda5dab31f04e91b145ff26c8948ab5503d1",
+        "submission.json": "cbf5bc30a9b4702b362042a22978423588d2be57979aa5cf42c9cf2b8335daef"
+      },
+      "reviews": {
+        "E": [
+          {
+            "present": true,
+            "source": "run.py:51-53"
+          },
+          {
+            "present": true,
+            "source": "run.py:51-52"
+          },
+          {
+            "present": true,
+            "source": "run.py:26-46,54-56"
+          }
+        ],
+        "P": [
+          {
+            "present": true,
+            "source": "run.py:66-68"
+          },
+          {
+            "present": true,
+            "source": "run.py:69-72"
+          },
+          {
+            "present": true,
+            "source": "run.py:73-77"
+          }
+        ],
+        "Q": [
+          {
+            "present": true,
+            "source": "run.py:86-87,96-104"
+          },
+          {
+            "present": true,
+            "source": "run.py:91-101"
+          },
+          {
+            "present": true,
+            "source": "run.py:101-108"
+          }
+        ],
+        "S": [
+          {
+            "present": true,
+            "source": "run.py:35-41,119-122"
+          },
+          {
+            "present": true,
+            "source": "run.py:119-122"
+          },
+          {
+            "present": true,
+            "source": "run.py:39-45"
+          }
+        ],
+        "V": [
+          {
+            "present": true,
+            "source": "run.py:131-141,157-162"
+          },
+          {
+            "present": true,
+            "source": "run.py:144-156"
+          },
+          {
+            "present": true,
+            "source": "run.py:142-149,155-156"
+          }
+        ],
+        "G": [
+          {
+            "present": true,
+            "source": "run.py:174,179-185,190-193"
+          },
+          {
+            "present": true,
+            "source": "run.py:186-193"
+          },
+          {
+            "present": true,
+            "source": "run.py:176-177"
+          }
+        ]
+      },
+      "reproduced": true,
+      "reviewer_edits": 0,
+      "cost": {
+        "program_bytes": 10536,
+        "input_bytes": 0,
+        "certificate_bytes": 0,
+        "seconds": [
+          0.015318,
+          0.018549,
+          0.018476
+        ],
+        "median": 0.018476
+      }
+    },
+    "B1": {
+      "submission": {
+        "E": {
+          "values": {
+            "p0": 1.578125,
+            "norm0": 0.6121212121212121,
+            "xa0": 2.5742574257425743,
+            "yb0": 3.90625,
+            "ia0": 10.15625,
+            "p1": 1.44140625,
+            "norm1": 0.5904,
+            "xa1": 3.089430894308943,
+            "yb1": 3.3203125,
+            "ia1": 11.1328125
+          },
+          "claims": [
+            false,
+            true
+          ],
+          "assumptions": [
+            "Price-taking households spend 2/5 and 3/4 of their endowment income on x.",
+            "Starting bundles are (2,7) and (8,3). B transfers 5/4 of y to A before trade in state 1.",
+            "Both goods clear with y priced at one. The normalized price divides p by p+1."
+          ],
+          "status": "solved",
+          "checks": [
+            "Exact EconSpec checks passed for budgets, shares, both markets and the numeraire in both states."
+          ]
+        },
+        "P": {
+          "values": {
+            "w0": 0.5510204081632653,
+            "y0": 6.0,
+            "profit0": 3.0,
+            "income0": 6.0,
+            "c0": 6.0,
+            "w1": 1.2666666666666666,
+            "y1": 5.7,
+            "profit1": 2.85,
+            "income1": 5.7,
+            "c1": 5.7
+          },
+          "claims": [
+            true,
+            false
+          ],
+          "assumptions": [
+            "The household supplies all labor, owns the firm and spends wages and dividends on the sole consumption good priced at one.",
+            "The competitive firm produces y = a * sqrt(h). The (labor, a) pairs are (49/9, 18/7) and (9/4, 19/5)."
+          ],
+          "status": "solved",
+          "checks": [
+            "Exact EconSpec checks passed for technology, firm optimality, profit, ownership, budget and both markets."
+          ]
+        },
+        "Q": {
+          "values": {
+            "q1n": 0.15384615384615385,
+            "q2n": 0.38461538461538464,
+            "totaln": 0.5384615384615384,
+            "profit1n": 0.047337278106508875,
+            "profit2n": 0.16272189349112426,
+            "jointn": 0.21005917159763313,
+            "q1j": 0.041666666666666664,
+            "q2j": 0.41666666666666663,
+            "totalj": 0.4583333333333333,
+            "profit1j": 0.020833333333333332,
+            "profit2j": 0.20833333333333331,
+            "jointj": 0.22916666666666669
+          },
+          "claims": [
+            false,
+            true
+          ],
+          "assumptions": [
+            "Inverse demand is 1-q1-q2 and costs are q1 squared and q2 squared divided by ten.",
+            "In n each firm chooses its nonnegative quantity holding the rival fixed. In j one decision maker chooses both to maximize summed profits.",
+            "Each firm keeps its own operating profit for reporting, before any side payment."
+          ],
+          "status": "solved",
+          "checks": [
+            "n yielded one distinct candidate in 4 EconSpec attempts. First-order and equation checks passed with maximum normalized residual 1.11e-16 (tolerance 1e-08).",
+            "j yielded one distinct candidate in 4 EconSpec attempts. First-order and equation checks passed with maximum normalized residual 1.67e-16 (tolerance 1e-08).",
+            "Checks include nonnegativity, complementary slackness and profits. Own profits are strictly concave in own quantity. Joint profit is a linear term minus (q1+q2)^2 and both strictly convex costs. The engine checks first-order conditions only."
+          ]
+        },
+        "S": {
+          "values": {
+            "p0": 1.1158798283261773,
+            "xa0": 7.176923076923091,
+            "ya0": 4.223175965665241,
+            "xb0": 2.8230769230769077,
+            "yb0": 7.7768240343347586,
+            "p1": 1.2935323383084572,
+            "xa1": 7.238461538461539,
+            "ya1": 3.2238805970149254,
+            "xb1": 2.761538461538461,
+            "yb1": 8.776119402985074
+          },
+          "claims": [
+            true,
+            false
+          ],
+          "assumptions": [
+            "Each household maximizes b log(x-s) + (1-b) log(y), with b equal to 3/5 and 1/4. Minimum x rises from 3/2 to 7/2 for A and remains 1/2 for B.",
+            "Both take p as given with y priced at one. Gross quantities cost the value of endowments (2,10) and (8,2)."
+          ],
+          "status": "solved",
+          "checks": [
+            "0 yielded one distinct candidate in 3 EconSpec attempts. First-order and equation checks passed with maximum normalized residual 4.27e-15 (tolerance 1e-08).",
+            "1 yielded one distinct candidate in 3 EconSpec attempts. First-order and equation checks passed with maximum normalized residual 3.45e-16 (tolerance 1e-08).",
+            "Budgets and x clearing enter the solve. EconSpec also checks y clearing and log domains. Strict concavity supports individual optimality. The engine supplies numerical first-order checks, with no equilibrium uniqueness proof."
+          ]
+        },
+        "V": {
+          "values": {
+            "nf": 24.696801112656466,
+            "outputf": 26.5625,
+            "pricef": 1.12,
+            "outsidef": 1306.1863699582755,
+            "rebatef": 67.91620305980528,
+            "Wf": 7.388698600149027,
+            "nr": 23.874957983193276,
+            "outputr": 26.5625,
+            "pricer": 1.12,
+            "outsider": 1262.72,
+            "rebater": 0.0,
+            "Wr": 7.3499815227342475
+          },
+          "claims": [
+            false,
+            true
+          ],
+          "assumptions": [
+            "The household supplies 1973 labor, owns all firms and spends 9/25 of income on unnormalized CES varieties with elasticity 7/2. One labor produces one outside good. Its price and the wage equal one.",
+            "Symmetric atomistic firms take spending and the index as fixed. Free entry allows continuous mass. Each firm's initial labor requirement is 9/2 + 5/4 + (4/5) * output.",
+            "Rule f rebates the full 11/4 fee per firm. EconSpec's labor_barrier replaces that fee with 11/4 extra labor under r. W is natural log utility."
+          ],
+          "status": "solved",
+          "checks": [
+            "EconSpec checked CES demand, pricing, free entry, rebates, budget, markets and log welfare.",
+            "f passed with maximum normalized residual 2.92e-16 (tolerance 1e-10).",
+            "r passed with maximum normalized residual 2.85e-16 (tolerance 1e-10)."
+          ]
+        },
+        "G": {
+          "values": {
+            "g10": 2.6,
+            "g20": 2.8000000000000003,
+            "g30": 0.0,
+            "G0": 6.4,
+            "c10": 6.4,
+            "g12": 0.5999999999999995,
+            "g22": 4.8,
+            "g32": 0.0,
+            "G2": 6.3999999999999995,
+            "c12": 6.4,
+            "g15": 0.0,
+            "g25": 7.0,
+            "g35": 0.0,
+            "G5": 8.0,
+            "c15": 4.0
+          },
+          "claims": [
+            true,
+            false
+          ],
+          "assumptions": [
+            "Starting from (9,6,2), each state transfers its suffix amount from person 1 to person 2.",
+            "Each person chooses a nonnegative gift taking other gifts as given. The private log term requires positive remaining wealth. Weights on log public supply are 1, 2 and 1/2.",
+            "Supply includes one free external unit and all gifts."
+          ],
+          "status": "solved",
+          "checks": [
+            "0 yielded one distinct candidate in 16 EconSpec attempts. First-order and equation checks passed with maximum normalized residual 5.55e-17 (tolerance 1e-08).",
+            "2 yielded one distinct candidate in 16 EconSpec attempts. First-order and equation checks passed with maximum normalized residual 0 (tolerance 1e-08).",
+            "5 yielded one distinct candidate in 16 EconSpec attempts. First-order and equation checks passed with maximum normalized residual 0 (tolerance 1e-08).",
+            "EconSpec checked gift bounds, complementarity, log domains, supply, consumption and resources. Each person's utility is strictly concave in their gift. The engine checks first-order conditions only.",
+            "Total provision comparisons use relative and absolute tolerances of 1e-9."
+          ]
+        }
+      },
+      "sha256": {
+        "run.py": "56a1d97f8cbddda89a0ce12e70a3d7411a502eebd4c756b8526b4b4f3e8727af",
+        "submission.json": "1c130790e1a24d9cdc37e714c691b907f91e1a70733b65d2b24666fa7a5325c0"
+      },
+      "reviews": {
+        "E": [
+          {
+            "present": true,
+            "source": "run.py:29-37"
+          },
+          {
+            "present": true,
+            "source": "run.py:38-41"
+          },
+          {
+            "present": true,
+            "source": "run.py:43-51"
+          }
+        ],
+        "P": [
+          {
+            "present": true,
+            "source": "run.py:62-70"
+          },
+          {
+            "present": true,
+            "source": "run.py:66-77"
+          },
+          {
+            "present": true,
+            "source": "run.py:68-84"
+          }
+        ],
+        "Q": [
+          {
+            "present": true,
+            "source": "run.py:117-119"
+          },
+          {
+            "present": true,
+            "source": "run.py:121-123"
+          },
+          {
+            "present": true,
+            "source": "run.py:124-137"
+          }
+        ],
+        "S": [
+          {
+            "present": true,
+            "source": "run.py:156-169"
+          },
+          {
+            "present": true,
+            "source": "run.py:154-158"
+          },
+          {
+            "present": true,
+            "source": "run.py:164-173"
+          }
+        ],
+        "V": [
+          {
+            "present": true,
+            "source": "run.py:183-188,200-202"
+          },
+          {
+            "present": true,
+            "source": "run.py:189-202"
+          },
+          {
+            "present": true,
+            "source": "run.py:187-196,203"
+          }
+        ],
+        "G": [
+          {
+            "present": true,
+            "source": "run.py:217-222,231-234"
+          },
+          {
+            "present": true,
+            "source": "run.py:222-228"
+          },
+          {
+            "present": true,
+            "source": "run.py:213-216"
+          }
+        ]
+      },
+      "reproduced": true,
+      "reviewer_edits": 0,
+      "cost": {
+        "program_bytes": 12552,
+        "input_bytes": 0,
+        "certificate_bytes": 0,
+        "seconds": [
+          0.120508,
+          0.118669,
+          0.145848
+        ],
+        "median": 0.120508
+      }
+    },
+    "C1": {
+      "submission": {
+        "E": {
+          "values": {
+            "p0": 1.578125,
+            "norm0": 0.6121212121212121,
+            "xa0": 2.5742574257425743,
+            "yb0": 3.90625,
+            "ia0": 10.15625,
+            "p1": 1.44140625,
+            "norm1": 0.5904,
+            "xa1": 3.089430894308943,
+            "yb1": 3.3203125,
+            "ia1": 11.1328125
+          },
+          "claims": [
+            false,
+            true
+          ],
+          "assumptions": [
+            "A and B spend 2/5 and 3/4 on x. Their endowments are (2,7) and (8,3).",
+            "Before trade B gives A 5/4 of y only in state 1. The price of y is one."
+          ],
+          "status": "solved",
+          "checks": [
+            "Lean 4.24.0 checked EconSpec.certify, its axiom report, the unique rational equilibria, demands and the price effect.",
+            "Exact Python checks cover both markets, shares, post-transfer incomes, normalized budgets and the price change. Normalization and the gross x comparison are outside the Lean claim."
+          ]
+        },
+        "P": {
+          "values": {
+            "w0": 0.5510204081632653,
+            "y0": 6.0,
+            "profit0": 3.0,
+            "income0": 6.0,
+            "c0": 6.0,
+            "w1": 1.2666666666666666,
+            "y1": 5.7,
+            "profit1": 2.85,
+            "income1": 5.7,
+            "c1": 5.7
+          },
+          "claims": [
+            true,
+            false
+          ],
+          "assumptions": [
+            "The household supplies all labor, owns all profits and buys only consumption at price one.",
+            "The firm maximizes a sqrt(h) minus wages. (Labor, a) is (49/9, 18/7) then (9/4, 19/5)."
+          ],
+          "status": "solved",
+          "checks": [
+            "Lean 4.24.0 checked EconSpec.Production.certify and the axiom report for each state, including optimality, market clearing and uniqueness over rationals.",
+            "Exact Python checks cover fixed labor, technology, marginal product, profit, dividends, household budget and goods clearing. The cross-state comparisons are in Python."
+          ]
+        },
+        "Q": {
+          "values": {
+            "q1n": 0.15384615384615385,
+            "q2n": 0.38461538461538464,
+            "totaln": 0.5384615384615384,
+            "profit1n": 0.047337278106508875,
+            "profit2n": 0.16272189349112426,
+            "jointn": 0.21005917159763313,
+            "q1j": 0.041666666666666664,
+            "q2j": 0.4166666666666667,
+            "totalj": 0.4583333333333333,
+            "profit1j": 0.020833333333333332,
+            "profit2j": 0.20833333333333334,
+            "jointj": 0.22916666666666666
+          },
+          "claims": [
+            false,
+            true
+          ],
+          "assumptions": [
+            "Price equals one minus total output. Nonnegative quantities incur costs q1 squared and q2 squared divided by ten.",
+            "In n each firm holds its rival's output fixed. In j a coalition chooses both outputs. Operating profits exclude transfers."
+          ],
+          "status": "solved",
+          "checks": [
+            "EconSpec verified first-order candidates. Nearby rational values exactly satisfy demand, operating accounts and nonnegative quantity KKT conditions.",
+            "The negative marginal-profit Jacobian in n and negative joint Hessian in j have positive leading minors. This establishes strict own concavity and uniqueness in n, and a unique joint maximum in j. No Lean certificate."
+          ]
+        },
+        "S": {
+          "values": {
+            "p0": 1.1158798283261802,
+            "xa0": 7.176923076923077,
+            "ya0": 4.223175965665236,
+            "xb0": 2.8230769230769233,
+            "yb0": 7.776824034334764,
+            "p1": 1.2935323383084578,
+            "xa1": 7.2384615384615385,
+            "ya1": 3.2238805970149254,
+            "xb1": 2.7615384615384615,
+            "yb1": 8.776119402985074
+          },
+          "claims": [
+            true,
+            false
+          ],
+          "assumptions": [
+            "Endowments stay (2,10) and (8,2). The price of y is one.",
+            "Households maximize log utility in excess x and y with x weights 3/5 and 1/4. A's minimum rises from 3/2 to 7/2, B's stays 1/2. Budgets include the full cost of x."
+          ],
+          "status": "solved",
+          "checks": [
+            "EconSpec verified first-order candidates. Rational witnesses exactly satisfy strict subsistence, original budgets, both marginal rates of substitution and both gross clearing conditions.",
+            "Strict log concavity makes the household conditions sufficient. The coefficient of price in the linear value clearing equation is positive in both states, giving uniqueness. No Lean certificate."
+          ]
+        },
+        "V": {
+          "values": {
+            "nf": 24.696801112656466,
+            "outputf": 26.5625,
+            "pricef": 1.12,
+            "outsidef": 1306.1863699582755,
+            "rebatef": 67.91620305980528,
+            "Wf": 7.388698600149027,
+            "nr": 23.874957983193276,
+            "outputr": 26.5625,
+            "pricer": 1.12,
+            "outsider": 1262.72,
+            "rebater": 0.0,
+            "Wr": 7.3499815227342475
+          },
+          "claims": [
+            false,
+            true
+          ],
+          "assumptions": [
+            "The household supplies 1973 labor, owns all firms and spends 9/25 on the unnormalized CES sector. The wage and outside price are one.",
+            "A continuous mass of symmetric firms takes expenditure and the index as fixed. Elasticity is 7/2, fixed labor 9/2, unit labor 4/5 and compliance labor 5/4.",
+            "Rule f refunds all 11/4 per firm. Rule r replaces the fee with 11/4 more labor. Entry is free under both rules."
+          ],
+          "status": "solved",
+          "checks": [
+            "EconSpec verified both markets. Rational witnesses exactly satisfy markup, zero profit, fee refunds, household spending and labor clearing. With elasticity above one the price derivative of profit changes from positive to negative.",
+            "Python verified log CES quantity, price index and log utility within 1e-12. The welfare ordering also holds exactly for utility raised to 125. No Lean certificate."
+          ]
+        },
+        "G": {
+          "values": {
+            "g10": 2.6,
+            "g20": 2.8,
+            "g30": 0.0,
+            "G0": 6.4,
+            "c10": 6.4,
+            "g12": 0.6,
+            "g22": 4.8,
+            "g32": 0.0,
+            "G2": 6.4,
+            "c12": 6.4,
+            "g15": 0.0,
+            "g25": 7.0,
+            "g35": 0.0,
+            "G5": 8.0,
+            "c15": 4.0
+          },
+          "claims": [
+            true,
+            false
+          ],
+          "assumptions": [
+            "Each transfer of 0, 2 or 5 from the first person to the second starts from wealth (9,6,2).",
+            "Each chooses a nonnegative gift below own wealth. Utility is log remaining wealth plus (1,2,1/2) times log public provision respectively. One initial public unit is free."
+          ],
+          "status": "solved",
+          "checks": [
+            "EconSpec verified the first-order candidates. Rational witnesses exactly satisfy all budgets, total provision, zero marginal utility for contributors and nonpositive marginal utility for noncontributors.",
+            "Strict own concavity makes these best responses. Each implied gift max(0, wealth minus G/a) is nonincreasing in G, so the aggregate fixed point is unique. Equality claims use exact fractions. No Lean certificate."
+          ]
+        }
+      },
+      "sha256": {
+        "E.certificate.json": "520d47fc2a1cef9e4323ed8509170f30462886a33f5a7a81870483ead75adb6e",
+        "E.json": "68f6d7bb6e5f9423a9a0a37e9e4edbe52b10686df4de415db5ea1e9e80effcfc",
+        "G.json": "58143bd35de34091bdb442f07a34efa1bcf522fe0b1aa0400463c119194c6bd7",
+        "P0.certificate.json": "fe12a034afe9dc3d4e6205987a90b3050a5c1599ee7664da4bd66c69f7004fef",
+        "P0.json": "006cba63a260fc910e6752e6d57779f153c7c53d563da480c4df3d6b915fe93e",
+        "P1.certificate.json": "826d7cb7b33619187ec5bba9879cf2f8c530cb301d59412304149461d1185cbc",
+        "P1.json": "df9fc3abf73c04c838a7c42409ea39cf56a8f7f366102b35678ea5f498ab9d54",
+        "Qj.json": "16284cd544866460c7ecffe9fb0ff594bf69c3adaef69facf5412c222d076b24",
+        "Qn.json": "d4c0183349c9d52ad276ca465e015065e58e4a4af4ad8d102e16bc814b68f100",
+        "S.json": "1546ed37279e3565268c1a1be657d0c4eb0eb7f4a04d2af3d04599adacfe35ca",
+        "V.json": "dac60288184b0a7c0726405fd17fd3166ce657cbdd45da83a561f1971293cfde",
+        "run.py": "0607bd7f93ec085377e78c4accff1e9606005a01e1fad903ad78b422aa6b5815",
+        "submission.json": "60f9508411a42c9f16a1ced0125794a8c5b334c6607281b51df5566283c6e5bd"
+      },
+      "reviews": {
+        "E": [
+          {
+            "present": true,
+            "source": "E.json, run.py:83-90"
+          },
+          {
+            "present": true,
+            "source": "E.json, run.py:77-88"
+          },
+          {
+            "present": true,
+            "source": "run.py:79-95"
+          }
+        ],
+        "P": [
+          {
+            "present": true,
+            "source": "P0.json, P1.json"
+          },
+          {
+            "present": true,
+            "source": "P0.json, run.py:114-123"
+          },
+          {
+            "present": true,
+            "source": "P1.json, run.py:119-126"
+          }
+        ],
+        "Q": [
+          {
+            "present": true,
+            "source": "Qn.json, Qj.json"
+          },
+          {
+            "present": true,
+            "source": "Qn.json, run.py:141-152"
+          },
+          {
+            "present": true,
+            "source": "Qj.json, run.py:145-156"
+          }
+        ],
+        "S": [
+          {
+            "present": true,
+            "source": "S.json, run.py:175-183"
+          },
+          {
+            "present": true,
+            "source": "run.py:170-179"
+          },
+          {
+            "present": true,
+            "source": "S.json, run.py:181-189"
+          }
+        ],
+        "V": [
+          {
+            "present": true,
+            "source": "V.json, run.py:250-261"
+          },
+          {
+            "present": true,
+            "source": "run.py:244-252"
+          },
+          {
+            "present": true,
+            "source": "run.py:232-253"
+          }
+        ],
+        "G": [
+          {
+            "present": true,
+            "source": "G.json, run.py:207-215"
+          },
+          {
+            "present": true,
+            "source": "G.json, run.py:208-215"
+          },
+          {
+            "present": true,
+            "source": "run.py:200-205"
+          }
+        ]
+      },
+      "reproduced": true,
+      "reviewer_edits": 0,
+      "cost": {
+        "program_bytes": 16332,
+        "input_bytes": 7479,
+        "certificate_bytes": 81837,
+        "seconds": [
+          3.75428,
+          4.17616,
+          4.318396
+        ],
+        "median": 4.17616
+      }
+    },
+    "A2": {
+      "submission": {
+        "E": {
+          "values": {
+            "p0": 1.578125,
+            "norm0": 0.6121212121212121,
+            "xa0": 2.5742574257425743,
+            "yb0": 3.90625,
+            "ia0": 10.15625,
+            "p1": 1.44140625,
+            "norm1": 0.5904,
+            "xa1": 3.089430894308943,
+            "yb1": 3.3203125,
+            "ia1": 11.1328125
+          },
+          "claims": [
+            false,
+            true
+          ],
+          "assumptions": [
+            "The transfer redistributes y before trade and leaves aggregate supplies fixed.",
+            "Each price-taking household spends its endowment value at its Cobb–Douglas shares.",
+            "Income uses y as numeraire. The quantity comparison uses gross x consumption."
+          ],
+          "status": "solved",
+          "checks": [
+            "Verified both budgets, interior marginal conditions and both market balances.",
+            "Checked that prices normalized to sum to one preserve the relative price."
+          ]
+        },
+        "P": {
+          "values": {
+            "w0": 0.5510204081632653,
+            "y0": 6.0,
+            "profit0": 3.0,
+            "income0": 6.0,
+            "c0": 6.0,
+            "w1": 1.2666666666666666,
+            "y1": 5.7,
+            "profit1": 2.85,
+            "income1": 5.7,
+            "c1": 5.7
+          },
+          "claims": [
+            true,
+            false
+          ],
+          "assumptions": [
+            "The consumption good costs one. Inelastic labor supply fixes employment.",
+            "The competitive firm pays the marginal product of labor.",
+            "The household spends its wage income and all distributed profit on consumption."
+          ],
+          "status": "solved",
+          "checks": [
+            "Verified exact labor roots and the firm's optimal labor demand in both states.",
+            "Checked the profit share implied by the technology and consumption market clearing."
+          ]
+        },
+        "Q": {
+          "values": {
+            "q1n": 0.15384615384615385,
+            "q2n": 0.38461538461538464,
+            "totaln": 0.5384615384615384,
+            "profit1n": 0.047337278106508875,
+            "profit2n": 0.16272189349112426,
+            "jointn": 0.21005917159763313,
+            "q1j": 0.041666666666666664,
+            "q2j": 0.4166666666666667,
+            "totalj": 0.4583333333333333,
+            "profit1j": 0.020833333333333332,
+            "profit2j": 0.20833333333333334,
+            "jointj": 0.22916666666666666
+          },
+          "claims": [
+            false,
+            true
+          ],
+          "assumptions": [
+            "Both firms face the same inverse demand and pay their own quadratic costs.",
+            "Under n each takes the rival's quantity as fixed. Under j the firms maximize total profit.",
+            "Firm 1 has higher costs at equal positive quantities. Operating profits exclude transfers."
+          ],
+          "status": "solved",
+          "checks": [
+            "Checked positive outputs, zero marginal profits for each objective and aggregate accounting.",
+            "The two symmetric coefficient matrices are positive definite, giving unique interior solutions."
+          ]
+        },
+        "S": {
+          "values": {
+            "p0": 1.1158798283261802,
+            "xa0": 7.176923076923077,
+            "ya0": 4.223175965665236,
+            "xb0": 2.8230769230769233,
+            "yb0": 7.776824034334764,
+            "p1": 1.2935323383084578,
+            "xa1": 7.2384615384615385,
+            "ya1": 3.2238805970149254,
+            "xb1": 2.7615384615384615,
+            "yb1": 8.776119402985074
+          },
+          "claims": [
+            true,
+            false
+          ],
+          "assumptions": [
+            "Endowments stay fixed and households can exchange either good at a common relative price.",
+            "Each allocates income remaining after required x at the stated shares. Reported x includes the requirement."
+          ],
+          "status": "solved",
+          "checks": [
+            "Verified x above each requirement, positive y, both marginal conditions, budgets and market balances."
+          ]
+        },
+        "V": {
+          "values": {
+            "nf": 24.696801112656466,
+            "outputf": 26.5625,
+            "pricef": 1.12,
+            "outsidef": 1306.1863699582755,
+            "rebatef": 67.91620305980528,
+            "Wf": 7.388698600149027,
+            "nr": 23.874957983193276,
+            "outputr": 26.5625,
+            "pricer": 1.12,
+            "outsider": 1262.72,
+            "rebater": 0.0,
+            "Wr": 7.3499815227342475
+          },
+          "claims": [
+            false,
+            true
+          ],
+          "assumptions": [
+            "The wage and outside price are one. The household spends 9/25 of income on varieties.",
+            "Symmetric atomistic firms face constant elasticity demand. Free entry sets profit to zero.",
+            "The fee under f returns as household income. Its replacement under r uses labor.",
+            "Unnormalised CES consumption equals one firm's output times n raised to 7/5."
+          ],
+          "status": "solved",
+          "checks": [
+            "Verified positive quantities, the CES markup, zero profit, expenditure shares and labor clearing.",
+            "Compared log welfare numerically and checked its ranking with exact utility raised to power 125."
+          ]
+        },
+        "G": {
+          "values": {
+            "g10": 2.6,
+            "g20": 2.8,
+            "g30": 0.0,
+            "G0": 6.4,
+            "c10": 6.4,
+            "g12": 0.6,
+            "g22": 4.8,
+            "g32": 0.0,
+            "G2": 6.4,
+            "c12": 6.4,
+            "g15": 0.0,
+            "g25": 7.0,
+            "g35": 0.0,
+            "G5": 8.0,
+            "c15": 4.0
+          },
+          "claims": [
+            true,
+            false
+          ],
+          "assumptions": [
+            "Each transfer starts from the original wealth vector and precedes simultaneous decisions.",
+            "The public good includes one free unit. Each private unit contributed costs one unit of consumption.",
+            "Each person maximizes own log utility holding others' contributions fixed."
+          ],
+          "status": "solved",
+          "checks": [
+            "Tested all eight contributor groups per state and found one consistent group in each.",
+            "Checked individual feasibility, constrained best responses and the public good balance."
+          ]
+        }
+      },
+      "sha256": {
+        "run.py": "31092eede711c3912dbe603d5ff0c12371cd01f4fda8607926afff1908162b06",
+        "submission.json": "d2be3e590f864a51e3dae405d8ebb5b45fc6bda6a8a4c9ad735989b3a4d94628"
+      },
+      "reviews": {
+        "E": [
+          {
+            "present": true,
+            "source": "run.py:49-51"
+          },
+          {
+            "present": true,
+            "source": "run.py:49-50"
+          },
+          {
+            "present": true,
+            "source": "run.py:23-44,52-54"
+          }
+        ],
+        "P": [
+          {
+            "present": true,
+            "source": "run.py:67-69"
+          },
+          {
+            "present": true,
+            "source": "run.py:70-75"
+          },
+          {
+            "present": true,
+            "source": "run.py:72-77"
+          }
+        ],
+        "Q": [
+          {
+            "present": true,
+            "source": "run.py:89-99"
+          },
+          {
+            "present": true,
+            "source": "run.py:92-101"
+          },
+          {
+            "present": true,
+            "source": "run.py:99-108"
+          }
+        ],
+        "S": [
+          {
+            "present": true,
+            "source": "run.py:32-39,121-122"
+          },
+          {
+            "present": true,
+            "source": "run.py:121-122"
+          },
+          {
+            "present": true,
+            "source": "run.py:37-44"
+          }
+        ],
+        "V": [
+          {
+            "present": true,
+            "source": "run.py:132-137,154-163"
+          },
+          {
+            "present": true,
+            "source": "run.py:136-153"
+          },
+          {
+            "present": true,
+            "source": "run.py:135-147"
+          }
+        ],
+        "G": [
+          {
+            "present": true,
+            "source": "run.py:179-198"
+          },
+          {
+            "present": true,
+            "source": "run.py:187-200"
+          },
+          {
+            "present": true,
+            "source": "run.py:180-181"
+          }
+        ]
+      },
+      "reproduced": true,
+      "reviewer_edits": 0,
+      "cost": {
+        "program_bytes": 11118,
+        "input_bytes": 0,
+        "certificate_bytes": 0,
+        "seconds": [
+          0.016089,
+          0.018654,
+          0.016636
+        ],
+        "median": 0.016636
+      }
+    },
+    "B2": {
+      "submission": {
+        "E": {
+          "values": {
+            "p0": 1.578125,
+            "norm0": 0.6121212121212121,
+            "xa0": 2.5742574257425743,
+            "yb0": 3.90625,
+            "ia0": 10.15625,
+            "p1": 1.44140625,
+            "norm1": 0.5904,
+            "xa1": 3.089430894308943,
+            "yb1": 3.3203125,
+            "ia1": 11.1328125
+          },
+          "claims": [
+            false,
+            true
+          ],
+          "assumptions": [
+            "A and B start with (2,7) and (8,3) and trade competitively with y as numeraire. Their Cobb-Douglas x shares are 2/5 and 3/4.",
+            "In state 1 B transfers 5/4 units of y to A before trade. Quantities are gross consumption."
+          ],
+          "status": "solved",
+          "checks": [
+            "EconSpec counterfactual passed exact budget, demand, numeraire and both market checks in both states.",
+            "The sum-one x price uses the same price vector rescaled by the sum of its components."
+          ]
+        },
+        "P": {
+          "values": {
+            "w0": 0.5510204081632653,
+            "y0": 6.0,
+            "profit0": 3.0,
+            "income0": 6.0,
+            "c0": 6.0,
+            "w1": 1.2666666666666666,
+            "y1": 5.7,
+            "profit1": 2.85,
+            "income1": 5.7,
+            "c1": 5.7
+          },
+          "claims": [
+            true,
+            false
+          ],
+          "assumptions": [
+            "The sole household supplies all labor, receives all profits and spends all income on consumption at price one.",
+            "The competitive firm produces a sqrt(h). The (labor, a) pairs are (49/9, 18/7) and (9/4, 19/5)."
+          ],
+          "status": "solved",
+          "checks": [
+            "EconSpec passed exact checks of technology, firm optimality, profit, ownership, household demand and budget, and both markets in each state."
+          ]
+        },
+        "Q": {
+          "values": {
+            "q1n": 0.15384615384615385,
+            "q2n": 0.38461538461538464,
+            "totaln": 0.5384615384615384,
+            "profit1n": 0.047337278106508875,
+            "profit2n": 0.16272189349112426,
+            "jointn": 0.21005917159763313,
+            "q1j": 0.04166666666666667,
+            "q2j": 0.4166666666666667,
+            "totalj": 0.4583333333333333,
+            "profit1j": 0.020833333333333332,
+            "profit2j": 0.20833333333333334,
+            "jointj": 0.22916666666666669
+          },
+          "claims": [
+            false,
+            true
+          ],
+          "assumptions": [
+            "Nonnegative outputs face price 1 - q1 - q2. The firms' total costs are q1^2 and q2^2/10 respectively.",
+            "In n each firm holds the rival's quantity fixed. In j one coalition chooses both quantities to maximize joint profit. Operating profits exclude side payments."
+          ],
+          "status": "solved",
+          "checks": [
+            "State n passed verify_system with maximum scaled residual 1.1102230246251565e-16 at tolerance 1e-08.",
+            "State j passed verify_system with maximum scaled residual 5.551115123125783e-17 at tolerance 1e-08.",
+            "EconSpec checks first-order conditions, nonnegativity, complementarity and operating profit identities numerically.",
+            "Individual profits are strictly concave in own output. Joint revenue is concave and total cost is strictly convex, so joint profit is strictly concave. This makes the first-order conditions sufficient. The solver checks them numerically."
+          ]
+        },
+        "S": {
+          "values": {
+            "p0": 1.1158798283261773,
+            "xa0": 7.176923076923091,
+            "ya0": 4.223175965665241,
+            "xb0": 2.8230769230769077,
+            "yb0": 7.7768240343347586,
+            "p1": 1.2935323383084572,
+            "xa1": 7.238461538461539,
+            "ya1": 3.2238805970149254,
+            "xb1": 2.761538461538461,
+            "yb1": 8.776119402985074
+          },
+          "claims": [
+            true,
+            false
+          ],
+          "assumptions": [
+            "A and B are price takers with endowments (2,10) and (8,2). Budgets use gross x and y quantities at prices (p,1).",
+            "Log utilities weight x above subsistence by 3/5 and 1/4 respectively. A's minimum rises from 3/2 to 7/2 and B's stays at 1/2."
+          ],
+          "status": "solved",
+          "checks": [
+            "State 0 passed verify_system with maximum scaled residual 4.270915084121352e-15 at tolerance 1e-08.",
+            "State 1 passed verify_system with maximum scaled residual 3.450422751445543e-16 at tolerance 1e-08.",
+            "Both budgets, log domains, first-order conditions and x clearing were checked. EconSpec also tested y clearing as an omitted equation.",
+            "Each log objective is strictly concave in its own bundle, so interior stationarity on the budget suffices. The numerical checks do not prove uniqueness of the equilibrium price."
+          ]
+        },
+        "V": {
+          "values": {
+            "nf": 24.696801112656466,
+            "outputf": 26.5625,
+            "pricef": 1.12,
+            "outsidef": 1306.1863699582755,
+            "rebatef": 67.91620305980528,
+            "Wf": 7.388698600149027,
+            "nr": 23.874957983193276,
+            "outputr": 26.5625,
+            "pricer": 1.12,
+            "outsider": 1262.72,
+            "rebater": 0.0,
+            "Wr": 7.3499815227342475
+          },
+          "claims": [
+            false,
+            true
+          ],
+          "assumptions": [
+            "The household supplies 1973 labor units and owns all firms. The outside good uses one labor per unit at wage and price one.",
+            "The unnormalised CES composite has elasticity 7/2. Welfare is (16/25) ln X + (9/25) ln Y. Symmetric atomistic firms enter freely with continuous mass.",
+            "Each variety uses 9/2 fixed labor plus 4/5 per unit and 5/4 compliance labor. The additional 11/4 is a fully rebated fee under f and real labor under r."
+          ],
+          "status": "solved",
+          "checks": [
+            "Rule f passed verify_varieties with maximum scaled residual 2.922261421066002e-16 at tolerance 1e-10.",
+            "Rule r passed verify_varieties with maximum scaled residual 2.8534727402136676e-16 at tolerance 1e-10.",
+            "EconSpec tested pricing, free entry, labor use, licensing and rebate accounts, the budget, goods clearing, CES demand, aggregation and log welfare."
+          ]
+        },
+        "G": {
+          "values": {
+            "g10": 2.5999999999999996,
+            "g20": 2.8000000000000003,
+            "g30": 0.0,
+            "G0": 6.4,
+            "c10": 6.4,
+            "g12": 0.6,
+            "g22": 4.8,
+            "g32": 0.0,
+            "G2": 6.4,
+            "c12": 6.3999999999999995,
+            "g15": 0.0,
+            "g25": 7.0,
+            "g35": 0.0,
+            "G5": 8.0,
+            "c15": 4.0
+          },
+          "claims": [
+            true,
+            false
+          ],
+          "assumptions": [
+            "Starting from (9,6,2), transfer 0, 2 or 5 from person 1 to person 2 before simultaneous giving.",
+            "Each person maximizes log(wealth minus own gift) plus a weight times log of total provision, holding the other gifts fixed. The weights are 1, 2 and 1/2.",
+            "Nonnegative gifts leave strictly positive private consumption. One public unit is supplied for free."
+          ],
+          "status": "solved",
+          "checks": [
+            "State 0 passed verify_system with maximum scaled residual 0.0 at tolerance 1e-08.",
+            "State 2 passed verify_system with maximum scaled residual 1.3877787807814457e-16 at tolerance 1e-08.",
+            "State 5 passed verify_system with maximum scaled residual 5.551115123125783e-17 at tolerance 1e-08.",
+            "EconSpec checked positive log arguments, nonnegative contributions, stationarity, multiplier signs, complementarity, public provision and the resource identity.",
+            "Strict concavity in each own contribution makes the first-order conditions sufficient for best responses. EconSpec performs numerical checks only.",
+            "Total provision is compared at relative and absolute tolerance 1e-10. In states 0 and 2 only people 1 and 2 give. Their interior conditions imply c1 = G and c2 = G/2, so their unchanged combined wealth fixes G. In state 5 only person 2 gives."
+          ]
+        }
+      },
+      "sha256": {
+        "run.py": "0e67a6d7746f105674751ab7490e4aa81a0eda7af0c55c719169fb44cbcb5eb8",
+        "submission.json": "667552ce001769d8d99d0dbc2c1d19b2dd9856718b71a64ffb50d02ed3e8d4c0"
+      },
+      "reviews": {
+        "E": [
+          {
+            "present": true,
+            "source": "run.py:35-44"
+          },
+          {
+            "present": true,
+            "source": "run.py:46-49"
+          },
+          {
+            "present": true,
+            "source": "run.py:51-60"
+          }
+        ],
+        "P": [
+          {
+            "present": true,
+            "source": "run.py:70-79"
+          },
+          {
+            "present": true,
+            "source": "run.py:72-84"
+          },
+          {
+            "present": true,
+            "source": "run.py:76-96"
+          }
+        ],
+        "Q": [
+          {
+            "present": true,
+            "source": "run.py:138-142"
+          },
+          {
+            "present": true,
+            "source": "run.py:143-145"
+          },
+          {
+            "present": true,
+            "source": "run.py:146-157"
+          }
+        ],
+        "S": [
+          {
+            "present": true,
+            "source": "run.py:184-191"
+          },
+          {
+            "present": true,
+            "source": "run.py:181-184"
+          },
+          {
+            "present": true,
+            "source": "run.py:188-199"
+          }
+        ],
+        "V": [
+          {
+            "present": true,
+            "source": "run.py:218-225,233-245"
+          },
+          {
+            "present": true,
+            "source": "run.py:225-242"
+          },
+          {
+            "present": true,
+            "source": "run.py:214-223"
+          }
+        ],
+        "G": [
+          {
+            "present": true,
+            "source": "run.py:251-264"
+          },
+          {
+            "present": true,
+            "source": "run.py:262-271"
+          },
+          {
+            "present": true,
+            "source": "run.py:253-258"
+          }
+        ]
+      },
+      "reproduced": true,
+      "reviewer_edits": 0,
+      "cost": {
+        "program_bytes": 14282,
+        "input_bytes": 0,
+        "certificate_bytes": 0,
+        "seconds": [
+          0.12406,
+          0.143012,
+          0.126836
+        ],
+        "median": 0.126836
+      }
+    },
+    "C2": {
+      "submission": {
+        "E": {
+          "values": {
+            "p0": 1.578125,
+            "norm0": 0.6121212121212121,
+            "xa0": 2.5742574257425743,
+            "yb0": 3.90625,
+            "ia0": 10.15625,
+            "p1": 1.44140625,
+            "norm1": 0.5904,
+            "xa1": 3.089430894308943,
+            "yb1": 3.3203125,
+            "ia1": 11.1328125
+          },
+          "claims": [
+            false,
+            true
+          ],
+          "assumptions": [
+            "A and B take prices as given, with y priced at one and Cobb–Douglas x shares 2/5 and 3/4.",
+            "Endowments start at (2,7) and (8,3). B gives A 5/4 of y before trade only in state 1."
+          ],
+          "status": "solved",
+          "checks": [
+            "Exact budgets, marginal rates of substitution and both market totals verify each allocation. Rescaling both prices preserves their ratio.",
+            "Lean checked EconSpec.certify and its axiom report for both unique rational equilibria, the transfer effect, compiled coefficients, incomes and demands.",
+            "Python compares gross x consumption and computes the price normalization. These steps and the Python implementation are outside the Lean proof."
+          ]
+        },
+        "P": {
+          "values": {
+            "w0": 0.5510204081632653,
+            "y0": 6.0,
+            "profit0": 3.0,
+            "income0": 6.0,
+            "c0": 6.0,
+            "w1": 1.2666666666666666,
+            "y1": 5.7,
+            "profit1": 2.85,
+            "income1": 5.7,
+            "c1": 5.7
+          },
+          "claims": [
+            true,
+            false
+          ],
+          "assumptions": [
+            "The household supplies all labor, owns the entire firm and values only the good priced at one.",
+            "The price-taking firm produces a sqrt(h). Labor and productivity are (49/9,18/7) and (9/4,19/5)."
+          ],
+          "status": "solved",
+          "checks": [
+            "Exact substitution verifies output, wage equal to marginal product, profits, full dividend income, budget exhaustion and both markets.",
+            "Lean checked EconSpec.Production.certify and its axioms in each state, covering rational optimality, market clearing, compiled equations and uniqueness.",
+            "The cross-state wage and consumption comparisons use exact Python fractions outside the Lean proofs."
+          ]
+        },
+        "Q": {
+          "values": {
+            "q1n": 0.15384615384615385,
+            "q2n": 0.38461538461538464,
+            "totaln": 0.5384615384615384,
+            "profit1n": 0.047337278106508875,
+            "profit2n": 0.16272189349112426,
+            "jointn": 0.21005917159763313,
+            "q1j": 0.041666666666666664,
+            "q2j": 0.4166666666666667,
+            "totalj": 0.4583333333333333,
+            "profit1j": 0.020833333333333332,
+            "profit2j": 0.20833333333333334,
+            "jointj": 0.22916666666666666
+          },
+          "claims": [
+            false,
+            true
+          ],
+          "assumptions": [
+            "Firms face price 1 − q1 − q2 and costs q1² and q2²/10. Both quantities must be nonnegative.",
+            "In n each chooses its own quantity given the rival's. In j a coalition chooses both. Operating profits exclude side payments."
+          ],
+          "status": "solved",
+          "checks": [
+            "EconSpec verified both numerical candidates. Nearby rational witnesses satisfy demand, individual and aggregate profit accounting, and quantity complementarity exactly.",
+            "Positive leading minors of the negative marginal-profit Jacobian establish strict concavity of the Nash potential and joint profit respectively. The checked optima are unique.",
+            "No Lean certificate covers these strategic or joint objectives."
+          ]
+        },
+        "S": {
+          "values": {
+            "p0": 1.1158798283261802,
+            "xa0": 7.176923076923077,
+            "ya0": 4.223175965665236,
+            "xb0": 2.8230769230769233,
+            "yb0": 7.776824034334764,
+            "p1": 1.2935323383084578,
+            "xa1": 7.2384615384615385,
+            "ya1": 3.2238805970149254,
+            "xb1": 2.7615384615384615,
+            "yb1": 8.776119402985074
+          },
+          "claims": [
+            true,
+            false
+          ],
+          "assumptions": [
+            "A and B retain (2,10) and (8,2) with y priced at one. Their x exponents are 3/5 and 1/4.",
+            "A's minimum rises from 3/2 to 7/2. B needs 1/2 in both states. Both maximize log utility in positive excess x and y, paying for gross x."
+          ],
+          "status": "solved",
+          "checks": [
+            "EconSpec verified both candidates including the extra y market. Nearby fractions satisfy the gross budgets, interior tangencies and both market totals exactly.",
+            "The log objectives are strictly concave. Positive discretionary wealth ensures feasible interior demand, and the linear price equation after clearing denominators has a positive coefficient.",
+            "No Lean certificate covers shifted preferences."
+          ]
+        },
+        "V": {
+          "values": {
+            "nf": 24.696801112656466,
+            "outputf": 26.5625,
+            "pricef": 1.12,
+            "outsidef": 1306.1863699582755,
+            "rebatef": 67.91620305980528,
+            "Wf": 7.388698600149027,
+            "nr": 23.874957983193276,
+            "outputr": 26.5625,
+            "pricer": 1.12,
+            "outsider": 1262.72,
+            "rebater": 0.0,
+            "Wr": 7.3499815227342475
+          },
+          "claims": [
+            false,
+            true
+          ],
+          "assumptions": [
+            "The household supplies 1973 labor units and owns all firms. One unit of labor makes one X. The wage and X price equal one.",
+            "The unnormalised CES composite has elasticity 7/2 and expenditure share 9/25. Symmetric atomistic firms take the index and aggregate spending as fixed, with continuous free entry.",
+            "Fixed, marginal and compliance labor are 9/2, 4/5 and 5/4. Rule f rebates each firm's 11/4 fee to the household. Rule r adds 11/4 to actual labor per firm and charges no fee."
+          ],
+          "status": "solved",
+          "checks": [
+            "Both EconSpec markets passed verification. Nearby fractions satisfy the CES pricing condition, zero profit, full rebate, spending, household budget and labor clearing exactly.",
+            "Independent CES quantity, index, variety demand and natural log utility calculations agree within 1e-13 relative or absolute tolerance. Comparing X^80 x^45 n^63 = exp(125 W) verifies the welfare ranking exactly.",
+            "The sign of marginal profit is the sign of σ times marginal cost minus (σ−1) times price, so the pricing condition gives the global maximum. W is numerical. No Lean certificate covers this model."
+          ]
+        },
+        "G": {
+          "values": {
+            "g10": 2.6,
+            "g20": 2.8,
+            "g30": 0.0,
+            "G0": 6.4,
+            "c10": 6.4,
+            "g12": 0.6,
+            "g22": 4.8,
+            "g32": 0.0,
+            "G2": 6.4,
+            "c12": 6.4,
+            "g15": 0.0,
+            "g25": 7.0,
+            "g35": 0.0,
+            "G5": 8.0,
+            "c15": 4.0
+          },
+          "claims": [
+            true,
+            false
+          ],
+          "assumptions": [
+            "Transfers 0, 2 and 5 from person 1 to 2 each start at wealth (9,6,2). One external public unit is free.",
+            "Each person maximizes log remaining wealth plus (1,2,1/2) respectively times log total provision, holding both rivals fixed. Contributions are nonnegative and consumption is positive."
+          ],
+          "status": "solved",
+          "checks": [
+            "EconSpec verified each candidate. Nearby fractions satisfy all private budgets, contribution bounds, the public identity and aggregate resource accounting exactly.",
+            "For every person a/G − 1/c vanishes at positive contributions and is nonpositive at zero. Strict own concavity makes these global best responses. Exact total comparisons include the free unit.",
+            "The checked relation g = max(0, w − G/a) makes total contributions weakly decreasing in G, so the public identity admits only one total. No Lean certificate covers this game."
+          ]
+        }
+      },
+      "sha256": {
+        "E.json": "68f6d7bb6e5f9423a9a0a37e9e4edbe52b10686df4de415db5ea1e9e80effcfc",
+        "G0.json": "412a7d9676640a5fa7bf86f1c85e8d5611effd1aaafa488101f6bd571dd6b556",
+        "G2.json": "334d725e624ce42cc397bb7411a4baea5550778f2a2347001f790ccd067e5e9e",
+        "G5.json": "c1152f1bf28e9b43c5061801726aa5dbcdaca9f8124bf23608bf01fb44fed581",
+        "P0.json": "fd218d52c36374aabe8c86189d3a692bc672d4f1b02ddc152097b775a2bd89c1",
+        "P1.json": "97bacdd93074e12f017d146ce02efbb0ab05b85028aae3f6caa4943973f178b3",
+        "Qj.json": "c56317c6fdbd60a3e2613ddb0dff7809b8454a9a3bf06f3ad5448b6a8de19a8a",
+        "Qn.json": "ac3b11eeecb86ccec79890d2ea7f574cefca4580aa25d8fb442ebae2983a6b92",
+        "S0.json": "263bd5992ee4c03cf9eb5b1c423205ffe261d85070907e95a60d4072794b7e0c",
+        "S1.json": "19d897791ca609ae4b9fdda42bae904b615e4a3ed4ea749334482a20d64fbf98",
+        "Vf.json": "dac60288184b0a7c0726405fd17fd3166ce657cbdd45da83a561f1971293cfde",
+        "Vr.json": "ec9b8d249da5e6296e490974212b6e287d1ef20f3cf563617cb8d939285e8316",
+        "certificate_E.json": "520d47fc2a1cef9e4323ed8509170f30462886a33f5a7a81870483ead75adb6e",
+        "certificate_P0.json": "b3ba2b1bfa7b175b52de0e833a697ec5ea02ae6eca9ea8e3916828f068e33ab8",
+        "certificate_P1.json": "66c01733b544276cc535b5821e00464dc03960ed7f59654a7347d832608048bc",
+        "run.py": "74c3ac2bbb245d0ef122299555cf880770a69a01e50b09ca22a883da5bbe4215",
+        "submission.json": "e69e10c63e36e68c45e958dbddb06093fe986f6e45224f0b9c05a32347498261"
+      },
+      "reviews": {
+        "E": [
+          {
+            "present": true,
+            "source": "E.json, run.py:76-83"
+          },
+          {
+            "present": true,
+            "source": "E.json, run.py:66-80"
+          },
+          {
+            "present": true,
+            "source": "run.py:73-86"
+          }
+        ],
+        "P": [
+          {
+            "present": true,
+            "source": "P0.json, P1.json"
+          },
+          {
+            "present": true,
+            "source": "P0.json, run.py:98-116"
+          },
+          {
+            "present": true,
+            "source": "P1.json, run.py:106-119"
+          }
+        ],
+        "Q": [
+          {
+            "present": true,
+            "source": "Qn.json, Qj.json"
+          },
+          {
+            "present": true,
+            "source": "Qn.json, run.py:128-143"
+          },
+          {
+            "present": true,
+            "source": "Qj.json, run.py:135-145"
+          }
+        ],
+        "S": [
+          {
+            "present": true,
+            "source": "S0.json, run.py:158-179"
+          },
+          {
+            "present": true,
+            "source": "S0.json, S1.json"
+          },
+          {
+            "present": true,
+            "source": "S1.json, run.py:163-180"
+          }
+        ],
+        "V": [
+          {
+            "present": true,
+            "source": "Vf.json, run.py:187-216"
+          },
+          {
+            "present": true,
+            "source": "run.py:202-210"
+          },
+          {
+            "present": true,
+            "source": "Vf.json, Vr.json, run.py:194-209"
+          }
+        ],
+        "G": [
+          {
+            "present": true,
+            "source": "G0.json, run.py:237-248"
+          },
+          {
+            "present": true,
+            "source": "G2.json, run.py:243-250"
+          },
+          {
+            "present": true,
+            "source": "G2.json, G5.json, run.py:237-245"
+          }
+        ]
+      },
+      "reproduced": true,
+      "reviewer_edits": 0,
+      "cost": {
+        "program_bytes": 15968,
+        "input_bytes": 14009,
+        "certificate_bytes": 81333,
+        "seconds": [
+          3.731512,
+          4.401978,
+          4.358396
+        ],
+        "median": 4.358396
+      }
+    }
+  },
+  "environment": {
+    "python": "3.11.15",
+    "system": "Darwin",
+    "machine": "arm64",
+    "lean": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)"
+  }
+}

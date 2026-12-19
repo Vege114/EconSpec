@@ -60,7 +60,7 @@ nav a { font-weight: 500; color: var(--muted); display: flex; align-items: cente
 nav a:hover, nav a[aria-current] { color: var(--green) }
 nav a[aria-current] { border-color: var(--green); font-weight: 600 }
 .bar .help { margin-left: auto; font-size: 14px }
-@media (min-width: 591px) and (max-width: 810px) {
+@media (min-width: 721px) and (max-width: 980px) {
   .bar nav { gap: 12px }
   .bar nav a { font-size: 13px; padding-inline: 0 }
   header .bar { gap: 15px }
@@ -254,6 +254,15 @@ footer { padding: 24px 0 36px; color: var(--muted); font-size: 12px }
   .insight { display: flex; flex-direction: column; align-items: start; gap: 0 }
   .insight .quiet { height: 24px }
   .insight .quiet svg { display: inline }
+}
+@media (max-width: 720px) {
+  header .bar { gap: 0; height: auto; flex-wrap: wrap; padding-top: 12px }
+  .bar nav { order: 3; width: 100%; height: 44px; justify-content: space-between; margin-top: 5px; gap: 0 }
+  .bar nav a { padding-inline: 0; font-size: clamp(12px,3.55vw,14px); white-space: nowrap }
+}
+@media (max-width: 380px) {
+  .bar nav { display: grid; grid-template-columns: repeat(3,1fr); height: auto; row-gap: 1px }
+  .bar nav a { justify-content: center; height: 35px; font-size: 13px }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important }

@@ -1,5 +1,7 @@
 # 论文复现与建模基准
 
+本页保留 v0.7 的两条计算路径。v1.4 新增[六题、三方法、两轮试验](trials.md)，独立记录首次提交、假设覆盖、错误判断、干预与重新执行费用。两批样本分别计数。
+
 ```sh
 python3 -m econspec benchmark
 python3 -m econspec benchmark --record > benchmark.json

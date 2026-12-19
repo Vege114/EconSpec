@@ -5,7 +5,7 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
-from . import __version__
+from . import __version__, catalog
 from .analyses import ANALYSES, BY_COMMAND
 from .api import call_tool, example_model, tool_definitions
 from .experiments import CONDITIONS, EFFECTS
@@ -42,6 +42,18 @@ def _parser() -> argparse.ArgumentParser:
         "--open", action="store_true", help="Open the local lab in your default browser."
     )
     commands.add_parser("tools", help="Print the machine-readable tool catalog.")
+    library = commands.add_parser("library", help="Browse bundled models and experiments.")
+    library.add_argument("query", nargs="?", help="Chinese or English keywords.")
+    for key, schema in catalog.SCHEMA["properties"].items():
+        if key != "query":
+            library.add_argument("--" + key, choices=schema["enum"], metavar=key.upper())
+    mode = library.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--arguments", action="store_true", help="Print only the tool input for one --id."
+    )
+    mode.add_argument(
+        "--record", action="store_true", help="Run one --id and export a replayable record."
+    )
     for analysis in ANALYSES:
         experiment = commands.add_parser(analysis.name, help=analysis.description)
         experiment.add_argument("input", help="Experiment JSON file or - for stdin.")
@@ -102,6 +114,13 @@ def _parser() -> argparse.ArgumentParser:
     verify.add_argument(
         "--check", action="store_true", help="Also check Lean for an unchecked export."
     )
+    trials = commands.add_parser(
+        "trials", help="Rescore the blind pilot or compare your own answers."
+    )
+    option = trials.add_mutually_exclusive_group()
+    option.add_argument("--questions", action="store_true", help="Print the six tasks.")
+    option.add_argument("--submission", help="Score the numbers and judgments in a JSON file or -.")
+    option.add_argument("--record", action="store_true", help="Return a replayable study record.")
     benchmark = commands.add_parser(
         "benchmark", help="Run the fixed paper and mechanism benchmarks."
     )
@@ -208,6 +227,20 @@ def _execute(args: argparse.Namespace) -> dict | list | str | None:
         return None
     if cmd == "tools":
         return tool_definitions()
+    if cmd == "library":
+        spec = {
+            k: getattr(args, k)
+            for k in catalog.SCHEMA["properties"]
+            if getattr(args, k) is not None
+        }
+        result = call_tool("search_library", spec)
+        if args.arguments or args.record:
+            if result["arguments"] is None:
+                raise SpecError("missing_selection", "id", "Select one matching example with --id.")
+            if args.arguments:
+                return result["arguments"]
+            return call_tool("export_library", {"id": args.id})
+        return result
     if cmd == "verify-report":
         from .analysis_report import verify_report
 
@@ -281,6 +314,13 @@ def _execute(args: argparse.Namespace) -> dict | list | str | None:
         from .research_report import verify_study
 
         return verify_study(args.bundle, check=args.check)
+    if cmd == "trials":
+        if args.questions:
+            return call_tool("trial_brief", {})["questions"].rstrip()
+        if args.submission:
+            return call_tool("score_trial", {"submission": _read(args.submission)})
+        report = call_tool("run_trials", {})
+        return make_record("run_trials", {}, report) if args.record else report
     if cmd == "benchmark":
         result = call_tool("run_benchmarks", {})
         if args.record:
@@ -318,10 +358,13 @@ def _execute(args: argparse.Namespace) -> dict | list | str | None:
         if (
             args.name
             in (
+                "search_library",
                 "example_model",
                 "data_compute_example",
                 "check_paper_lean",
                 "run_benchmarks",
+                "run_trials",
+                "trial_brief",
                 "check_fiscal_lean",
                 "export_fiscal_lean",
             )

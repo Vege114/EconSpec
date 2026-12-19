@@ -1,0 +1,45 @@
+{
+  "kind": "economy.system",
+  "source": "The nonnegative decision is an individual gift. Log private consumption requires the gift to be strictly below own wealth.",
+  "parameters": {
+    "w1": {"domain": "positive", "value": 9},
+    "w2": {"domain": "positive", "value": 6},
+    "w3": {"domain": "positive", "value": 2},
+    "a1": {"domain": "positive", "value": 1},
+    "a2": {"domain": "positive", "value": 2},
+    "a3": {"domain": "positive", "value": "1/2"},
+    "base": {"domain": "positive", "value": 1}
+  },
+  "variables": [
+    {"id": "g1", "domain": "real", "initial": 1},
+    {"id": "g2", "domain": "real", "initial": 1},
+    {"id": "g3", "domain": "real", "initial": 0.25},
+    {"id": "G", "domain": "positive", "initial": 3.25},
+    {"id": "c1", "domain": "positive", "initial": 6},
+    {"id": "c2", "domain": "positive", "initial": 4},
+    {"id": "c3", "domain": "positive", "initial": 1}
+  ],
+  "agents": [
+    {
+      "id": "person1", "controls": ["g1"],
+      "objective": "log(w1-g1) + a1*log(base+g1+g2+g3)",
+      "constraints": [{"id": "floor", "expression": "g1 >= 0"}]
+    },
+    {
+      "id": "person2", "controls": ["g2"],
+      "objective": "log(w2-g2) + a2*log(base+g1+g2+g3)",
+      "constraints": [{"id": "floor", "expression": "g2 >= 0"}]
+    },
+    {
+      "id": "person3", "controls": ["g3"],
+      "objective": "log(w3-g3) + a3*log(base+g1+g2+g3)",
+      "constraints": [{"id": "floor", "expression": "g3 >= 0"}]
+    }
+  ],
+  "equations": [
+    {"id": "public", "expression": "G = base + g1 + g2 + g3"},
+    {"id": "private1", "expression": "c1 = w1 - g1"},
+    {"id": "private2", "expression": "c2 = w2 - g2"},
+    {"id": "private3", "expression": "c3 = w3 - g3"}
+  ]
+}

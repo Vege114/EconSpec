@@ -1,0 +1,35 @@
+{
+  "kind": "economy.system",
+  "source": "Both quantities maximize aggregate profit. Operating profits are recorded before any transfers.",
+  "parameters": {
+    "k1": {"value": 1, "domain": "positive"},
+    "k2": {"value": "1/10", "domain": "positive"}
+  },
+  "variables": [
+    {"id": "q1", "initial": 0.25, "domain": "real"},
+    {"id": "q2", "initial": 0.25, "domain": "real"},
+    {"id": "total", "initial": 0.5, "domain": "real"},
+    {"id": "price", "initial": 0.5, "domain": "real"},
+    {"id": "profit1", "initial": 0.1, "domain": "real"},
+    {"id": "profit2", "initial": 0.1, "domain": "real"},
+    {"id": "joint", "initial": 0.2, "domain": "real"}
+  ],
+  "agents": [
+    {
+      "id": "coalition",
+      "controls": ["q1", "q2"],
+      "objective": "(1 - q1 - q2) * (q1 + q2) - k1 * q1**2 - k2 * q2**2",
+      "constraints": [
+        {"id": "floor1", "expression": "q1 >= 0"},
+        {"id": "floor2", "expression": "q2 >= 0"}
+      ]
+    }
+  ],
+  "equations": [
+    {"id": "quantity", "expression": "total = q1 + q2"},
+    {"id": "demand", "expression": "price = 1 - total"},
+    {"id": "earnings1", "expression": "profit1 = price * q1 - k1 * q1**2"},
+    {"id": "earnings2", "expression": "profit2 = price * q2 - k2 * q2**2"},
+    {"id": "industry", "expression": "joint = profit1 + profit2"}
+  ]
+}

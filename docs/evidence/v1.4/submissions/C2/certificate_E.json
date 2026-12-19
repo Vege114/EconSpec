@@ -1,0 +1,346 @@
+{
+  "format_version": "2",
+  "tool": "check_certificate",
+  "arguments": {
+    "model": {
+      "kind": "exchange.cobb_douglas",
+      "goods": [
+        "x",
+        "y"
+      ],
+      "numeraire": "y",
+      "agents": [
+        {
+          "id": "A",
+          "shares": {
+            "x": "2/5",
+            "y": "3/5"
+          },
+          "endowment": {
+            "x": 2,
+            "y": 7
+          }
+        },
+        {
+          "id": "B",
+          "shares": {
+            "x": "3/4",
+            "y": "1/4"
+          },
+          "endowment": {
+            "x": 8,
+            "y": 3
+          }
+        }
+      ]
+    },
+    "transfer": {
+      "from": "B",
+      "to": "A",
+      "good": "y",
+      "amount": "5/4"
+    }
+  },
+  "result": {
+    "library": "EconSpec",
+    "binding": {
+      "a": "A",
+      "b": "B",
+      "x": "x",
+      "y": "y"
+    },
+    "source": "import EconSpec\nopen EconSpec\n\ndef model : Economy := ⟨⟨(2/5), 2, 7⟩, ⟨(3/4), 8, 3⟩⟩\ndef updated := model.transfer (5/4)\n\ntheorem checked : model.Certificate (5/4) (101/64) (369/256) := by\n  exact certify model (5/4) (101/64) (369/256) (by decide +kernel) (by decide +kernel)\n    (by decide +kernel) (by decide +kernel)\n\ntheorem coefficients :\n    model.compile = ⟨(16/5), (-101/20), 0, 1, 0, 1⟩ ∧\n    updated.compile = ⟨(16/5), (-369/80), 0, 1, 0, 1⟩ := by\n  decide +kernel\n\ntheorem quantities :\n    model.a.income (101/64) = (325/32) ∧\n    model.a.demandX (101/64) = (260/101) ∧\n    model.a.demandY (101/64) = (195/32) ∧\n    model.b.income (101/64) = (125/8) ∧\n    model.b.demandX (101/64) = (750/101) ∧\n    model.b.demandY (101/64) = (125/32) ∧\n    updated.a.income (369/256) = (1425/128) ∧\n    updated.a.demandX (369/256) = (380/123) ∧\n    updated.a.demandY (369/256) = (855/128) ∧\n    updated.b.income (369/256) = (425/32) ∧\n    updated.b.demandX (369/256) = (850/123) ∧\n    updated.b.demandY (369/256) = (425/128) := by\n  decide +kernel\n\n#print axioms checked\n#print axioms coefficients\n#print axioms quantities\n",
+    "assumptions": [
+      "positive Cobb-Douglas shares",
+      "nonnegative rational endowments",
+      "positive aggregate supplies and individual wealth",
+      "feasible numeraire transfer from b to a",
+      "price of y equals one"
+    ],
+    "compiled": {
+      "baseline": {
+        "goods": [
+          "x",
+          "y"
+        ],
+        "numeraire": "y",
+        "supply": {
+          "x": "10",
+          "y": "10"
+        },
+        "market_matrix": [
+          [
+            "16/5",
+            "-101/20"
+          ],
+          [
+            "-16/5",
+            "101/20"
+          ]
+        ],
+        "dropped_market": "y",
+        "matrix": [
+          [
+            "16/5",
+            "-101/20"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "rhs": [
+          "0",
+          "1"
+        ]
+      },
+      "after": {
+        "goods": [
+          "x",
+          "y"
+        ],
+        "numeraire": "y",
+        "supply": {
+          "x": "10",
+          "y": "10"
+        },
+        "market_matrix": [
+          [
+            "16/5",
+            "-369/80"
+          ],
+          [
+            "-16/5",
+            "369/80"
+          ]
+        ],
+        "dropped_market": "y",
+        "matrix": [
+          [
+            "16/5",
+            "-369/80"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "rhs": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    "solution": {
+      "model": {
+        "kind": "exchange.cobb_douglas",
+        "goods": [
+          "x",
+          "y"
+        ],
+        "numeraire": "y",
+        "agents": [
+          {
+            "id": "A",
+            "shares": {
+              "x": "2/5",
+              "y": "3/5"
+            },
+            "endowment": {
+              "x": "2",
+              "y": "7"
+            }
+          },
+          {
+            "id": "B",
+            "shares": {
+              "x": "3/4",
+              "y": "1/4"
+            },
+            "endowment": {
+              "x": "8",
+              "y": "3"
+            }
+          }
+        ]
+      },
+      "transfer": {
+        "from": "B",
+        "to": "A",
+        "good": "y",
+        "amount": "5/4"
+      },
+      "model_after": {
+        "kind": "exchange.cobb_douglas",
+        "goods": [
+          "x",
+          "y"
+        ],
+        "numeraire": "y",
+        "agents": [
+          {
+            "id": "A",
+            "shares": {
+              "x": "2/5",
+              "y": "3/5"
+            },
+            "endowment": {
+              "x": "2",
+              "y": "33/4"
+            }
+          },
+          {
+            "id": "B",
+            "shares": {
+              "x": "3/4",
+              "y": "1/4"
+            },
+            "endowment": {
+              "x": "8",
+              "y": "7/4"
+            }
+          }
+        ]
+      },
+      "baseline": {
+        "prices": {
+          "x": "101/64",
+          "y": "1"
+        },
+        "allocations": {
+          "A": {
+            "x": "260/101",
+            "y": "195/32"
+          },
+          "B": {
+            "x": "750/101",
+            "y": "125/32"
+          }
+        },
+        "incomes": {
+          "A": "325/32",
+          "B": "125/8"
+        },
+        "checks": {
+          "valid": true,
+          "prices_positive": true,
+          "allocations_positive": true,
+          "incomes_positive": true,
+          "numeraire_residual": "0",
+          "budget_residuals": {
+            "A": "0",
+            "B": "0"
+          },
+          "share_residuals": {
+            "A": {
+              "x": "0",
+              "y": "0"
+            },
+            "B": {
+              "x": "0",
+              "y": "0"
+            }
+          },
+          "market_residuals": {
+            "x": "0",
+            "y": "0"
+          },
+          "walras_residual": "0"
+        }
+      },
+      "after": {
+        "prices": {
+          "x": "369/256",
+          "y": "1"
+        },
+        "allocations": {
+          "A": {
+            "x": "380/123",
+            "y": "855/128"
+          },
+          "B": {
+            "x": "850/123",
+            "y": "425/128"
+          }
+        },
+        "incomes": {
+          "A": "1425/128",
+          "B": "425/32"
+        },
+        "checks": {
+          "valid": true,
+          "prices_positive": true,
+          "allocations_positive": true,
+          "incomes_positive": true,
+          "numeraire_residual": "0",
+          "budget_residuals": {
+            "A": "0",
+            "B": "0"
+          },
+          "share_residuals": {
+            "A": {
+              "x": "0",
+              "y": "0"
+            },
+            "B": {
+              "x": "0",
+              "y": "0"
+            }
+          },
+          "market_residuals": {
+            "x": "0",
+            "y": "0"
+          },
+          "walras_residual": "0"
+        }
+      },
+      "price_changes": {
+        "x": "-35/256",
+        "y": "0"
+      },
+      "relative_price_changes": {
+        "x": "-35/404",
+        "y": "0"
+      },
+      "two_good_identity": {
+        "target": "x",
+        "numerator_before": "101/20",
+        "denominator": "16/5",
+        "share_gap": "-7/20",
+        "slope": "-7/64"
+      }
+    },
+    "theorem": "EconSpec.certify",
+    "claim": "Unique competitive equilibria, transfer effect, compiled coefficients and demands.",
+    "toolchain": "leanprover/lean4:v4.24.0",
+    "library_source": "import Std\n\n/-!\n# An exact, normalized two-good exchange economy\n\nAll quantities and prices in this file are rational. The price of the second\ngood is one. We prove the demand formula for the integer-power representation\nof Cobb–Douglas utility and characterize all positive-price equilibria. We\nthen transfer τ units of the second good from consumer B to consumer A.\n-/\n\nnamespace EconSpec\n\nstructure Consumer where\n  α : Rat\n  x : Rat\n  y : Rat\n\nstructure Economy where\n  a : Consumer\n  b : Consumer\n\ndef Consumer.Valid (i : Consumer) : Prop :=\n  0 < i.α ∧ i.α < 1 ∧ 0 ≤ i.x ∧ 0 ≤ i.y ∧ 0 < i.x + i.y\n\ndef Economy.Valid (e : Economy) : Prop :=\n  e.a.Valid ∧ e.b.Valid ∧ 0 < e.a.x + e.b.x ∧ 0 < e.a.y + e.b.y\n\ndef Consumer.income (i : Consumer) (p : Rat) : Rat := p * i.x + i.y\ndef Consumer.demandX (i : Consumer) (p : Rat) : Rat := i.α * i.income p / p\ndef Consumer.demandY (i : Consumer) (p : Rat) : Rat := (1 - i.α) * i.income p\n\ndef Economy.Clears (e : Economy) (p : Rat) : Prop :=\n  e.a.demandX p + e.b.demandX p = e.a.x + e.b.x ∧\n  e.a.demandY p + e.b.demandY p = e.a.y + e.b.y\n\ndef Economy.UniqueClearing (e : Economy) (p : Rat) : Prop :=\n  0 < p ∧ e.Clears p ∧ ∀ q, 0 < q → e.Clears q → q = p\n\ndef Economy.numerator (e : Economy) : Rat :=\n  e.a.α * e.a.y + e.b.α * e.b.y\n\ndef Economy.denominator (e : Economy) : Rat :=\n  (1 - e.a.α) * e.a.x + (1 - e.b.α) * e.b.x\n\ndef Economy.price (e : Economy) : Rat := e.numerator / e.denominator\n\ndef Economy.transfer (e : Economy) (τ : Rat) : Economy :=\n  ⟨{e.a with y := e.a.y + τ}, {e.b with y := e.b.y - τ}⟩\n\n/-- Nonnegative gift from B, affordable and leaving B with positive wealth. -/\ndef Economy.Feasible (e : Economy) (τ : Rat) : Prop :=\n  0 ≤ τ ∧ τ ≤ e.b.y ∧ τ < e.b.x + e.b.y\n\ninstance (i : Consumer) : Decidable i.Valid := by unfold Consumer.Valid; infer_instance\ninstance (e : Economy) : Decidable e.Valid := by unfold Economy.Valid; infer_instance\ninstance (e : Economy) (τ : Rat) : Decidable (e.Feasible τ) := by\n  unfold Economy.Feasible\n  infer_instance\n\nprivate theorem weighted_pos {a b x y : Rat}\n    (ha : 0 < a) (hb : 0 < b) (hx : 0 ≤ x) (hy : 0 ≤ y) (hs : 0 < x + y) :\n    0 < a * x + b * y := by\n  by_cases h : 0 < x\n  · have := Rat.mul_pos ha h\n    have := Rat.mul_nonneg (Rat.le_of_lt hb) hy\n    grind\n  · have := Rat.mul_pos hb (show 0 < y by grind)\n    have := Rat.mul_nonneg (Rat.le_of_lt ha) hx\n    grind\n\ntheorem income_pos (i : Consumer) (p : Rat) (hi : i.Valid) (hp : 0 < p) :\n    0 < i.income p := by\n  obtain ⟨_, _, hx, hy, hs⟩ := hi\n  simpa [Consumer.income] using weighted_pos hp (show (0 : Rat) < 1 by decide) hx hy hs\n\ntheorem budget_balance (i : Consumer) (p : Rat) (hp : 0 < p) :\n    p * i.demandX p + i.demandY p = i.income p := by\n  unfold Consumer.demandX Consumer.demandY\n  rw [Rat.mul_comm p, Rat.div_mul_cancel (Rat.ne_of_gt hp)]\n  grind\n\ntheorem denominator_pos (e : Economy) (hv : e.Valid) : 0 < e.denominator := by\n  obtain ⟨⟨_, ha, hx, _, _⟩, ⟨_, hb, hy, _, _⟩, hs, _⟩ := hv\n  exact weighted_pos ((Rat.lt_iff_sub_pos _ _).mp ha) ((Rat.lt_iff_sub_pos _ _).mp hb) hx hy hs\n\ntheorem price_pos (e : Economy) (hv : e.Valid) : 0 < e.price := by\n  rw [Economy.price, Rat.lt_div_iff (denominator_pos e hv), Rat.zero_mul]\n  obtain ⟨⟨ha, _, _, hx, _⟩, ⟨hb, _, _, hy, _⟩, _, hs⟩ := hv\n  exact weighted_pos ha hb hx hy hs\n\n/-- The value of excess demand vanishes at *every* strictly positive price. -/\ntheorem walras (e : Economy) (p : Rat) (hp : 0 < p) :\n    p * (e.a.demandX p + e.b.demandX p - (e.a.x + e.b.x)) +\n      (e.a.demandY p + e.b.demandY p - (e.a.y + e.b.y)) = 0 := by\n  have ha := budget_balance e.a p hp\n  have hb := budget_balance e.b p hp\n  unfold Consumer.income at ha hb\n  grind\n\n/-- One equation suffices, but the conclusion includes both commodity balances. -/\ntheorem clearing_iff_price (e : Economy) (p : Rat) (hv : e.Valid) (hp : 0 < p) :\n    e.Clears p ↔ p = e.price := by\n  have hd := Rat.ne_of_gt (denominator_pos e hv)\n  have reduceY : e.a.demandY p + e.b.demandY p - (e.a.y + e.b.y) =\n      p * e.denominator - e.numerator := by\n    unfold Consumer.demandY Consumer.income Economy.denominator Economy.numerator\n    grind\n  constructor\n  · intro h\n    have eq : p * e.denominator = e.numerator := by\n      rw [h.2] at reduceY\n      grind\n    rw [Economy.price, ← eq, Rat.mul_div_cancel hd]\n  · intro h\n    have eq : p * e.denominator = e.numerator := by\n      rw [h, Economy.price, Rat.div_mul_cancel hd]\n    have w := walras e p hp\n    have eqX : p * (e.a.demandX p + e.b.demandX p - (e.a.x + e.b.x)) = 0 := by grind\n    have := (Rat.mul_eq_zero.mp eqX).resolve_left (Rat.ne_of_gt hp)\n    unfold Economy.Clears\n    grind\n\ntheorem unique_clearing (e : Economy) (hv : e.Valid) : e.UniqueClearing e.price :=\n  ⟨price_pos e hv, (clearing_iff_price e _ hv (price_pos e hv)).mpr rfl,\n    fun q hq => (clearing_iff_price e q hv hq).mp⟩\n\n/-!\n## A rational strict AM–GM inequality\n\nReplace a pair x > 1 > y by x + y - 1. The sum of deviations from one\nis unchanged and the product increases unless another factor is zero.\nThis proves the inequality without logarithms or a real-analytic library.\n-/\n\nprivate def product : List Rat → Rat\n  | [] => 1\n  | x :: xs => x * product xs\n\nprivate def deviation : List Rat → Rat\n  | [] => 0\n  | x :: xs => x - 1 + deviation xs\n\nprivate theorem extract {x : Rat} {xs : List Rat} (hx : x ∈ xs) :\n    product xs = x * product (xs.erase x) ∧\n    deviation xs = x - 1 + deviation (xs.erase x) := by\n  suffices ∀ {l m : List Rat}, l.Perm m → product l = product m ∧ deviation l = deviation m\n    from this (List.perm_cons_erase hx)\n  intro l m h\n  induction h with\n  | nil => exact ⟨rfl, rfl⟩\n  | cons _ _ ih => simp only [product, deviation, ih, and_self]\n  | swap => simp only [product, deviation]; grind\n  | trans _ _ ih ih' => grind\n\nprivate theorem product_nonneg (xs : List Rat) (hn : ∀ x ∈ xs, 0 ≤ x) :\n    0 ≤ product xs := by\n  induction xs with\n  | nil => exact show (0 : Rat) ≤ 1 by decide\n  | cons x xs ih =>\n    simp only [List.forall_mem_cons] at hn\n    exact Rat.mul_nonneg hn.1 (ih hn.2)\n\nprivate theorem deviation_nonneg (xs : List Rat) (hn : ∀ x ∈ xs, 1 ≤ x) :\n    0 ≤ deviation xs := by\n  induction xs with\n  | nil => exact Rat.le_refl\n  | cons x xs ih =>\n    simp only [List.forall_mem_cons] at hn\n    exact Rat.add_nonneg ((Rat.le_iff_sub_nonneg _ _).mp hn.1) (ih hn.2)\n\nprivate theorem bounded_product (xs : List Rat) (hn : ∀ x ∈ xs, 0 ≤ x)\n    (hb : ∀ x ∈ xs, x ≤ 1) :\n    product xs ≤ 1 ∧ (product xs = 1 → ∀ x ∈ xs, x = 1) := by\n  induction xs with\n  | nil => simp [product]; exact Rat.le_refl\n  | cons x xs ih =>\n    simp only [List.forall_mem_cons] at hn hb\n    obtain ⟨hu, he⟩ := ih hn.2 hb.2\n    have i := Rat.mul_le_mul_of_nonneg_left hu hn.1\n    have j := Rat.mul_le_mul_of_nonneg_right hb.1 (product_nonneg xs hn.2)\n    simp only [Rat.mul_one, Rat.one_mul] at i j\n    simp only [product, List.forall_mem_cons]\n    grind\n\nprivate theorem amgm (xs : List Rat) (hn : ∀ x ∈ xs, 0 ≤ x) (hb : deviation xs ≤ 0) :\n    product xs ≤ 1 ∧ (product xs = 1 → ∀ x ∈ xs, x = 1) := by\n  by_cases hh : ∃ x ∈ xs, 1 < x\n  · obtain ⟨x, hx, high⟩ := hh\n    obtain ⟨px, dx⟩ := extract hx\n    have hl : ∃ y ∈ xs.erase x, y < 1 := by\n      apply Classical.byContradiction\n      intro neg\n      have hd := deviation_nonneg (xs.erase x) (by grind)\n      grind\n    obtain ⟨y, hy, low⟩ := hl\n    obtain ⟨py, dy⟩ := extract hy\n    let rest := (xs.erase x).erase y\n    let z := x + y - 1\n    have hr : ∀ u ∈ rest, 0 ≤ u := fun u h => hn u (List.mem_of_mem_erase (List.mem_of_mem_erase h))\n    have hz : 0 ≤ z := by\n      have := hn y (List.mem_of_mem_erase hy)\n      unfold z\n      grind\n    have hd : deviation (z :: rest) ≤ 0 := by\n      simp only [deviation, z, rest]\n      grind\n    have bound := (amgm (z :: rest) (List.forall_mem_cons.mpr ⟨hz, hr⟩) hd).1\n    have pair : x * y < z := by\n      have h := Rat.mul_pos (show 0 < x - 1 by grind) (show 0 < 1 - y by grind)\n      have heq : (x - 1) * (1 - y) = z - x * y := by unfold z; grind\n      rw [heq] at h\n      exact (Rat.lt_iff_sub_pos _ _).mpr h\n    have eq : product xs = (x * y) * product rest := by rw [px, py, Rat.mul_assoc]\n    rw [eq]\n    simp only [product] at bound\n    by_cases hp : product rest = 0\n    · rw [hp, Rat.mul_zero]\n      grind\n    · have := Rat.mul_lt_mul_of_pos_right pair\n        (Rat.lt_of_le_of_ne (product_nonneg rest hr) (Ne.symm hp))\n      grind\n  · exact bounded_product xs hn (by grind)\ntermination_by xs.length\ndecreasing_by\n  have hx' := (List.perm_cons_erase hx).length_eq\n  have hy' := (List.perm_cons_erase hy).length_eq\n  simp only [List.length_cons, rest] at *\n  omega\n\nprivate theorem repeat_factor (k : Nat) (x : Rat) (xs : List Rat) :\n    product (List.replicate k x ++ xs) = x ^ k * product xs ∧\n    deviation (List.replicate k x ++ xs) = (k : Rat) * (x - 1) + deviation xs := by\n  induction k with\n  | zero => simp [Rat.zero_add]\n  | succ k ih =>\n    simp only [List.replicate_succ, List.cons_append, product, deviation,\n      ih, Rat.pow_succ, Rat.natCast_add]\n    grind\n\ntheorem weighted_amgm (m n : Nat) (hm : 0 < m) (hn : 0 < n)\n    (r s : Rat) (hr : 0 ≤ r) (hs : 0 ≤ s)\n    (hb : (m : Rat) * (r - 1) + (n : Rat) * (s - 1) ≤ 0) :\n    r ^ m * s ^ n ≤ 1 ∧ (r ^ m * s ^ n = 1 → r = 1 ∧ s = 1) := by\n  let xs := List.replicate m r ++ List.replicate n s\n  have hpos : ∀ x ∈ xs, 0 ≤ x := by\n    simp only [xs, List.mem_append, List.mem_replicate]\n    grind\n  obtain ⟨prd, dev⟩ := repeat_factor n s []\n  simp only [List.append_nil, product, deviation, Rat.mul_one, Rat.add_zero] at prd dev\n  obtain ⟨pr, de⟩ := repeat_factor m r (List.replicate n s)\n  rw [prd] at pr\n  rw [dev] at de\n  have hdev : deviation xs ≤ 0 := by unfold xs; rw [de]; exact hb\n  have ht := amgm xs hpos hdev\n  simp only [xs, pr, List.mem_append, List.mem_replicate] at ht\n  exact ⟨ht.1, fun eq => ⟨ht.2 eq r (.inl ⟨Nat.ne_of_gt hm, rfl⟩),\n    ht.2 eq s (.inr ⟨Nat.ne_of_gt hn, rfl⟩)⟩⟩\n\nprivate theorem product_pow (x y : Rat) (k : Nat) : (x * y) ^ k = x ^ k * y ^ k := by\n  induction k with\n  | zero => simp\n  | succ k ih =>\n    rw [Rat.pow_succ, ih, Rat.pow_succ, Rat.pow_succ]\n    grind\n\n/-!\n## Individual rational demand\n\nFor α = m/(m+n) ∈ (0, 1), the objective x^m y^n has integer exponents.\nIt lets us compare bundles, including boundary bundles, using only rationals.\n-/\ndef Consumer.m (i : Consumer) : Nat := i.α.num.toNat\ndef Consumer.n (i : Consumer) : Nat := i.α.den - i.α.num.toNat\n\ndef Consumer.utility (i : Consumer) (x y : Rat) : Rat := x ^ i.m * y ^ i.n\n\nprivate theorem exponents (i : Consumer) (hi : i.Valid) :\n    0 < i.m ∧ 0 < i.n ∧ (i.m : Rat) = i.α * i.α.den ∧\n    (i.n : Rat) = (1 - i.α) * i.α.den := by\n  obtain ⟨h, hu, _⟩ := hi\n  have hnum := Rat.num_nonneg.mpr (Rat.le_of_lt h)\n  have hden := Rat.natCast_pos.mpr i.α.den_pos\n  have hq := Rat.mkRat_eq_div i.α.num i.α.den\n  rw [Rat.mkRat_self] at hq\n  have he : (i.m : Rat) = i.α * i.α.den := by\n    calc\n      _ = (i.α.num : Rat) := by rw [Consumer.m, ← Rat.intCast_natCast, Int.toNat_of_nonneg hnum]\n      _ = (i.α.num : Rat) / i.α.den * i.α.den := (Rat.div_mul_cancel (Rat.ne_of_gt hden)).symm\n      _ = _ := by rw [← hq]\n  rw [Rat.lt_iff] at h hu\n  simp only [Rat.zero_num, Rat.zero_den, Rat.one_num, Rat.one_den, Int.zero_mul, Int.one_mul] at h hu\n  have hm : 0 < i.m := by unfold Consumer.m; omega\n  have hn : 0 < i.n := by unfold Consumer.n; omega\n  have hs : i.m + i.n = i.α.den := by unfold Consumer.m Consumer.n; omega\n  have hs' := congrArg (fun k : Nat => (k : Rat)) hs\n  simp only [Rat.natCast_add] at hs'\n  refine ⟨hm, hn, he, ?_⟩\n  have eq : (1 - i.α) * (i.α.den : Rat) = (i.α.den : Rat) - i.m := by rw [he]; grind\n  rw [eq]\n  grind\n\ndef Consumer.Affordable (i : Consumer) (p x y : Rat) : Prop :=\n  0 ≤ x ∧ 0 ≤ y ∧ p * x + y ≤ i.income p\n\ndef Consumer.Optimal (i : Consumer) (p x y : Rat) : Prop :=\n  i.Affordable p x y ∧ ∀ u v, i.Affordable p u v → i.utility u v ≤ i.utility x y\n\ntheorem demand_pos (i : Consumer) (p : Rat) (hi : i.Valid) (hp : 0 < p) :\n    0 < i.demandX p ∧ 0 < i.demandY p := by\n  have hw := income_pos i p hi hp\n  constructor\n  · rw [Consumer.demandX, Rat.lt_div_iff hp, Rat.zero_mul]\n    exact Rat.mul_pos hi.1 hw\n  · exact Rat.mul_pos ((Rat.lt_iff_sub_pos _ _).mp hi.2.1) hw\n\ntheorem demand_affordable (i : Consumer) (p : Rat) (hi : i.Valid) (hp : 0 < p) :\n    i.Affordable p (i.demandX p) (i.demandY p) := by\n  obtain ⟨hx, hy⟩ := demand_pos i p hi hp\n  exact ⟨Rat.le_of_lt hx, Rat.le_of_lt hy, by rw [budget_balance i p hp]; exact Rat.le_refl⟩\n\n/-- Write an affordable bundle as multiples of the two demands. In those\nunits the budget constraint is precisely the hypothesis of weighted AM–GM. -/\nprivate theorem normalized_budget (i : Consumer) (p r s : Rat) (hi : i.Valid) (hp : 0 < p)\n    (hb : p * (r * i.demandX p) + s * i.demandY p ≤ i.income p) :\n    (i.m : Rat) * (r - 1) + (i.n : Rat) * (s - 1) ≤ 0 := by\n  obtain ⟨_, _, hm, hn⟩ := exponents i hi\n  have eq : p * i.demandX p = i.α * i.income p := by\n    rw [Consumer.demandX, Rat.mul_comm, Rat.div_mul_cancel (Rat.ne_of_gt hp)]\n  have h : i.income p * (i.α * r + (1 - i.α) * s) ≤ i.income p * 1 := by\n    have eq' : i.income p * (i.α * r + (1 - i.α) * s) =\n        p * (r * i.demandX p) + s * i.demandY p := by\n      unfold Consumer.demandY\n      grind\n    rw [eq', Rat.mul_one]\n    exact hb\n  have hu := Rat.le_of_mul_le_mul_left h (income_pos i p hi hp)\n  have hd := Rat.natCast_pos.mpr i.α.den_pos\n  have h' := Rat.mul_le_mul_of_nonneg_left hu (Rat.le_of_lt hd)\n  have ident : (i.m : Rat) * (r - 1) + (i.n : Rat) * (s - 1) =\n      i.α.den * (i.α * r + (1 - i.α) * s) - i.α.den := by\n    rw [hm, hn]\n    grind\n  rw [ident]\n  rw [Rat.mul_one] at h'\n  grind\n\ntheorem utility_bound (i : Consumer) (p x y : Rat) (hi : i.Valid) (hp : 0 < p)\n    (hb : i.Affordable p x y) :\n    i.utility x y ≤ i.utility (i.demandX p) (i.demandY p) ∧\n    (i.utility x y = i.utility (i.demandX p) (i.demandY p) →\n      x = i.demandX p ∧ y = i.demandY p) := by\n  obtain ⟨hx, hy⟩ := demand_pos i p hi hp\n  obtain ⟨hm, hn, _⟩ := exponents i hi\n  let r := x / i.demandX p\n  let s := y / i.demandY p\n  have hr : 0 ≤ r := Rat.mul_nonneg hb.1 (Rat.le_of_lt (Rat.inv_pos.mpr hx))\n  have hs : 0 ≤ s := Rat.mul_nonneg hb.2.1 (Rat.le_of_lt (Rat.inv_pos.mpr hy))\n  have rx : r * i.demandX p = x := Rat.div_mul_cancel (Rat.ne_of_gt hx)\n  have sy : s * i.demandY p = y := Rat.div_mul_cancel (Rat.ne_of_gt hy)\n  have hbud := normalized_budget i p r s hi hp (by rw [rx, sy]; exact hb.2.2)\n  obtain ⟨hul, hue⟩ := weighted_amgm i.m i.n hm hn r s hr hs hbud\n  have hpos : 0 < i.utility (i.demandX p) (i.demandY p) :=\n    Rat.mul_pos (Rat.pow_pos hx) (Rat.pow_pos hy)\n  have hfactor : i.utility x y =\n      (r ^ i.m * s ^ i.n) * i.utility (i.demandX p) (i.demandY p) := by\n    calc\n      _ = i.utility (r * i.demandX p) (s * i.demandY p) := by rw [rx, sy]\n      _ = _ := by simp only [Consumer.utility, product_pow]; grind\n  rw [hfactor]\n  constructor\n  · simpa only [Rat.one_mul] using Rat.mul_le_mul_of_nonneg_right hul (Rat.le_of_lt hpos)\n  · intro he\n    have hle : 1 ≤ r ^ i.m * s ^ i.n := by\n      apply Rat.le_of_mul_le_mul_right _ hpos\n      rw [he, Rat.one_mul]\n      exact Rat.le_refl\n    obtain ⟨hr', hs'⟩ := hue (Rat.le_antisymm hul hle)\n    rw [hr', Rat.one_mul] at rx\n    rw [hs', Rat.one_mul] at sy\n    exact ⟨rx.symm, sy.symm⟩\n\ntheorem optimal_iff (i : Consumer) (p x y : Rat) (hi : i.Valid) (hp : 0 < p) :\n    i.Optimal p x y ↔ x = i.demandX p ∧ y = i.demandY p := by\n  have hf := demand_affordable i p hi hp\n  constructor\n  · intro h\n    obtain ⟨bound, eq⟩ := utility_bound i p x y hi hp h.1\n    exact eq (Rat.le_antisymm bound (h.2 _ _ hf))\n  · rintro ⟨rfl, rfl⟩\n    exact ⟨hf, fun u v h => (utility_bound i p u v hi hp h).1⟩\n\n/-! ## Competitive equilibrium -/\n\n/-- The competitive definition does not mention the derived demand functions. -/\ndef Economy.Equilibrium (e : Economy) (p : Rat) : Prop :=\n  0 < p ∧ ∃ xa ya xb yb,\n    e.a.Optimal p xa ya ∧ e.b.Optimal p xb yb ∧\n    xa + xb = e.a.x + e.b.x ∧ ya + yb = e.a.y + e.b.y\n\ntheorem equilibrium_iff_price (e : Economy) (p : Rat) (hv : e.Valid) :\n    e.Equilibrium p ↔ p = e.price := by\n  constructor\n  · rintro ⟨hp, xa, ya, xb, yb, ha, hb, hx, hy⟩\n    obtain ⟨rfl, rfl⟩ := (optimal_iff _ _ _ _ hv.1 hp).mp ha\n    obtain ⟨rfl, rfl⟩ := (optimal_iff _ _ _ _ hv.2.1 hp).mp hb\n    exact (clearing_iff_price e p hv hp).mp ⟨hx, hy⟩\n  · rintro rfl\n    have hp := price_pos e hv\n    exact ⟨hp, _, _, _, _,\n      (optimal_iff _ _ _ _ hv.1 hp).mpr ⟨rfl, rfl⟩,\n      (optimal_iff _ _ _ _ hv.2.1 hp).mpr ⟨rfl, rfl⟩,\n      (clearing_iff_price e e.price hv hp).mpr rfl⟩\n\ndef Economy.UniqueEquilibrium (e : Economy) (p : Rat) : Prop :=\n  e.Equilibrium p ∧ ∀ q, e.Equilibrium q → q = p\n\ntheorem unique_equilibrium (e : Economy) (hv : e.Valid) : e.UniqueEquilibrium e.price :=\n  ⟨(equilibrium_iff_price e _ hv).mpr rfl, fun q => (equilibrium_iff_price e q hv).mp⟩\n\n/-- Four row-major matrix entries followed by the two right-hand sides.\nThe Python exporter supplies its own values for equality checking. -/\nstructure PriceSystem where\n  xx : Rat\n  xy : Rat\n  yx : Rat\n  yy : Rat\n  rhsX : Rat\n  rhsY : Rat\n  deriving DecidableEq\n\ndef PriceSystem.Holds (s : PriceSystem) (p q : Rat) : Prop :=\n  s.xx * p + s.xy * q = s.rhsX ∧ s.yx * p + s.yy * q = s.rhsY\n\n/-- Normalized linear system in good order (x,y). Row y is replaced by q = 1. -/\ndef Economy.compile (e : Economy) : PriceSystem :=\n  ⟨e.a.x + e.b.x - (e.a.α * e.a.x + e.b.α * e.b.x),\n   0 - (e.a.α * e.a.y + e.b.α * e.b.y), 0, 1, 0, 1⟩\n\ndef Economy.Compiled (e : Economy) (p q : Rat) : Prop := e.compile.Holds p q\n\n/-- Even without assuming positive prices in the linear system, there are\nno spurious solutions for a valid two-consumer, two-good economy. -/\ntheorem compiled_iff_equilibrium (e : Economy) (p q : Rat) (hv : e.Valid) :\n    e.Compiled p q ↔ q = 1 ∧ e.Equilibrium p := by\n  simp only [Economy.Compiled, Economy.compile, PriceSystem.Holds, Rat.zero_mul,\n    Rat.one_mul, Rat.zero_add]\n  rw [equilibrium_iff_price e p hv]\n  have hd := Rat.ne_of_gt (denominator_pos e hv)\n  have identity : (e.a.x + e.b.x - (e.a.α * e.a.x + e.b.α * e.b.x)) * p +\n      (0 - (e.a.α * e.a.y + e.b.α * e.b.y)) * 1 = p * e.denominator - e.numerator := by\n    unfold Economy.denominator Economy.numerator\n    grind\n  constructor\n  · rintro ⟨h, rfl⟩\n    rw [identity] at h\n    have eq : p * e.denominator = e.numerator := by grind\n    exact ⟨rfl, by rw [Economy.price, ← eq, Rat.mul_div_cancel hd]⟩\n  · rintro ⟨rfl, hp⟩\n    refine ⟨?_, rfl⟩\n    rw [identity, hp, Economy.price, Rat.div_mul_cancel hd]\n    grind\n\n/-! ## Comparative statics -/\n\ntheorem transfer_valid (e : Economy) (τ : Rat) (hv : e.Valid) (ht : e.Feasible τ) :\n    (e.transfer τ).Valid := by\n  simp only [Economy.Valid, Consumer.Valid, Economy.transfer, Economy.Feasible] at *\n  grind\n\ndef Economy.SameSupply (e f : Economy) : Prop :=\n  e.a.x + e.b.x = f.a.x + f.b.x ∧ e.a.y + e.b.y = f.a.y + f.b.y\n\ntheorem transfer_conserves (e : Economy) (τ : Rat) : e.SameSupply (e.transfer τ) := by\n  unfold Economy.SameSupply Economy.transfer\n  grind\n\n/-- The finite difference, with no infinitesimal approximation. -/\ntheorem price_change (e : Economy) (τ : Rat) :\n    (e.transfer τ).price - e.price = τ * (e.a.α - e.b.α) / e.denominator := by\n  simp only [Economy.price, Economy.numerator, Economy.denominator, Economy.transfer, Rat.div_def]\n  grind\n\ntheorem price_increases_iff (e : Economy) (τ : Rat) (hv : e.Valid) (ht : 0 < τ) :\n    e.price < (e.transfer τ).price ↔ e.b.α < e.a.α := by\n  rw [Rat.lt_iff_sub_pos, price_change, Rat.lt_div_iff (denominator_pos e hv),\n      Rat.zero_mul, Rat.mul_pos_iff_of_pos_left ht, ← Rat.lt_iff_sub_pos]\n\ntheorem price_decreases_iff (e : Economy) (τ : Rat) (hv : e.Valid) (ht : 0 < τ) :\n    (e.transfer τ).price < e.price ↔ e.a.α < e.b.α := by\n  rw [Rat.lt_iff_sub_pos, ← Rat.neg_sub, price_change]\n  have eq : -(τ * (e.a.α - e.b.α) / e.denominator) = τ * (e.b.α - e.a.α) / e.denominator := by\n    simp only [Rat.div_def]\n    grind\n  rw [eq, Rat.lt_div_iff (denominator_pos e hv), Rat.zero_mul,\n      Rat.mul_pos_iff_of_pos_left ht, ← Rat.lt_iff_sub_pos]\n\ntheorem price_unchanged_iff (e : Economy) (τ : Rat) (hv : e.Valid) (ht : 0 < τ) :\n    (e.transfer τ).price = e.price ↔ e.a.α = e.b.α := by\n  have := price_increases_iff e τ hv ht\n  have := price_decreases_iff e τ hv ht\n  grind\n\n/-- A checkable bridge from the pre- and post-transfer relative prices p and q\nto the economic definition, the compiled system, and the sign of the effect. -/\nstructure Economy.Certificate (e : Economy) (τ p q : Rat) : Prop where\n  valid : e.Valid\n  feasible : e.Feasible τ\n  valid_after : (e.transfer τ).Valid\n  conserved : e.SameSupply (e.transfer τ)\n  clearing_before : e.UniqueClearing p\n  clearing_after : (e.transfer τ).UniqueClearing q\n  equilibrium_before : e.UniqueEquilibrium p\n  equilibrium_after : (e.transfer τ).UniqueEquilibrium q\n  compiled_before : e.Compiled p 1\n  compiled_after : (e.transfer τ).Compiled q 1\n  effect : q - p = τ * (e.a.α - e.b.α) / e.denominator\n  increases : 0 < τ → (p < q ↔ e.b.α < e.a.α)\n  decreases : 0 < τ → (q < p ↔ e.a.α < e.b.α)\n  unchanged : 0 < τ → (q = p ↔ e.a.α = e.b.α)\n\ntheorem certify (e : Economy) (τ p q : Rat) (hv : e.Valid) (ht : e.Feasible τ)\n    (h0 : e.price = p) (h1 : (e.transfer τ).price = q) : e.Certificate τ p q := by\n  subst p q\n  have hv' := transfer_valid e τ hv ht\n  have base := unique_equilibrium e hv\n  have after := unique_equilibrium _ hv'\n  exact {\n    valid := hv\n    feasible := ht\n    valid_after := hv'\n    conserved := transfer_conserves e τ\n    clearing_before := unique_clearing e hv\n    clearing_after := unique_clearing _ hv'\n    equilibrium_before := base\n    equilibrium_after := after\n    compiled_before := (compiled_iff_equilibrium e _ 1 hv).mpr ⟨rfl, base.1⟩\n    compiled_after := (compiled_iff_equilibrium _ _ 1 hv').mpr ⟨rfl, after.1⟩\n    effect := price_change e τ\n    increases := price_increases_iff e τ hv\n    decreases := price_decreases_iff e τ hv\n    unchanged := price_unchanged_iff e τ hv\n  }\n\nend EconSpec\n\n#print axioms EconSpec.certify\n",
+    "status": "checked",
+    "evidence": {
+      "calculation": "verified",
+      "theorem": "proved"
+    },
+    "lean": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "axioms": {
+      "EconSpec.certify": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checked": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coefficients": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "quantities": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

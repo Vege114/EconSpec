@@ -1,0 +1,39 @@
+{
+  "kind": "economy.system",
+  "source": "u and v are A's and B's consumption of x in excess of the specified minimum.",
+  "parameters": {
+    "sA": {"domain": "positive", "value": "3/2"},
+    "sB": {"domain": "positive", "value": "1/2"},
+    "bA": {"domain": "unit_interval", "value": "3/5"},
+    "bB": {"domain": "unit_interval", "value": "1/4"}
+  },
+  "variables": [
+    {"id": "p", "domain": "positive", "initial": 1.25},
+    {"id": "py", "domain": "positive", "initial": 1},
+    {"id": "u", "domain": "positive", "initial": 4},
+    {"id": "v", "domain": "positive", "initial": 3},
+    {"id": "xa", "domain": "positive", "initial": 6},
+    {"id": "xb", "domain": "positive", "initial": 4},
+    {"id": "ya", "domain": "positive", "initial": 5},
+    {"id": "yb", "domain": "positive", "initial": 7}
+  ],
+  "numeraire": "py",
+  "agents": [
+    {
+      "id": "A", "controls": ["u", "ya"],
+      "objective": "bA*log(u) + (1-bA)*log(ya)",
+      "constraints": [{"id": "budget", "expression": "p*(u+sA) + py*ya = 2*p + 10*py"}]
+    },
+    {
+      "id": "B", "controls": ["v", "yb"],
+      "objective": "bB*log(v) + (1-bB)*log(yb)",
+      "constraints": [{"id": "budget", "expression": "p*(v+sB) + py*yb = 8*p + 2*py"}]
+    }
+  ],
+  "equations": [
+    {"id": "grossA", "expression": "xa = u + sA"},
+    {"id": "grossB", "expression": "xb = v + sB"},
+    {"id": "xmarket", "expression": "xa + xb = 10"},
+    {"id": "ymarket", "expression": "ya + yb = 12", "check_only": true}
+  ]
+}

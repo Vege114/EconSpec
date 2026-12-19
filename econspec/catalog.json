@@ -1,0 +1,1153 @@
+{
+  "facets": {
+    "category": {
+      "model": "经济模型",
+      "experiment": "研究实验",
+      "extension": "论文拓展"
+    },
+    "mechanism": {
+      "exchange": "纯交换",
+      "redistribution": "再分配",
+      "production": "生产",
+      "labor": "劳动",
+      "network": "生产网络",
+      "trade": "国际贸易",
+      "entry": "企业进入与品种",
+      "data": "数据共享",
+      "compute": "算力",
+      "innovation": "创新",
+      "privacy": "隐私成本",
+      "ownership": "产权与许可",
+      "growth": "动态积累",
+      "energy": "能源",
+      "capacity": "容量约束",
+      "subsidy": "补贴",
+      "tax": "税收",
+      "budget": "财政预算",
+      "incidence": "家庭分配效应",
+      "welfare": "福利",
+      "algorithm": "算法创新与扩散",
+      "public_goods": "公共品",
+      "oligopoly": "寡头竞争",
+      "optimization": "主体最优化"
+    },
+    "paper": {
+      "xie_wei_li_2026": "谢丹夏、魏文石、李尧（2026）《数据与算力经济》",
+      "courtault_2014": "Courtault 与 Magnani（2014）",
+      "korpela_2019": "Korpela、Lombardi 与 Vartiainen（2019）",
+      "miller_pazgal_2002": "Miller 与 Pazgal（2002）",
+      "dixit_stiglitz_1977": "Dixit 与 Stiglitz（1977）",
+      "econspec": "EconSpec 自拟或改编的算例"
+    },
+    "solver": {
+      "exact": "有理数精确求解",
+      "linear": "线性方程组与价格还原",
+      "closed_form": "闭式计算",
+      "numerical": "数值求根",
+      "kkt": "最优条件与互补约束",
+      "branches": "分支与边界求解",
+      "grid": "有限网格与比较静态",
+      "optimization": "约束下的数值搜索",
+      "audit": "复算与独立核验"
+    },
+    "proof": {
+      "lean": "有对应的 Lean 证明源码",
+      "none": "无直接对应的 Lean 证明"
+    }
+  },
+  "entries": [
+    {
+      "id": "redistribution",
+      "title": "两户两商品的纯交换",
+      "summary": "计算两户的均衡价格与消费，作为禀赋转移前的参照。",
+      "category": "model",
+      "kind": "exchange.cobb_douglas",
+      "mechanisms": ["exchange", "redistribution"],
+      "paper": "econspec",
+      "source": "EconSpec 自拟的两户教学算例。",
+      "solver": "exact",
+      "numeric_scope": "固定 y 的价格，以分数求解并核对需求、预算和市场出清。",
+      "lean_scope": "EconSpec.lean 覆盖两户两商品的需求、均衡唯一性和计价物转移条件。",
+      "keywords": ["Cobb Douglas", "endowment transfer", "rational", "preference", "偏好", "禀赋", "计价物"],
+      "example_file": "examples/redistribution.json",
+      "mcp": "solve_equilibrium",
+      "web": "/",
+      "docs": "docs/model.md"
+    },
+    {
+      "id": "three_goods",
+      "title": "三商品交换经济",
+      "summary": "改动偏好和初始禀赋，查看相对价格及各户消费。",
+      "category": "model",
+      "kind": "exchange.cobb_douglas",
+      "mechanisms": ["exchange"],
+      "paper": "econspec",
+      "source": "EconSpec 自拟的多商品示例。",
+      "solver": "exact",
+      "numeric_scope": "对列出的商品和家庭作有理数线性消元和精确出清核验。",
+      "keywords": ["Cobb Douglas", "three goods", "endowment", "rational", "纯交换"],
+      "example_file": "examples/three_goods.json",
+      "mcp": "solve_equilibrium",
+      "web": "/#editor",
+      "docs": "docs/model.md"
+    },
+    {
+      "id": "heldout",
+      "title": "三商品论文例的原偏好",
+      "summary": "按论文给定的禀赋和相同偏好计算交换均衡。",
+      "category": "model",
+      "kind": "static.competitive",
+      "mechanisms": ["exchange"],
+      "paper": "korpela_2019",
+      "source": "Korpela、Lombardi 与 Vartiainen（2019），MPRA 91474，第 18 页例 1 的 u⁰。",
+      "solver": "exact",
+      "numeric_scope": "可将均衡价格换算为总和为 1 的原文单位，另核对消费配置。",
+      "keywords": ["pure exchange", "preferences", "endowment", "holdout", "留出", "三商品"],
+      "example_file": "examples/heldout.json",
+      "mcp": "solve_equilibrium",
+      "web": null,
+      "docs": "docs/benchmarks.md"
+    },
+    {
+      "id": "heldout_change",
+      "title": "三商品论文例的混合偏好",
+      "summary": "偏好改变后原配置能否继续出清？",
+      "category": "model",
+      "kind": "static.competitive",
+      "mechanisms": ["exchange"],
+      "paper": "korpela_2019",
+      "source": "Korpela、Lombardi 与 Vartiainen（2019），MPRA 91474，第 18 页例 1 的 u²。",
+      "solver": "exact",
+      "numeric_scope": "原文判断原配置失效。新价格和配置由模型计算并与独立手算比较。",
+      "keywords": ["pure exchange", "preference change", "holdout", "留出", "三商品"],
+      "example_file": "examples/heldout_change.json",
+      "mcp": "solve_equilibrium",
+      "web": null,
+      "docs": "docs/benchmarks.md"
+    },
+    {
+      "id": "benchmark_holdout",
+      "title": "等禀赋与可分配剩余",
+      "summary": "在等禀赋下计算两户的均衡。第一户对第一种商品的偏好指数为 0.5。",
+      "category": "model",
+      "kind": "static.competitive",
+      "mechanisms": ["exchange"],
+      "paper": "courtault_2014",
+      "source": "Courtault 与 Magnani（2014），附录 1 表 A.1 的等禀赋区块。",
+      "solver": "exact",
+      "numeric_scope": "价格与消费通过模型求得。另在基准实验中核对原表的一格剩余占比。",
+      "keywords": ["equal endowments", "surplus", "benchmark", "holdout", "留出"],
+      "example_file": "examples/benchmark_holdout.json",
+      "mcp": "solve_equilibrium",
+      "web": null,
+      "docs": "docs/benchmarks.md"
+    },
+    {
+      "id": "benchmark_change",
+      "title": "等禀赋下改变偏好",
+      "summary": "将第一户对第一种商品的偏好指数提高至 0.75。",
+      "category": "model",
+      "kind": "static.competitive",
+      "mechanisms": ["exchange"],
+      "paper": "courtault_2014",
+      "source": "Courtault 与 Magnani（2014），附录 1 表 A.1 的另一组等禀赋参数。",
+      "solver": "exact",
+      "numeric_scope": "独立计算价格、收入和消费。基准实验只对照这一组对应的剩余占比。",
+      "keywords": ["equal endowments", "preference change", "surplus", "benchmark", "holdout", "留出"],
+      "example_file": "examples/benchmark_change.json",
+      "mcp": "solve_equilibrium",
+      "web": null,
+      "docs": "docs/benchmarks.md"
+    },
+    {
+      "id": "production",
+      "title": "单户单企生产经济",
+      "summary": "家庭提供劳动并取得企业利润，企业以平方根技术生产消费品。",
+      "category": "model",
+      "kind": "static.competitive",
+      "mechanisms": ["production", "labor"],
+      "paper": "econspec",
+      "source": "EconSpec 自拟的单部门开发算例。",
+      "solver": "linear",
+      "numeric_scope": "以要素为单位求解销售额，恢复价格、产出、利润和消费。",
+      "lean_scope": "Production.lean 覆盖单户单企平方根技术的有理数均衡。实例要求劳动禀赋存在有理平方根。",
+      "keywords": ["square root technology", "firm", "profit", "wage", "工资", "企业"],
+      "example_file": "examples/production.json",
+      "mcp": "solve_equilibrium",
+      "web": null,
+      "docs": "docs/production-lean.md"
+    },
+    {
+      "id": "two_sectors",
+      "title": "两部门生产与休闲",
+      "summary": "比较家庭的休闲选择、分红及两部门的用工和产量。",
+      "category": "model",
+      "kind": "static.competitive",
+      "mechanisms": ["production", "labor"],
+      "paper": "econspec",
+      "source": "EconSpec 自拟的双部门生产算例。",
+      "solver": "linear",
+      "numeric_scope": "求解两部门销售额，回代所有权份额、利润、劳动和商品市场。",
+      "keywords": ["two sectors", "leisure", "profits", "ownership", "factor", "食品", "布匹"],
+      "example_file": "examples/two_sectors.json",
+      "mcp": "solve_equilibrium",
+      "web": null,
+      "docs": "docs/static.md"
+    },
+    {
+      "id": "optimization_consumer",
+      "title": "消费预算下的最优选择",
+      "summary": "给定收入与价格，求家庭对两种商品的需求。",
+      "category": "model",
+      "kind": "optimization.separable",
+      "mechanisms": ["welfare", "optimization"],
+      "paper": "econspec",
+      "source": "EconSpec 自拟的消费者最优化问题。",
+      "solver": "kkt",
+      "numeric_scope": "枚举活跃约束，检查驻点、预算和互补条件。商品价格外生。",
+      "keywords": ["utility maximization", "consumer", "household", "optimization", "demand", "budget", "效用", "最优化"],
+      "example_file": "examples/optimization_consumer.json",
+      "mcp": "solve_equilibrium",
+      "web": null,
+      "docs": "docs/optimization.md"
+    },
+    {
+      "id": "optimization_firm",
+      "title": "产能约束下的利润最大化",
+      "summary": "给定工资和产品价格，考察企业用工上限与影子价格。",
+      "category": "model",
+      "kind": "optimization.separable",
+      "mechanisms": ["production", "capacity", "labor", "optimization"],
+      "paper": "econspec",
+      "source": "EconSpec 自拟的企业最优化问题。",
+      "solver": "kkt",
+      "numeric_scope": "在单个企业的目标函数上检查可行性、乘子与互补条件。",
+      "keywords": ["firm", "profit maximization", "optimization", "shadow price", "影子价格", "最优化"],
+      "example_file": "examples/optimization_firm.json",
+      "mcp": "solve_equilibrium",
+      "web": null,
+      "docs": "docs/optimization.md"
+    },
+    {
+      "id": "capacity",
+      "title": "产能、劳动与竞争均衡",
+      "summary": "企业用工受限时，家庭怎样分配消费和休闲？",
+      "category": "model",
+      "kind": "equilibrium.capacity",
+      "mechanisms": ["production", "labor", "capacity"],
+      "paper": "econspec",
+      "source": "EconSpec 自拟的单户单企容量模型。",
+      "solver": "kkt",
+      "numeric_scope": "由配置恢复价格，分别核对企业与家庭的最优条件及市场出清。",
+      "keywords": ["leisure", "complementary slackness", "labor cap", "shadow price", "产能", "影子价格"],
+      "example_file": "examples/capacity.json",
+      "mcp": "solve_equilibrium",
+      "web": null,
+      "docs": "docs/optimization.md"
+    },
+    {
+      "id": "data_compute",
+      "title": "数据与算力经济",
+      "summary": "复算市场与社会最优的数据共享、存储劳动和创新算力配置。",
+      "category": "model",
+      "kind": "data_compute.xie_wei_li_2026",
+      "mechanisms": ["data", "compute", "innovation", "privacy", "welfare"],
+      "paper": "xie_wei_li_2026",
+      "source": "谢丹夏、魏文石、李尧（2026）《数据与算力经济》，表 1 校准与式（15）至（18）。",
+      "solver": "numerical",
+      "numeric_scope": "求两种制度的内点解并检查价格、预算、利润与边际条件。表 2 的印刷舍入有差异。",
+      "lean_scope": "DataCompute.lean 证明 Γ 的取值范围、零隐私成本时的条件排序与两项表格舍入检验。正成本的数值求根未形式化。",
+      "keywords": ["Xie Wei Li", "data sharing", "computing", "planner", "digital economy", "数字经济", "复现", "基准", "管理世界"],
+      "example_file": "examples/data_compute.json",
+      "mcp": "solve_equilibrium",
+      "web": "/data-compute",
+      "docs": "docs/replication.md"
+    },
+    {
+      "id": "zero_privacy",
+      "title": "零隐私成本下的共享排序",
+      "summary": "生产和创新的数据弹性不同时，市场会共享更多还是更少？",
+      "category": "model",
+      "kind": "data_compute.xie_wei_li_2026",
+      "mechanisms": ["data", "compute", "innovation", "privacy"],
+      "paper": "xie_wei_li_2026",
+      "source": "谢丹夏等（2026）的零成本条件，弹性 0.70 与 0.65 为 EconSpec 设例。",
+      "solver": "numerical",
+      "numeric_scope": "数值求解指定零成本参数下的市场与社会最优，支持单独导出实例证书。",
+      "lean_scope": "给定两组内点必要条件和共同单调技术，核验创新算力比例与数据量的条件排序。",
+      "keywords": ["Xie Wei Li", "zero privacy cost", "elasticity", "ranking", "排序", "数据弹性"],
+      "example_file": "examples/zero_privacy.json",
+      "mcp": "solve_equilibrium",
+      "web": "/data-compute#methods",
+      "docs": "docs/paper-lean.md"
+    },
+    {
+      "id": "innovation_policy",
+      "title": "创新算力补贴与定额税",
+      "summary": "向创新部门的算力采购提供补贴，预算由代表性家庭的当期定额税平衡。",
+      "category": "model",
+      "kind": "policy.innovation_compute",
+      "mechanisms": ["subsidy", "innovation", "compute", "tax", "data", "welfare", "budget"],
+      "paper": "econspec",
+      "source": "EconSpec 在谢丹夏等（2026）的无政策市场上另设财政工具。",
+      "solver": "numerical",
+      "numeric_scope": "求给定补贴率的均衡，检查税基、预算、创新进入和共享量。",
+      "lean_scope": "Fiscal.lean 涵盖收支、零补贴复原及有条件的局部方向。未证明给定正补贴率的数值结果。",
+      "keywords": ["policy", "lump sum financing", "innovation compute subsidy", "data sharing", "财政", "政策", "反事实"],
+      "example_file": "examples/innovation_policy.json",
+      "mcp": "solve_equilibrium",
+      "web": "/research",
+      "docs": "docs/policy.md"
+    },
+    {
+      "id": "instrument_mix",
+      "title": "税收、产权与三种补贴",
+      "summary": "同时考察生产算力、创新算力和数据采购补贴，并设置数据所得税与许可证分租。",
+      "category": "model",
+      "kind": "policy.instrument_mix",
+      "mechanisms": ["production", "subsidy", "innovation", "compute", "data", "tax", "budget", "ownership", "capacity", "welfare"],
+      "paper": "econspec",
+      "source": "EconSpec 以谢丹夏等（2026）的基准经济为基础自拟的政策组合。",
+      "solver": "branches",
+      "numeric_scope": "核验同制度无补贴、共同无政策和受约束规划者参照，分开核算租金与资源成本。",
+      "keywords": ["production compute subsidy", "policy mix", "data purchase", "property rights", "permit rents", "data income tax", "政策组合", "算力上限", "数据产权"],
+      "example_file": "examples/instrument_mix.json",
+      "mcp": "solve_equilibrium",
+      "web": "/policies",
+      "docs": "docs/instruments.md"
+    },
+    {
+      "id": "households",
+      "title": "创新补贴的家庭分配效应",
+      "summary": "人口加权福利上升时，哪些家庭可能因税负、数据收入和隐私损失而受损？",
+      "category": "model",
+      "kind": "policy.households",
+      "mechanisms": ["subsidy", "innovation", "compute", "data", "privacy", "tax", "welfare", "incidence"],
+      "paper": "econspec",
+      "source": "EconSpec 自拟的异质家庭模型和两组家庭分配情景。",
+      "solver": "numerical",
+      "numeric_scope": "分别核对各组预算与数据供给，同时报告组内和总体的补贴前后福利差。",
+      "keywords": ["inequality", "heterogeneous households", "distribution", "winners and losers", "tax burden", "异质家庭", "收入分配", "受益", "受损", "不平等"],
+      "example_file": "examples/households.json",
+      "mcp": "solve_equilibrium",
+      "web": "/policies#households",
+      "docs": "docs/households.md"
+    },
+    {
+      "id": "factor_trade",
+      "title": "两国要素禀赋与商品贸易",
+      "summary": "开放贸易后，资本丰富的一国会出口资本密集品吗？",
+      "category": "model",
+      "kind": "trade.heckscher_ohlin",
+      "mechanisms": ["trade", "production", "labor", "welfare"],
+      "paper": "econspec",
+      "source": "赫克歇尔–俄林模型的教学设定。两国参数由 EconSpec 自拟。",
+      "solver": "branches",
+      "numeric_scope": "计算自给和开放均衡，区分专业化与多样化，复核未生产行业的进入条件。",
+      "keywords": ["Heckscher Ohlin", "factor endowment", "specialization", "free trade", "autarky", "HO", "赫克歇尔", "俄林", "国际贸易", "要素禀赋", "专业化", "factor prices", "labor capital"],
+      "example_file": "examples/factor_trade.json",
+      "mcp": "solve_equilibrium",
+      "web": "/models#factor_trade",
+      "docs": "docs/heckscher.md"
+    },
+    {
+      "id": "production_network",
+      "title": "多部门投入产出网络",
+      "summary": "农场与工坊互为供应商。上游生产率变化如何影响下游价格和产出？",
+      "category": "model",
+      "kind": "network.competitive",
+      "mechanisms": ["network", "production", "labor"],
+      "paper": "econspec",
+      "source": "EconSpec 自拟的两部门循环投入算例。",
+      "solver": "linear",
+      "numeric_scope": "先求销售收入循环，再从对数价格恢复实物量，分别检查家庭、企业和市场。",
+      "keywords": ["input output", "intermediate goods", "production network", "supply chain", "productivity shock", "中间投入", "供应链", "多部门", "生产率冲击"],
+      "example_file": "examples/production_network.json",
+      "mcp": "solve_equilibrium",
+      "web": "/models#production_network",
+      "docs": "docs/network.md"
+    },
+    {
+      "id": "compute_trade",
+      "title": "算力贸易与跨境数据许可",
+      "summary": "开放跨境数据、限制读取或取消算力进口关税，比较两国消费与隐私损失。",
+      "category": "model",
+      "kind": "trade.compute_data",
+      "mechanisms": ["trade", "compute", "data", "tax", "ownership", "welfare", "privacy"],
+      "paper": "econspec",
+      "source": "EconSpec 自拟的两国算力运输和跨境许可模型。",
+      "solver": "numerical",
+      "numeric_scope": "重求各情景的相对工资、服务价格和收入，核验关税、许可收入与外部收支。",
+      "keywords": ["cross border data", "trade", "tariff", "licensing", "open economy", "跨境", "开放经济", "算力进口"],
+      "example_file": "examples/compute_trade.json",
+      "mcp": "solve_equilibrium",
+      "web": "/models#compute_trade",
+      "docs": "docs/trade.md"
+    },
+    {
+      "id": "varieties",
+      "title": "垄断竞争、进入成本和品种数",
+      "summary": "同样的名义进入成本，收取许可费后返还与消耗合规劳动会有何不同？",
+      "category": "model",
+      "kind": "varieties.dixit_stiglitz",
+      "mechanisms": ["entry", "production", "labor", "welfare"],
+      "paper": "dixit_stiglitz_1977",
+      "source": "Dixit 与 Stiglitz（1977）第 I 节的对称 CES 特例。固定支出份额、收费和合规劳动由 EconSpec 设定。",
+      "solver": "closed_form",
+      "numeric_scope": "比较自由进入与规划者的连续品种规模和福利。没有离散企业数与寡头博弈。",
+      "keywords": ["monopolistic competition", "product diversity", "free entry", "Dixit Stiglitz", "CES", "variety", "entry barriers", "自由进入", "品种多样性", "市场势力"],
+      "example_file": "examples/varieties.json",
+      "mcp": "solve_equilibrium",
+      "web": "/models#varieties",
+      "docs": "docs/varieties.md"
+    },
+    {
+      "id": "economic_system",
+      "title": "由目标函数推导竞争均衡",
+      "summary": "从家庭消费与休闲选择、企业利润最大化和实物产能约束推导一阶条件。",
+      "category": "model",
+      "kind": "economy.system",
+      "mechanisms": ["production", "labor", "capacity", "optimization"],
+      "paper": "econspec",
+      "source": "EconSpec 自拟的可编辑非线性经济系统。",
+      "solver": "kkt",
+      "numeric_scope": "生成可追溯的互补条件并数值求解，使用 verify_system 回代商品与劳动市场等方程。",
+      "keywords": ["equilibrium system", "user defined objectives", "nonlinear", "optimization", "FOC", "目标函数", "内生劳动供给", "市场出清", "一阶条件", "自定义方程", "complementarity", "household", "leisure", "profit"],
+      "example_file": "examples/economic_system.json",
+      "mcp": "solve_equilibrium",
+      "web": "/models#economic_system",
+      "docs": "docs/system.md"
+    },
+    {
+      "id": "cournot",
+      "title": "有产量上限的双寡头竞争",
+      "summary": "比较一家企业扩产前后两家的销售数量、上限的影子价格和市场价格。",
+      "category": "model",
+      "kind": "economy.system",
+      "mechanisms": ["oligopoly", "capacity", "optimization"],
+      "paper": "econspec",
+      "source": "线性逆需求、不同边际成本的教学算例，企业各自选择产量。",
+      "solver": "kkt",
+      "numeric_scope": "给定对方的产量，在利润中考虑自己的价格影响，回代非负约束、容量和价格方程。只报告一阶候选。",
+      "keywords": ["Cournot", "duopoly", "oligopoly", "inverse demand", "quantity", "strategic", "古诺", "寡头", "产能", "策略互动", "竞争", "产量"],
+      "example_file": "examples/cournot.json",
+      "mcp": "solve_equilibrium",
+      "web": null,
+      "docs": "docs/system.md"
+    },
+    {
+      "id": "blind_pilot",
+      "title": "六道留出题的三种建模方法",
+      "summary": "复算直接编程、声明建模和附加核验三组首次提交的得分，区分题解和论文原表的舍入误差。",
+      "category": "experiment",
+      "mechanisms": ["exchange", "oligopoly", "production", "entry", "public_goods"],
+      "paper": "miller_pazgal_2002",
+      "source": "Miller 与 Pazgal（2002）表 1 的两列，另有五道独立设定的教学题。一次小样本试验。",
+      "solver": "audit",
+      "numeric_scope": "按独立参考算法重新评价封存的数值与判断。语义审阅与计时为历史观察值，复算不执行参加者程序。",
+      "lean_scope": "C 组只对两户转移及单户生产运行实例证书。统计结果与其余题目未形式证明。",
+      "keywords": ["blind", "holdout", "pilot", "benchmark", "AI", "Miller", "Pazgal", "public good", "Stone Geary", "Dixit Stiglitz", "盲测", "留出", "对照", "复现", "基准", "公共品", "最低消费"],
+      "example_file": "econspec/catalog.json",
+      "inline": {},
+      "mcp": "run_trials",
+      "web": null,
+      "docs": "docs/trials.md"
+    },
+    {
+      "id": "innovation_study",
+      "title": "创新算力补贴能否同时改善共享和福利？",
+      "summary": "先看关注补贴率，再比较不同生产、创新弹性下整张网格中的例证和反例。",
+      "category": "experiment",
+      "mechanisms": ["innovation", "compute", "subsidy", "budget", "tax", "data", "welfare"],
+      "paper": "econspec",
+      "source": "EconSpec 自拟的已确认研究示例。技术参数取自谢丹夏等（2026）。",
+      "solver": "grid",
+      "numeric_scope": "区分主设定、跨情景结论与网格内命题，保留数值未决点。",
+      "lean_scope": "研究包可另行核验 Fiscal.lean 中的财政恒等式和局部方向。网格结论仅有数值证据。",
+      "keywords": ["innovation compute subsidy study", "research plan", "welfare gain", "counterexample", "政策", "焦点", "反例", "数据共享", "focus rate", "共享", "福利"],
+      "example_file": "examples/innovation_study.json",
+      "mcp": "run_research",
+      "web": "/research",
+      "docs": "docs/research.md"
+    },
+    {
+      "id": "policy_regions",
+      "title": "寻找补贴有效的参数区域",
+      "summary": "扫描数据弹性、补贴率等坐标，定位福利和共享的符号变化。",
+      "category": "experiment",
+      "mechanisms": ["innovation", "compute", "subsidy", "data", "welfare", "budget"],
+      "paper": "econspec",
+      "source": "EconSpec 自拟的二维或三维政策实验。",
+      "solver": "grid",
+      "numeric_scope": "返回已核验的格点、反例与相邻点间的边界区间。网格外的结论仍需论证。",
+      "keywords": ["policy regions", "sensitivity analysis", "parameter scan", "counterexample", "相图", "参数扫描", "敏感性", "反例"],
+      "example_file": "examples/policy_regions.json",
+      "mcp": "scan_regions",
+      "web": "/regions",
+      "docs": "docs/regions.md"
+    },
+    {
+      "id": "budget_choice",
+      "title": "预算约束下的稳健补贴率",
+      "summary": "在多个参数同时扰动时，如何选择创新算力补贴率以改善最差情景的福利？",
+      "category": "experiment",
+      "mechanisms": ["innovation", "compute", "subsidy", "data", "welfare", "budget"],
+      "paper": "econspec",
+      "source": "EconSpec 自拟的名义和稳健政策选择实验。",
+      "solver": "optimization",
+      "numeric_scope": "比较格点、预算边界和局部峰值附近的数值候选，不保证连续区间上的全局最优。",
+      "keywords": ["optimal subsidy", "fiscal budget", "robust optimization", "maximin", "uncertainty", "最优补贴", "稳健性", "政策选择", "最坏情景"],
+      "example_file": "examples/budget_choice.json",
+      "mcp": "choose_policy",
+      "web": "/choose",
+      "docs": "docs/choice.md"
+    },
+    {
+      "id": "policy_portfolio",
+      "title": "组合政策的预算排序",
+      "summary": "在相同容量与外生冲击下比较三项补贴、数据所得税和产权安排。",
+      "category": "experiment",
+      "mechanisms": ["production", "innovation", "compute", "subsidy", "data", "welfare", "budget", "capacity", "tax", "ownership"],
+      "paper": "econspec",
+      "source": "EconSpec 自拟的组合政策和多组技术冲击。",
+      "solver": "grid",
+      "numeric_scope": "按总额或净额预算筛选有限备选方案，记录容量切换与两种福利参照的差异。",
+      "keywords": ["production compute subsidy", "policy portfolio", "policy mix", "shocks", "gross net budget", "ranking", "租金", "财政", "预算口径", "外生冲击", "数据产权", "data income tax", "data purchase"],
+      "example_file": "examples/policy_portfolio.json",
+      "mcp": "compare_portfolio",
+      "web": "/policies",
+      "docs": "docs/portfolio.md"
+    },
+    {
+      "id": "income_financing",
+      "title": "数据所得税能否为补贴融资？",
+      "summary": "税基随数据供给变化时，比较数据所得税和定额税融资下的福利。",
+      "category": "experiment",
+      "mechanisms": ["innovation", "compute", "subsidy", "data", "tax", "budget", "welfare", "capacity"],
+      "paper": "econspec",
+      "source": "EconSpec 自拟的收入融资实验。",
+      "solver": "optimization",
+      "numeric_scope": "在给定的税率上界和容量情景下搜索平衡预算的候选税率，保留未决区间。",
+      "keywords": ["finance", "financing", "fiscal", "revenue", "tax base", "data income tax", "扭曲性税收", "税基", "融资", "预算平衡", "筹资", "税率", "定额税"],
+      "example_file": "examples/income_financing.json",
+      "mcp": "finance_policy",
+      "web": "/finance",
+      "docs": "docs/financing.md"
+    },
+    {
+      "id": "privacy_claim",
+      "title": "正隐私成本下的共享反例",
+      "summary": "检验给定弹性时市场共享量总是超过规划者这一命题。",
+      "category": "experiment",
+      "mechanisms": ["privacy", "data", "compute"],
+      "paper": "econspec",
+      "source": "EconSpec 在谢丹夏等（2026）的内点模型上自拟的跨参数命题。",
+      "solver": "grid",
+      "numeric_scope": "改变隐私成本并搜索反例，收窄变号区间，不将零成本定理外推到正成本。",
+      "keywords": ["privacy cost", "proposition", "counterexample", "sign change", "临界点", "命题"],
+      "example_file": "examples/privacy_claim.json",
+      "mcp": "test_proposition",
+      "web": "/data-compute#figures-7",
+      "docs": "docs/propositions.md"
+    },
+    {
+      "id": "transfer_claim",
+      "title": "再分配是否总会推高价格？",
+      "summary": "改变受让者的偏好份额，比较计价物转移前后的价格。",
+      "category": "experiment",
+      "mechanisms": ["exchange", "redistribution"],
+      "paper": "econspec",
+      "source": "EconSpec 自拟的交换经济比较静态命题。",
+      "solver": "grid",
+      "numeric_scope": "按有理数解计算网格内真假与反例。",
+      "keywords": ["transfer", "counterexample", "proposition", "comparative statics", "禀赋", "命题", "反例"],
+      "example_file": "examples/transfer_claim.json",
+      "mcp": "test_proposition",
+      "web": "/#claims",
+      "docs": "docs/propositions.md"
+    },
+    {
+      "id": "capacity_claim",
+      "title": "产能上限何时产生影子价格？",
+      "summary": "寻找至少一个使影子价格为正的产能水平。",
+      "category": "experiment",
+      "mechanisms": ["production", "labor", "capacity"],
+      "paper": "econspec",
+      "source": "EconSpec 自拟的容量存在性实验。",
+      "solver": "grid",
+      "numeric_scope": "检查给定容量格点与变号区间，不推断区间外的全部解。",
+      "keywords": ["shadow price", "proposition", "capacity constraint", "互补条件", "命题", "临界点"],
+      "example_file": "examples/capacity_claim.json",
+      "mcp": "test_proposition",
+      "web": null,
+      "docs": "docs/propositions.md"
+    },
+    {
+      "id": "scan_low_privacy",
+      "title": "低隐私成本下的共享交点",
+      "summary": "改变生产数据弹性，对比市场和社会最优的数据量。",
+      "category": "experiment",
+      "mechanisms": ["data", "compute", "privacy", "innovation"],
+      "paper": "xie_wei_li_2026",
+      "source": "谢丹夏等（2026）图 5 的低成本条件，EconSpec 选取若干生产弹性。",
+      "solver": "grid",
+      "numeric_scope": "检查所给弹性值上的配置和福利，不将离散交叉视为精确阈值。",
+      "keywords": ["Xie Wei Li", "sharing", "elasticity", "low privacy cost", "comparative statics", "数据共享", "比较静态", "图5"],
+      "example_file": "examples/scan_low_privacy.json",
+      "mcp": "scan_data_compute",
+      "web": "/data-compute#figures-5",
+      "docs": "docs/replication.md"
+    },
+    {
+      "id": "transfer_certificate",
+      "title": "计价物转移的 Lean 实例证书",
+      "summary": "从 B 向 A 转移两单位 y，生成模型与定理的绑定记录。",
+      "category": "experiment",
+      "mechanisms": ["exchange", "redistribution"],
+      "paper": "econspec",
+      "source": "EconSpec 自拟的两户两商品转移实例。",
+      "solver": "audit",
+      "numeric_scope": "分别精确计算转移前后的配置与价格差。导出默认不运行 Lean，需单独检查。",
+      "lean_scope": "EconSpec.lean 将两户的偏好、禀赋和计价物转移绑定到具体实例，检查均衡与价格变化。",
+      "keywords": ["endowment transfer", "redistribution", "certificate", "rational", "禀赋", "再分配", "证明"],
+      "example_file": "examples/transfer_certificate.json",
+      "mcp": "export_certificate",
+      "web": "/",
+      "docs": "docs/certificates.md"
+    },
+    {
+      "id": "resale",
+      "title": "数据转售与价格激励",
+      "summary": "中介只向生产或创新部门供数时，价格是否支持相应角点？",
+      "category": "extension",
+      "kind": "resale",
+      "mechanisms": ["data", "innovation", "ownership"],
+      "paper": "xie_wei_li_2026",
+      "source": "谢丹夏等（2026）第四节（一）、网络附录（二）与表 3，采用表 1 成本。",
+      "solver": "branches",
+      "numeric_scope": "分别检查转售分支的等式和价格条件。混合分支的重算结果与表 3 有差异。",
+      "lean_scope": "DataCompute.lean 只检验表 3 混合列的舍入区间与必要条件不相容，未证明各分支均衡。",
+      "keywords": ["data resale", "intermediary", "price incentives", "corner solution", "中介", "转售", "角点", "information resale"],
+      "example_file": "econspec/catalog.json",
+      "mcp": "solve_extension",
+      "web": "/data-compute#tables-3",
+      "docs": "docs/resale.md",
+      "inline": {
+        "scenario": {
+          "kind": "resale",
+          "settings": {},
+          "model": {
+            "kind": "data_compute.xie_wei_li_2026",
+            "parameters": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "synthesis",
+      "title": "合成数据与算力复用",
+      "summary": "分阶段使用存储和算力时，容量与价格限制能否同时满足？",
+      "category": "extension",
+      "kind": "synthesis",
+      "mechanisms": ["data", "compute", "capacity"],
+      "paper": "xie_wei_li_2026",
+      "source": "谢丹夏等（2026）第四节（二）、网络附录（三）与表 A1。根据文中弹性补设水平函数。",
+      "solver": "branches",
+      "numeric_scope": "比较三种候选分支并核对价格与容量不等式，原表数据与重算存在差异。",
+      "keywords": ["synthetic data", "synthesis", "reuse", "constraints", "数据合成", "重用"],
+      "example_file": "econspec/catalog.json",
+      "mcp": "solve_extension",
+      "web": "/data-compute#extensions",
+      "docs": "docs/synthesis.md",
+      "inline": {
+        "scenario": {
+          "kind": "synthesis",
+          "settings": {
+            "beta": 0.5,
+            "zeta1": 0.5,
+            "zeta2": 0.5
+          },
+          "model": {
+            "kind": "data_compute.xie_wei_li_2026",
+            "parameters": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "growth",
+      "title": "数据、存储与算力的动态积累",
+      "summary": "考察伴生数据、储蓄率与平衡增长路径。",
+      "category": "extension",
+      "kind": "growth",
+      "mechanisms": ["growth", "data", "compute"],
+      "paper": "xie_wei_li_2026",
+      "source": "谢丹夏等（2026）第四节（三）、网络附录（四）。六项参数均为自设理论算例。",
+      "solver": "closed_form",
+      "numeric_scope": "计算平衡增长率并检验储蓄率边界。转型路径不在计算范围内。",
+      "keywords": ["dynamic accumulation", "balanced growth", "savings", "动态增长", "储蓄"],
+      "example_file": "econspec/catalog.json",
+      "mcp": "solve_extension",
+      "web": "/data-compute#extensions",
+      "docs": "docs/growth.md",
+      "inline": {
+        "scenario": {
+          "kind": "growth",
+          "settings": {
+            "n": 0.02,
+            "rho": 0.04,
+            "delta": 0.05,
+            "eta": 0.6,
+            "beta": 0.5,
+            "alpha": 0.03
+          }
+        }
+      }
+    },
+    {
+      "id": "privacy",
+      "title": "算力与隐私外部性",
+      "summary": "隐私损失也取决于算力时，规划者如何配置资源？",
+      "category": "extension",
+      "kind": "privacy",
+      "mechanisms": ["data", "compute", "privacy", "welfare"],
+      "paper": "xie_wei_li_2026",
+      "source": "谢丹夏等（2026）第四节（四）、网络附录（五）。隐私损失函数与指数由 EconSpec 设定。",
+      "solver": "numerical",
+      "numeric_scope": "寻找给定函数的内点驻点，报告检测到的根。未作全局最优证明。",
+      "keywords": ["privacy externality", "stationary point", "planner", "外部性", "隐私函数"],
+      "example_file": "econspec/catalog.json",
+      "mcp": "solve_extension",
+      "web": "/data-compute#extensions",
+      "docs": "docs/externalities.md",
+      "inline": {
+        "scenario": {
+          "kind": "privacy",
+          "settings": {
+            "regime": "planner",
+            "exponent": 1
+          },
+          "model": {
+            "kind": "data_compute.xie_wei_li_2026",
+            "parameters": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "uncontrolled",
+      "title": "产权未明确的免费数据",
+      "summary": "外生免费数据如何影响付费数据和两部门的配置？",
+      "category": "extension",
+      "kind": "uncontrolled",
+      "mechanisms": ["ownership", "data", "privacy", "innovation"],
+      "paper": "xie_wei_li_2026",
+      "source": "谢丹夏等（2026）第四节（五）、网络附录（六）。免费数据量及额外弹性和隐私系数为自设参数。",
+      "solver": "numerical",
+      "numeric_scope": "求给定免费数据量下的市场配置，核对扩展函数的条件。",
+      "keywords": ["uncontrolled data", "property rights", "unpriced", "data ownership", "模糊产权", "外部性"],
+      "example_file": "econspec/catalog.json",
+      "mcp": "solve_extension",
+      "web": "/data-compute#extensions",
+      "docs": "docs/externalities.md",
+      "inline": {
+        "scenario": {
+          "kind": "uncontrolled",
+          "settings": {
+            "D_hat": 1,
+            "eta1_hat": 0.3,
+            "eta2_hat": 0.3,
+            "phi_hat": 0.1
+          },
+          "model": {
+            "kind": "data_compute.xie_wei_li_2026",
+            "parameters": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "digital",
+      "title": "生产数字化与直接劳动",
+      "summary": "数字化程度怎样改变生产和创新部门的劳动与算力配置？",
+      "category": "extension",
+      "kind": "digital",
+      "mechanisms": ["production", "data", "compute", "innovation", "labor"],
+      "paper": "xie_wei_li_2026",
+      "source": "谢丹夏等（2026）第四节（六）、网络附录（七）与图 9。示例使用推断成本与补设参数。",
+      "solver": "numerical",
+      "numeric_scope": "示例按重建的生产劳动条件求解。可切换 literal 检查刊载方程。",
+      "keywords": ["digital transformation", "digitization", "labor", "digital intensity", "图9", "数字化"],
+      "example_file": "examples/digital.json",
+      "mcp": "solve_extension",
+      "web": "/data-compute#figures-9",
+      "docs": "docs/digital.md"
+    },
+    {
+      "id": "knowledge",
+      "title": "算法知识创新",
+      "summary": "比较算法创新目标函数的一阶条件与刊载方程。",
+      "category": "extension",
+      "kind": "knowledge",
+      "mechanisms": ["innovation", "data", "compute", "welfare", "algorithm"],
+      "paper": "xie_wei_li_2026",
+      "source": "谢丹夏等（2026）第四节（七）、网络附录（八）。算法参数为自设算例。",
+      "solver": "numerical",
+      "numeric_scope": "示例从目标函数推导条件。可另选 printed 查看式（A.25）的候选解。",
+      "keywords": ["algorithmic knowledge", "innovation", "first order conditions", "技术进步", "算法创新", "algorithm"],
+      "example_file": "econspec/catalog.json",
+      "mcp": "solve_extension",
+      "web": "/data-compute#extensions",
+      "docs": "docs/knowledge.md",
+      "inline": {
+        "scenario": {
+          "kind": "knowledge",
+          "settings": {
+            "A": 1,
+            "omega": 0.5,
+            "variant": "foc"
+          },
+          "model": {
+            "kind": "data_compute.xie_wei_li_2026",
+            "parameters": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "algorithm",
+      "title": "算法开源与算力需求",
+      "summary": "算法扩散时，新旧产品线的算力如何重新分配？",
+      "category": "extension",
+      "kind": "algorithm",
+      "mechanisms": ["innovation", "compute", "data", "algorithm"],
+      "paper": "xie_wei_li_2026",
+      "source": "谢丹夏等（2026）第四节（八）、网络附录（九）与图 10。示例的 A 取自图形推断。",
+      "solver": "numerical",
+      "numeric_scope": "示例用刊载方程求闭源情形。重推一阶条件与按图调整各有独立口径。",
+      "keywords": ["open source", "closed source", "algorithm diffusion", "开源", "算法扩散", "图10"],
+      "example_file": "econspec/catalog.json",
+      "mcp": "solve_extension",
+      "web": "/data-compute#figures-10",
+      "docs": "docs/algorithm.md",
+      "inline": {
+        "scenario": {
+          "kind": "algorithm",
+          "settings": {
+            "regime": "closed",
+            "efficiency": 2,
+            "A": 2,
+            "variant": "printed"
+          },
+          "model": {
+            "kind": "data_compute.xie_wei_li_2026",
+            "parameters": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "energy",
+      "title": "能源约束与算力消耗",
+      "summary": "能源供给受限时，算力投入与能源价格如何改变？",
+      "category": "extension",
+      "kind": "energy",
+      "mechanisms": ["energy", "compute", "production", "capacity"],
+      "paper": "xie_wei_li_2026",
+      "source": "谢丹夏等（2026）第四节（九）。能源约束、单位能耗和核算设定由 EconSpec 补足。",
+      "solver": "branches",
+      "numeric_scope": "示例把全部产品线纳入能源出清。可另选 printed 检查论文口径。",
+      "keywords": ["energy constraint", "electricity", "resource limit", "能耗", "能源价格", "电力"],
+      "example_file": "econspec/catalog.json",
+      "mcp": "solve_extension",
+      "web": "/data-compute#extensions",
+      "docs": "docs/energy.md",
+      "inline": {
+        "scenario": {
+          "kind": "energy",
+          "settings": {
+            "E": 2.5,
+            "epsilon": 1,
+            "variant": "all"
+          },
+          "model": {
+            "kind": "data_compute.xie_wei_li_2026",
+            "parameters": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "paper_reproduction",
+      "title": "复核论文表格和数值图",
+      "summary": "比较《数据与算力经济》原表、图形读数和按不同口径重算的结果。",
+      "category": "experiment",
+      "mechanisms": ["data", "compute", "innovation", "privacy"],
+      "paper": "xie_wei_li_2026",
+      "source": "谢丹夏等（2026）正文与网络附录。图 9、图 10 的若干参数需要另行推断。",
+      "solver": "audit",
+      "numeric_scope": "输出复算摘要。表 2、表 3 和附表 A1 以及图 9、图 10 均有需解释的差异。",
+      "lean_scope": "DataCompute.lean 包含四项代数证明，涵盖 Γ、零成本条件排序和两处表格舍入检验。",
+      "keywords": ["replication", "reproduction", "figures", "published results", "Xie Wei Li", "复现", "论文核对", "校准"],
+      "example_file": "econspec/catalog.json",
+      "mcp": "reproduce_paper",
+      "web": "/data-compute#tables",
+      "docs": "docs/replication.md",
+      "inline": {
+        "section": "summary"
+      }
+    },
+    {
+      "id": "benchmarks",
+      "title": "论文留出案例与独立程序对照",
+      "summary": "同时检查数值、错误输入和已发表结果，区分程序一致与论文复现。",
+      "category": "experiment",
+      "mechanisms": ["exchange", "production", "data", "compute"],
+      "paper": "econspec",
+      "source": "EconSpec 汇总 Korpela 等（2019）、Courtault 与 Magnani（2014）、谢丹夏等（2026）和自拟算例。",
+      "solver": "audit",
+      "numeric_scope": "仅比较预先列出的算例、观测量与无效输入，报告未复现项目。",
+      "keywords": ["replication", "benchmark", "holdout", "audit", "numerical verification", "留出", "复现", "验证"],
+      "example_file": "econspec/catalog.json",
+      "mcp": "run_benchmarks",
+      "web": null,
+      "docs": "docs/benchmarks.md",
+      "inline": {}
+    },
+    {
+      "id": "transfer",
+      "title": "转移两单位计价物",
+      "summary": "同一组偏好下比较 B 向 A 转移前后的价格和配置。",
+      "category": "experiment",
+      "mechanisms": ["exchange", "redistribution"],
+      "paper": "econspec",
+      "source": "EconSpec 自拟的两户两商品转移。",
+      "solver": "exact",
+      "numeric_scope": "按有理数计算两种初始禀赋对应的均衡和相对价格变化。",
+      "lean_scope": "在这类两户两商品的计价物转移中，可以单独生成并核验 Lean 实例证书。",
+      "keywords": ["transfer", "endowment", "redistribution", "counterfactual", "反事实"],
+      "example_file": "examples/transfer_certificate.json",
+      "mcp": "counterfactual",
+      "web": "/",
+      "docs": "docs/model.md"
+    },
+    {
+      "id": "resale_audit",
+      "title": "转售分支的价格与等式核验",
+      "summary": "哪些分支虽然满足等式，却缺少角点价格支持？",
+      "category": "experiment",
+      "mechanisms": ["data", "ownership", "innovation"],
+      "paper": "xie_wei_li_2026",
+      "source": "EconSpec 对谢丹夏等（2026）网络附录（二）的分支核验。",
+      "solver": "audit",
+      "numeric_scope": "仅检查列出的价格和分支条件，返回每个候选的失败原因。",
+      "keywords": ["branch audit", "resale", "price condition", "分支约束", "转售"],
+      "example_file": "econspec/catalog.json",
+      "mcp": "audit_branches",
+      "web": "/data-compute#tables-3",
+      "docs": "docs/resale.md",
+      "inline": {
+        "scenario": {
+          "kind": "resale",
+          "settings": {},
+          "model": {
+            "kind": "data_compute.xie_wei_li_2026",
+            "parameters": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "synthesis_audit",
+      "title": "合成数据分支的价格与容量核验",
+      "summary": "检查合成算力的价格上限与实物条件。",
+      "category": "experiment",
+      "mechanisms": ["data", "compute", "capacity"],
+      "paper": "xie_wei_li_2026",
+      "source": "EconSpec 对谢丹夏等（2026）网络附录（三）的分支核验。",
+      "solver": "audit",
+      "numeric_scope": "区分不适用条件、未能求解的分支与被条件拒绝的候选。",
+      "keywords": ["branch audit", "synthetic data", "capacity", "分支约束", "合成"],
+      "example_file": "econspec/catalog.json",
+      "mcp": "audit_branches",
+      "web": "/data-compute#extensions",
+      "docs": "docs/synthesis.md",
+      "inline": {
+        "scenario": {
+          "kind": "synthesis",
+          "settings": {
+            "beta": 0.5,
+            "zeta1": 0.5,
+            "zeta2": 0.5
+          },
+          "model": {
+            "kind": "data_compute.xie_wei_li_2026",
+            "parameters": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "production_certificate",
+      "title": "生产均衡的实例证书",
+      "summary": "把单户单企的技术和禀赋绑定到均衡定理。",
+      "category": "experiment",
+      "mechanisms": ["production", "labor"],
+      "paper": "econspec",
+      "source": "EconSpec 自拟的平方根生产算例。",
+      "solver": "audit",
+      "numeric_scope": "核对实例中的价格、配置、利润和企业最优性，生成待检查的实例源码。",
+      "lean_scope": "Production.lean 仅适用于指定的单户单企有理数模型。劳动量需有有理平方根。",
+      "keywords": ["production certificate", "formal proof", "square root", "实例证明", "最优性"],
+      "example_file": "examples/production.json",
+      "mcp": "export_certificate",
+      "web": null,
+      "docs": "docs/certificates.md"
+    },
+    {
+      "id": "privacy_certificate",
+      "title": "零成本共享排序的实例证书",
+      "summary": "将给定的数据弹性和零隐私成本写入条件排序定理。",
+      "category": "experiment",
+      "mechanisms": ["privacy", "innovation", "compute", "data"],
+      "paper": "xie_wei_li_2026",
+      "source": "EconSpec 为谢丹夏等（2026）的零成本条件设置实例参数。",
+      "solver": "audit",
+      "numeric_scope": "记录排序定理的条件假设和数值解，生成待检查的参数实例。",
+      "lean_scope": "DataCompute.lean 核验零隐私成本和给定内点条件下的排序。技术化简与求根需另验。",
+      "keywords": ["privacy certificate", "ranking", "formal proof", "ordering", "实例证明", "排序"],
+      "example_file": "examples/zero_privacy.json",
+      "mcp": "export_certificate",
+      "web": "/data-compute#methods",
+      "docs": "docs/certificates.md"
+    },
+    {
+      "id": "transfer_scan",
+      "title": "禀赋转移的比较静态",
+      "summary": "从相同初始禀赋出发，逐次改变 B 向 A 转移的 y 数量。",
+      "category": "experiment",
+      "mechanisms": ["exchange", "redistribution"],
+      "paper": "econspec",
+      "source": "EconSpec 自拟的两户交换实验。",
+      "solver": "grid",
+      "numeric_scope": "各个数量都重新计算有理数均衡。不同金额之间未作连续推断。",
+      "keywords": ["comparative statics", "endowment transfer", "price scan", "价格曲线"],
+      "example_file": "econspec/catalog.json",
+      "mcp": "comparative_statics",
+      "web": "/",
+      "docs": "docs/model.md",
+      "inline": {
+        "model": {
+          "kind": "exchange.cobb_douglas",
+          "goods": [
+            "x",
+            "y"
+          ],
+          "numeraire": "y",
+          "agents": [
+            {
+              "id": "A",
+              "shares": {
+                "x": "7/10",
+                "y": "3/10"
+              },
+              "endowment": {
+                "x": 5,
+                "y": 5
+              }
+            },
+            {
+              "id": "B",
+              "shares": {
+                "x": "3/10",
+                "y": "7/10"
+              },
+              "endowment": {
+                "x": 5,
+                "y": 5
+              }
+            }
+          ]
+        },
+        "transfer": {
+          "from": "B",
+          "to": "A",
+          "good": "y"
+        },
+        "amounts": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      }
+    },
+    {
+      "id": "transfer_search",
+      "title": "转移后价格下跌的反例搜索",
+      "summary": "在两户的偏好份额网格上检验价格上涨命题。",
+      "category": "experiment",
+      "mechanisms": ["exchange", "redistribution"],
+      "paper": "econspec",
+      "source": "EconSpec 自拟的两户偏好网格。",
+      "solver": "grid",
+      "numeric_scope": "寻找满足偏好与禀赋约束的反例，命中后可独立导出该点的实例证书。",
+      "keywords": ["counterexample search", "endowment", "transfer", "preference grid", "价格变化", "反例"],
+      "example_file": "econspec/catalog.json",
+      "mcp": "search_counterexample",
+      "web": "/#claims",
+      "docs": "docs/propositions.md",
+      "inline": {
+        "model": {
+          "kind": "exchange.cobb_douglas",
+          "goods": [
+            "x",
+            "y"
+          ],
+          "numeraire": "y",
+          "agents": [
+            {
+              "id": "A",
+              "shares": {
+                "x": "7/10",
+                "y": "3/10"
+              },
+              "endowment": {
+                "x": 5,
+                "y": 5
+              }
+            },
+            {
+              "id": "B",
+              "shares": {
+                "x": "3/10",
+                "y": "7/10"
+              },
+              "endowment": {
+                "x": 5,
+                "y": 5
+              }
+            }
+          ]
+        },
+        "transfer": {
+          "from": "B",
+          "to": "A",
+          "good": "y",
+          "amount": 2
+        },
+        "claim": {
+          "effect": "increases",
+          "when": "any"
+        },
+        "grid": [
+          "0.2",
+          "0.5",
+          "0.8"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "economy.system",
+  "source": "One decision maker maximizes joint operating profit. Individual accounts exclude side payments.",
+  "variables": [
+    {"id": "q1", "domain": "real", "initial": 0.2},
+    {"id": "q2", "domain": "real", "initial": 0.2},
+    {"id": "total", "domain": "real", "initial": 0.4},
+    {"id": "price", "domain": "real", "initial": 0.6},
+    {"id": "profit1", "domain": "real", "initial": 0.05},
+    {"id": "profit2", "domain": "real", "initial": 0.05},
+    {"id": "joint", "domain": "real", "initial": 0.1}
+  ],
+  "agents": [
+    {
+      "id": "coalition", "controls": ["q1", "q2"],
+      "objective": "(1-q1-q2)*(q1+q2) - q1**2 - q2**2/10",
+      "constraints": [
+        {"id": "floor1", "expression": "q1 >= 0"},
+        {"id": "floor2", "expression": "q2 >= 0"}
+      ]
+    }
+  ],
+  "equations": [
+    {"id": "quantity", "expression": "total = q1 + q2"},
+    {"id": "demand", "expression": "price = 1 - total"},
+    {"id": "operating1", "expression": "profit1 = price*q1 - q1**2"},
+    {"id": "operating2", "expression": "profit2 = price*q2 - q2**2/10"},
+    {"id": "profits", "expression": "joint = profit1 + profit2"}
+  ]
+}

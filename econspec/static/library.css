@@ -1,0 +1,129 @@
+p,h2,h3,dt,dd,code,button,option,#copied,#replay-status {overflow-wrap:anywhere}
+#overview {font-size:14px;margin-bottom:4px}
+#finder {padding-block:19px 16px}
+.search {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:9px}
+.search label {display:flex;align-items:center;gap:9px;padding:0 14px;border:1px solid #b2c8bf;border-radius:8px}
+.search label:focus-within {outline:3px solid #67b7a3;outline-offset:1px}
+.search svg {flex:none;fill:none;stroke:var(--green);stroke-width:1.8;stroke-linecap:round}
+#query {width:100%;height:42px;font-size:16px;padding:0;border:none;background:transparent;outline:none}
+.search button {height:auto;padding-inline:23px}
+.topics {display:flex;gap:0 16px;align-items:center;flex-wrap:wrap;margin:7px 0 13px}
+.topics button {min-height:30px}
+#filters {display:grid;grid-template-columns:.85fr 1fr 1.6fr 1.2fr 1.2fr;gap:12px;min-width:0;margin:0;padding:0;border:0}
+#filters label {min-width:0;font-size:13px;font-weight:530}
+#filters select {display:block;width:100%;margin-top:5px;padding:0 6px;font-size:13px;background-color:#fbfdfc;text-overflow:ellipsis}
+#filters select.active {background-color:var(--pale);border-color:#8bb2a4;color:var(--deep)}
+#search-help {margin-top:10px;font-size:12px}
+#toggle {display:none}
+#empty,#searching:not(:empty),#running:not(:empty),#run-error,.browser {margin-top:18px}
+#empty p {margin:8px 0 14px}
+#searching,#reading,#running {font-size:13px;color:var(--muted)}
+.browser {display:grid;align-items:start;grid-template-columns:minmax(275px,32%) minmax(0,1fr);gap:18px}
+#results {position:sticky;top:14px;padding:18px 12px 14px;scroll-margin:14px}
+#results>.row {margin:0 9px 13px}
+#results .help {margin:13px 9px 0;font-size:12px}
+#entries {max-height:clamp(280px,65vh,750px);overflow:auto;scroll-padding:4px;padding:4px}
+.entry {display:block;width:100%;text-align:left;padding:11px 12px;height:auto;white-space:normal;border:1px solid transparent;line-height:1.45}
+.entry+.entry {margin-top:3px}
+.entry b {display:block;font-size:15px;letter-spacing:-.01em}
+.entry .fine {display:block;font-weight:400;margin-top:5px;font-size:12px}
+.entry[aria-selected=true] {color:var(--deep);background:var(--pale);border-color:#afcdc1;box-shadow:inset 3px 0 var(--green)}
+.entry[aria-selected=true] .fine {color:var(--green)}
+#detail {scroll-margin:14px}
+#detail:focus {outline:none}
+#identifier,#kind,#file,#docs {font-size:12px;color:var(--muted)}
+#back {display:none}
+#title {font-size:clamp(21px,2.15vw,26px);margin:13px 0 6px}
+#summary {font-size:15px;line-height:1.8}
+#tags {margin:14px 0 19px;gap:6px}
+#tags button {background:#f1f5f3;font-size:12px;color:#36574f;height:28px;min-height:28px;padding:0 9px;border-color:transparent}
+#tags button:hover {color:var(--green);border-color:#9cb8ad}
+.tools {padding-bottom:18px;border-bottom:1px solid var(--line)}
+#web {display:inline-flex;align-items:center;height:40px;font-weight:550;padding:0 14px;border:1px solid #aac5bb;border-radius:8px}
+#web:hover {background:var(--pale);text-decoration:none}
+#copy-link {padding:0 4px}
+#copied:not(:empty) {display:block;margin-top:8px}
+#outcome {margin-top:17px;border-radius:10px;padding:16px;background:#f0f7f3}
+#outcome.caution {background:#fcf5ec}
+#takeaway {margin-top:10px}
+#metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(128px,100%),1fr));gap:14px 10px;margin:16px 0}
+#metrics div {border:none;padding:0;display:block}
+#metrics dt {font-size:12px}
+#metrics dd {font-size:17px;font-weight:600}
+#outcome button {height:34px;font-size:13px}
+#outcome .row {gap:8px}
+#detail>h3 {margin:19px 0 5px}
+#evidence dd p,#kind {display:block;margin-top:3px;color:#47645d;font-size:13px}
+#evidence #proof-label {color:var(--green);font-weight:550}
+#evidence #proof-label.none {color:var(--muted)}
+#proof-note {border-left:2px solid #acc8bd;padding-left:10px;margin-bottom:14px}
+#input {margin-top:5px;border-top:1px solid var(--line);padding-top:14px}
+#input>.row,#input>h3 {margin-top:16px}
+#input h3 {font-size:13px}
+pre {max-height:340px;overflow:auto;margin:9px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#f8faf9;color:#25403a;font:12px/1.6 Menlo,Consolas,monospace;tab-size:2}
+#command {white-space:pre-wrap;overflow-wrap:anywhere}
+.path {margin-top:14px}
+@media(max-width:1050px) {
+  #filters {grid-template-columns:repeat(6,minmax(0,1fr))}
+  #filters label {grid-column:span 2}
+  #filters label:nth-child(n+4) {grid-column:span 3}
+  .tools button,#web {padding-inline:10px;font-size:13px}
+  .browser {gap:14px}
+  #results {padding:15px 8px}
+}
+@media(max-width:800px) {
+  .browser {grid-template-columns:minmax(0,1fr)}
+  #results {position:static}
+  #entries {max-height:clamp(160px,30vh,280px)}
+  #results .help {display:none}
+  .entry {padding:8px 10px}
+  .entry .fine {margin-top:3px}
+  #back {display:inline-flex}
+  #title {margin-top:8px}
+}
+@media(max-width:640px) {
+  .heading {gap:4px}
+  #overview {font-size:12px;margin:0}
+  .search {grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .search label {grid-column:1/-1;padding-inline:10px}
+  .search button {height:36px;padding-inline:12px}
+  .topics {gap:0 11px;margin-top:9px}
+  .topics button.text {font-size:12px}
+  #finder .topics {margin-bottom:0}
+  #toggle {display:inline-flex;min-height:32px}
+  #toggle[aria-expanded=false]+#filters {display:none}
+  #search-help {margin-top:4px}
+  #filters {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #filters label,#filters label:nth-child(n+4) {grid-column:span 1}
+  #filters label:nth-child(3) {grid-column:1/-1}
+  #filters select {margin-top:3px}
+  #search-help {font-size:11px}
+  #finder {padding-block:14px}
+  .browser {gap:12px;margin-top:12px}
+  #results {padding:11px 6px 6px}
+  #results>.row {margin-bottom:5px}
+  #identifier {font-size:11px}
+  #title {font-size:20px}
+  #summary {font-size:14px}
+  #tags {margin:10px 0 14px}
+  #web {height:36px;font-size:13px}
+  #outcome {padding:13px 11px}
+  #metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #metrics dd {font-size:15px}
+  #outcome button {font-size:12px;padding-inline:8px}
+  footer {justify-content:flex-start}
+}
+@media(max-width:400px) {
+  #overview {flex-basis:100%}
+  #evidence>div {grid-template-columns:1fr;gap:3px}
+  #evidence dt {font-size:12px}
+}
+@media print {
+  #finder,#results,#back,#copied,#overview,#input,#output,#tags,#web {display:none}
+  .browser,.detail-heading .actions {display:block}
+  #detail {break-inside:auto}
+  #title {font-size:18px}
+  #summary,#evidence dd p,#kind {font-size:12px}
+  #outcome,#evidence>div {break-inside:avoid}
+  #detail .tools {padding:0;margin-top:14px}
+}

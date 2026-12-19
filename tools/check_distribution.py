@@ -83,6 +83,7 @@ def distributions(work, version):
     (wheel,) = out.glob(f"{base}-*.whl")
     with ZipFile(wheel) as package:
         for pattern in (
+            "econspec/*.json",
             "econspec/static/*",
             "examples/*.json",
             "formal/*.lean",
@@ -121,6 +122,12 @@ def check_install(work, version, wheel, evidence, check_lean):
     run(python, "-I", "-m", "pip", "install", "--no-cache-dir", "--no-index", "--no-deps", wheel)
     if run(cli, "--version").decode().strip() != version:
         raise SystemExit("Installed CLI version does not match pyproject.toml.")
+    library = json.loads(run(cli, "library"))
+    for item in library["items"]:
+        result = json.loads(run(cli, "library", "--id", item["id"], "--arguments"))
+        if not isinstance(result, dict):
+            raise SystemExit(f"Missing installed example {item['id']}")
+    print(f"Loaded {library['total']} bundled examples")
     for rel in (
         "v0.3/heldout.json",
         "v0.3/heldout_change.json",
@@ -134,6 +141,7 @@ def check_install(work, version, wheel, evidence, check_lean):
         "v1.3/factor_trade.json",
         "v1.3/compute_trade.json",
         "v1.3/varieties.json",
+        "v1.4/trials.json",
     ):
         replay = json.loads(run(cli, "replay", evidence / rel))
         if replay["status"] != "reproduced":

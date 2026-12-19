@@ -1,0 +1,9 @@
+{
+  "engine": "e5cefc34edc99359d6d234a6d4224d93b93ec4adcc59ba060d398c3e81099713",
+  "prepared_at": "2026-12-19T14:04:31.041209+00:00",
+  "sha256": {
+    "public/questions.md": "470037c002485531f62224a1dbccc6f1089586f79da30cc50cf124051436844d",
+    "sealed/reference.json": "771aa7f881749b9199d1efc07931696f12c1ba02a0b1867c08512b87db282bd6",
+    "sealed/holdout.py": "b545cc8ddfb962a65d9cbe83ede609d4869de69c586ac0cf6a284fc04052a1a6"
+  }
+}

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "econspec"
-version = "1.3.1"
+version = "1.4.0"
 description = "Model competitive equilibria, test economic claims, and reproduce policy studies with numerical checks and Lean proofs."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -27,7 +27,7 @@ packages = ["econspec", "econspec.controls", "econspec.static", "econspec.formal
 "econspec.examples" = "examples"
 
 [tool.setuptools.package-data]
-econspec = ["figure_refs.json", "paper_tables.json"]
+econspec = ["figure_refs.json", "paper_tables.json", "catalog.json", "trial_data.json"]
 "econspec.static" = ["*.html", "*.css", "*.js", "*.svg"]
 "econspec.formal" = ["*.lean", "lean-toolchain"]
 "econspec.examples" = ["*.json"]

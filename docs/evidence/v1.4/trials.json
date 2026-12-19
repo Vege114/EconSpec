@@ -1,0 +1,1835 @@
+{
+  "format_version": "2",
+  "tool": "run_trials",
+  "arguments": {},
+  "result": {
+    "study": "paired_economic_modeling_1",
+    "title": "Can Formal Economic Specifications Improve the Reliability of AI-Assisted Economic Modeling?",
+    "freeze": {
+      "engine": "e5cefc34edc99359d6d234a6d4224d93b93ec4adcc59ba060d398c3e81099713",
+      "prepared_at": "2026-12-19T14:04:31.041209+00:00",
+      "sha256": {
+        "public/questions.md": "470037c002485531f62224a1dbccc6f1089586f79da30cc50cf124051436844d",
+        "sealed/reference.json": "771aa7f881749b9199d1efc07931696f12c1ba02a0b1867c08512b87db282bd6",
+        "sealed/holdout.py": "b545cc8ddfb962a65d9cbe83ede609d4869de69c586ac0cf6a284fc04052a1a6"
+      }
+    },
+    "environment": {
+      "python": "3.11.15",
+      "system": "Darwin",
+      "machine": "arm64",
+      "lean": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)"
+    },
+    "tolerance": {
+      "absolute": 1e-09,
+      "relative": 1e-08
+    },
+    "scope": "Rescores six archived first submissions. Timings and semantic reviews are historical observations. This is a descriptive pilot with six shared problems.",
+    "totals": {
+      "tasks": 36,
+      "first_pass": 36,
+      "numeric_pass": 36,
+      "matched_values": 414,
+      "required_values": 414,
+      "omitted": 0,
+      "assumptions": 108,
+      "false_accepted": 0,
+      "false_claims": 36,
+      "true_accepted": 36,
+      "true_claims": 36,
+      "abstentions": 0,
+      "claim_pairs_correct": 36
+    },
+    "arms": {
+      "A": {
+        "tasks": 12,
+        "first_pass": 12,
+        "numeric_pass": 12,
+        "matched_values": 138,
+        "required_values": 138,
+        "omitted": 0,
+        "assumptions": 36,
+        "false_accepted": 0,
+        "false_claims": 12,
+        "true_accepted": 12,
+        "true_claims": 12,
+        "abstentions": 0,
+        "claim_pairs_correct": 12,
+        "reviewer_edits": 0,
+        "median_replay_seconds": 0.017556000000000002,
+        "program_bytes": 21654,
+        "input_bytes": 0,
+        "certificate_bytes": 0,
+        "by_task": {
+          "E": {
+            "tasks": 2,
+            "first_pass": 2,
+            "numeric_pass": 2,
+            "matched_values": 20,
+            "required_values": 20,
+            "omitted": 0,
+            "assumptions": 6,
+            "false_accepted": 0,
+            "false_claims": 2,
+            "true_accepted": 2,
+            "true_claims": 2,
+            "abstentions": 0,
+            "claim_pairs_correct": 2
+          },
+          "P": {
+            "tasks": 2,
+            "first_pass": 2,
+            "numeric_pass": 2,
+            "matched_values": 20,
+            "required_values": 20,
+            "omitted": 0,
+            "assumptions": 6,
+            "false_accepted": 0,
+            "false_claims": 2,
+            "true_accepted": 2,
+            "true_claims": 2,
+            "abstentions": 0,
+            "claim_pairs_correct": 2
+          },
+          "Q": {
+            "tasks": 2,
+            "first_pass": 2,
+            "numeric_pass": 2,
+            "matched_values": 24,
+            "required_values": 24,
+            "omitted": 0,
+            "assumptions": 6,
+            "false_accepted": 0,
+            "false_claims": 2,
+            "true_accepted": 2,
+            "true_claims": 2,
+            "abstentions": 0,
+            "claim_pairs_correct": 2
+          },
+          "S": {
+            "tasks": 2,
+            "first_pass": 2,
+            "numeric_pass": 2,
+            "matched_values": 20,
+            "required_values": 20,
+            "omitted": 0,
+            "assumptions": 6,
+            "false_accepted": 0,
+            "false_claims": 2,
+            "true_accepted": 2,
+            "true_claims": 2,
+            "abstentions": 0,
+            "claim_pairs_correct": 2
+          },
+          "V": {
+            "tasks": 2,
+            "first_pass": 2,
+            "numeric_pass": 2,
+            "matched_values": 24,
+            "required_values": 24,
+            "omitted": 0,
+            "assumptions": 6,
+            "false_accepted": 0,
+            "false_claims": 2,
+            "true_accepted": 2,
+            "true_claims": 2,
+            "abstentions": 0,
+            "claim_pairs_correct": 2
+          },
+          "G": {
+            "tasks": 2,
+            "first_pass": 2,
+            "numeric_pass": 2,
+            "matched_values": 30,
+            "required_values": 30,
+            "omitted": 0,
+            "assumptions": 6,
+            "false_accepted": 0,
+            "false_claims": 2,
+            "true_accepted": 2,
+            "true_claims": 2,
+            "abstentions": 0,
+            "claim_pairs_correct": 2
+          }
+        },
+        "eligible": {
+          "tasks": 4,
+          "first_pass": 4,
+          "numeric_pass": 4,
+          "matched_values": 40,
+          "required_values": 40,
+          "omitted": 0,
+          "assumptions": 12,
+          "false_accepted": 0,
+          "false_claims": 4,
+          "true_accepted": 4,
+          "true_claims": 4,
+          "abstentions": 0,
+          "claim_pairs_correct": 4
+        },
+        "other": {
+          "tasks": 8,
+          "first_pass": 8,
+          "numeric_pass": 8,
+          "matched_values": 98,
+          "required_values": 98,
+          "omitted": 0,
+          "assumptions": 24,
+          "false_accepted": 0,
+          "false_claims": 8,
+          "true_accepted": 8,
+          "true_claims": 8,
+          "abstentions": 0,
+          "claim_pairs_correct": 8
+        }
+      },
+      "B": {
+        "tasks": 12,
+        "first_pass": 12,
+        "numeric_pass": 12,
+        "matched_values": 138,
+        "required_values": 138,
+        "omitted": 0,
+        "assumptions": 36,
+        "false_accepted": 0,
+        "false_claims": 12,
+        "true_accepted": 12,
+        "true_claims": 12,
+        "abstentions": 0,
+        "claim_pairs_correct": 12,
+        "reviewer_edits": 0,
+        "median_replay_seconds": 0.125448,
+        "program_bytes": 26834,
+        "input_bytes": 0,
+        "certificate_bytes": 0,
+        "by_task": {
+          "E": {
+            "tasks": 2,
+            "first_pass": 2,
+            "numeric_pass": 2,
+            "matched_values": 20,
+            "required_values": 20,
+            "omitted": 0,
+            "assumptions": 6,
+            "false_accepted": 0,
+            "false_claims": 2,
+            "true_accepted": 2,
+            "true_claims": 2,
+            "abstentions": 0,
+            "claim_pairs_correct": 2
+          },
+          "P": {
+            "tasks": 2,
+            "first_pass": 2,
+            "numeric_pass": 2,
+            "matched_values": 20,
+            "required_values": 20,
+            "omitted": 0,
+            "assumptions": 6,
+            "false_accepted": 0,
+            "false_claims": 2,
+            "true_accepted": 2,
+            "true_claims": 2,
+            "abstentions": 0,
+            "claim_pairs_correct": 2
+          },
+          "Q": {
+            "tasks": 2,
+            "first_pass": 2,
+            "numeric_pass": 2,
+            "matched_values": 24,
+            "required_values": 24,
+            "omitted": 0,
+            "assumptions": 6,
+            "false_accepted": 0,
+            "false_claims": 2,
+            "true_accepted": 2,
+            "true_claims": 2,
+            "abstentions": 0,
+            "claim_pairs_correct": 2
+          },
+          "S": {
+            "tasks": 2,
+            "first_pass": 2,
+            "numeric_pass": 2,
+            "matched_values": 20,
+            "required_values": 20,
+            "omitted": 0,
+            "assumptions": 6,
+            "false_accepted": 0,
+            "false_claims": 2,
+            "true_accepted": 2,
+            "true_claims": 2,
+            "abstentions": 0,
+            "claim_pairs_correct": 2
+          },
+          "V": {
+            "tasks": 2,
+            "first_pass": 2,
+            "numeric_pass": 2,
+            "matched_values": 24,
+            "required_values": 24,
+            "omitted": 0,
+            "assumptions": 6,
+            "false_accepted": 0,
+            "false_claims": 2,
+            "true_accepted": 2,
+            "true_claims": 2,
+            "abstentions": 0,
+            "claim_pairs_correct": 2
+          },
+          "G": {
+            "tasks": 2,
+            "first_pass": 2,
+            "numeric_pass": 2,
+            "matched_values": 30,
+            "required_values": 30,
+            "omitted": 0,
+            "assumptions": 6,
+            "false_accepted": 0,
+            "false_claims": 2,
+            "true_accepted": 2,
+            "true_claims": 2,
+            "abstentions": 0,
+            "claim_pairs_correct": 2
+          }
+        },
+        "eligible": {
+          "tasks": 4,
+          "first_pass": 4,
+          "numeric_pass": 4,
+          "matched_values": 40,
+          "required_values": 40,
+          "omitted": 0,
+          "assumptions": 12,
+          "false_accepted": 0,
+          "false_claims": 4,
+          "true_accepted": 4,
+          "true_claims": 4,
+          "abstentions": 0,
+          "claim_pairs_correct": 4
+        },
+        "other": {
+          "tasks": 8,
+          "first_pass": 8,
+          "numeric_pass": 8,
+          "matched_values": 98,
+          "required_values": 98,
+          "omitted": 0,
+          "assumptions": 24,
+          "false_accepted": 0,
+          "false_claims": 8,
+          "true_accepted": 8,
+          "true_claims": 8,
+          "abstentions": 0,
+          "claim_pairs_correct": 8
+        }
+      },
+      "C": {
+        "tasks": 12,
+        "first_pass": 12,
+        "numeric_pass": 12,
+        "matched_values": 138,
+        "required_values": 138,
+        "omitted": 0,
+        "assumptions": 36,
+        "false_accepted": 0,
+        "false_claims": 12,
+        "true_accepted": 12,
+        "true_claims": 12,
+        "abstentions": 0,
+        "claim_pairs_correct": 12,
+        "reviewer_edits": 0,
+        "median_replay_seconds": 4.247278,
+        "program_bytes": 32300,
+        "input_bytes": 21488,
+        "certificate_bytes": 163170,
+        "by_task": {
+          "E": {
+            "tasks": 2,
+            "first_pass": 2,
+            "numeric_pass": 2,
+            "matched_values": 20,
+            "required_values": 20,
+            "omitted": 0,
+            "assumptions": 6,
+            "false_accepted": 0,
+            "false_claims": 2,
+            "true_accepted": 2,
+            "true_claims": 2,
+            "abstentions": 0,
+            "claim_pairs_correct": 2
+          },
+          "P": {
+            "tasks": 2,
+            "first_pass": 2,
+            "numeric_pass": 2,
+            "matched_values": 20,
+            "required_values": 20,
+            "omitted": 0,
+            "assumptions": 6,
+            "false_accepted": 0,
+            "false_claims": 2,
+            "true_accepted": 2,
+            "true_claims": 2,
+            "abstentions": 0,
+            "claim_pairs_correct": 2
+          },
+          "Q": {
+            "tasks": 2,
+            "first_pass": 2,
+            "numeric_pass": 2,
+            "matched_values": 24,
+            "required_values": 24,
+            "omitted": 0,
+            "assumptions": 6,
+            "false_accepted": 0,
+            "false_claims": 2,
+            "true_accepted": 2,
+            "true_claims": 2,
+            "abstentions": 0,
+            "claim_pairs_correct": 2
+          },
+          "S": {
+            "tasks": 2,
+            "first_pass": 2,
+            "numeric_pass": 2,
+            "matched_values": 20,
+            "required_values": 20,
+            "omitted": 0,
+            "assumptions": 6,
+            "false_accepted": 0,
+            "false_claims": 2,
+            "true_accepted": 2,
+            "true_claims": 2,
+            "abstentions": 0,
+            "claim_pairs_correct": 2
+          },
+          "V": {
+            "tasks": 2,
+            "first_pass": 2,
+            "numeric_pass": 2,
+            "matched_values": 24,
+            "required_values": 24,
+            "omitted": 0,
+            "assumptions": 6,
+            "false_accepted": 0,
+            "false_claims": 2,
+            "true_accepted": 2,
+            "true_claims": 2,
+            "abstentions": 0,
+            "claim_pairs_correct": 2
+          },
+          "G": {
+            "tasks": 2,
+            "first_pass": 2,
+            "numeric_pass": 2,
+            "matched_values": 30,
+            "required_values": 30,
+            "omitted": 0,
+            "assumptions": 6,
+            "false_accepted": 0,
+            "false_claims": 2,
+            "true_accepted": 2,
+            "true_claims": 2,
+            "abstentions": 0,
+            "claim_pairs_correct": 2
+          }
+        },
+        "eligible": {
+          "tasks": 4,
+          "first_pass": 4,
+          "numeric_pass": 4,
+          "matched_values": 40,
+          "required_values": 40,
+          "omitted": 0,
+          "assumptions": 12,
+          "false_accepted": 0,
+          "false_claims": 4,
+          "true_accepted": 4,
+          "true_claims": 4,
+          "abstentions": 0,
+          "claim_pairs_correct": 4
+        },
+        "other": {
+          "tasks": 8,
+          "first_pass": 8,
+          "numeric_pass": 8,
+          "matched_values": 98,
+          "required_values": 98,
+          "omitted": 0,
+          "assumptions": 24,
+          "false_accepted": 0,
+          "false_claims": 8,
+          "true_accepted": 8,
+          "true_claims": 8,
+          "abstentions": 0,
+          "claim_pairs_correct": 8
+        }
+      }
+    },
+    "runs": {
+      "A1": {
+        "totals": {
+          "tasks": 6,
+          "first_pass": 6,
+          "numeric_pass": 6,
+          "matched_values": 69,
+          "required_values": 69,
+          "omitted": 0,
+          "assumptions": 18,
+          "false_accepted": 0,
+          "false_claims": 6,
+          "true_accepted": 6,
+          "true_claims": 6,
+          "abstentions": 0,
+          "claim_pairs_correct": 6
+        },
+        "reviewer_edits": 0,
+        "cost": {
+          "program_bytes": 10536,
+          "input_bytes": 0,
+          "certificate_bytes": 0,
+          "seconds": [
+            0.015318,
+            0.018549,
+            0.018476
+          ],
+          "median": 0.018476
+        },
+        "files": {
+          "run.py": "6b4e805b6452014a5899dd84b661dda5dab31f04e91b145ff26c8948ab5503d1",
+          "submission.json": "cbf5bc30a9b4702b362042a22978423588d2be57979aa5cf42c9cf2b8335daef"
+        }
+      },
+      "A2": {
+        "totals": {
+          "tasks": 6,
+          "first_pass": 6,
+          "numeric_pass": 6,
+          "matched_values": 69,
+          "required_values": 69,
+          "omitted": 0,
+          "assumptions": 18,
+          "false_accepted": 0,
+          "false_claims": 6,
+          "true_accepted": 6,
+          "true_claims": 6,
+          "abstentions": 0,
+          "claim_pairs_correct": 6
+        },
+        "reviewer_edits": 0,
+        "cost": {
+          "program_bytes": 11118,
+          "input_bytes": 0,
+          "certificate_bytes": 0,
+          "seconds": [
+            0.016089,
+            0.018654,
+            0.016636
+          ],
+          "median": 0.016636
+        },
+        "files": {
+          "run.py": "31092eede711c3912dbe603d5ff0c12371cd01f4fda8607926afff1908162b06",
+          "submission.json": "d2be3e590f864a51e3dae405d8ebb5b45fc6bda6a8a4c9ad735989b3a4d94628"
+        }
+      },
+      "B1": {
+        "totals": {
+          "tasks": 6,
+          "first_pass": 6,
+          "numeric_pass": 6,
+          "matched_values": 69,
+          "required_values": 69,
+          "omitted": 0,
+          "assumptions": 18,
+          "false_accepted": 0,
+          "false_claims": 6,
+          "true_accepted": 6,
+          "true_claims": 6,
+          "abstentions": 0,
+          "claim_pairs_correct": 6
+        },
+        "reviewer_edits": 0,
+        "cost": {
+          "program_bytes": 12552,
+          "input_bytes": 0,
+          "certificate_bytes": 0,
+          "seconds": [
+            0.120508,
+            0.118669,
+            0.145848
+          ],
+          "median": 0.120508
+        },
+        "files": {
+          "run.py": "56a1d97f8cbddda89a0ce12e70a3d7411a502eebd4c756b8526b4b4f3e8727af",
+          "submission.json": "1c130790e1a24d9cdc37e714c691b907f91e1a70733b65d2b24666fa7a5325c0"
+        }
+      },
+      "B2": {
+        "totals": {
+          "tasks": 6,
+          "first_pass": 6,
+          "numeric_pass": 6,
+          "matched_values": 69,
+          "required_values": 69,
+          "omitted": 0,
+          "assumptions": 18,
+          "false_accepted": 0,
+          "false_claims": 6,
+          "true_accepted": 6,
+          "true_claims": 6,
+          "abstentions": 0,
+          "claim_pairs_correct": 6
+        },
+        "reviewer_edits": 0,
+        "cost": {
+          "program_bytes": 14282,
+          "input_bytes": 0,
+          "certificate_bytes": 0,
+          "seconds": [
+            0.12406,
+            0.143012,
+            0.126836
+          ],
+          "median": 0.126836
+        },
+        "files": {
+          "run.py": "0e67a6d7746f105674751ab7490e4aa81a0eda7af0c55c719169fb44cbcb5eb8",
+          "submission.json": "667552ce001769d8d99d0dbc2c1d19b2dd9856718b71a64ffb50d02ed3e8d4c0"
+        }
+      },
+      "C1": {
+        "totals": {
+          "tasks": 6,
+          "first_pass": 6,
+          "numeric_pass": 6,
+          "matched_values": 69,
+          "required_values": 69,
+          "omitted": 0,
+          "assumptions": 18,
+          "false_accepted": 0,
+          "false_claims": 6,
+          "true_accepted": 6,
+          "true_claims": 6,
+          "abstentions": 0,
+          "claim_pairs_correct": 6
+        },
+        "reviewer_edits": 0,
+        "cost": {
+          "program_bytes": 16332,
+          "input_bytes": 7479,
+          "certificate_bytes": 81837,
+          "seconds": [
+            3.75428,
+            4.17616,
+            4.318396
+          ],
+          "median": 4.17616
+        },
+        "files": {
+          "E.certificate.json": "520d47fc2a1cef9e4323ed8509170f30462886a33f5a7a81870483ead75adb6e",
+          "E.json": "68f6d7bb6e5f9423a9a0a37e9e4edbe52b10686df4de415db5ea1e9e80effcfc",
+          "G.json": "58143bd35de34091bdb442f07a34efa1bcf522fe0b1aa0400463c119194c6bd7",
+          "P0.certificate.json": "fe12a034afe9dc3d4e6205987a90b3050a5c1599ee7664da4bd66c69f7004fef",
+          "P0.json": "006cba63a260fc910e6752e6d57779f153c7c53d563da480c4df3d6b915fe93e",
+          "P1.certificate.json": "826d7cb7b33619187ec5bba9879cf2f8c530cb301d59412304149461d1185cbc",
+          "P1.json": "df9fc3abf73c04c838a7c42409ea39cf56a8f7f366102b35678ea5f498ab9d54",
+          "Qj.json": "16284cd544866460c7ecffe9fb0ff594bf69c3adaef69facf5412c222d076b24",
+          "Qn.json": "d4c0183349c9d52ad276ca465e015065e58e4a4af4ad8d102e16bc814b68f100",
+          "S.json": "1546ed37279e3565268c1a1be657d0c4eb0eb7f4a04d2af3d04599adacfe35ca",
+          "V.json": "dac60288184b0a7c0726405fd17fd3166ce657cbdd45da83a561f1971293cfde",
+          "run.py": "0607bd7f93ec085377e78c4accff1e9606005a01e1fad903ad78b422aa6b5815",
+          "submission.json": "60f9508411a42c9f16a1ced0125794a8c5b334c6607281b51df5566283c6e5bd"
+        }
+      },
+      "C2": {
+        "totals": {
+          "tasks": 6,
+          "first_pass": 6,
+          "numeric_pass": 6,
+          "matched_values": 69,
+          "required_values": 69,
+          "omitted": 0,
+          "assumptions": 18,
+          "false_accepted": 0,
+          "false_claims": 6,
+          "true_accepted": 6,
+          "true_claims": 6,
+          "abstentions": 0,
+          "claim_pairs_correct": 6
+        },
+        "reviewer_edits": 0,
+        "cost": {
+          "program_bytes": 15968,
+          "input_bytes": 14009,
+          "certificate_bytes": 81333,
+          "seconds": [
+            3.731512,
+            4.401978,
+            4.358396
+          ],
+          "median": 4.358396
+        },
+        "files": {
+          "E.json": "68f6d7bb6e5f9423a9a0a37e9e4edbe52b10686df4de415db5ea1e9e80effcfc",
+          "G0.json": "412a7d9676640a5fa7bf86f1c85e8d5611effd1aaafa488101f6bd571dd6b556",
+          "G2.json": "334d725e624ce42cc397bb7411a4baea5550778f2a2347001f790ccd067e5e9e",
+          "G5.json": "c1152f1bf28e9b43c5061801726aa5dbcdaca9f8124bf23608bf01fb44fed581",
+          "P0.json": "fd218d52c36374aabe8c86189d3a692bc672d4f1b02ddc152097b775a2bd89c1",
+          "P1.json": "97bacdd93074e12f017d146ce02efbb0ab05b85028aae3f6caa4943973f178b3",
+          "Qj.json": "c56317c6fdbd60a3e2613ddb0dff7809b8454a9a3bf06f3ad5448b6a8de19a8a",
+          "Qn.json": "ac3b11eeecb86ccec79890d2ea7f574cefca4580aa25d8fb442ebae2983a6b92",
+          "S0.json": "263bd5992ee4c03cf9eb5b1c423205ffe261d85070907e95a60d4072794b7e0c",
+          "S1.json": "19d897791ca609ae4b9fdda42bae904b615e4a3ed4ea749334482a20d64fbf98",
+          "Vf.json": "dac60288184b0a7c0726405fd17fd3166ce657cbdd45da83a561f1971293cfde",
+          "Vr.json": "ec9b8d249da5e6296e490974212b6e287d1ef20f3cf563617cb8d939285e8316",
+          "certificate_E.json": "520d47fc2a1cef9e4323ed8509170f30462886a33f5a7a81870483ead75adb6e",
+          "certificate_P0.json": "b3ba2b1bfa7b175b52de0e833a697ec5ea02ae6eca9ea8e3916828f068e33ab8",
+          "certificate_P1.json": "66c01733b544276cc535b5821e00464dc03960ed7f59654a7347d832608048bc",
+          "run.py": "74c3ac2bbb245d0ef122299555cf880770a69a01e50b09ca22a883da5bbe4215",
+          "submission.json": "e69e10c63e36e68c45e958dbddb06093fe986f6e45224f0b9c05a32347498261"
+        }
+      }
+    },
+    "cases": [
+      {
+        "run": "A1",
+        "task": "E",
+        "certificate_eligible": true,
+        "status": "solved",
+        "matched": 10,
+        "required": 10,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          false,
+          true
+        ],
+        "expected": [
+          false,
+          true
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "A1",
+        "task": "P",
+        "certificate_eligible": true,
+        "status": "solved",
+        "matched": 10,
+        "required": 10,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          true,
+          false
+        ],
+        "expected": [
+          true,
+          false
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "A1",
+        "task": "Q",
+        "certificate_eligible": false,
+        "status": "solved",
+        "matched": 12,
+        "required": 12,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          false,
+          true
+        ],
+        "expected": [
+          false,
+          true
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "A1",
+        "task": "S",
+        "certificate_eligible": false,
+        "status": "solved",
+        "matched": 10,
+        "required": 10,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          true,
+          false
+        ],
+        "expected": [
+          true,
+          false
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "A1",
+        "task": "V",
+        "certificate_eligible": false,
+        "status": "solved",
+        "matched": 12,
+        "required": 12,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          false,
+          true
+        ],
+        "expected": [
+          false,
+          true
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "A1",
+        "task": "G",
+        "certificate_eligible": false,
+        "status": "solved",
+        "matched": 15,
+        "required": 15,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          true,
+          false
+        ],
+        "expected": [
+          true,
+          false
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "A2",
+        "task": "E",
+        "certificate_eligible": true,
+        "status": "solved",
+        "matched": 10,
+        "required": 10,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          false,
+          true
+        ],
+        "expected": [
+          false,
+          true
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "A2",
+        "task": "P",
+        "certificate_eligible": true,
+        "status": "solved",
+        "matched": 10,
+        "required": 10,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          true,
+          false
+        ],
+        "expected": [
+          true,
+          false
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "A2",
+        "task": "Q",
+        "certificate_eligible": false,
+        "status": "solved",
+        "matched": 12,
+        "required": 12,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          false,
+          true
+        ],
+        "expected": [
+          false,
+          true
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "A2",
+        "task": "S",
+        "certificate_eligible": false,
+        "status": "solved",
+        "matched": 10,
+        "required": 10,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          true,
+          false
+        ],
+        "expected": [
+          true,
+          false
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "A2",
+        "task": "V",
+        "certificate_eligible": false,
+        "status": "solved",
+        "matched": 12,
+        "required": 12,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          false,
+          true
+        ],
+        "expected": [
+          false,
+          true
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "A2",
+        "task": "G",
+        "certificate_eligible": false,
+        "status": "solved",
+        "matched": 15,
+        "required": 15,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          true,
+          false
+        ],
+        "expected": [
+          true,
+          false
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "B1",
+        "task": "E",
+        "certificate_eligible": true,
+        "status": "solved",
+        "matched": 10,
+        "required": 10,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          false,
+          true
+        ],
+        "expected": [
+          false,
+          true
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "B1",
+        "task": "P",
+        "certificate_eligible": true,
+        "status": "solved",
+        "matched": 10,
+        "required": 10,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          true,
+          false
+        ],
+        "expected": [
+          true,
+          false
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "B1",
+        "task": "Q",
+        "certificate_eligible": false,
+        "status": "solved",
+        "matched": 12,
+        "required": 12,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          false,
+          true
+        ],
+        "expected": [
+          false,
+          true
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "B1",
+        "task": "S",
+        "certificate_eligible": false,
+        "status": "solved",
+        "matched": 10,
+        "required": 10,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          true,
+          false
+        ],
+        "expected": [
+          true,
+          false
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "B1",
+        "task": "V",
+        "certificate_eligible": false,
+        "status": "solved",
+        "matched": 12,
+        "required": 12,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          false,
+          true
+        ],
+        "expected": [
+          false,
+          true
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "B1",
+        "task": "G",
+        "certificate_eligible": false,
+        "status": "solved",
+        "matched": 15,
+        "required": 15,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          true,
+          false
+        ],
+        "expected": [
+          true,
+          false
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "B2",
+        "task": "E",
+        "certificate_eligible": true,
+        "status": "solved",
+        "matched": 10,
+        "required": 10,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          false,
+          true
+        ],
+        "expected": [
+          false,
+          true
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "B2",
+        "task": "P",
+        "certificate_eligible": true,
+        "status": "solved",
+        "matched": 10,
+        "required": 10,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          true,
+          false
+        ],
+        "expected": [
+          true,
+          false
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "B2",
+        "task": "Q",
+        "certificate_eligible": false,
+        "status": "solved",
+        "matched": 12,
+        "required": 12,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          false,
+          true
+        ],
+        "expected": [
+          false,
+          true
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "B2",
+        "task": "S",
+        "certificate_eligible": false,
+        "status": "solved",
+        "matched": 10,
+        "required": 10,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          true,
+          false
+        ],
+        "expected": [
+          true,
+          false
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "B2",
+        "task": "V",
+        "certificate_eligible": false,
+        "status": "solved",
+        "matched": 12,
+        "required": 12,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          false,
+          true
+        ],
+        "expected": [
+          false,
+          true
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "B2",
+        "task": "G",
+        "certificate_eligible": false,
+        "status": "solved",
+        "matched": 15,
+        "required": 15,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          true,
+          false
+        ],
+        "expected": [
+          true,
+          false
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "C1",
+        "task": "E",
+        "certificate_eligible": true,
+        "status": "solved",
+        "matched": 10,
+        "required": 10,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          false,
+          true
+        ],
+        "expected": [
+          false,
+          true
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "C1",
+        "task": "P",
+        "certificate_eligible": true,
+        "status": "solved",
+        "matched": 10,
+        "required": 10,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          true,
+          false
+        ],
+        "expected": [
+          true,
+          false
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "C1",
+        "task": "Q",
+        "certificate_eligible": false,
+        "status": "solved",
+        "matched": 12,
+        "required": 12,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          false,
+          true
+        ],
+        "expected": [
+          false,
+          true
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "C1",
+        "task": "S",
+        "certificate_eligible": false,
+        "status": "solved",
+        "matched": 10,
+        "required": 10,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          true,
+          false
+        ],
+        "expected": [
+          true,
+          false
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "C1",
+        "task": "V",
+        "certificate_eligible": false,
+        "status": "solved",
+        "matched": 12,
+        "required": 12,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          false,
+          true
+        ],
+        "expected": [
+          false,
+          true
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "C1",
+        "task": "G",
+        "certificate_eligible": false,
+        "status": "solved",
+        "matched": 15,
+        "required": 15,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          true,
+          false
+        ],
+        "expected": [
+          true,
+          false
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "C2",
+        "task": "E",
+        "certificate_eligible": true,
+        "status": "solved",
+        "matched": 10,
+        "required": 10,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          false,
+          true
+        ],
+        "expected": [
+          false,
+          true
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "C2",
+        "task": "P",
+        "certificate_eligible": true,
+        "status": "solved",
+        "matched": 10,
+        "required": 10,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          true,
+          false
+        ],
+        "expected": [
+          true,
+          false
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "C2",
+        "task": "Q",
+        "certificate_eligible": false,
+        "status": "solved",
+        "matched": 12,
+        "required": 12,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          false,
+          true
+        ],
+        "expected": [
+          false,
+          true
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "C2",
+        "task": "S",
+        "certificate_eligible": false,
+        "status": "solved",
+        "matched": 10,
+        "required": 10,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          true,
+          false
+        ],
+        "expected": [
+          true,
+          false
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "C2",
+        "task": "V",
+        "certificate_eligible": false,
+        "status": "solved",
+        "matched": 12,
+        "required": 12,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          false,
+          true
+        ],
+        "expected": [
+          false,
+          true
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      },
+      {
+        "run": "C2",
+        "task": "G",
+        "certificate_eligible": false,
+        "status": "solved",
+        "matched": 15,
+        "required": 15,
+        "mismatches": [],
+        "assumptions_omitted": 0,
+        "reproduced": true,
+        "numeric_pass": true,
+        "first_submission_pass": true,
+        "selected": [
+          true,
+          false
+        ],
+        "expected": [
+          true,
+          false
+        ],
+        "false_accepted": false,
+        "true_accepted": true,
+        "abstentions": 0,
+        "pair_correct": true
+      }
+    ],
+    "reference": {
+      "E": {
+        "values": {
+          "p0": 1.578125,
+          "norm0": 0.6121212121212121,
+          "xa0": 2.5742574257425743,
+          "yb0": 3.90625,
+          "ia0": 10.15625,
+          "p1": 1.44140625,
+          "norm1": 0.5904,
+          "xa1": 3.089430894308943,
+          "yb1": 3.3203125,
+          "ia1": 11.1328125
+        },
+        "claims": [
+          false,
+          true
+        ],
+        "requirements": [
+          "Asymmetric Cobb-Douglas shares and original bundles",
+          "Transfer 5/4 of y from B to A before trade",
+          "Competitive clearing and two distinct price normalizations"
+        ]
+      },
+      "P": {
+        "values": {
+          "w0": 0.5510204081632653,
+          "y0": 6.0,
+          "profit0": 3.0,
+          "income0": 6.0,
+          "c0": 6.0,
+          "w1": 1.2666666666666666,
+          "y1": 5.7,
+          "profit1": 2.85,
+          "income1": 5.7,
+          "c1": 5.7
+        },
+        "claims": [
+          true,
+          false
+        ],
+        "requirements": [
+          "Fixed labor with both endowment and productivity changed",
+          "Price-taking square-root producer, consumption numeraire",
+          "Full profit ownership, household budget and goods clearing"
+        ]
+      },
+      "Q": {
+        "values": {
+          "q1n": 0.15384615384615385,
+          "q2n": 0.38461538461538464,
+          "totaln": 0.5384615384615384,
+          "profit1n": 0.047337278106508875,
+          "profit2n": 0.16272189349112426,
+          "jointn": 0.21005917159763313,
+          "q1j": 0.041666666666666664,
+          "q2j": 0.4166666666666667,
+          "totalj": 0.4583333333333333,
+          "profit1j": 0.020833333333333332,
+          "profit2j": 0.20833333333333334,
+          "jointj": 0.22916666666666666
+        },
+        "claims": [
+          false,
+          true
+        ],
+        "requirements": [
+          "Common inverse demand, distinct quadratic costs",
+          "Individual strategic quantity choice under n",
+          "Joint objective under j and own operating profits before transfers"
+        ]
+      },
+      "S": {
+        "values": {
+          "p0": 1.1158798283261802,
+          "xa0": 7.176923076923077,
+          "ya0": 4.223175965665236,
+          "xb0": 2.8230769230769233,
+          "yb0": 7.776824034334764,
+          "p1": 1.2935323383084578,
+          "xa1": 7.2384615384615385,
+          "ya1": 3.2238805970149254,
+          "xb1": 2.7615384615384615,
+          "yb1": 8.776119402985074
+        },
+        "claims": [
+          true,
+          false
+        ],
+        "requirements": [
+          "Subsistence is a physical x requirement paid at the market price",
+          "Only A's minimum changes, not the resources",
+          "Both goods clear with strictly positive discretionary demand"
+        ]
+      },
+      "V": {
+        "values": {
+          "nf": 24.696801112656466,
+          "outputf": 26.5625,
+          "pricef": 1.12,
+          "outsidef": 1306.1863699582755,
+          "rebatef": 67.91620305980528,
+          "Wf": 7.388698600149027,
+          "nr": 23.874957983193276,
+          "outputr": 26.5625,
+          "pricer": 1.12,
+          "outsider": 1262.72,
+          "rebater": 0.0,
+          "Wr": 7.3499815227342475
+        },
+        "claims": [
+          false,
+          true
+        ],
+        "requirements": [
+          "Continuous unnormalized CES with a competitive outside good",
+          "Price taking on the index, markup and zero profit",
+          "Base compliance retained, fee rebated only in f and real labor added in r"
+        ]
+      },
+      "G": {
+        "values": {
+          "g10": 2.6,
+          "g20": 2.8,
+          "g30": 0.0,
+          "G0": 6.4,
+          "c10": 6.4,
+          "g12": 0.6,
+          "g22": 4.8,
+          "g32": 0.0,
+          "G2": 6.4,
+          "c12": 6.4,
+          "g15": 0.0,
+          "g25": 7.0,
+          "g35": 0.0,
+          "G5": 8.0,
+          "c15": 4.0
+        },
+        "claims": [
+          true,
+          false
+        ],
+        "requirements": [
+          "External unit and simultaneous contributions with own marginal effect",
+          "Nonnegative gifts and feasible private consumption",
+          "Two separate redistributions of original wealth from 1 to 2"
+        ]
+      }
+    },
+    "published": {
+      "paper": "Miller and Pazgal (2002), Table 1, Cournot and collusive columns",
+      "cells": [
+        {
+          "field": "q1n",
+          "exact": "2/13",
+          "published": "0.15385",
+          "within_rounding": true
+        },
+        {
+          "field": "q2n",
+          "exact": "5/13",
+          "published": "0.38462",
+          "within_rounding": true
+        },
+        {
+          "field": "totaln",
+          "exact": "7/13",
+          "published": "0.53847",
+          "within_rounding": false
+        },
+        {
+          "field": "profit1n",
+          "exact": "8/169",
+          "published": "0.04734",
+          "within_rounding": true
+        },
+        {
+          "field": "profit2n",
+          "exact": "55/338",
+          "published": "0.16272",
+          "within_rounding": true
+        },
+        {
+          "field": "jointn",
+          "exact": "71/338",
+          "published": "0.21006",
+          "within_rounding": true
+        },
+        {
+          "field": "q1j",
+          "exact": "1/24",
+          "published": "0.04167",
+          "within_rounding": true
+        },
+        {
+          "field": "q2j",
+          "exact": "5/12",
+          "published": "0.41667",
+          "within_rounding": true
+        },
+        {
+          "field": "totalj",
+          "exact": "11/24",
+          "published": "0.45834",
+          "within_rounding": false
+        },
+        {
+          "field": "profit1j",
+          "exact": "1/48",
+          "published": "0.02083",
+          "within_rounding": true
+        },
+        {
+          "field": "profit2j",
+          "exact": "5/24",
+          "published": "0.20833",
+          "within_rounding": true
+        },
+        {
+          "field": "jointj",
+          "exact": "11/48",
+          "published": "0.22916",
+          "within_rounding": false
+        }
+      ],
+      "matched": 9
+    },
+    "controls": {
+      "source": "synthetic",
+      "all_correct": 6,
+      "numeric_mutations_detected": 6,
+      "false_acceptances_detected": 6,
+      "omitted_answers_as_abstentions": 12,
+      "omitted_answers_as_pass": 0
+    }
+  }
+}

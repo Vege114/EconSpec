@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>模型库 · EconSpec</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/research.css">
+  <link rel="stylesheet" href="/library.css">
+  <script type="module" src="/library.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="/"><img src="/mark.svg" width="32" height="32" alt="">EconSpec</a>
+      <nav aria-label="研究工具">
+        <a href="/">交换实验</a><a href="/research">政策研究</a>
+        <a href="/models">模型工作台</a><a href="/library" aria-current="page">模型库</a>
+      </nav>
+      <span class="local">本机计算</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading row">
+      <div>
+        <p class="eyebrow">EconSpec <span>/</span> 模型与实验</p>
+        <h1>模型库</h1>
+      </div>
+      <p id="overview" class="fine"></p>
+    </div>
+    <noscript>请启用 JavaScript，或在本机运行 python3 -m econspec library。</noscript>
+    <form id="finder" class="panel" role="search" aria-label="检索模型库">
+      <div class="search">
+        <label>
+          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+          <input type="search" id="query" placeholder="搜索问题、论文或模型名称" aria-label="中英文关键词" maxlength="200" autocomplete="off" aria-describedby="search-help">
+        </label>
+        <button type="submit" id="search" class="primary">搜索</button>
+        <button type="button" id="reset">清空条件</button>
+      </div>
+      <div class="topics">
+        <span class="fine">试一试</span>
+        <button type="button" class="text">创新补贴的预算约束</button>
+        <button type="button" class="text">国际贸易</button>
+        <button type="button" class="text">生产网络</button>
+        <button type="button" class="text">家庭分配</button>
+        <button type="button" class="text" lang="en">Dixit–Stiglitz</button>
+      </div>
+      <button type="button" id="toggle" class="text" aria-controls="filters" aria-expanded="false">展开筛选条件</button>
+      <fieldset id="filters" disabled>
+        <label>类型<select id="category"></select></label>
+        <label>经济机制<select id="mechanism"></select></label>
+        <label>论文与来源<select id="paper"></select></label>
+        <label>求解方式<select id="solver"></select></label>
+        <label>形式化证明<select id="proof"></select></label>
+      </fieldset>
+      <p id="search-help" class="fine">多个条件取交集。可以输入中英文关键词。检索只读取目录和示例。</p>
+    </form>
+    <p id="searching" role="status">正在读取模型库…</p>
+    <p id="error" role="alert" hidden></p>
+    <section id="empty" class="panel" hidden>
+      <h2>没有符合全部条件的案例</h2>
+      <p class="fine">可以去掉一个筛选条件，或改用「贸易」「算力」这样的关键词。</p>
+      <button type="button" id="show-all">查看全部</button>
+    </section>
+    <div class="browser" id="browser" hidden>
+      <section class="panel" id="results">
+        <div class="row">
+          <h2 id="count" role="status"></h2>
+          <span id="position" class="fine"></span>
+        </div>
+        <div id="entries" role="listbox" aria-label="匹配的案例"></div>
+        <p class="fine help">按 ↑ ↓ 键切换案例，按 Home 或 End 跳到首尾。</p>
+      </section>
+      <div>
+        <p id="reading" role="status"></p>
+        <div class="tint caution" id="read-error" role="alert" hidden></div>
+        <section class="panel" id="detail" tabindex="-1" hidden>
+          <div class="row detail-heading">
+            <div class="actions">
+              <span class="badge" id="type"></span>
+              <code id="identifier"></code>
+            </div>
+            <button type="button" id="back" class="text">返回列表 ↑</button>
+          </div>
+          <h2 id="title"></h2>
+          <p id="summary"></p>
+          <div class="topics" id="tags" role="group" aria-label="按相同经济机制筛选"></div>
+          <div class="actions tools">
+            <button type="button" class="primary" id="execute">运行示例</button>
+            <a href="/models" id="web" hidden>进入相关实验 ↗</a>
+            <button type="button" id="example-download">下载示例</button>
+            <button type="button" class="text" id="copy-link">复制链接</button>
+          </div>
+          <span id="copied" role="status" class="fine"></span>
+          <p id="running" role="status"></p>
+          <p id="run-error" role="alert" class="tint caution" hidden></p>
+          <section id="outcome" hidden>
+            <div class="row">
+              <h3>本次计算</h3><span class="badge" id="run-status" role="status"></span>
+            </div>
+            <p id="takeaway"></p>
+            <dl id="metrics"></dl>
+            <div class="row">
+              <div class="actions">
+                <button type="button" id="record-download">导出复算记录</button>
+                <button type="button" id="replay">重新计算并核对</button>
+              </div>
+              <span id="replay-status" class="fine" role="status"></span>
+            </div>
+            <details id="output"><summary>查看完整结果 JSON</summary><pre id="result-json" tabindex="0"></pre></details>
+          </section>
+          <h3>假设与证据范围</h3>
+          <dl id="evidence">
+            <div id="settings-row"><dt>示例设定</dt><dd id="settings"></dd></div>
+            <div><dt>来源</dt><dd><span id="paper-label"></span><p id="source"></p></dd></div>
+            <div><dt>模型与方法</dt><dd><span id="method"></span><code id="kind" hidden></code></dd></div>
+            <div><dt>计算范围</dt><dd id="numeric"></dd></div>
+            <div><dt>形式化证明</dt><dd><span id="proof-label"></span><p id="lean"></p></dd></div>
+          </dl>
+          <p id="proof-note" class="fine" hidden>源码范围以条目说明为准。运行示例和复算记录都不会在本机执行 Lean。</p>
+          <details id="input">
+            <summary>查看示例输入、命令与接口参数</summary>
+            <div class="row">
+              <h3>示例 JSON</h3>
+              <code id="file"></code>
+            </div>
+            <pre id="example-json" tabindex="0"></pre>
+            <h3>在仓库目录运行</h3>
+            <pre id="command"></pre>
+            <div class="row">
+              <h3>MCP 工具 <code id="tool"></code></h3>
+              <button type="button" class="text" id="arguments-download">下载调用参数</button>
+            </div>
+            <pre id="arguments-json" tabindex="0"></pre>
+          </details>
+          <p class="fine path">仓库内的说明文档 <code id="docs"></code></p>
+        </section>
+      </div>
+    </div>
+    <footer>
+      <span>EconSpec · 模型库</span>
+      <a href="/models">编辑模型与核验候选 ↗</a>
+      <a href="/data-compute">查看论文复现 ↗</a>
+    </footer>
+  </main>
+</body>
+</html>

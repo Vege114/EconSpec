@@ -1,6 +1,6 @@
 # EconSpec
 
-**EconSpec 1.3.1** 让研究者用一份模型描述推导均衡、检验命题并交付可复算的证据。在本地网页、命令行或 MCP 中，可以从一个政策问题开始，也可以直接写模型、检查候选解或复算论文。
+**EconSpec 1.4.0** 让研究者用一份模型描述推导均衡、检验命题并交付可复算的证据。在本地网页、命令行或 MCP 中，可以从一个政策问题开始，也可以直接写模型、检查候选解或复算论文。
 
 [开发路线图](ROADMAP.md) · [版本记录](CHANGELOG.md) · [政策研究指南](docs/research.md) · [论文复现基准](docs/benchmarks.md) · [接入 AI 客户端](docs/mcp.md)
 
@@ -73,6 +73,19 @@ python3 -m econspec replay docs/evidence/v1.3/compute_trade.json
 ```
 
 [自定义方程](docs/system.md)给出满足所列一阶条件的候选点。最优性需要额外判断。[工作台说明](docs/models-web.md)还介绍了生产网络、要素贸易、跨境许可和品种进入。[六份实验记录](docs/evidence/v1.3/)均可离线重放。
+
+## 查找模型，核对自己的题解
+
+在本机打开[模型库](http://127.0.0.1:8765/library)，可按经济机制、论文、求解方式和证明范围找例子。命令行能直接从安装包中读取案例。
+
+```sh
+python3 -m econspec library '国际贸易'
+python3 -m econspec library --id compute_trade --record > trade.json
+python3 -m econspec replay trade.json
+python3 -m econspec trials --questions
+```
+
+[新一轮建模试验](docs/trials.md)比较了直接编程、声明建模和加做独立核验与 Lean 检查三种方法。每组各有 12 个题次通过，样本不足以比较错误率。[方法与英文说明](docs/trials-en.md) · [可复算材料](docs/evidence/v1.4/)
 
 ## 其他研究入口
 

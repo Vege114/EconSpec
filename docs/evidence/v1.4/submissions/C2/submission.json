@@ -1,0 +1,180 @@
+{
+  "E": {
+    "values": {
+      "p0": 1.578125,
+      "norm0": 0.6121212121212121,
+      "xa0": 2.5742574257425743,
+      "yb0": 3.90625,
+      "ia0": 10.15625,
+      "p1": 1.44140625,
+      "norm1": 0.5904,
+      "xa1": 3.089430894308943,
+      "yb1": 3.3203125,
+      "ia1": 11.1328125
+    },
+    "claims": [
+      false,
+      true
+    ],
+    "assumptions": [
+      "A and B take prices as given, with y priced at one and Cobb–Douglas x shares 2/5 and 3/4.",
+      "Endowments start at (2,7) and (8,3). B gives A 5/4 of y before trade only in state 1."
+    ],
+    "status": "solved",
+    "checks": [
+      "Exact budgets, marginal rates of substitution and both market totals verify each allocation. Rescaling both prices preserves their ratio.",
+      "Lean checked EconSpec.certify and its axiom report for both unique rational equilibria, the transfer effect, compiled coefficients, incomes and demands.",
+      "Python compares gross x consumption and computes the price normalization. These steps and the Python implementation are outside the Lean proof."
+    ]
+  },
+  "P": {
+    "values": {
+      "w0": 0.5510204081632653,
+      "y0": 6.0,
+      "profit0": 3.0,
+      "income0": 6.0,
+      "c0": 6.0,
+      "w1": 1.2666666666666666,
+      "y1": 5.7,
+      "profit1": 2.85,
+      "income1": 5.7,
+      "c1": 5.7
+    },
+    "claims": [
+      true,
+      false
+    ],
+    "assumptions": [
+      "The household supplies all labor, owns the entire firm and values only the good priced at one.",
+      "The price-taking firm produces a sqrt(h). Labor and productivity are (49/9,18/7) and (9/4,19/5)."
+    ],
+    "status": "solved",
+    "checks": [
+      "Exact substitution verifies output, wage equal to marginal product, profits, full dividend income, budget exhaustion and both markets.",
+      "Lean checked EconSpec.Production.certify and its axioms in each state, covering rational optimality, market clearing, compiled equations and uniqueness.",
+      "The cross-state wage and consumption comparisons use exact Python fractions outside the Lean proofs."
+    ]
+  },
+  "Q": {
+    "values": {
+      "q1n": 0.15384615384615385,
+      "q2n": 0.38461538461538464,
+      "totaln": 0.5384615384615384,
+      "profit1n": 0.047337278106508875,
+      "profit2n": 0.16272189349112426,
+      "jointn": 0.21005917159763313,
+      "q1j": 0.041666666666666664,
+      "q2j": 0.4166666666666667,
+      "totalj": 0.4583333333333333,
+      "profit1j": 0.020833333333333332,
+      "profit2j": 0.20833333333333334,
+      "jointj": 0.22916666666666666
+    },
+    "claims": [
+      false,
+      true
+    ],
+    "assumptions": [
+      "Firms face price 1 − q1 − q2 and costs q1² and q2²/10. Both quantities must be nonnegative.",
+      "In n each chooses its own quantity given the rival's. In j a coalition chooses both. Operating profits exclude side payments."
+    ],
+    "status": "solved",
+    "checks": [
+      "EconSpec verified both numerical candidates. Nearby rational witnesses satisfy demand, individual and aggregate profit accounting, and quantity complementarity exactly.",
+      "Positive leading minors of the negative marginal-profit Jacobian establish strict concavity of the Nash potential and joint profit respectively. The checked optima are unique.",
+      "No Lean certificate covers these strategic or joint objectives."
+    ]
+  },
+  "S": {
+    "values": {
+      "p0": 1.1158798283261802,
+      "xa0": 7.176923076923077,
+      "ya0": 4.223175965665236,
+      "xb0": 2.8230769230769233,
+      "yb0": 7.776824034334764,
+      "p1": 1.2935323383084578,
+      "xa1": 7.2384615384615385,
+      "ya1": 3.2238805970149254,
+      "xb1": 2.7615384615384615,
+      "yb1": 8.776119402985074
+    },
+    "claims": [
+      true,
+      false
+    ],
+    "assumptions": [
+      "A and B retain (2,10) and (8,2) with y priced at one. Their x exponents are 3/5 and 1/4.",
+      "A's minimum rises from 3/2 to 7/2. B needs 1/2 in both states. Both maximize log utility in positive excess x and y, paying for gross x."
+    ],
+    "status": "solved",
+    "checks": [
+      "EconSpec verified both candidates including the extra y market. Nearby fractions satisfy the gross budgets, interior tangencies and both market totals exactly.",
+      "The log objectives are strictly concave. Positive discretionary wealth ensures feasible interior demand, and the linear price equation after clearing denominators has a positive coefficient.",
+      "No Lean certificate covers shifted preferences."
+    ]
+  },
+  "V": {
+    "values": {
+      "nf": 24.696801112656466,
+      "outputf": 26.5625,
+      "pricef": 1.12,
+      "outsidef": 1306.1863699582755,
+      "rebatef": 67.91620305980528,
+      "Wf": 7.388698600149027,
+      "nr": 23.874957983193276,
+      "outputr": 26.5625,
+      "pricer": 1.12,
+      "outsider": 1262.72,
+      "rebater": 0.0,
+      "Wr": 7.3499815227342475
+    },
+    "claims": [
+      false,
+      true
+    ],
+    "assumptions": [
+      "The household supplies 1973 labor units and owns all firms. One unit of labor makes one X. The wage and X price equal one.",
+      "The unnormalised CES composite has elasticity 7/2 and expenditure share 9/25. Symmetric atomistic firms take the index and aggregate spending as fixed, with continuous free entry.",
+      "Fixed, marginal and compliance labor are 9/2, 4/5 and 5/4. Rule f rebates each firm's 11/4 fee to the household. Rule r adds 11/4 to actual labor per firm and charges no fee."
+    ],
+    "status": "solved",
+    "checks": [
+      "Both EconSpec markets passed verification. Nearby fractions satisfy the CES pricing condition, zero profit, full rebate, spending, household budget and labor clearing exactly.",
+      "Independent CES quantity, index, variety demand and natural log utility calculations agree within 1e-13 relative or absolute tolerance. Comparing X^80 x^45 n^63 = exp(125 W) verifies the welfare ranking exactly.",
+      "The sign of marginal profit is the sign of σ times marginal cost minus (σ−1) times price, so the pricing condition gives the global maximum. W is numerical. No Lean certificate covers this model."
+    ]
+  },
+  "G": {
+    "values": {
+      "g10": 2.6,
+      "g20": 2.8,
+      "g30": 0.0,
+      "G0": 6.4,
+      "c10": 6.4,
+      "g12": 0.6,
+      "g22": 4.8,
+      "g32": 0.0,
+      "G2": 6.4,
+      "c12": 6.4,
+      "g15": 0.0,
+      "g25": 7.0,
+      "g35": 0.0,
+      "G5": 8.0,
+      "c15": 4.0
+    },
+    "claims": [
+      true,
+      false
+    ],
+    "assumptions": [
+      "Transfers 0, 2 and 5 from person 1 to 2 each start at wealth (9,6,2). One external public unit is free.",
+      "Each person maximizes log remaining wealth plus (1,2,1/2) respectively times log total provision, holding both rivals fixed. Contributions are nonnegative and consumption is positive."
+    ],
+    "status": "solved",
+    "checks": [
+      "EconSpec verified each candidate. Nearby fractions satisfy all private budgets, contribution bounds, the public identity and aggregate resource accounting exactly.",
+      "For every person a/G − 1/c vanishes at positive contributions and is nonpositive at zero. Strict own concavity makes these global best responses. Exact total comparisons include the free unit.",
+      "The checked relation g = max(0, w − G/a) makes total contributions weakly decreasing in G, so the public identity admits only one total. No Lean certificate covers this game."
+    ]
+  }
+}

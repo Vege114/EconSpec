@@ -1,0 +1,45 @@
+{
+  "kind": "economy.system",
+  "source": "The positive controls za and zb represent consumption above minimum needs. Gross consumption enters both budgets and market clearing.",
+  "parameters": {
+    "sa": {"value": "3/2", "domain": "nonnegative"},
+    "sb": {"value": "1/2", "domain": "nonnegative"},
+    "ba": {"value": "3/5", "domain": "unit_interval"},
+    "bb": {"value": "1/4", "domain": "unit_interval"},
+    "exa": {"value": 2, "domain": "nonnegative"},
+    "eya": {"value": 10, "domain": "nonnegative"},
+    "exb": {"value": 8, "domain": "nonnegative"},
+    "eyb": {"value": 2, "domain": "nonnegative"}
+  },
+  "variables": [
+    {"id": "p", "domain": "positive", "initial": 1},
+    {"id": "py", "domain": "positive", "initial": 1},
+    {"id": "za", "domain": "positive", "initial": 3},
+    {"id": "zb", "domain": "positive", "initial": 3},
+    {"id": "xa", "domain": "positive", "initial": 6},
+    {"id": "xb", "domain": "positive", "initial": 4},
+    {"id": "ya", "domain": "positive", "initial": 5},
+    {"id": "yb", "domain": "positive", "initial": 7}
+  ],
+  "numeraire": "py",
+  "agents": [
+    {
+      "id": "A",
+      "controls": ["za", "ya"],
+      "objective": "ba * log(za) + (1 - ba) * log(ya)",
+      "constraints": [{"id": "budget", "expression": "p * (za + sa) + py * ya = p * exa + py * eya"}]
+    },
+    {
+      "id": "B",
+      "controls": ["zb", "yb"],
+      "objective": "bb * log(zb) + (1 - bb) * log(yb)",
+      "constraints": [{"id": "budget", "expression": "p * (zb + sb) + py * yb = p * exb + py * eyb"}]
+    }
+  ],
+  "equations": [
+    {"id": "grossA", "expression": "xa = za + sa"},
+    {"id": "grossB", "expression": "xb = zb + sb"},
+    {"id": "marketX", "expression": "xa + xb = exa + exb"},
+    {"id": "marketY", "expression": "ya + yb = eya + eyb", "check_only": true}
+  ]
+}

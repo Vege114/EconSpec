@@ -8,6 +8,7 @@ from copy import deepcopy
 from . import (
     branches,
     capacity,
+    catalog,
     certificates,
     data_compute,
     optimization,
@@ -360,6 +361,23 @@ _TOOLS = {
         {},
     ),
     "export_fiscal_lean": ("Export the unchecked fiscal theorems and their assumptions.", {}),
+    "search_library": (
+        "Search the local model library by mechanism, paper, solver, proof, category or keywords. Supply an id for runnable arguments. Search does not solve.",
+        catalog.SCHEMA["properties"],
+    ),
+    "export_library": (
+        "Run a bundled example by its library id and return a reproducible record of the underlying operation.",
+        {"id": catalog.SCHEMA["properties"]["id"]},
+    ),
+    "run_trials": (
+        "Rescore the six archived blinded submissions and compare two published columns. Timings and assumption reviews are archived observations. No submitted source is executed.",
+        {},
+    ),
+    "trial_brief": ("Read the six published tasks without the numerical answer key.", {}),
+    "score_trial": (
+        "Compare a JSON submission with the numerical and claim keys. Does not inspect code or assess omitted assumptions.",
+        {"submission": {"type": "object"}},
+    ),
     "run_benchmarks": (
         "Compare the fixed benchmark models to independent programs, published data and invalid-input controls.",
         {},
@@ -381,6 +399,7 @@ _TOOLS = {
 
 
 _OPTIONAL = {
+    "search_library": tuple(catalog.SCHEMA["properties"]),
     "check_certificate": ("transfer",),
     "export_certificate": ("transfer",),
     "verify_equilibrium": ("firms",),
@@ -431,6 +450,12 @@ def call_tool(name: str, arguments: dict) -> dict:
         raise SpecError("unknown_tool", "name", "Select a tool from tool_definitions().")
     optional = _OPTIONAL.get(name, ())
     fields(arguments, "arguments", tuple(k for k in _TOOLS[name][1] if k not in optional), optional)
+    if name == "search_library":
+        return catalog.search(arguments)
+    if name == "export_library":
+        detail = catalog.search(arguments)
+        tool, inputs = detail["items"][0]["mcp"], detail["arguments"]
+        return make_record(tool, inputs, call_tool(tool, inputs))
     if name in ("check_certificate", "export_certificate"):
         return certificates.certificate(arguments, check=name == "check_certificate")
     if name == "test_proposition":
@@ -462,6 +487,14 @@ def call_tool(name: str, arguments: dict) -> dict:
         return make_record("run_research", arguments, research.run(arguments["plan"]))
     if name in ("check_fiscal_lean", "export_fiscal_lean"):
         return fiscal_proof(check=name == "check_fiscal_lean")
+    if name in ("run_trials", "trial_brief", "score_trial"):
+        from . import trials
+
+        if name == "trial_brief":
+            return trials.brief()
+        if name == "score_trial":
+            return trials.score(arguments["submission"])
+        return trials.run()
     if name == "run_benchmarks":
         from .benchmark import run
 

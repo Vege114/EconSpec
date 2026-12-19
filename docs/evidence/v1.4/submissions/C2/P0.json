@@ -1,0 +1,25 @@
+{
+  "kind": "static.competitive",
+  "goods": ["labor", "good"],
+  "numeraire": "good",
+  "parameters": {
+    "a": {"domain": "positive", "value": "18/7"},
+    "L": {"domain": "positive", "value": "49/9"}
+  },
+  "resources": {"labor": "$L"},
+  "households": [
+    {
+      "id": "worker",
+      "endowment": {"labor": "$L"},
+      "preferences": {"kind": "cobb_douglas", "shares": {"good": 1}}
+    }
+  ],
+  "firms": [
+    {
+      "id": "producer",
+      "technology": {"kind": "sqrt", "input": "labor", "output": "good", "productivity": "$a"},
+      "owners": {"worker": 1}
+    }
+  ],
+  "markets": ["labor", "good"]
+}
