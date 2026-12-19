@@ -1,0 +1,38 @@
+{
+  "kind": "economy.system",
+  "source": "Two quantity-setting firms with linear inverse demand and unequal marginal costs. Units are illustrative.",
+  "parameters": {
+    "a": {"value": 14, "domain": "positive"},
+    "b": {"value": 1, "domain": "positive"},
+    "mcA": {"value": 2, "domain": "nonnegative"},
+    "mcB": {"value": 5, "domain": "nonnegative"},
+    "cap": {"value": 3, "domain": "positive"}
+  },
+  "variables": [
+    {"id": "x", "initial": 4, "domain": "real"},
+    {"id": "y", "initial": 2, "domain": "real"},
+    {"id": "P", "initial": 8, "domain": "positive"}
+  ],
+  "agents": [
+    {
+      "id": "A",
+      "controls": ["x"],
+      "objective": "(a - b * (x + y) - mcA) * x",
+      "constraints": [
+        {"id": "nonnegative", "expression": "x >= 0"},
+        {"id": "capacity", "expression": "x <= cap"}
+      ],
+      "source": "A anticipates the effect of x on its sales price, holding y fixed."
+    },
+    {
+      "id": "B",
+      "controls": ["y"],
+      "objective": "(a - b * (x + y) - mcB) * y",
+      "constraints": [{"id": "nonnegative", "expression": "y >= 0"}],
+      "source": "B takes x as given and knows inverse demand."
+    }
+  ],
+  "equations": [
+    {"id": "price", "expression": "P = a - b * (x + y)", "source": "Common sale price"}
+  ]
+}

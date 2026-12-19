@@ -7,7 +7,7 @@ solver and portable experiment contracts. Candidate checkers do not solve.
 from dataclasses import dataclass
 from types import ModuleType
 
-from . import incidence, instruments
+from . import heckscher, incidence, instruments, network, system, trade, varieties
 
 
 @dataclass(frozen=True, slots=True)
@@ -31,6 +31,11 @@ class Family:
 
 FAMILIES = (
     Family(
+        system,
+        "verify_system",
+        "Check an economic system candidate against the original objectives, constraints, equations and omitted markets. This does not prove optimality.",
+    ),
+    Family(
         instruments,
         "verify_instruments",
         "Check three subsidies, income tax, data ownership, permit rents and physical capacity.",
@@ -39,6 +44,26 @@ FAMILIES = (
         incidence,
         "verify_incidence",
         "Check each household's optimal sharing, income, ownership, tax burden and market clearing.",
+    ),
+    Family(
+        network,
+        "verify_network",
+        "Check a multi-input production network, including intermediate usage, dividends and prices.",
+    ),
+    Family(
+        heckscher,
+        "verify_factor_trade",
+        "Check each country's factor use, complementary production conditions and world goods clearing.",
+    ),
+    Family(
+        trade,
+        "verify_trade",
+        "Check tariffs, iceberg losses, cross-border data licenses and country budgets.",
+    ),
+    Family(
+        varieties,
+        "verify_varieties",
+        "Check markups, entry, variety choice, household income, unit costs and resources.",
     ),
 )
 BY_KIND = {family.kind: family for family in FAMILIES}

@@ -1,6 +1,6 @@
 # EconSpec
 
-**EconSpec 1.2.0** 让研究者用一份模型描述推导均衡、检验命题并交付可复算的证据。在本地网页、命令行或 MCP 中，可以从一个政策问题开始，也可以直接写模型、检查候选解或复算论文。
+**EconSpec 1.3.0** 让研究者用一份模型描述推导均衡、检验命题并交付可复算的证据。在本地网页、命令行或 MCP 中，可以从一个政策问题开始，也可以直接写模型、检查候选解或复算论文。
 
 [开发路线图](ROADMAP.md) · [版本记录](CHANGELOG.md) · [政策研究指南](docs/research.md) · [论文复现基准](docs/benchmarks.md) · [接入 AI 客户端](docs/mcp.md)
 
@@ -61,6 +61,18 @@ python3 -m econspec solve examples/households.json
 ```
 
 [从问题起草方案](docs/policy-plan.md) · [政策比较](docs/portfolio.md) · [收入与支出](docs/financing.md) · [家庭分配](docs/households.md)
+
+## 自己写一个模型
+
+在[模型工作台](http://127.0.0.1:8765/models#economic_system)调整企业的用工上限，观察工资和新增一单位容量的价值。也可以用同一套语言描述两家企业如何决定产量。
+
+```sh
+python3 -m econspec compile examples/economic_system.json
+python3 -m econspec solve examples/cournot.json
+python3 -m econspec replay docs/evidence/v1.3/compute_trade.json
+```
+
+[自定义方程](docs/system.md)给出满足所列一阶条件的候选点。最优性需要额外判断。[工作台说明](docs/models-web.md)还介绍了生产网络、要素贸易、跨境许可和品种进入。[六份实验记录](docs/evidence/v1.3/)均可离线重放。
 
 ## 其他研究入口
 

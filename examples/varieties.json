@@ -1,0 +1,12 @@
+{
+  "kind": "varieties.dixit_stiglitz",
+  "parameters": {
+    "labor": 1320,
+    "share": "1/2",
+    "sigma": 3,
+    "fixed_labor": 2,
+    "marginal_labor": "2/3",
+    "entry_fee": 2,
+    "compliance_labor": 0
+  }
+}

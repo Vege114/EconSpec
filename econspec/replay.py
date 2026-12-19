@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 from decimal import Decimal
 
-from . import instruments
+from . import heckscher, instruments, network, system, trade, varieties
 from .analyses import ANALYSES
 from .api import call_tool
 from .model import SpecError, fields
@@ -74,7 +74,15 @@ _LEVELS = {
 } - {"log_c", "W"}
 
 
-def _compare(saved, computed, path: str) -> None:
+_ALLOCATION_ROOTS = {
+    network.KIND: ("candidate",),
+    trade.KIND: ("candidate", "open", "restricted", "duty_free"),
+    varieties.KIND: ("candidate", "baseline", "labor_barrier", "planner"),
+    heckscher.KIND: ("candidate",),
+}
+
+
+def _compare(saved, computed, path: str, *, model=None) -> None:
     """Find a discrepancy, keeping JSON booleans distinct from integers."""
     # A browser serializes 1.0 as 1, and the CLI parses decimals losslessly.
     # Only the numeric backend produces floats. Leave exact strings unchanged.
@@ -84,15 +92,24 @@ def _compare(saved, computed, path: str) -> None:
         and -1e308 <= saved <= 1e308
     ):
         key = path.rsplit(".", 1)[-1]
+        kind = model.get("kind") if isinstance(model, dict) else None
+        user_field = kind == system.KIND and any(
+            f".{group}." in path for group in ("values", "multipliers", "objectives", "parameters")
+        )
         funding_gap = (
             key == "tax" and path.startswith("record.result.cases[") and ".candidates[" in path
         )
-        if (key in ("budget_slack", "capacity_slack", "relative_gap") or funding_gap) and (
-            saved > 0,
-            saved < 0,
-        ) != (
-            computed > 0,
-            computed < 0,
+        if (
+            not user_field
+            and (key in ("budget_slack", "capacity_slack", "relative_gap") or funding_gap)
+            and (
+                saved > 0,
+                saved < 0,
+            )
+            != (
+                computed > 0,
+                computed < 0,
+            )
         ):
             # Subtracting nearly equal amounts loses relative accuracy. The monetary
             # levels are still checked separately, and the side of the cap matters.
@@ -103,9 +120,26 @@ def _compare(saved, computed, path: str) -> None:
             and ".residuals." not in path
             and not funding_gap
         )
+        if kind in _ALLOCATION_ROOTS:
+            # Names inside these vectors may be user-defined good or factor IDs.
+            level = any(f".{root}." in path for root in _ALLOCATION_ROOTS[kind]) and key not in (
+                "W",
+                "net_exports",
+                "residual",
+            )
+        if user_field:
+            level = ".values." in path and any(
+                v["id"] == key and v["domain"] == "positive" for v in model["variables"]
+            )
         if (
-            key in _EXACT_COORDINATES
-            or (key == "capacity" and ".switches[" not in path and ".residuals." not in path)
+            (key in _EXACT_COORDINATES and not user_field and kind not in _ALLOCATION_ROOTS)
+            or (
+                key == "capacity"
+                and not user_field
+                and ".switches[" not in path
+                and ".residuals." not in path
+            )
+            or (user_field and ".parameters." in path)
             or (level and computed == 0)
             or (path.startswith("record.result.axes[") and ".values[" in path)
         ):
@@ -121,11 +155,11 @@ def _compare(saved, computed, path: str) -> None:
     if type(saved) is type(computed):
         if isinstance(computed, dict) and saved.keys() == computed.keys():
             for key in computed:
-                _compare(saved[key], computed[key], f"{path}.{key}")
+                _compare(saved[key], computed[key], f"{path}.{key}", model=model)
             return
         if isinstance(computed, list) and len(saved) == len(computed):
             for i, item in enumerate(computed):
-                _compare(saved[i], item, f"{path}[{i}]")
+                _compare(saved[i], item, f"{path}[{i}]", model=model)
             return
         if not isinstance(computed, (list, dict)) and saved == computed:
             return
@@ -157,7 +191,7 @@ def _recompute(record: dict) -> tuple[dict, dict]:
             raise SpecError("missing_field", "record.result.lean", "Missing Lean version.")
         report.update(recorded_lean=saved["lean"], current_lean=computed["lean"])
         saved = {**saved, "lean": computed["lean"]}
-    _compare(saved, computed, "record.result")
+    _compare(saved, computed, "record.result", model=args.get("model"))
     if "comparative_statics" in record:
         curve = record["comparative_statics"]
         try:

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>模型工作台 · EconSpec</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/research.css">
+  <link rel="stylesheet" href="/models.css">
+  <script type="module" src="/models.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="/"><img src="/mark.svg" width="32" height="32" alt="">EconSpec</a>
+      <nav aria-label="研究工具">
+        <a href="/">交换实验</a><a href="/research">政策研究</a>
+        <a href="/policies">政策组合</a><a href="/models" aria-current="page">模型工作台</a>
+      </nav>
+      <span class="local">本机计算</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading row">
+      <div><p class="eyebrow">模型工作台 <span>/</span> 从假设到核验</p><h1 id="title">模型与方程</h1></div>
+      <div class="actions">
+        <button type="button" id="print" hidden>打印</button>
+        <button type="button" id="save-model" disabled>下载模型</button>
+        <button type="button" id="download" hidden>导出求解记录</button>
+      </div>
+    </div>
+    <div id="tabs" role="group" aria-label="模型">
+      <a href="#production_network">生产网络</a>
+      <a href="#factor_trade">要素与贸易</a>
+      <a href="#compute_trade">跨境数据与算力</a>
+      <a href="#varieties">品种与进入</a>
+      <a href="#economic_system">自定义方程</a>
+    </div>
+    <noscript>请启用 JavaScript，或用命令行的 compile 和 solve 检查模型。</noscript>
+    <div class="workspace">
+      <section class="panel" id="setup">
+        <div class="row">
+          <h2 id="input-heading">模型输入</h2>
+          <button type="button" id="reset" class="text" disabled>恢复示例</button>
+        </div>
+        <fieldset id="editor" disabled>
+          <div id="knobs"></div>
+          <p class="fine" id="knob-help"></p>
+          <div class="row editor-title">
+            <label for="model">模型 JSON</label>
+            <code id="kind"></code>
+          </div>
+          <textarea id="model" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="knob-help"></textarea>
+          <div class="actions commands">
+            <button id="validate" type="button">校验输入</button>
+            <button id="compile" type="button">编译方程</button>
+            <button class="primary" id="solve" type="button">求解并核验</button>
+          </div>
+        </fieldset>
+        <p id="progress" role="status">正在读取示例…</p>
+        <p id="error" role="alert" hidden></p>
+        <details id="normalized" hidden>
+          <summary>查看校验后的模型</summary>
+          <pre id="normalized-json"></pre>
+        </details>
+      </section>
+      <section class="panel" id="output">
+        <div class="row"><h2 id="answer-title">计算结果</h2><span class="badge" id="status" aria-live="polite"></span></div>
+        <p id="assumptions" class="fine"></p>
+        <div id="answer" hidden>
+          <p class="tint" id="finding"></p>
+          <div id="results"></div>
+          <details id="diagnostics"><summary>求解诊断与全部结果</summary><pre id="solution-json"></pre></details>
+        </div>
+        <div id="pending">
+          <p>校验输入可检查各项设定，编译可查看模型使用的完整方程。求解后可单独修改候选值，检查它是否仍满足原始条件。</p>
+        </div>
+      </section>
+    </div>
+    <section class="panel" id="equations" tabindex="-1" hidden>
+      <div class="row">
+        <h2>原始条件与来源</h2>
+        <span id="counts" class="fine"></span>
+      </div>
+      <p id="structure" class="fine"></p>
+      <div class="filters">
+        <label>查找方程<input type="search" id="search" placeholder="标识、表达式、变量或来源" autocomplete="off"></label>
+        <label>用途
+          <select id="role">
+            <option value="all">全部条件</option>
+            <option value="solve">参与求解</option>
+            <option value="check">额外核验</option>
+          </select>
+        </label>
+        <button type="button" class="text" id="clear-search">清除筛选</button>
+      </div>
+      <div class="evidence">
+        <div>
+          <label class="fine" for="equation" id="found"></label>
+          <select id="equation" size="6"></select>
+        </div>
+        <section id="condition">
+          <div class="row"><h3 id="equation-id"></h3><span class="badge" id="used"></span></div>
+          <pre id="expression"></pre>
+          <dl>
+            <div><dt>来源</dt><dd id="source"></dd></div>
+            <div><dt>涉及变量</dt><dd id="variables"></dd></div>
+            <div><dt>当前残差</dt><dd id="eq-residual"></dd></div>
+          </dl>
+        </section>
+      </div>
+      <details><summary>查看参数、变量取值范围和完整编译结果</summary><pre id="compiled-json"></pre></details>
+    </section>
+    <section class="panel" id="verification" hidden>
+      <div class="row">
+        <h2>独立核验候选值</h2>
+        <span class="badge" id="audit-status" aria-live="polite"></span>
+      </div>
+      <p class="fine">核验器把候选值代回当前模型，不重新求解。编辑这里会更新下方残差和上方方程的残差。求解结果及其导出记录始终保留原值。</p>
+      <div class="audit">
+        <div>
+          <div class="row">
+            <label for="candidate">候选 JSON</label>
+            <div class="actions">
+              <button type="button" class="text" id="tamper">试改一项</button>
+              <button type="button" class="text" id="restore">恢复求解值</button>
+            </div>
+          </div>
+          <textarea id="candidate" autocomplete="off" autocapitalize="off" spellcheck="false" wrap="off"></textarea>
+          <div class="row">
+            <button type="button" id="verify" class="primary">核验当前候选</button>
+            <span class="fine" id="checker"></span>
+          </div>
+          <p class="fine" id="modified"></p>
+          <p id="audit-error" role="alert" class="tint caution" hidden></p>
+        </div>
+        <div>
+          <p id="audit-summary" class="tint" role="status"></p>
+          <div class="scroll" id="audit-table" role="region" aria-label="按绝对残差排序的条件" tabindex="0">
+            <table><thead><tr><th>核验条件</th><th>残差</th></tr></thead><tbody id="residuals"></tbody></table>
+          </div>
+          <p class="fine">按残差绝对值从大到小排列。点击带下划线的条件可查看对应方程及来源。</p>
+        </div>
+      </div>
+      <details id="audit-details"><summary>查看完整核验结果</summary><pre id="checks-json"></pre></details>
+    </section>
+    <footer>
+      <span>EconSpec · 模型工作台</span>
+      <a href="/data-compute">论文复现 ↗</a><a href="/policies">比较政策组合 ↗</a>
+    </footer>
+  </main>
+</body>
+</html>

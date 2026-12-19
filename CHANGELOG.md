@@ -1,5 +1,12 @@
 # 版本记录
 
+## v1.3.0
+
+- 用[自定义系统](docs/system.md)描述多主体的目标与约束，自动求偏导、生成互补条件与来源信息，逐个绑定组合和初值求解。独立微分回代，并分别报告单候选、多候选和未收敛。
+- 引入[生产网络](docs/network.md)、[要素贸易](docs/heckscher.md)、[算力和数据贸易](docs/trade.md)与[垄断竞争](docs/varieties.md)。覆盖专业化、跨境许可、关税、利润与资源耗费。
+- [模型工作台](docs/models-web.md)可以编辑、查询方程来源和逐项试错。[六个实验](docs/evidence/v1.3/)由命令行、MCP 和安装后的环境复验。
+- 在下一轮留出试答前固定[三路径评价方案](docs/experiment-protocol.md)。
+
 ## v1.2.0
 
 - 从[中英文问题](docs/policy-plan.md)起草组合政策。可改变[数据收益权、数据所得税、创新算力上限与租金归属](docs/instruments.md)，同时支持生产算力、创新算力和数据采购补贴。

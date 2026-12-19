@@ -43,6 +43,33 @@ class OptionalDependencyTests(unittest.TestCase):
 
 @unittest.skipUnless(HAS_MCP, "Install .[mcp] to run the stdio integration tests.")
 class StdioTests(unittest.IsolatedAsyncioTestCase):
+    async def test_custom_and_template_equilibria(self):
+        async with asyncio.timeout(45), Client(SERVER) as client:
+            for stem, verifier in (
+                ("economic_system", "verify_system"),
+                ("cournot", "verify_system"),
+                ("production_network", "verify_network"),
+                ("factor_trade", "verify_factor_trade"),
+                ("compute_trade", "verify_trade"),
+                ("varieties", "verify_varieties"),
+            ):
+                model = json.loads((ROOT / f"examples/{stem}.json").read_text())
+                record = (
+                    await client.call_tool("export_experiment", {"model": model})
+                ).structured_content
+                solution = record["result"]["solution"]
+                check = await client.call_tool(
+                    verifier, {"model": model, "candidate": solution["candidate"]}
+                )
+                self.assertTrue(check.structured_content["valid"])
+                replay = await client.call_tool("replay_experiment", {"record": record})
+                self.assertEqual(replay.structured_content["status"], "reproduced")
+            bad = json.loads((ROOT / "examples/cournot.json").read_text())
+            bad["agents"][0]["objective"] = "sys.exit()"
+            error = await client.call_tool("compile_model", {"model": bad})
+            self.assertTrue(error.is_error)
+            self.assertEqual(error.structured_content["error"]["code"], "invalid_expression")
+
     async def test_policy_mix_and_distribution(self):
         async with asyncio.timeout(45), Client(SERVER) as client:
             draft = (

@@ -1,0 +1,128 @@
+h1 {font-size:clamp(22px,3.6vw,32px);text-wrap:balance}
+p,h1,h2,h3,dd,dt,code,label,td,.badge,option {overflow-wrap:anywhere}
+#tabs {display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+#tabs a {display:block;background:#e6ede9;padding:8px 16px;color:var(--deep);font-weight:560;border-radius:8px}
+#tabs a[aria-current] {background:var(--deep);color:white}
+#tabs a:hover {text-decoration:none;box-shadow:inset 0 0 0 1px var(--green)}
+.workspace,.evidence,.audit,.filters {display:grid;align-items:start;gap:18px}
+.workspace {grid-template-columns:minmax(370px,1fr) minmax(0,1.5fr)}
+.workspace>.panel {height:100%}
+fieldset {min-width:0;padding:0;margin:0;border:0}
+label {font-size:13px;font-weight:520}
+#knobs {margin:13px 0 10px}
+#knobs label {display:block}
+#knobs label+label {margin-top:10px}
+#knobs output {min-width:50px;text-align:center;color:var(--deep);background:var(--pale);padding:1px 7px;border-radius:6px;font-weight:600}
+#knobs input {display:block;width:100%;margin:6px 0 0}
+.editor-title {margin:17px 0 7px}
+.editor-title code {font-size:11px}
+pre,textarea {margin:10px 0 0;border:1px solid var(--line);border-radius:9px;background:#f6f9f7;color:#223c37;font:12px/1.6 Menlo,Consolas,monospace;tab-size:2}
+textarea {height:265px;min-height:155px;overflow:auto;width:100%;padding:11px 13px}
+textarea:focus {background:white}
+#model {margin-top:0}
+.commands {margin-top:12px;gap:8px}
+.commands button {flex:1;font-size:13px;padding:0 10px}
+#progress:not(:empty),#error,#audit-error {margin-top:12px}
+#progress:empty,#modified:empty {display:none}
+#assumptions,#finding {margin:10px 0 0}
+#pending {line-height:1.8;font-size:14px;padding:18px;background:var(--canvas);color:var(--muted);margin-top:18px;border-radius:9px}
+#results h3 {margin:16px 0 8px}
+#results .fine {margin-top:8px}
+#results .row {margin-top:14px}
+#results .row h3 {margin:0}
+#results th,#results td {padding:7px 9px;font-size:13px}
+#results .scroll {margin:8px 0 12px}
+#results table tr>th:first-child,#results table tr>td:first-child {max-width:185px;white-space:normal}
+#results select {font-size:13px;height:34px}
+.bar {display:grid;align-items:center;grid-template-columns:minmax(85px,1fr) minmax(0,2.5fr) minmax(90px,1fr);gap:14px;padding:4px 0;font-size:13px;overflow-wrap:anywhere}
+.bar b {text-align:right}
+.bar svg {width:100%;height:18px;display:block}
+.bar .track {fill:#edf2f0}
+.bar .positive {fill:#22806d}
+.bar .negative {fill:#bc6b3a}
+.bar .axis {stroke:#78958a;stroke-width:1;vector-effect:non-scaling-stroke}
+details {border-top:1px solid var(--line);padding-top:13px;margin-top:16px;font-size:13px}
+pre {max-height:440px;padding:12px;overflow:auto;white-space:pre}
+#equations,#verification {margin-top:18px}
+#equations:focus {outline:0}
+#structure,#verification>.fine {margin-top:8px}
+.filters {grid-template-columns:minmax(160px,1.4fr) minmax(100px,.7fr) auto;align-items:end;gap:12px;max-width:720px;margin-top:15px}
+.filters label {display:flex;gap:8px;align-items:center;min-width:0;white-space:nowrap}
+.filters input,.filters select {display:block;flex:1;min-width:0;height:36px}
+.filters input {border:1px solid #c9d6d0;border-radius:8px;padding:7px 10px}
+#clear-search {height:36px}
+.evidence {grid-template-columns:minmax(220px,1fr) minmax(0,2.4fr);margin:14px 0}
+#equation {width:100%;height:198px;padding:5px;display:block;margin-top:5px;font:12px/1.6 Menlo,Consolas,monospace}
+#equation option {padding:7px 6px;cursor:pointer}
+#equation option:checked {background:var(--pale);color:var(--deep);font-weight:600}
+#condition {background:var(--canvas);border-radius:10px;padding:15px 18px;min-width:0}
+#equation-id {font:600 14px/1.6 Menlo,Consolas,monospace;overflow-wrap:anywhere}
+#expression {font-size:14px;padding:12px;background:white;white-space:pre-wrap;overflow-wrap:anywhere}
+#condition dl>div {grid-template-columns:66px minmax(0,1fr);font-size:13px;padding:8px 0}
+#condition dl>div:last-child {padding-bottom:0}
+#variables button {white-space:normal;overflow-wrap:anywhere;max-width:100%;margin-right:10px;height:auto;font:12px/1.75 Menlo,Consolas,monospace}
+.audit {grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);margin-top:16px}
+#candidate {margin:5px 0 10px;height:220px}
+#modified {margin-top:8px}
+#audit-table {max-height:245px}
+#audit-table th {position:sticky;top:0}
+#audit-table td {font:12px/1.6 Menlo,Consolas,monospace;padding:7px 9px}
+#audit-table td:first-child {white-space:normal}
+#audit-table button {font:inherit;white-space:normal;text-align:left;height:auto;overflow-wrap:anywhere;max-width:100%}
+#audit-table button.down {color:var(--warm)}
+#audit-table+.fine {margin-top:9px}
+@media(max-width:960px) {
+  .workspace {grid-template-columns:minmax(335px,1fr) minmax(0,1.35fr);gap:13px}
+  .commands button {font-size:12px;padding:0 6px}
+  .bar {gap:7px}
+  #tabs a {padding-inline:13px}
+}
+@media(max-width:790px) {
+  .workspace,.audit {grid-template-columns:minmax(0,1fr)}
+  .evidence {grid-template-columns:minmax(165px,1fr) minmax(0,1.8fr)}
+  textarea {height:190px}
+  #tabs a {padding:7px 11px;font-size:13px}
+  .filters label {display:block}
+  .filters input,.filters select {width:100%;margin-top:5px}
+}
+@media(max-width:640px) {
+  #tabs {margin-bottom:12px;gap:6px}
+  #tabs a {font-size:12px;padding:7px 10px}
+  #equations,#verification {margin-top:13px}
+  textarea {font-size:13px;height:165px}
+  .evidence {grid-template-columns:minmax(0,1fr);gap:10px}
+  #equation {height:126px}
+  #condition {padding:13px}
+  #expression {padding:9px;font-size:13px}
+  .filters {grid-template-columns:minmax(0,1.6fr) minmax(96px,1fr);gap:7px}
+  .filters input,.filters select {font-size:14px;padding-inline:6px}
+  #clear-search {grid-column:1/-1;justify-self:start;height:24px}
+  #results th,#results td {font-size:12px;padding:7px}
+  .bar {font-size:12px;grid-template-columns:minmax(62px,1fr) minmax(0,1.4fr) minmax(78px,1fr)}
+  #condition dl>div {grid-template-columns:56px minmax(0,1fr)}
+  #candidate {height:172px}
+}
+@media(max-width:370px) {
+  .commands {gap:6px}
+  .commands button {font-size:12px;padding:0 5px}
+  .heading .actions button {font-size:12px;padding-inline:7px}
+  .bar {grid-template-columns:minmax(50px,1fr) minmax(0,1fr) minmax(76px,1fr)}
+}
+@media print {
+  #tabs,#setup,#pending,.filters,.evidence>div,#candidate,#verification .audit>div:first-child,
+  #verification details,#equations details,#diagnostics,#results select {display:none}
+  .workspace,.audit,.evidence {display:block;margin:5px 0}
+  .workspace>.panel {height:auto}
+  #equations,#verification {margin-top:8px}
+  #results th,#results td {font-size:10px;padding:4px 5px;white-space:normal}
+  #results h3 {font-size:13px;margin:9px 0 6px}
+  #expression,#condition dl>div,#variables button {font-size:11px}
+  #condition {padding:10px}
+  #audit-table {max-height:none}
+  #audit-table th {position:static}
+  #audit-table td {font-size:10px;padding:4px 6px}
+  .bar {font-size:11px;padding:2px 0}
+  .bar svg {height:13px}
+  .panel {break-inside:auto!important}
+  .scroll {overflow:visible}
+}

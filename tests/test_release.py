@@ -31,6 +31,12 @@ class PublishedEvidence(unittest.TestCase):
             "v0.3/heldout_change.json",
             "v0.7/benchmark.json",
             "v1.0/study.json",
+            "v1.3/economic_system.json",
+            "v1.3/cournot.json",
+            "v1.3/production_network.json",
+            "v1.3/factor_trade.json",
+            "v1.3/compute_trade.json",
+            "v1.3/varieties.json",
         ):
             with self.subTest(path=rel):
                 record = decode_json((EVIDENCE / rel).read_bytes())

@@ -1,0 +1,628 @@
+{
+  "format_version": "2",
+  "tool": "run_model",
+  "arguments": {
+    "model": {
+      "kind": "varieties.dixit_stiglitz",
+      "parameters": {
+        "labor": 1320,
+        "share": "1/2",
+        "sigma": 3,
+        "fixed_labor": 2,
+        "marginal_labor": "2/3",
+        "entry_fee": 2,
+        "compliance_labor": 0
+      }
+    }
+  },
+  "result": {
+    "compiled": {
+      "model": {
+        "kind": "varieties.dixit_stiglitz",
+        "parameters": {
+          "labor": "1320",
+          "share": "1/2",
+          "sigma": "3",
+          "fixed_labor": "2",
+          "marginal_labor": "2/3",
+          "entry_fee": "2",
+          "compliance_labor": "0"
+        }
+      },
+      "numeraire": "outside",
+      "reference": {
+        "article": "Dixit & Stiglitz (1977), American Economic Review 67(3), 297–308",
+        "url": "https://www.jstor.org/stable/1831401"
+      },
+      "assumptions": [
+        "One household supplies all labor and owns all firms. Outside output equals its labor.",
+        "The household spends a fixed share on an unnormalized CES composite.",
+        "Each firm produces one variety and takes aggregate expenditure and the index as given.",
+        "Active variety mass is continuous. No integer rounding or finite-firm strategic response.",
+        "Entry fees are rebated lump sum. Compliance and fixed costs absorb real labor."
+      ],
+      "parameters": {
+        "labor": "1320",
+        "share": "1/2",
+        "sigma": "3",
+        "fixed_labor": "2",
+        "marginal_labor": "2/3",
+        "entry_fee": "2",
+        "compliance_labor": "0"
+      },
+      "variables": {
+        "varieties": "positive",
+        "output_per_firm": "positive",
+        "industry_labor": "positive",
+        "outside": "positive",
+        "ces_quantity": "positive",
+        "utility": "positive",
+        "wage": "positive",
+        "price": "positive",
+        "markup": "positive",
+        "labor_per_firm": "positive",
+        "revenue_per_firm": "positive",
+        "income": "positive",
+        "spending": "positive",
+        "price_index": "positive",
+        "W": "real",
+        "profit_per_firm": "real",
+        "total_profit": "real",
+        "compliance_total": "nonnegative",
+        "fee_revenue": "nonnegative",
+        "rebate": "nonnegative"
+      },
+      "equations": [
+        {
+          "id": "normalization",
+          "expression": "wage = 1",
+          "source": "EconSpec labor technology and numeraire",
+          "variables": [
+            "wage"
+          ],
+          "parameters": [],
+          "used_for_closure": true
+        },
+        {
+          "id": "pricing",
+          "expression": "(sigma-1)*(price-wage*marginal_labor) = wage*marginal_labor",
+          "source": "Dixit & Stiglitz (1977), (9), (15)",
+          "variables": [
+            "wage",
+            "price"
+          ],
+          "parameters": [
+            "sigma",
+            "marginal_labor"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "markup",
+          "expression": "markup*wage*marginal_labor = price",
+          "source": "Dixit & Stiglitz (1977), (9), (15)",
+          "variables": [
+            "wage",
+            "price",
+            "markup"
+          ],
+          "parameters": [
+            "marginal_labor"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "labor",
+          "expression": "labor_per_firm = fixed_labor + compliance_labor + marginal_labor*output_per_firm",
+          "source": "EconSpec labor technology and numeraire",
+          "variables": [
+            "output_per_firm",
+            "labor_per_firm"
+          ],
+          "parameters": [
+            "fixed_labor",
+            "marginal_labor",
+            "compliance_labor"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "revenue",
+          "expression": "revenue_per_firm = price*output_per_firm",
+          "source": "Dixit & Stiglitz (1977), (16), (18), with the added entry costs",
+          "variables": [
+            "output_per_firm",
+            "price",
+            "revenue_per_firm"
+          ],
+          "parameters": [],
+          "used_for_closure": true
+        },
+        {
+          "id": "profit",
+          "expression": "revenue_per_firm = profit_per_firm + wage*labor_per_firm + entry_fee",
+          "source": "EconSpec fee, compliance and ownership assumptions",
+          "variables": [
+            "wage",
+            "labor_per_firm",
+            "revenue_per_firm",
+            "profit_per_firm"
+          ],
+          "parameters": [
+            "entry_fee"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "free_entry",
+          "expression": "profit_per_firm = 0",
+          "source": "Dixit & Stiglitz (1977), (16), (18), with the added entry costs",
+          "variables": [
+            "profit_per_firm"
+          ],
+          "parameters": [],
+          "used_for_closure": true
+        },
+        {
+          "id": "ownership",
+          "expression": "total_profit = varieties*profit_per_firm",
+          "source": "EconSpec fee, compliance and ownership assumptions",
+          "variables": [
+            "varieties",
+            "profit_per_firm",
+            "total_profit"
+          ],
+          "parameters": [],
+          "used_for_closure": true
+        },
+        {
+          "id": "industry",
+          "expression": "industry_labor = varieties*labor_per_firm",
+          "source": "EconSpec labor technology and numeraire",
+          "variables": [
+            "varieties",
+            "industry_labor",
+            "labor_per_firm"
+          ],
+          "parameters": [],
+          "used_for_closure": true
+        },
+        {
+          "id": "compliance",
+          "expression": "compliance_total = varieties*compliance_labor",
+          "source": "EconSpec fee, compliance and ownership assumptions",
+          "variables": [
+            "varieties",
+            "compliance_total"
+          ],
+          "parameters": [
+            "compliance_labor"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "license",
+          "expression": "fee_revenue = varieties*entry_fee",
+          "source": "EconSpec fee, compliance and ownership assumptions",
+          "variables": [
+            "varieties",
+            "fee_revenue"
+          ],
+          "parameters": [
+            "entry_fee"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "government",
+          "expression": "rebate = fee_revenue",
+          "source": "EconSpec fee, compliance and ownership assumptions",
+          "variables": [
+            "fee_revenue",
+            "rebate"
+          ],
+          "parameters": [],
+          "used_for_closure": true
+        },
+        {
+          "id": "income",
+          "expression": "income = wage*labor + total_profit + rebate",
+          "source": "EconSpec fee, compliance and ownership assumptions",
+          "variables": [
+            "wage",
+            "income",
+            "total_profit",
+            "rebate"
+          ],
+          "parameters": [
+            "labor"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "share",
+          "expression": "spending = share*income",
+          "source": "Dixit & Stiglitz (1977), (2)–(5), with a Cobb–Douglas upper tier",
+          "variables": [
+            "income",
+            "spending"
+          ],
+          "parameters": [
+            "share"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "outside_consumption",
+          "expression": "outside = (1-share)*income",
+          "source": "Dixit & Stiglitz (1977), (2)–(5), with a Cobb–Douglas upper tier",
+          "variables": [
+            "outside",
+            "income"
+          ],
+          "parameters": [
+            "share"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "goods_market",
+          "expression": "spending = varieties*price*output_per_firm",
+          "source": "Dixit & Stiglitz (1977), (4), (7), (10)–(11)",
+          "variables": [
+            "varieties",
+            "output_per_firm",
+            "price",
+            "spending"
+          ],
+          "parameters": [],
+          "used_for_closure": true
+        },
+        {
+          "id": "index",
+          "expression": "price_index = price*varieties^(-1/(sigma-1))",
+          "source": "Dixit & Stiglitz (1977), (4), (7), (10)–(11)",
+          "variables": [
+            "varieties",
+            "price",
+            "price_index"
+          ],
+          "parameters": [
+            "sigma"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "aggregate",
+          "expression": "ces_quantity = output_per_firm*varieties^(sigma/(sigma-1))",
+          "source": "Dixit & Stiglitz (1977), (4), (7), (10)–(11)",
+          "variables": [
+            "varieties",
+            "output_per_firm",
+            "ces_quantity"
+          ],
+          "parameters": [
+            "sigma"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "preferences",
+          "expression": "utility = outside^(1-share)*ces_quantity^share",
+          "source": "Dixit & Stiglitz (1977), (2)–(5), with a Cobb–Douglas upper tier",
+          "variables": [
+            "outside",
+            "ces_quantity",
+            "utility"
+          ],
+          "parameters": [
+            "share"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "welfare",
+          "expression": "W = log(utility)",
+          "source": "Dixit & Stiglitz (1977), (2)–(5), with a Cobb–Douglas upper tier",
+          "variables": [
+            "utility",
+            "W"
+          ],
+          "parameters": [],
+          "used_for_closure": true
+        },
+        {
+          "id": "resources",
+          "expression": "outside + industry_labor = labor",
+          "source": "EconSpec labor technology and numeraire",
+          "variables": [
+            "industry_labor",
+            "outside"
+          ],
+          "parameters": [
+            "labor"
+          ],
+          "used_for_closure": false
+        },
+        {
+          "id": "budget",
+          "expression": "outside + spending = income",
+          "source": "Dixit & Stiglitz (1977), (2)–(5), with a Cobb–Douglas upper tier",
+          "variables": [
+            "outside",
+            "income",
+            "spending"
+          ],
+          "parameters": [],
+          "used_for_closure": false
+        },
+        {
+          "id": "ces_spending",
+          "expression": "price_index*ces_quantity = spending",
+          "source": "Dixit & Stiglitz (1977), (4), (7), (10)–(11)",
+          "variables": [
+            "ces_quantity",
+            "spending",
+            "price_index"
+          ],
+          "parameters": [],
+          "used_for_closure": false
+        },
+        {
+          "id": "ces_demand",
+          "expression": "output_per_firm = ces_quantity*(price_index/price)^sigma",
+          "source": "Dixit & Stiglitz (1977), (4), (7), (10)–(11)",
+          "variables": [
+            "output_per_firm",
+            "ces_quantity",
+            "price",
+            "price_index"
+          ],
+          "parameters": [
+            "sigma"
+          ],
+          "used_for_closure": false
+        }
+      ],
+      "reduced_system": [
+        "A = fixed_labor + compliance_labor + entry_fee",
+        "price = sigma*marginal_labor/(sigma-1)",
+        "output_per_firm = (sigma-1)*A/marginal_labor",
+        "varieties = share*labor/(sigma*A - share*entry_fee)"
+      ],
+      "planner": {
+        "source": "Dixit & Stiglitz (1977), (23)–(27), with real compliance labor",
+        "objective": "(1-share)*log(outside) + share*log(Q) + share*log(varieties)/(sigma-1)",
+        "aggregate_output": "Q = varieties*output_per_firm",
+        "resources": "outside + (fixed_labor+compliance_labor)*varieties + marginal_labor*Q = labor",
+        "domain": "outside, Q and varieties strictly positive",
+        "first_order_conditions": {
+          "planner_output": "share*outside = (1-share)*marginal_labor*Q",
+          "planner_entry": "share*outside = (1-share)*(sigma-1)*(fixed_labor+compliance_labor)*varieties"
+        }
+      },
+      "comparators": {
+        "baseline": "Remove entry_fee and compliance_labor.",
+        "labor_barrier": "Replace the full fee by compliance labor at wage one.",
+        "planner": "Retain physical compliance labor and ignore monetary transfers."
+      }
+    },
+    "solution": {
+      "status": "verified",
+      "converged": true,
+      "candidate": {
+        "varieties": 60.0,
+        "output_per_firm": 12.0,
+        "industry_labor": 600.0,
+        "outside": 720.0,
+        "ces_quantity": 5577.09601853868,
+        "utility": 2003.8735322738933,
+        "W": 7.6028373525656265,
+        "wage": 1.0,
+        "price": 1.0,
+        "markup": 1.5,
+        "labor_per_firm": 10.0,
+        "revenue_per_firm": 12.0,
+        "profit_per_firm": 0.0,
+        "total_profit": 0.0,
+        "compliance_total": 0.0,
+        "fee_revenue": 120.0,
+        "rebate": 120.0,
+        "income": 1440.0,
+        "spending": 720.0,
+        "price_index": 0.12909944487358058
+      },
+      "checks": {
+        "valid": true,
+        "residual": 3.423587158891248e-16,
+        "tolerance": 1e-10,
+        "residuals": {
+          "aggregate": -5.641971038865741e-17,
+          "preferences": 6.138689670078732e-17,
+          "welfare": 3.0055516299737116e-16,
+          "index": 1.3292614209259407e-16,
+          "ces_demand": -3.423587158891248e-16,
+          "resources": 0.0,
+          "normalization": 0.0,
+          "pricing": 0.0,
+          "markup": 0.0,
+          "labor": 0.0,
+          "revenue": 0.0,
+          "profit": 0.0,
+          "free_entry": 0.0,
+          "ownership": 0.0,
+          "industry": 0.0,
+          "compliance": 0.0,
+          "license": 0.0,
+          "government": 0.0,
+          "income": 0.0,
+          "share": 0.0,
+          "outside_consumption": 0.0,
+          "goods_market": 0.0,
+          "budget": 0.0,
+          "ces_spending": 7.650643170393666e-17
+        }
+      },
+      "baseline": {
+        "varieties": 110.0,
+        "output_per_firm": 6.0,
+        "industry_labor": 660.0,
+        "outside": 660.0,
+        "ces_quantity": 6922.138397923,
+        "utility": 2137.4310147064816,
+        "W": 7.667359926468575,
+        "wage": 1.0,
+        "price": 1.0,
+        "markup": 1.5,
+        "labor_per_firm": 6.0,
+        "revenue_per_firm": 6.0,
+        "profit_per_firm": 0.0,
+        "total_profit": 0.0,
+        "compliance_total": 0.0,
+        "fee_revenue": 0.0,
+        "rebate": 0.0,
+        "income": 1320.0,
+        "spending": 660.0,
+        "price_index": 0.09534625892455924
+      },
+      "labor_barrier": {
+        "varieties": 55.0,
+        "output_per_firm": 12.0,
+        "industry_labor": 660.0,
+        "outside": 660.0,
+        "ces_quantity": 4894.691001483137,
+        "utility": 1797.35807811879,
+        "W": 7.494073131328589,
+        "wage": 1.0,
+        "price": 1.0,
+        "markup": 1.5,
+        "labor_per_firm": 12.0,
+        "revenue_per_firm": 12.0,
+        "profit_per_firm": 0.0,
+        "total_profit": 0.0,
+        "compliance_total": 110.0,
+        "fee_revenue": 0.0,
+        "rebate": 0.0,
+        "income": 1320.0,
+        "spending": 660.0,
+        "price_index": 0.13483997249264842
+      },
+      "planner": {
+        "varieties": 132.0,
+        "output_per_firm": 6.0,
+        "industry_labor": 792.0,
+        "outside": 528.0,
+        "ces_quantity": 9099.387232116238,
+        "utility": 2191.911599165754,
+        "W": 7.692529318406937
+      },
+      "reference_checks": {
+        "baseline": {
+          "valid": true,
+          "residual": 2.3568231859223757e-16,
+          "tolerance": 1e-10,
+          "residuals": {
+            "aggregate": -3.03581900722097e-17,
+            "preferences": -4.79555127463189e-17,
+            "welfare": -2.227777883667688e-16,
+            "index": 8.868016955481576e-17,
+            "ces_demand": -2.3568231859223757e-16,
+            "resources": 0.0,
+            "normalization": 0.0,
+            "pricing": 0.0,
+            "markup": 0.0,
+            "labor": 0.0,
+            "revenue": 0.0,
+            "profit": 0.0,
+            "free_entry": 0.0,
+            "ownership": 0.0,
+            "industry": 0.0,
+            "compliance": 0.0,
+            "license": 0.0,
+            "government": 0.0,
+            "income": 0.0,
+            "share": 0.0,
+            "outside_consumption": 0.0,
+            "goods_market": 0.0,
+            "budget": 0.0,
+            "ces_spending": 5.832197948260606e-17
+          }
+        },
+        "labor_barrier": {
+          "valid": true,
+          "residual": 1.1157997964436162e-16,
+          "tolerance": 1e-10,
+          "residuals": {
+            "aggregate": -1.1157997964436162e-16,
+            "preferences": -5.904122561821242e-19,
+            "welfare": 9.782231395953491e-17,
+            "index": 2.0399751007533652e-17,
+            "ces_demand": 5.038072662176067e-17,
+            "resources": 0.0,
+            "normalization": 0.0,
+            "pricing": 0.0,
+            "markup": 0.0,
+            "labor": 0.0,
+            "revenue": 0.0,
+            "profit": 0.0,
+            "free_entry": 0.0,
+            "ownership": 0.0,
+            "industry": 0.0,
+            "compliance": 0.0,
+            "license": 0.0,
+            "government": 0.0,
+            "income": 0.0,
+            "share": 0.0,
+            "outside_consumption": 0.0,
+            "goods_market": 0.0,
+            "budget": 0.0,
+            "ces_spending": -9.118022863682797e-17
+          }
+        },
+        "planner": {
+          "valid": true,
+          "residual": 6.550246439491707e-16,
+          "tolerance": 1e-10,
+          "residuals": {
+            "aggregate": 6.624584887505103e-17,
+            "preferences": -6.583560550959972e-17,
+            "welfare": 6.550246439491707e-16,
+            "resources": 0.0,
+            "industry": 0.0,
+            "planner_output": 0.0,
+            "planner_entry": 0.0
+          }
+        }
+      },
+      "comparison": {
+        "vs_baseline": {
+          "delta_varieties": -50.0,
+          "delta_output_per_firm": 6.0,
+          "delta_outside": 60.0,
+          "delta_ces_quantity": -1345.0423793843202,
+          "delta_price_index": 0.03375318594902134,
+          "delta_utility": -133.55748243258836,
+          "delta_W": -0.06452257390294847
+        },
+        "vs_labor_barrier": {
+          "delta_varieties": 5.0,
+          "delta_output_per_firm": 0.0,
+          "delta_outside": 60.0,
+          "delta_ces_quantity": 682.4050170555429,
+          "delta_price_index": -0.005740527619067848,
+          "delta_utility": 206.51545415510327,
+          "delta_W": 0.10876422123703744
+        },
+        "planner_minus_market": {
+          "varieties": 72.0,
+          "output_per_firm": -6.0,
+          "industry_labor": 192.0,
+          "outside": -192.0,
+          "ces_quantity": 3522.2912135775578,
+          "utility": 188.0380668918608,
+          "W": 0.08969196584131023
+        }
+      }
+    }
+  }
+}

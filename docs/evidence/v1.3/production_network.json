@@ -1,0 +1,658 @@
+{
+  "format_version": "2",
+  "tool": "run_model",
+  "arguments": {
+    "model": {
+      "kind": "network.competitive",
+      "source": "EconSpec two-sector circular production example",
+      "factors": [
+        "labor",
+        "capital"
+      ],
+      "goods": [
+        "grain",
+        "tools"
+      ],
+      "numeraire": "grain",
+      "parameters": {
+        "farm_A": {
+          "domain": "positive",
+          "value": 4,
+          "source": "Farm technology in docs/network.md"
+        },
+        "share": {
+          "domain": "unit_interval",
+          "value": "1/2",
+          "source": "Equal shares in the workshop"
+        }
+      },
+      "resources": {
+        "labor": 2,
+        "capital": "1/2"
+      },
+      "households": [
+        {
+          "id": "workers",
+          "endowment": {
+            "labor": 2
+          },
+          "shares": {
+            "grain": "3/4",
+            "tools": "1/4"
+          },
+          "source": "Workers own labor and half of the workshop"
+        },
+        {
+          "id": "owners",
+          "endowment": {
+            "capital": "1/2"
+          },
+          "shares": {
+            "grain": "3/8",
+            "tools": "5/8"
+          },
+          "source": "Capital owners hold the other half of the workshop"
+        }
+      ],
+      "firms": [
+        {
+          "id": "farm",
+          "output": "grain",
+          "productivity": "$farm_A",
+          "inputs": {
+            "labor": "1/2",
+            "tools": "1/2"
+          },
+          "owners": {
+            "workers": 1
+          },
+          "source": "The farm combines labor and tools with constant returns"
+        },
+        {
+          "id": "workshop",
+          "output": "tools",
+          "productivity": 4,
+          "inputs": {
+            "capital": "1/4",
+            "grain": "1/4"
+          },
+          "owners": {
+            "workers": "$share",
+            "owners": "$share"
+          },
+          "source": "The workshop uses capital and grain with decreasing returns"
+        }
+      ],
+      "markets": [
+        "grain",
+        "tools",
+        "labor",
+        "capital"
+      ],
+      "market_sources": {
+        "grain": "Household grain demand plus workshop use equals farm output"
+      }
+    }
+  },
+  "result": {
+    "compiled": {
+      "model": {
+        "kind": "network.competitive",
+        "source": "EconSpec two-sector circular production example",
+        "factors": [
+          "labor",
+          "capital"
+        ],
+        "goods": [
+          "grain",
+          "tools"
+        ],
+        "numeraire": "grain",
+        "parameters": {
+          "farm_A": {
+            "domain": "positive",
+            "value": 4,
+            "source": "Farm technology in docs/network.md"
+          },
+          "share": {
+            "domain": "unit_interval",
+            "value": "1/2",
+            "source": "Equal shares in the workshop"
+          }
+        },
+        "resources": {
+          "labor": 2,
+          "capital": "1/2"
+        },
+        "households": [
+          {
+            "id": "workers",
+            "endowment": {
+              "labor": 2
+            },
+            "shares": {
+              "grain": "3/4",
+              "tools": "1/4"
+            },
+            "source": "Workers own labor and half of the workshop"
+          },
+          {
+            "id": "owners",
+            "endowment": {
+              "capital": "1/2"
+            },
+            "shares": {
+              "grain": "3/8",
+              "tools": "5/8"
+            },
+            "source": "Capital owners hold the other half of the workshop"
+          }
+        ],
+        "firms": [
+          {
+            "id": "farm",
+            "output": "grain",
+            "productivity": "$farm_A",
+            "inputs": {
+              "labor": "1/2",
+              "tools": "1/2"
+            },
+            "owners": {
+              "workers": 1
+            },
+            "source": "The farm combines labor and tools with constant returns"
+          },
+          {
+            "id": "workshop",
+            "output": "tools",
+            "productivity": 4,
+            "inputs": {
+              "capital": "1/4",
+              "grain": "1/4"
+            },
+            "owners": {
+              "workers": "$share",
+              "owners": "$share"
+            },
+            "source": "The workshop uses capital and grain with decreasing returns"
+          }
+        ],
+        "markets": [
+          "grain",
+          "tools",
+          "labor",
+          "capital"
+        ],
+        "market_sources": {
+          "grain": "Household grain demand plus workshop use equals farm output"
+        }
+      },
+      "numeraire": "grain",
+      "goods": [
+        "grain",
+        "tools"
+      ],
+      "factors": [
+        "labor",
+        "capital"
+      ],
+      "parameters": {
+        "farm_A": "4",
+        "share": "1/2"
+      },
+      "parameter_sources": {
+        "farm_A": "Farm technology in docs/network.md",
+        "share": "Equal shares in the workshop"
+      },
+      "variables": {
+        "p.labor": "positive",
+        "p.capital": "positive",
+        "p.grain": "positive",
+        "p.tools": "positive",
+        "I.workers": "positive",
+        "c.workers.grain": "positive",
+        "c.workers.tools": "positive",
+        "I.owners": "positive",
+        "c.owners.grain": "positive",
+        "c.owners.tools": "positive",
+        "output.farm": "positive",
+        "profit.farm": "nonnegative",
+        "input.farm.labor": "positive",
+        "input.farm.tools": "positive",
+        "output.workshop": "positive",
+        "profit.workshop": "positive",
+        "input.workshop.capital": "positive",
+        "input.workshop.grain": "positive"
+      },
+      "equations": [
+        {
+          "id": "income.workers",
+          "expression": "I.workers = (2)*p.labor + (1)*profit.farm + (1/2)*profit.workshop",
+          "variables": [
+            "I.workers",
+            "p.labor",
+            "profit.farm",
+            "profit.workshop"
+          ],
+          "source": "Workers own labor and half of the workshop",
+          "used_for_closure": true
+        },
+        {
+          "id": "demand.workers.grain",
+          "expression": "p.grain*c.workers.grain = (3/4)*I.workers",
+          "variables": [
+            "p.grain",
+            "c.workers.grain",
+            "I.workers"
+          ],
+          "source": "Workers own labor and half of the workshop",
+          "used_for_closure": true
+        },
+        {
+          "id": "demand.workers.tools",
+          "expression": "p.tools*c.workers.tools = (1/4)*I.workers",
+          "variables": [
+            "p.tools",
+            "c.workers.tools",
+            "I.workers"
+          ],
+          "source": "Workers own labor and half of the workshop",
+          "used_for_closure": true
+        },
+        {
+          "id": "budget.workers",
+          "expression": "p.grain*c.workers.grain + p.tools*c.workers.tools = I.workers",
+          "variables": [
+            "I.workers",
+            "p.grain",
+            "c.workers.grain",
+            "p.tools",
+            "c.workers.tools"
+          ],
+          "source": "Workers own labor and half of the workshop",
+          "used_for_closure": false
+        },
+        {
+          "id": "income.owners",
+          "expression": "I.owners = (1/2)*p.capital + (1/2)*profit.workshop",
+          "variables": [
+            "I.owners",
+            "p.capital",
+            "profit.workshop"
+          ],
+          "source": "Capital owners hold the other half of the workshop",
+          "used_for_closure": true
+        },
+        {
+          "id": "demand.owners.grain",
+          "expression": "p.grain*c.owners.grain = (3/8)*I.owners",
+          "variables": [
+            "p.grain",
+            "c.owners.grain",
+            "I.owners"
+          ],
+          "source": "Capital owners hold the other half of the workshop",
+          "used_for_closure": true
+        },
+        {
+          "id": "demand.owners.tools",
+          "expression": "p.tools*c.owners.tools = (5/8)*I.owners",
+          "variables": [
+            "p.tools",
+            "c.owners.tools",
+            "I.owners"
+          ],
+          "source": "Capital owners hold the other half of the workshop",
+          "used_for_closure": true
+        },
+        {
+          "id": "budget.owners",
+          "expression": "p.grain*c.owners.grain + p.tools*c.owners.tools = I.owners",
+          "variables": [
+            "I.owners",
+            "p.grain",
+            "c.owners.grain",
+            "p.tools",
+            "c.owners.tools"
+          ],
+          "source": "Capital owners hold the other half of the workshop",
+          "used_for_closure": false
+        },
+        {
+          "id": "optimality.farm.labor",
+          "expression": "p.labor*input.farm.labor = (1/2)*p.grain*output.farm",
+          "variables": [
+            "p.labor",
+            "input.farm.labor",
+            "p.grain",
+            "output.farm"
+          ],
+          "source": "The farm combines labor and tools with constant returns",
+          "used_for_closure": true
+        },
+        {
+          "id": "optimality.farm.tools",
+          "expression": "p.tools*input.farm.tools = (1/2)*p.grain*output.farm",
+          "variables": [
+            "p.tools",
+            "input.farm.tools",
+            "p.grain",
+            "output.farm"
+          ],
+          "source": "The farm combines labor and tools with constant returns",
+          "used_for_closure": true
+        },
+        {
+          "id": "technology.farm",
+          "expression": "output.farm = (4)*input.farm.labor^(1/2)*input.farm.tools^(1/2)",
+          "variables": [
+            "output.farm",
+            "input.farm.labor",
+            "input.farm.tools"
+          ],
+          "source": "The farm combines labor and tools with constant returns",
+          "used_for_closure": true
+        },
+        {
+          "id": "profit.farm",
+          "expression": "profit.farm + p.labor*input.farm.labor + p.tools*input.farm.tools = p.grain*output.farm",
+          "variables": [
+            "profit.farm",
+            "p.labor",
+            "input.farm.labor",
+            "p.tools",
+            "input.farm.tools",
+            "p.grain",
+            "output.farm"
+          ],
+          "source": "The farm combines labor and tools with constant returns",
+          "used_for_closure": true
+        },
+        {
+          "id": "returns.farm",
+          "expression": "profit.farm = (0)*p.grain*output.farm",
+          "variables": [
+            "profit.farm"
+          ],
+          "source": "The farm combines labor and tools with constant returns",
+          "used_for_closure": false
+        },
+        {
+          "id": "optimality.workshop.capital",
+          "expression": "p.capital*input.workshop.capital = (1/4)*p.tools*output.workshop",
+          "variables": [
+            "p.capital",
+            "input.workshop.capital",
+            "p.tools",
+            "output.workshop"
+          ],
+          "source": "The workshop uses capital and grain with decreasing returns",
+          "used_for_closure": true
+        },
+        {
+          "id": "optimality.workshop.grain",
+          "expression": "p.grain*input.workshop.grain = (1/4)*p.tools*output.workshop",
+          "variables": [
+            "p.grain",
+            "input.workshop.grain",
+            "p.tools",
+            "output.workshop"
+          ],
+          "source": "The workshop uses capital and grain with decreasing returns",
+          "used_for_closure": true
+        },
+        {
+          "id": "technology.workshop",
+          "expression": "output.workshop = (4)*input.workshop.capital^(1/4)*input.workshop.grain^(1/4)",
+          "variables": [
+            "output.workshop",
+            "input.workshop.capital",
+            "input.workshop.grain"
+          ],
+          "source": "The workshop uses capital and grain with decreasing returns",
+          "used_for_closure": true
+        },
+        {
+          "id": "profit.workshop",
+          "expression": "profit.workshop + p.capital*input.workshop.capital + p.grain*input.workshop.grain = p.tools*output.workshop",
+          "variables": [
+            "profit.workshop",
+            "p.capital",
+            "input.workshop.capital",
+            "p.grain",
+            "input.workshop.grain",
+            "p.tools",
+            "output.workshop"
+          ],
+          "source": "The workshop uses capital and grain with decreasing returns",
+          "used_for_closure": true
+        },
+        {
+          "id": "returns.workshop",
+          "expression": "profit.workshop = (1/2)*p.tools*output.workshop",
+          "variables": [
+            "profit.workshop",
+            "p.tools",
+            "output.workshop"
+          ],
+          "source": "The workshop uses capital and grain with decreasing returns",
+          "used_for_closure": false
+        },
+        {
+          "id": "market.labor",
+          "expression": "input.farm.labor = 2",
+          "variables": [
+            "input.farm.labor"
+          ],
+          "source": "model.markets[2]",
+          "used_for_closure": true
+        },
+        {
+          "id": "market.capital",
+          "expression": "input.workshop.capital = 1/2",
+          "variables": [
+            "input.workshop.capital"
+          ],
+          "source": "model.markets[3]",
+          "used_for_closure": true
+        },
+        {
+          "id": "market.grain",
+          "expression": "input.workshop.grain + c.workers.grain + c.owners.grain = output.farm",
+          "variables": [
+            "input.workshop.grain",
+            "c.workers.grain",
+            "c.owners.grain",
+            "output.farm"
+          ],
+          "source": "Household grain demand plus workshop use equals farm output",
+          "used_for_closure": false
+        },
+        {
+          "id": "market.tools",
+          "expression": "input.farm.tools + c.workers.tools + c.owners.tools = output.workshop",
+          "variables": [
+            "input.farm.tools",
+            "c.workers.tools",
+            "c.owners.tools",
+            "output.workshop"
+          ],
+          "source": "model.markets[1]",
+          "used_for_closure": true
+        },
+        {
+          "id": "normalization",
+          "expression": "p.grain = 1",
+          "variables": [
+            "p.grain"
+          ],
+          "source": "model.numeraire",
+          "used_for_closure": true
+        }
+      ],
+      "returns_to_scale": {
+        "farm": "constant",
+        "workshop": "decreasing"
+      },
+      "reduced_system": {
+        "goods": [
+          "grain",
+          "tools"
+        ],
+        "households": [
+          "workers",
+          "owners"
+        ],
+        "income_coefficients": [
+          [
+            "1/2",
+            "1/4"
+          ],
+          [
+            "0",
+            "1/2"
+          ]
+        ],
+        "sales_feedback": [
+          [
+            "3/8",
+            "5/8"
+          ],
+          [
+            "5/8",
+            "3/8"
+          ]
+        ],
+        "sales_matrix": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "-5/8",
+            "5/8"
+          ]
+        ],
+        "sales_rhs": [
+          1,
+          0
+        ],
+        "log_price_matrix": [
+          [
+            "1",
+            "-1/2"
+          ],
+          [
+            "-1/4",
+            "1"
+          ]
+        ],
+        "log_price_rhs": "(1-sum(a))*log(V) - log(A) - sum(a*log(a)) + sum_factors(a*log(w))",
+        "factor_prices": "w[k] = sum_j a[k,j]*V[j] / resources[k]",
+        "dropped_market": "grain",
+        "normalization": "Set gross sales of the first product to one, then divide all nominal values by the numeraire price."
+      },
+      "diagnostics": {
+        "unknowns": 18,
+        "active_equations": 18,
+        "structural_rank": 18,
+        "dropped_market": "grain",
+        "intermediate_spectral_radius_below_one": true,
+        "sales_flow_strongly_connected": true,
+        "positive_final_or_indirect_demand": true
+      }
+    },
+    "solution": {
+      "status": "verified",
+      "converged": true,
+      "candidate": {
+        "prices": {
+          "labor": 2.0,
+          "capital": 4.0,
+          "grain": 1.0,
+          "tools": 2.0
+        },
+        "incomes": {
+          "workers": 6.0,
+          "owners": 4.0
+        },
+        "allocations": {
+          "workers": {
+            "grain": 4.5,
+            "tools": 0.75
+          },
+          "owners": {
+            "grain": 1.5,
+            "tools": 1.25
+          }
+        },
+        "firms": {
+          "farm": {
+            "inputs": {
+              "labor": 2.0,
+              "tools": 2.0
+            },
+            "output": 8.0,
+            "profit": 0.0
+          },
+          "workshop": {
+            "inputs": {
+              "capital": 0.5,
+              "grain": 2.0
+            },
+            "output": 4.0,
+            "profit": 4.0
+          }
+        }
+      },
+      "sales_relative_to_first": {
+        "grain": "1",
+        "tools": "1"
+      },
+      "checks": {
+        "valid": true,
+        "residual": 0.0,
+        "tolerance": 1e-10,
+        "residuals": {
+          "normalization": 0.0,
+          "optimality.farm.labor": 0.0,
+          "optimality.farm.tools": 0.0,
+          "technology.farm": 0.0,
+          "profit.farm": 0.0,
+          "returns.farm": 0.0,
+          "optimality.workshop.capital": 0.0,
+          "optimality.workshop.grain": 0.0,
+          "technology.workshop": 0.0,
+          "profit.workshop": 0.0,
+          "returns.workshop": 0.0,
+          "income.workers": 0.0,
+          "demand.workers.grain": 0.0,
+          "demand.workers.tools": 0.0,
+          "budget.workers": 0.0,
+          "income.owners": 0.0,
+          "demand.owners.grain": 0.0,
+          "demand.owners.tools": 0.0,
+          "budget.owners": 0.0,
+          "market.labor": 0.0,
+          "market.capital": 0.0,
+          "market.grain": 0.0,
+          "market.tools": 0.0
+        },
+        "households": {
+          "workers": 0.0,
+          "owners": 0.0
+        },
+        "firms": {
+          "farm": 0.0,
+          "workshop": 0.0
+        },
+        "markets": {
+          "labor": 0.0,
+          "capital": 0.0,
+          "grain": 0.0,
+          "tools": 0.0
+        }
+      }
+    }
+  }
+}

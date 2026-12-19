@@ -1,0 +1,44 @@
+{
+  "kind": "economy.system",
+  "source": "Consumer and producer with a binding labor-input cap. The prices are in units of consumption.",
+  "parameters": {
+    "A": {"value": 2, "domain": "positive", "source": "Firm productivity"},
+    "T": {"value": 1, "domain": "positive", "source": "Household time endowment"},
+    "psi": {"value": 0.5, "domain": "positive", "source": "Relative preference for leisure"},
+    "cap": {"value": 0.25, "domain": "positive", "source": "Physical ceiling on employment"}
+  },
+  "variables": [
+    {"id": "p", "initial": 1, "domain": "positive"},
+    {"id": "w", "initial": 1, "domain": "positive"},
+    {"id": "l", "initial": 0.4, "domain": "positive"},
+    {"id": "c", "initial": 1.2, "domain": "positive"},
+    {"id": "h", "initial": 0.4, "domain": "positive"},
+    {"id": "pi", "initial": 0.5, "domain": "real"}
+  ],
+  "numeraire": "p",
+  "agents": [
+    {
+      "id": "household",
+      "controls": ["c", "l"],
+      "objective": "log(c) + psi * log(T - l)",
+      "constraints": [
+        {"id": "budget", "expression": "p * c = w * l + pi", "source": "Household owns the entire firm"}
+      ],
+      "source": "Price-taking household with an endogenous labor choice"
+    },
+    {
+      "id": "firm",
+      "controls": ["h"],
+      "objective": "p * A * sqrt(h) - w * h",
+      "constraints": [
+        {"id": "cap", "expression": "h <= cap", "source": "Employment cannot exceed cap"}
+      ],
+      "source": "Price-taking producer"
+    }
+  ],
+  "equations": [
+    {"id": "profit", "expression": "pi = p * A * sqrt(h) - w * h", "source": "Distributed profit"},
+    {"id": "labor", "expression": "l = h", "source": "Labor market"},
+    {"id": "goods", "expression": "c = A * sqrt(h)", "source": "Product market, independently checked", "check_only": true}
+  ]
+}

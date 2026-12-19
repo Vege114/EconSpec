@@ -1,0 +1,13 @@
+{
+  "kind": "trade.heckscher_ohlin",
+  "numeraire": "cloth",
+  "goods": [
+    {"id": "machines", "capital_share": 0.7, "productivity": 1.3, "demand_share": 0.45},
+    {"id": "cloth", "capital_share": 0.3, "productivity": 1, "demand_share": 0.55}
+  ],
+  "countries": [
+    {"id": "North", "labor": 90, "capital": 180},
+    {"id": "South", "labor": 110, "capital": 70}
+  ],
+  "source": "Illustrative two-country example with common technologies and preferences."
+}

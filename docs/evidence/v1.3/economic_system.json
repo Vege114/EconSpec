@@ -1,0 +1,470 @@
+{
+  "format_version": "2",
+  "tool": "run_model",
+  "arguments": {
+    "model": {
+      "kind": "economy.system",
+      "source": "Consumer and producer with a binding labor-input cap. The prices are in units of consumption.",
+      "parameters": {
+        "A": {
+          "value": 2,
+          "domain": "positive",
+          "source": "Firm productivity"
+        },
+        "T": {
+          "value": 1,
+          "domain": "positive",
+          "source": "Household time endowment"
+        },
+        "psi": {
+          "value": "0.5",
+          "domain": "positive",
+          "source": "Relative preference for leisure"
+        },
+        "cap": {
+          "value": "0.25",
+          "domain": "positive",
+          "source": "Physical ceiling on employment"
+        }
+      },
+      "variables": [
+        {
+          "id": "p",
+          "initial": 1,
+          "domain": "positive"
+        },
+        {
+          "id": "w",
+          "initial": 1,
+          "domain": "positive"
+        },
+        {
+          "id": "l",
+          "initial": "0.4",
+          "domain": "positive"
+        },
+        {
+          "id": "c",
+          "initial": "1.2",
+          "domain": "positive"
+        },
+        {
+          "id": "h",
+          "initial": "0.4",
+          "domain": "positive"
+        },
+        {
+          "id": "pi",
+          "initial": "0.5",
+          "domain": "real"
+        }
+      ],
+      "numeraire": "p",
+      "agents": [
+        {
+          "id": "household",
+          "controls": [
+            "c",
+            "l"
+          ],
+          "objective": "log(c) + psi * log(T - l)",
+          "constraints": [
+            {
+              "id": "budget",
+              "expression": "p * c = w * l + pi",
+              "source": "Household owns the entire firm"
+            }
+          ],
+          "source": "Price-taking household with an endogenous labor choice"
+        },
+        {
+          "id": "firm",
+          "controls": [
+            "h"
+          ],
+          "objective": "p * A * sqrt(h) - w * h",
+          "constraints": [
+            {
+              "id": "cap",
+              "expression": "h <= cap",
+              "source": "Employment cannot exceed cap"
+            }
+          ],
+          "source": "Price-taking producer"
+        }
+      ],
+      "equations": [
+        {
+          "id": "profit",
+          "expression": "pi = p * A * sqrt(h) - w * h",
+          "source": "Distributed profit"
+        },
+        {
+          "id": "labor",
+          "expression": "l = h",
+          "source": "Labor market"
+        },
+        {
+          "id": "goods",
+          "expression": "c = A * sqrt(h)",
+          "source": "Product market, independently checked",
+          "check_only": true
+        }
+      ]
+    }
+  },
+  "result": {
+    "compiled": {
+      "kind": "economy.system",
+      "model": {
+        "kind": "economy.system",
+        "source": "Consumer and producer with a binding labor-input cap. The prices are in units of consumption.",
+        "parameters": {
+          "A": {
+            "value": 2,
+            "domain": "positive",
+            "source": "Firm productivity"
+          },
+          "T": {
+            "value": 1,
+            "domain": "positive",
+            "source": "Household time endowment"
+          },
+          "psi": {
+            "value": "0.5",
+            "domain": "positive",
+            "source": "Relative preference for leisure"
+          },
+          "cap": {
+            "value": "0.25",
+            "domain": "positive",
+            "source": "Physical ceiling on employment"
+          }
+        },
+        "variables": [
+          {
+            "id": "p",
+            "initial": 1,
+            "domain": "positive"
+          },
+          {
+            "id": "w",
+            "initial": 1,
+            "domain": "positive"
+          },
+          {
+            "id": "l",
+            "initial": "0.4",
+            "domain": "positive"
+          },
+          {
+            "id": "c",
+            "initial": "1.2",
+            "domain": "positive"
+          },
+          {
+            "id": "h",
+            "initial": "0.4",
+            "domain": "positive"
+          },
+          {
+            "id": "pi",
+            "initial": "0.5",
+            "domain": "real"
+          }
+        ],
+        "numeraire": "p",
+        "agents": [
+          {
+            "id": "household",
+            "controls": [
+              "c",
+              "l"
+            ],
+            "objective": "log(c) + psi * log(T - l)",
+            "constraints": [
+              {
+                "id": "budget",
+                "expression": "p * c = w * l + pi",
+                "source": "Household owns the entire firm"
+              }
+            ],
+            "source": "Price-taking household with an endogenous labor choice"
+          },
+          {
+            "id": "firm",
+            "controls": [
+              "h"
+            ],
+            "objective": "p * A * sqrt(h) - w * h",
+            "constraints": [
+              {
+                "id": "cap",
+                "expression": "h <= cap",
+                "source": "Employment cannot exceed cap"
+              }
+            ],
+            "source": "Price-taking producer"
+          }
+        ],
+        "equations": [
+          {
+            "id": "profit",
+            "expression": "pi = p * A * sqrt(h) - w * h",
+            "source": "Distributed profit"
+          },
+          {
+            "id": "labor",
+            "expression": "l = h",
+            "source": "Labor market"
+          },
+          {
+            "id": "goods",
+            "expression": "c = A * sqrt(h)",
+            "source": "Product market, independently checked",
+            "check_only": true
+          }
+        ]
+      },
+      "parameters": {
+        "A": 2.0,
+        "T": 1.0,
+        "psi": 0.5,
+        "cap": 0.25
+      },
+      "variables": {
+        "p": "positive",
+        "w": "positive",
+        "l": "positive",
+        "c": "positive",
+        "h": "positive",
+        "pi": "real",
+        "mu_household_budget": "real",
+        "mu_firm_cap": "nonnegative"
+      },
+      "numeraire": "p",
+      "agents": [
+        {
+          "id": "household",
+          "controls": [
+            "c",
+            "l"
+          ],
+          "objective": "(log(c) + (psi * log((T - l))))",
+          "constraints": [
+            "household.budget"
+          ],
+          "source": "Price-taking household with an endogenous labor choice"
+        },
+        {
+          "id": "firm",
+          "controls": [
+            "h"
+          ],
+          "objective": "(((p * A) * sqrt(h)) - (w * h))",
+          "constraints": [
+            "firm.cap"
+          ],
+          "source": "Price-taking producer"
+        }
+      ],
+      "convention": "Maximize each private objective with other variables fixed. Add multiplier times right minus left for = or <=, and left minus right for >=.",
+      "equations": [
+        {
+          "id": "stationarity.household.c",
+          "expression": "((1 / c) + (mu_household_budget * (0 - p))) = 0",
+          "source": "Price-taking household with an endogenous labor choice",
+          "field": "model.agents[0].objective",
+          "used_for_closure": true,
+          "variables": [
+            "c",
+            "mu_household_budget",
+            "p"
+          ]
+        },
+        {
+          "id": "stationarity.household.l",
+          "expression": "((psi * (-1 / (T - l))) + (mu_household_budget * w)) = 0",
+          "source": "Price-taking household with an endogenous labor choice",
+          "field": "model.agents[0].objective",
+          "used_for_closure": true,
+          "variables": [
+            "l",
+            "mu_household_budget",
+            "w"
+          ]
+        },
+        {
+          "id": "stationarity.firm.h",
+          "expression": "((((p * A) * (1 / (2 * sqrt(h)))) - w) + (mu_firm_cap * -1)) = 0",
+          "source": "Price-taking producer",
+          "field": "model.agents[1].objective",
+          "used_for_closure": true,
+          "variables": [
+            "h",
+            "mu_firm_cap",
+            "p",
+            "w"
+          ]
+        },
+        {
+          "id": "household.budget",
+          "expression": "(p * c) = ((w * l) + pi)",
+          "source": "Household owns the entire firm",
+          "field": "model.agents[0].constraints[0].expression",
+          "used_for_closure": true,
+          "variables": [
+            "c",
+            "l",
+            "p",
+            "pi",
+            "w"
+          ],
+          "multiplier": "mu_household_budget"
+        },
+        {
+          "id": "firm.cap",
+          "expression": "0 <= mu_firm_cap ⟂ (cap - h) >= 0",
+          "source": "Employment cannot exceed cap",
+          "field": "model.agents[1].constraints[0].expression",
+          "used_for_closure": true,
+          "variables": [
+            "h",
+            "mu_firm_cap"
+          ],
+          "multiplier": "mu_firm_cap"
+        },
+        {
+          "id": "system.profit",
+          "expression": "pi = (((p * A) * sqrt(h)) - (w * h))",
+          "source": "Distributed profit",
+          "field": "model.equations[0].expression",
+          "used_for_closure": true,
+          "variables": [
+            "h",
+            "p",
+            "pi",
+            "w"
+          ]
+        },
+        {
+          "id": "system.labor",
+          "expression": "l = h",
+          "source": "Labor market",
+          "field": "model.equations[1].expression",
+          "used_for_closure": true,
+          "variables": [
+            "h",
+            "l"
+          ]
+        },
+        {
+          "id": "system.goods",
+          "expression": "c = (A * sqrt(h))",
+          "source": "Product market, independently checked",
+          "field": "model.equations[2].expression",
+          "used_for_closure": false,
+          "variables": [
+            "c",
+            "h"
+          ]
+        },
+        {
+          "id": "numeraire",
+          "expression": "p = 1",
+          "source": "Price normalization",
+          "field": "model.numeraire",
+          "used_for_closure": true,
+          "variables": [
+            "p"
+          ]
+        }
+      ],
+      "diagnostics": {
+        "unknowns": 8,
+        "closure_equations": 8,
+        "structural_rank": 8,
+        "check_only": 1,
+        "square": true
+      },
+      "scope": "First-order candidates only. Structural rank does not prove regularity, existence, sufficiency or uniqueness."
+    },
+    "solution": {
+      "status": "candidate",
+      "converged": true,
+      "solver": {
+        "method": "active_set_damped_newton",
+        "starts": 1,
+        "max_iterations": 60,
+        "attempts": [
+          {
+            "start": 0,
+            "active": [],
+            "iterations": 4,
+            "residual": 1.014521799902468e-12,
+            "outcome": "rejected",
+            "condition": "firm.cap",
+            "verification_residual": 0.2499999999996233
+          },
+          {
+            "start": 0,
+            "active": [
+              "firm.cap"
+            ],
+            "iterations": 4,
+            "residual": 2.220446049250313e-16,
+            "outcome": "verified_candidate",
+            "candidate_index": 0
+          }
+        ],
+        "distinct_candidates": 1,
+        "existence_proved": false,
+        "uniqueness_proved": false,
+        "optimality_proved": false
+      },
+      "candidate": {
+        "values": {
+          "p": 1.0,
+          "w": 0.6666666666666666,
+          "l": 0.25,
+          "c": 1.0,
+          "h": 0.25,
+          "pi": 0.8333333333333333
+        },
+        "multipliers": {
+          "mu_household_budget": 1.0,
+          "mu_firm_cap": 1.3333333333333333
+        }
+      },
+      "checks": {
+        "tolerance": 1e-08,
+        "scope": "first_order_and_market_conditions",
+        "optimality_proved": false,
+        "valid": true,
+        "residual": 1.1102230246251565e-16,
+        "residuals": {
+          "household.budget": -1.1102230246251565e-16,
+          "stationarity.household.c": 0.0,
+          "stationarity.household.l": 0.0,
+          "tangent.household": 0.0,
+          "firm.cap": 0.0,
+          "dual.firm.cap": 0.0,
+          "complementarity.firm.cap": 0.0,
+          "stationarity.firm.h": 8.326672684688673e-17,
+          "tangent.firm": 0.0,
+          "system.profit": -1.1102230246251565e-16,
+          "system.labor": 0.0,
+          "system.goods": 0.0,
+          "numeraire": 0.0
+        },
+        "objectives": {
+          "household": -0.14384103622589045,
+          "firm": 0.8333333333333334
+        },
+        "slacks": {
+          "firm.cap": 0.0
+        }
+      }
+    }
+  }
+}

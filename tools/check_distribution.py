@@ -128,6 +128,12 @@ def check_install(work, version, wheel, evidence, check_lean):
         "v1.0/study.json",
         "v1.2/instrument_mix.json",
         "v1.2/households.json",
+        "v1.3/economic_system.json",
+        "v1.3/cournot.json",
+        "v1.3/production_network.json",
+        "v1.3/factor_trade.json",
+        "v1.3/compute_trade.json",
+        "v1.3/varieties.json",
     ):
         replay = json.loads(run(cli, "replay", evidence / rel))
         if replay["status"] != "reproduced":

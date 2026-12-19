@@ -1,0 +1,1596 @@
+{
+  "format_version": "2",
+  "tool": "run_model",
+  "arguments": {
+    "model": {
+      "kind": "trade.heckscher_ohlin",
+      "numeraire": "cloth",
+      "goods": [
+        {
+          "id": "machines",
+          "capital_share": "0.7",
+          "productivity": "1.3",
+          "demand_share": "0.45"
+        },
+        {
+          "id": "cloth",
+          "capital_share": "0.3",
+          "productivity": 1,
+          "demand_share": "0.55"
+        }
+      ],
+      "countries": [
+        {
+          "id": "North",
+          "labor": 90,
+          "capital": 180
+        },
+        {
+          "id": "South",
+          "labor": 110,
+          "capital": 70
+        }
+      ],
+      "source": "Illustrative two-country example with common technologies and preferences."
+    }
+  },
+  "result": {
+    "compiled": {
+      "kind": "trade.heckscher_ohlin",
+      "model": {
+        "kind": "trade.heckscher_ohlin",
+        "numeraire": "cloth",
+        "goods": [
+          {
+            "id": "machines",
+            "capital_share": "7/10",
+            "productivity": "13/10",
+            "demand_share": "9/20"
+          },
+          {
+            "id": "cloth",
+            "capital_share": "3/10",
+            "productivity": "1",
+            "demand_share": "11/20"
+          }
+        ],
+        "countries": [
+          {
+            "id": "North",
+            "labor": "90",
+            "capital": "180"
+          },
+          {
+            "id": "South",
+            "labor": "110",
+            "capital": "70"
+          }
+        ],
+        "source": "Illustrative two-country example with common technologies and preferences."
+      },
+      "source": "Illustrative two-country example with common technologies and preferences.",
+      "numeraire": "cloth",
+      "assumptions": [
+        "Common constant-returns technology for each good, perfect competition, no trade costs.",
+        "Labor and capital move across industries only within their own country.",
+        "One household per country owns its factors. Common Cobb–Douglas expenditure shares.",
+        "No transfers, borrowing, trade taxes or remittances."
+      ],
+      "parameters": {
+        "capital_share.machines": "7/10",
+        "productivity.machines": "13/10",
+        "demand_share.machines": "9/20",
+        "capital_share.cloth": "3/10",
+        "productivity.cloth": "1",
+        "demand_share.cloth": "11/20",
+        "endowment.labor.North": "90",
+        "endowment.capital.North": "180",
+        "endowment.labor.South": "110",
+        "endowment.capital.South": "70"
+      },
+      "variables": {
+        "price.machines": "positive",
+        "price.cloth": "positive",
+        "wage.North": "positive",
+        "rental.North": "positive",
+        "income.North": "positive",
+        "price_index.North": "positive",
+        "real_income.North": "positive",
+        "W.North": "real",
+        "unit_cost.North.machines": "positive",
+        "output.North.machines": "nonnegative",
+        "labor.North.machines": "nonnegative",
+        "capital.North.machines": "nonnegative",
+        "consumption.North.machines": "positive",
+        "net_exports.North.machines": "real",
+        "unit_cost.North.cloth": "positive",
+        "output.North.cloth": "nonnegative",
+        "labor.North.cloth": "nonnegative",
+        "capital.North.cloth": "nonnegative",
+        "consumption.North.cloth": "positive",
+        "net_exports.North.cloth": "real",
+        "wage.South": "positive",
+        "rental.South": "positive",
+        "income.South": "positive",
+        "price_index.South": "positive",
+        "real_income.South": "positive",
+        "W.South": "real",
+        "unit_cost.South.machines": "positive",
+        "output.South.machines": "nonnegative",
+        "labor.South.machines": "nonnegative",
+        "capital.South.machines": "nonnegative",
+        "consumption.South.machines": "positive",
+        "net_exports.South.machines": "real",
+        "unit_cost.South.cloth": "positive",
+        "output.South.cloth": "nonnegative",
+        "labor.South.cloth": "nonnegative",
+        "capital.South.cloth": "nonnegative",
+        "consumption.South.cloth": "positive",
+        "net_exports.South.cloth": "real"
+      },
+      "equations": [
+        {
+          "id": "normalization",
+          "expression": "price.cloth = 1",
+          "variables": [
+            "price.cloth"
+          ],
+          "source": "model.numeraire",
+          "used_for_closure": true
+        },
+        {
+          "id": "cost.North.machines",
+          "expression": "unit_cost.North.machines = rental.North^capital_share.machines * wage.North^(1-capital_share.machines) / productivity.machines",
+          "variables": [
+            "unit_cost.North.machines",
+            "rental.North",
+            "wage.North"
+          ],
+          "source": "model.goods[0]",
+          "used_for_closure": true
+        },
+        {
+          "id": "activity.North.machines",
+          "expression": "0 <= output.North.machines ⟂ unit_cost.North.machines - price.machines >= 0",
+          "variables": [
+            "output.North.machines",
+            "unit_cost.North.machines",
+            "price.machines"
+          ],
+          "source": "model.goods[0]",
+          "used_for_closure": true
+        },
+        {
+          "id": "capital_demand.North.machines",
+          "expression": "rental.North*capital.North.machines = capital_share.machines*price.machines*output.North.machines",
+          "variables": [
+            "rental.North",
+            "capital.North.machines",
+            "price.machines",
+            "output.North.machines"
+          ],
+          "source": "model.goods[0]",
+          "used_for_closure": true
+        },
+        {
+          "id": "labor_demand.North.machines",
+          "expression": "wage.North*labor.North.machines = (1-capital_share.machines)*price.machines*output.North.machines",
+          "variables": [
+            "wage.North",
+            "labor.North.machines",
+            "price.machines",
+            "output.North.machines"
+          ],
+          "source": "model.goods[0]",
+          "used_for_closure": true
+        },
+        {
+          "id": "demand.North.machines",
+          "expression": "price.machines*consumption.North.machines = demand_share.machines*income.North",
+          "variables": [
+            "price.machines",
+            "consumption.North.machines",
+            "income.North"
+          ],
+          "source": "model.goods[0]",
+          "used_for_closure": true
+        },
+        {
+          "id": "exports.North.machines",
+          "expression": "net_exports.North.machines = output.North.machines - consumption.North.machines",
+          "variables": [
+            "net_exports.North.machines",
+            "output.North.machines",
+            "consumption.North.machines"
+          ],
+          "source": "model.countries[0]",
+          "used_for_closure": true
+        },
+        {
+          "id": "technology.North.machines",
+          "expression": "output.North.machines = productivity.machines*(capital.North.machines/capital_share.machines)^capital_share.machines*(labor.North.machines/(1-capital_share.machines))^(1-capital_share.machines)",
+          "variables": [
+            "output.North.machines",
+            "capital.North.machines",
+            "labor.North.machines"
+          ],
+          "source": "model.goods[0]",
+          "used_for_closure": false
+        },
+        {
+          "id": "profit.North.machines",
+          "expression": "price.machines*output.North.machines = rental.North*capital.North.machines+wage.North*labor.North.machines",
+          "variables": [
+            "price.machines",
+            "output.North.machines",
+            "rental.North",
+            "capital.North.machines",
+            "wage.North",
+            "labor.North.machines"
+          ],
+          "source": "model.goods[0]",
+          "used_for_closure": false
+        },
+        {
+          "id": "no_entry.North.machines",
+          "expression": "price.machines <= unit_cost.North.machines",
+          "variables": [
+            "price.machines",
+            "unit_cost.North.machines"
+          ],
+          "source": "model.goods[0]",
+          "used_for_closure": false
+        },
+        {
+          "id": "cost.North.cloth",
+          "expression": "unit_cost.North.cloth = rental.North^capital_share.cloth * wage.North^(1-capital_share.cloth) / productivity.cloth",
+          "variables": [
+            "unit_cost.North.cloth",
+            "rental.North",
+            "wage.North"
+          ],
+          "source": "model.goods[1]",
+          "used_for_closure": true
+        },
+        {
+          "id": "activity.North.cloth",
+          "expression": "0 <= output.North.cloth ⟂ unit_cost.North.cloth - price.cloth >= 0",
+          "variables": [
+            "output.North.cloth",
+            "unit_cost.North.cloth",
+            "price.cloth"
+          ],
+          "source": "model.goods[1]",
+          "used_for_closure": true
+        },
+        {
+          "id": "capital_demand.North.cloth",
+          "expression": "rental.North*capital.North.cloth = capital_share.cloth*price.cloth*output.North.cloth",
+          "variables": [
+            "rental.North",
+            "capital.North.cloth",
+            "price.cloth",
+            "output.North.cloth"
+          ],
+          "source": "model.goods[1]",
+          "used_for_closure": true
+        },
+        {
+          "id": "labor_demand.North.cloth",
+          "expression": "wage.North*labor.North.cloth = (1-capital_share.cloth)*price.cloth*output.North.cloth",
+          "variables": [
+            "wage.North",
+            "labor.North.cloth",
+            "price.cloth",
+            "output.North.cloth"
+          ],
+          "source": "model.goods[1]",
+          "used_for_closure": true
+        },
+        {
+          "id": "demand.North.cloth",
+          "expression": "price.cloth*consumption.North.cloth = demand_share.cloth*income.North",
+          "variables": [
+            "price.cloth",
+            "consumption.North.cloth",
+            "income.North"
+          ],
+          "source": "model.goods[1]",
+          "used_for_closure": true
+        },
+        {
+          "id": "exports.North.cloth",
+          "expression": "net_exports.North.cloth = output.North.cloth - consumption.North.cloth",
+          "variables": [
+            "net_exports.North.cloth",
+            "output.North.cloth",
+            "consumption.North.cloth"
+          ],
+          "source": "model.countries[0]",
+          "used_for_closure": true
+        },
+        {
+          "id": "technology.North.cloth",
+          "expression": "output.North.cloth = productivity.cloth*(capital.North.cloth/capital_share.cloth)^capital_share.cloth*(labor.North.cloth/(1-capital_share.cloth))^(1-capital_share.cloth)",
+          "variables": [
+            "output.North.cloth",
+            "capital.North.cloth",
+            "labor.North.cloth"
+          ],
+          "source": "model.goods[1]",
+          "used_for_closure": false
+        },
+        {
+          "id": "profit.North.cloth",
+          "expression": "price.cloth*output.North.cloth = rental.North*capital.North.cloth+wage.North*labor.North.cloth",
+          "variables": [
+            "price.cloth",
+            "output.North.cloth",
+            "rental.North",
+            "capital.North.cloth",
+            "wage.North",
+            "labor.North.cloth"
+          ],
+          "source": "model.goods[1]",
+          "used_for_closure": false
+        },
+        {
+          "id": "no_entry.North.cloth",
+          "expression": "price.cloth <= unit_cost.North.cloth",
+          "variables": [
+            "price.cloth",
+            "unit_cost.North.cloth"
+          ],
+          "source": "model.goods[1]",
+          "used_for_closure": false
+        },
+        {
+          "id": "labor_market.North",
+          "expression": "labor.North.machines + labor.North.cloth = endowment.labor.North",
+          "variables": [
+            "labor.North.machines",
+            "labor.North.cloth"
+          ],
+          "source": "model.countries[0]",
+          "used_for_closure": true
+        },
+        {
+          "id": "capital_market.North",
+          "expression": "capital.North.machines + capital.North.cloth = endowment.capital.North",
+          "variables": [
+            "capital.North.machines",
+            "capital.North.cloth"
+          ],
+          "source": "model.countries[0]",
+          "used_for_closure": true
+        },
+        {
+          "id": "income.North",
+          "expression": "income.North = wage.North*endowment.labor.North+rental.North*endowment.capital.North",
+          "variables": [
+            "income.North",
+            "wage.North",
+            "rental.North"
+          ],
+          "source": "model.countries[0]",
+          "used_for_closure": true
+        },
+        {
+          "id": "price_index.North",
+          "expression": "price_index.North = (price.machines/demand_share.machines)^demand_share.machines * (price.cloth/demand_share.cloth)^demand_share.cloth",
+          "variables": [
+            "price_index.North",
+            "price.machines",
+            "price.cloth"
+          ],
+          "source": "model.goods",
+          "used_for_closure": true
+        },
+        {
+          "id": "real_income.North",
+          "expression": "real_income.North*price_index.North = income.North",
+          "variables": [
+            "real_income.North",
+            "price_index.North",
+            "income.North"
+          ],
+          "source": "model.countries[0]",
+          "used_for_closure": true
+        },
+        {
+          "id": "welfare.North",
+          "expression": "W.North = log(real_income.North)",
+          "variables": [
+            "W.North",
+            "real_income.North"
+          ],
+          "source": "model.countries[0]",
+          "used_for_closure": true
+        },
+        {
+          "id": "utility.North",
+          "expression": "real_income.North = consumption.North.machines^demand_share.machines * consumption.North.cloth^demand_share.cloth",
+          "variables": [
+            "real_income.North",
+            "consumption.North.machines",
+            "consumption.North.cloth"
+          ],
+          "source": "model.goods",
+          "used_for_closure": false
+        },
+        {
+          "id": "budget.North",
+          "expression": "price.machines*consumption.North.machines + price.cloth*consumption.North.cloth = income.North",
+          "variables": [
+            "income.North",
+            "price.machines",
+            "consumption.North.machines",
+            "price.cloth",
+            "consumption.North.cloth"
+          ],
+          "source": "model.countries[0]",
+          "used_for_closure": false
+        },
+        {
+          "id": "trade_balance.North",
+          "expression": "price.machines*net_exports.North.machines + price.cloth*net_exports.North.cloth = 0",
+          "variables": [
+            "price.machines",
+            "net_exports.North.machines",
+            "price.cloth",
+            "net_exports.North.cloth"
+          ],
+          "source": "model.countries[0]",
+          "used_for_closure": false
+        },
+        {
+          "id": "cost.South.machines",
+          "expression": "unit_cost.South.machines = rental.South^capital_share.machines * wage.South^(1-capital_share.machines) / productivity.machines",
+          "variables": [
+            "unit_cost.South.machines",
+            "rental.South",
+            "wage.South"
+          ],
+          "source": "model.goods[0]",
+          "used_for_closure": true
+        },
+        {
+          "id": "activity.South.machines",
+          "expression": "0 <= output.South.machines ⟂ unit_cost.South.machines - price.machines >= 0",
+          "variables": [
+            "output.South.machines",
+            "unit_cost.South.machines",
+            "price.machines"
+          ],
+          "source": "model.goods[0]",
+          "used_for_closure": true
+        },
+        {
+          "id": "capital_demand.South.machines",
+          "expression": "rental.South*capital.South.machines = capital_share.machines*price.machines*output.South.machines",
+          "variables": [
+            "rental.South",
+            "capital.South.machines",
+            "price.machines",
+            "output.South.machines"
+          ],
+          "source": "model.goods[0]",
+          "used_for_closure": true
+        },
+        {
+          "id": "labor_demand.South.machines",
+          "expression": "wage.South*labor.South.machines = (1-capital_share.machines)*price.machines*output.South.machines",
+          "variables": [
+            "wage.South",
+            "labor.South.machines",
+            "price.machines",
+            "output.South.machines"
+          ],
+          "source": "model.goods[0]",
+          "used_for_closure": true
+        },
+        {
+          "id": "demand.South.machines",
+          "expression": "price.machines*consumption.South.machines = demand_share.machines*income.South",
+          "variables": [
+            "price.machines",
+            "consumption.South.machines",
+            "income.South"
+          ],
+          "source": "model.goods[0]",
+          "used_for_closure": true
+        },
+        {
+          "id": "exports.South.machines",
+          "expression": "net_exports.South.machines = output.South.machines - consumption.South.machines",
+          "variables": [
+            "net_exports.South.machines",
+            "output.South.machines",
+            "consumption.South.machines"
+          ],
+          "source": "model.countries[1]",
+          "used_for_closure": true
+        },
+        {
+          "id": "technology.South.machines",
+          "expression": "output.South.machines = productivity.machines*(capital.South.machines/capital_share.machines)^capital_share.machines*(labor.South.machines/(1-capital_share.machines))^(1-capital_share.machines)",
+          "variables": [
+            "output.South.machines",
+            "capital.South.machines",
+            "labor.South.machines"
+          ],
+          "source": "model.goods[0]",
+          "used_for_closure": false
+        },
+        {
+          "id": "profit.South.machines",
+          "expression": "price.machines*output.South.machines = rental.South*capital.South.machines+wage.South*labor.South.machines",
+          "variables": [
+            "price.machines",
+            "output.South.machines",
+            "rental.South",
+            "capital.South.machines",
+            "wage.South",
+            "labor.South.machines"
+          ],
+          "source": "model.goods[0]",
+          "used_for_closure": false
+        },
+        {
+          "id": "no_entry.South.machines",
+          "expression": "price.machines <= unit_cost.South.machines",
+          "variables": [
+            "price.machines",
+            "unit_cost.South.machines"
+          ],
+          "source": "model.goods[0]",
+          "used_for_closure": false
+        },
+        {
+          "id": "cost.South.cloth",
+          "expression": "unit_cost.South.cloth = rental.South^capital_share.cloth * wage.South^(1-capital_share.cloth) / productivity.cloth",
+          "variables": [
+            "unit_cost.South.cloth",
+            "rental.South",
+            "wage.South"
+          ],
+          "source": "model.goods[1]",
+          "used_for_closure": true
+        },
+        {
+          "id": "activity.South.cloth",
+          "expression": "0 <= output.South.cloth ⟂ unit_cost.South.cloth - price.cloth >= 0",
+          "variables": [
+            "output.South.cloth",
+            "unit_cost.South.cloth",
+            "price.cloth"
+          ],
+          "source": "model.goods[1]",
+          "used_for_closure": true
+        },
+        {
+          "id": "capital_demand.South.cloth",
+          "expression": "rental.South*capital.South.cloth = capital_share.cloth*price.cloth*output.South.cloth",
+          "variables": [
+            "rental.South",
+            "capital.South.cloth",
+            "price.cloth",
+            "output.South.cloth"
+          ],
+          "source": "model.goods[1]",
+          "used_for_closure": true
+        },
+        {
+          "id": "labor_demand.South.cloth",
+          "expression": "wage.South*labor.South.cloth = (1-capital_share.cloth)*price.cloth*output.South.cloth",
+          "variables": [
+            "wage.South",
+            "labor.South.cloth",
+            "price.cloth",
+            "output.South.cloth"
+          ],
+          "source": "model.goods[1]",
+          "used_for_closure": true
+        },
+        {
+          "id": "demand.South.cloth",
+          "expression": "price.cloth*consumption.South.cloth = demand_share.cloth*income.South",
+          "variables": [
+            "price.cloth",
+            "consumption.South.cloth",
+            "income.South"
+          ],
+          "source": "model.goods[1]",
+          "used_for_closure": true
+        },
+        {
+          "id": "exports.South.cloth",
+          "expression": "net_exports.South.cloth = output.South.cloth - consumption.South.cloth",
+          "variables": [
+            "net_exports.South.cloth",
+            "output.South.cloth",
+            "consumption.South.cloth"
+          ],
+          "source": "model.countries[1]",
+          "used_for_closure": true
+        },
+        {
+          "id": "technology.South.cloth",
+          "expression": "output.South.cloth = productivity.cloth*(capital.South.cloth/capital_share.cloth)^capital_share.cloth*(labor.South.cloth/(1-capital_share.cloth))^(1-capital_share.cloth)",
+          "variables": [
+            "output.South.cloth",
+            "capital.South.cloth",
+            "labor.South.cloth"
+          ],
+          "source": "model.goods[1]",
+          "used_for_closure": false
+        },
+        {
+          "id": "profit.South.cloth",
+          "expression": "price.cloth*output.South.cloth = rental.South*capital.South.cloth+wage.South*labor.South.cloth",
+          "variables": [
+            "price.cloth",
+            "output.South.cloth",
+            "rental.South",
+            "capital.South.cloth",
+            "wage.South",
+            "labor.South.cloth"
+          ],
+          "source": "model.goods[1]",
+          "used_for_closure": false
+        },
+        {
+          "id": "no_entry.South.cloth",
+          "expression": "price.cloth <= unit_cost.South.cloth",
+          "variables": [
+            "price.cloth",
+            "unit_cost.South.cloth"
+          ],
+          "source": "model.goods[1]",
+          "used_for_closure": false
+        },
+        {
+          "id": "labor_market.South",
+          "expression": "labor.South.machines + labor.South.cloth = endowment.labor.South",
+          "variables": [
+            "labor.South.machines",
+            "labor.South.cloth"
+          ],
+          "source": "model.countries[1]",
+          "used_for_closure": true
+        },
+        {
+          "id": "capital_market.South",
+          "expression": "capital.South.machines + capital.South.cloth = endowment.capital.South",
+          "variables": [
+            "capital.South.machines",
+            "capital.South.cloth"
+          ],
+          "source": "model.countries[1]",
+          "used_for_closure": true
+        },
+        {
+          "id": "income.South",
+          "expression": "income.South = wage.South*endowment.labor.South+rental.South*endowment.capital.South",
+          "variables": [
+            "income.South",
+            "wage.South",
+            "rental.South"
+          ],
+          "source": "model.countries[1]",
+          "used_for_closure": true
+        },
+        {
+          "id": "price_index.South",
+          "expression": "price_index.South = (price.machines/demand_share.machines)^demand_share.machines * (price.cloth/demand_share.cloth)^demand_share.cloth",
+          "variables": [
+            "price_index.South",
+            "price.machines",
+            "price.cloth"
+          ],
+          "source": "model.goods",
+          "used_for_closure": true
+        },
+        {
+          "id": "real_income.South",
+          "expression": "real_income.South*price_index.South = income.South",
+          "variables": [
+            "real_income.South",
+            "price_index.South",
+            "income.South"
+          ],
+          "source": "model.countries[1]",
+          "used_for_closure": true
+        },
+        {
+          "id": "welfare.South",
+          "expression": "W.South = log(real_income.South)",
+          "variables": [
+            "W.South",
+            "real_income.South"
+          ],
+          "source": "model.countries[1]",
+          "used_for_closure": true
+        },
+        {
+          "id": "utility.South",
+          "expression": "real_income.South = consumption.South.machines^demand_share.machines * consumption.South.cloth^demand_share.cloth",
+          "variables": [
+            "real_income.South",
+            "consumption.South.machines",
+            "consumption.South.cloth"
+          ],
+          "source": "model.goods",
+          "used_for_closure": false
+        },
+        {
+          "id": "budget.South",
+          "expression": "price.machines*consumption.South.machines + price.cloth*consumption.South.cloth = income.South",
+          "variables": [
+            "income.South",
+            "price.machines",
+            "consumption.South.machines",
+            "price.cloth",
+            "consumption.South.cloth"
+          ],
+          "source": "model.countries[1]",
+          "used_for_closure": false
+        },
+        {
+          "id": "trade_balance.South",
+          "expression": "price.machines*net_exports.South.machines + price.cloth*net_exports.South.cloth = 0",
+          "variables": [
+            "price.machines",
+            "net_exports.South.machines",
+            "price.cloth",
+            "net_exports.South.cloth"
+          ],
+          "source": "model.countries[1]",
+          "used_for_closure": false
+        },
+        {
+          "id": "world_market.machines",
+          "expression": "output.North.machines + output.South.machines = consumption.North.machines + consumption.South.machines",
+          "variables": [
+            "output.North.machines",
+            "output.South.machines",
+            "consumption.North.machines",
+            "consumption.South.machines"
+          ],
+          "source": "Trade without shipping losses",
+          "used_for_closure": true
+        },
+        {
+          "id": "world_exports.machines",
+          "expression": "net_exports.North.machines + net_exports.South.machines = 0",
+          "variables": [
+            "net_exports.North.machines",
+            "net_exports.South.machines"
+          ],
+          "source": "Bilateral net trade",
+          "used_for_closure": false
+        },
+        {
+          "id": "world_market.cloth",
+          "expression": "output.North.cloth + output.South.cloth = consumption.North.cloth + consumption.South.cloth",
+          "variables": [
+            "output.North.cloth",
+            "output.South.cloth",
+            "consumption.North.cloth",
+            "consumption.South.cloth"
+          ],
+          "source": "Trade without shipping losses",
+          "used_for_closure": false
+        },
+        {
+          "id": "world_exports.cloth",
+          "expression": "net_exports.North.cloth + net_exports.South.cloth = 0",
+          "variables": [
+            "net_exports.North.cloth",
+            "net_exports.South.cloth"
+          ],
+          "source": "Bilateral net trade",
+          "used_for_closure": false
+        }
+      ],
+      "reduced_system": {
+        "unknown": "rho, the rental/wage ratio at which both goods break even",
+        "condition": "World supply of the more capital-intensive good equals demand.",
+        "domestic_ratio": "Clamp rho to the two sector cost shares in odds form divided by K/L.",
+        "equal_intensity": "Relative price equals inverse productivity ratio. Select no trade."
+      },
+      "diagnostics": {
+        "unknowns": 38,
+        "active_equations": 38,
+        "dropped_market": "cloth",
+        "trade_pattern": "determinate"
+      }
+    },
+    "solution": {
+      "status": "equilibrium",
+      "solver": {
+        "method": "integrated_endowments",
+        "production": {
+          "North": "diversified",
+          "South": "diversified"
+        },
+        "trade_pattern": "determinate",
+        "selection": null
+      },
+      "candidate": {
+        "prices": {
+          "machines": 0.6813775180498833,
+          "cloth": 1.0
+        },
+        "countries": {
+          "North": {
+            "wage": 1.0952206805329152,
+            "rental": 0.8087783487012298,
+            "income": 244.14996401418372,
+            "price_index": 1.6744778211152442,
+            "real_income": 145.8066275560304,
+            "W": 4.982281275029991,
+            "goods": {
+              "machines": {
+                "unit_cost": 0.6813775180498833,
+                "output": 265.4002797487025,
+                "labor": 49.534615384615385,
+                "capital": 156.515625,
+                "consumption": 161.24318882845697,
+                "net_exports": 104.1570909202455
+              },
+              "cloth": {
+                "unit_cost": 1.0,
+                "output": 63.31218010926814,
+                "labor": 40.465384615384615,
+                "capital": 23.484375,
+                "consumption": 134.28248020780106,
+                "net_exports": -70.9703000985329
+              }
+            }
+          },
+          "South": {
+            "wage": 1.0952206805329152,
+            "rental": 0.8087783487012298,
+            "income": 177.08875926770676,
+            "price_index": 1.6744778211152442,
+            "real_income": 105.75760218177223,
+            "W": 4.66114970358626,
+            "goods": {
+              "machines": {
+                "unit_cost": 0.6813775180498833,
+                "output": 12.797078478448965,
+                "labor": 2.3884615384615384,
+                "capital": 7.546875,
+                "consumption": 116.95416939869446,
+                "net_exports": -104.1570909202455
+              },
+              "cloth": {
+                "unit_cost": 1.0,
+                "output": 168.36911769577162,
+                "labor": 107.61153846153846,
+                "capital": 62.453125,
+                "consumption": 97.39881759723872,
+                "net_exports": 70.9703000985329
+              }
+            }
+          }
+        }
+      },
+      "checks": {
+        "valid": true,
+        "residual": 4.440892098500626e-16,
+        "tolerance": 1e-10,
+        "residuals": {
+          "normalization": 0.0,
+          "cost.North.machines": 0.0,
+          "activity.North.machines": 0.0,
+          "no_entry.North.machines": 0.0,
+          "capital_demand.North.machines": 0.0,
+          "labor_demand.North.machines": -1.1102230246251565e-16,
+          "technology.North.machines": 2.220446049250313e-16,
+          "profit.North.machines": 0.0,
+          "demand.North.machines": 0.0,
+          "exports.North.machines": -5.551115123125783e-17,
+          "cost.North.cloth": 1.1102230246251565e-16,
+          "activity.North.cloth": 0.0,
+          "no_entry.North.cloth": 0.0,
+          "capital_demand.North.cloth": 2.220446049250313e-16,
+          "labor_demand.North.cloth": 0.0,
+          "technology.North.cloth": 1.1102230246251565e-16,
+          "profit.North.cloth": 0.0,
+          "demand.North.cloth": 0.0,
+          "exports.North.cloth": 1.1102230246251565e-16,
+          "labor_market.North": 0.0,
+          "capital_market.North": 0.0,
+          "income.North": 0.0,
+          "price_index.North": 0.0,
+          "budget.North": 1.1102230246251565e-16,
+          "trade_balance.North": 2.220446049250313e-16,
+          "real_income.North": 0.0,
+          "utility.North": -4.440892098500626e-16,
+          "welfare.North": -2.220446049250313e-16,
+          "cost.South.machines": 0.0,
+          "activity.South.machines": 0.0,
+          "no_entry.South.machines": 0.0,
+          "capital_demand.South.machines": 1.1102230246251565e-16,
+          "labor_demand.South.machines": -2.220446049250313e-16,
+          "technology.South.machines": 0.0,
+          "profit.South.machines": 0.0,
+          "demand.South.machines": 0.0,
+          "exports.South.machines": 0.0,
+          "cost.South.cloth": 1.1102230246251565e-16,
+          "activity.South.cloth": 0.0,
+          "no_entry.South.cloth": 0.0,
+          "capital_demand.South.cloth": 1.1102230246251565e-16,
+          "labor_demand.South.cloth": 1.1102230246251565e-16,
+          "technology.South.cloth": 3.3306690738754696e-16,
+          "profit.South.cloth": 0.0,
+          "demand.South.cloth": -1.1102230246251565e-16,
+          "exports.South.cloth": 0.0,
+          "labor_market.South": 0.0,
+          "capital_market.South": 0.0,
+          "income.South": 0.0,
+          "price_index.South": 0.0,
+          "budget.South": 0.0,
+          "trade_balance.South": -2.220446049250313e-16,
+          "real_income.South": 0.0,
+          "utility.South": -1.1102230246251565e-16,
+          "welfare.South": 0.0,
+          "world_market.machines": 0.0,
+          "world_exports.machines": 0.0,
+          "world_market.cloth": 0.0,
+          "world_exports.cloth": 0.0
+        }
+      },
+      "autarky": {
+        "candidate": {
+          "countries": {
+            "North": {
+              "prices": {
+                "machines": 0.5645986130063962,
+                "cloth": 1.0
+              },
+              "wage": 1.261065459562409,
+              "rental": 0.5820302121057271,
+              "income": 218.26132953964768,
+              "price_index": 1.5386427779496603,
+              "real_income": 141.85315309541494,
+              "W": 4.954792389385783,
+              "goods": {
+                "machines": {
+                  "unit_cost": 0.5645986130063962,
+                  "output": 173.96004175399696,
+                  "labor": 23.365384615384617,
+                  "capital": 118.125,
+                  "consumption": 173.96004175399696,
+                  "net_exports": 0.0
+                },
+                "cloth": {
+                  "unit_cost": 1.0,
+                  "output": 120.04373124680623,
+                  "labor": 66.63461538461539,
+                  "capital": 61.875,
+                  "consumption": 120.04373124680623,
+                  "net_exports": 0.0
+                }
+              }
+            },
+            "South": {
+              "prices": {
+                "machines": 0.8926262684863489,
+                "cloth": 1.0
+              },
+              "wage": 0.8944173978237516,
+              "rental": 1.2973966649751123,
+              "income": 189.20368030887053,
+              "price_index": 1.890846343430763,
+              "real_income": 100.06295909036069,
+              "W": 4.605799578782492,
+              "goods": {
+                "machines": {
+                  "unit_cost": 0.8926262684863489,
+                  "output": 95.38331902708713,
+                  "labor": 28.557692307692307,
+                  "capital": 45.9375,
+                  "consumption": 95.38331902708713,
+                  "net_exports": 0.0
+                },
+                "cloth": {
+                  "unit_cost": 1.0,
+                  "output": 104.0620241698788,
+                  "labor": 81.4423076923077,
+                  "capital": 24.0625,
+                  "consumption": 104.0620241698788,
+                  "net_exports": 0.0
+                }
+              }
+            }
+          }
+        },
+        "checks": {
+          "valid": true,
+          "residual": 4.440892098500626e-16,
+          "tolerance": 1e-10,
+          "residuals": {
+            "normalization.North": 0.0,
+            "cost.North.machines": 0.0,
+            "activity.North.machines": 0.0,
+            "no_entry.North.machines": 0.0,
+            "capital_demand.North.machines": 0.0,
+            "labor_demand.North.machines": 1.1102230246251565e-16,
+            "technology.North.machines": 3.3306690738754696e-16,
+            "profit.North.machines": 0.0,
+            "demand.North.machines": 0.0,
+            "exports.North.machines": 0.0,
+            "autarky.North.machines": 0.0,
+            "cost.North.cloth": 0.0,
+            "activity.North.cloth": 0.0,
+            "no_entry.North.cloth": 0.0,
+            "capital_demand.North.cloth": -2.220446049250313e-16,
+            "labor_demand.North.cloth": 2.220446049250313e-16,
+            "technology.North.cloth": 1.1102230246251565e-16,
+            "profit.North.cloth": 0.0,
+            "demand.North.cloth": 0.0,
+            "exports.North.cloth": 0.0,
+            "autarky.North.cloth": 0.0,
+            "labor_market.North": 0.0,
+            "capital_market.North": 0.0,
+            "income.North": 0.0,
+            "price_index.North": 1.1102230246251565e-16,
+            "budget.North": 1.1102230246251565e-16,
+            "trade_balance.North": 0.0,
+            "real_income.North": 1.1102230246251565e-16,
+            "utility.North": -4.440892098500626e-16,
+            "welfare.North": 0.0,
+            "normalization.South": 0.0,
+            "cost.South.machines": 0.0,
+            "activity.South.machines": 0.0,
+            "no_entry.South.machines": 0.0,
+            "capital_demand.South.machines": 2.220446049250313e-16,
+            "labor_demand.South.machines": 0.0,
+            "technology.South.machines": 1.1102230246251565e-16,
+            "profit.South.machines": -2.220446049250313e-16,
+            "demand.South.machines": 0.0,
+            "exports.South.machines": 0.0,
+            "autarky.South.machines": 0.0,
+            "cost.South.cloth": 0.0,
+            "activity.South.cloth": 0.0,
+            "no_entry.South.cloth": 0.0,
+            "capital_demand.South.cloth": 1.1102230246251565e-16,
+            "labor_demand.South.cloth": 0.0,
+            "technology.South.cloth": 2.220446049250313e-16,
+            "profit.South.cloth": 0.0,
+            "demand.South.cloth": 0.0,
+            "exports.South.cloth": 0.0,
+            "autarky.South.cloth": 0.0,
+            "labor_market.South": 0.0,
+            "capital_market.South": 0.0,
+            "income.South": -1.1102230246251565e-16,
+            "price_index.South": 0.0,
+            "budget.South": 0.0,
+            "trade_balance.South": 0.0,
+            "real_income.South": 0.0,
+            "utility.South": -3.3306690738754696e-16,
+            "welfare.South": -2.220446049250313e-16
+          }
+        }
+      },
+      "comparison": {
+        "countries": {
+          "North": {
+            "delta_W": 0.027488885644208805,
+            "delta_real_income": 3.953474460615473,
+            "real_gain_percent": 2.7870190928757435,
+            "delta_consumption": {
+              "machines": -12.716852925539984,
+              "cloth": 14.23874896099482
+            }
+          },
+          "South": {
+            "delta_W": 0.055350124803767616,
+            "delta_real_income": 5.694643091411538,
+            "real_gain_percent": 5.691060051771062,
+            "delta_consumption": {
+              "machines": 21.570850371607335,
+              "cloth": -6.663206572640072
+            }
+          }
+        }
+      },
+      "proposition": {
+        "status": "confirmed",
+        "holds": true,
+        "capital_intensive_good": "machines",
+        "capital_abundant_country": "North",
+        "predicted_exporter": "North",
+        "observed_exporter": "North",
+        "capital_labor": {
+          "North": 2.0,
+          "South": 0.6363636363636364
+        },
+        "factor_price_equalization": true,
+        "scope": "Identical technologies and expenditure shares, positive endowments, free goods trade, nationally immobile factors."
+      },
+      "counterfactuals": {
+        "reverse_intensity": {
+          "capital": {
+            "North": "180",
+            "South": "70"
+          },
+          "capital_share": {
+            "machines": "3/10",
+            "cloth": "7/10"
+          },
+          "candidate": {
+            "prices": {
+              "machines": 0.8145463658596711,
+              "cloth": 1.0
+            },
+            "countries": {
+              "North": {
+                "wage": 1.1053594658704953,
+                "rental": 0.9579782037544293,
+                "income": 271.91842860414187,
+                "price_index": 1.8145419134155356,
+                "real_income": 149.85513786909794,
+                "W": 5.009669079922295,
+                "goods": {
+                  "machines": {
+                    "unit_cost": 0.8145463658596711,
+                    "output": 54.959496775248596,
+                    "labor": 28.35,
+                    "capital": 14.01923076923077,
+                    "consumption": 150.22262451901284,
+                    "net_exports": -95.26312774376423
+                  },
+                  "cloth": {
+                    "unit_cost": 1.0,
+                    "output": 227.15137023638678,
+                    "labor": 61.65,
+                    "capital": 165.98076923076923,
+                    "consumption": 149.55513573227802,
+                    "net_exports": 77.59623450410878
+                  }
+                }
+              },
+              "South": {
+                "wage": 1.1053594658704953,
+                "rental": 0.9579782037544293,
+                "income": 188.64801550856453,
+                "price_index": 1.8145419134155356,
+                "real_income": 103.96454009346633,
+                "W": 4.64404988036133,
+                "goods": {
+                  "machines": {
+                    "unit_cost": 0.8145463658596711,
+                    "output": 199.48261792497638,
+                    "labor": 102.9,
+                    "capital": 50.88461538461539,
+                    "consumption": 104.21949018121215,
+                    "net_exports": 95.26312774376423
+                  },
+                  "cloth": {
+                    "unit_cost": 1.0,
+                    "output": 26.160174025601723,
+                    "labor": 7.1,
+                    "capital": 19.115384615384617,
+                    "consumption": 103.7564085297105,
+                    "net_exports": -77.59623450410878
+                  }
+                }
+              }
+            }
+          },
+          "checks": {
+            "valid": true,
+            "residual": 3.3306690738754696e-16,
+            "tolerance": 1e-10,
+            "residuals": {
+              "normalization": 0.0,
+              "cost.North.machines": 1.1102230246251565e-16,
+              "activity.North.machines": 0.0,
+              "no_entry.North.machines": 0.0,
+              "capital_demand.North.machines": 2.220446049250313e-16,
+              "labor_demand.North.machines": 0.0,
+              "technology.North.machines": 1.1102230246251565e-16,
+              "profit.North.machines": -1.1102230246251565e-16,
+              "demand.North.machines": -1.1102230246251565e-16,
+              "exports.North.machines": 1.1102230246251565e-16,
+              "cost.North.cloth": 0.0,
+              "activity.North.cloth": 0.0,
+              "no_entry.North.cloth": 0.0,
+              "capital_demand.North.cloth": 2.220446049250313e-16,
+              "labor_demand.North.cloth": 0.0,
+              "technology.North.cloth": 2.220446049250313e-16,
+              "profit.North.cloth": 0.0,
+              "demand.North.cloth": -2.220446049250313e-16,
+              "exports.North.cloth": 5.551115123125783e-17,
+              "labor_market.North": 0.0,
+              "capital_market.North": 0.0,
+              "income.North": 2.220446049250313e-16,
+              "price_index.North": 1.1102230246251565e-16,
+              "budget.North": 0.0,
+              "trade_balance.North": 2.220446049250313e-16,
+              "real_income.North": 0.0,
+              "utility.North": -2.220446049250313e-16,
+              "welfare.North": 0.0,
+              "cost.South.machines": 1.1102230246251565e-16,
+              "activity.South.machines": 0.0,
+              "no_entry.South.machines": 0.0,
+              "capital_demand.South.machines": 3.3306690738754696e-16,
+              "labor_demand.South.machines": 1.1102230246251565e-16,
+              "technology.South.machines": -1.1102230246251565e-16,
+              "profit.South.machines": 0.0,
+              "demand.South.machines": -2.220446049250313e-16,
+              "exports.South.machines": 0.0,
+              "cost.South.cloth": 0.0,
+              "activity.South.cloth": 0.0,
+              "no_entry.South.cloth": 0.0,
+              "capital_demand.South.cloth": 2.220446049250313e-16,
+              "labor_demand.South.cloth": 0.0,
+              "technology.South.cloth": 0.0,
+              "profit.South.cloth": -1.1102230246251565e-16,
+              "demand.South.cloth": 0.0,
+              "exports.South.cloth": 0.0,
+              "labor_market.South": 0.0,
+              "capital_market.South": 0.0,
+              "income.South": 0.0,
+              "price_index.South": 1.1102230246251565e-16,
+              "budget.South": 0.0,
+              "trade_balance.South": -2.220446049250313e-16,
+              "real_income.South": 1.1102230246251565e-16,
+              "utility.South": -2.220446049250313e-16,
+              "welfare.South": 0.0,
+              "world_market.machines": 0.0,
+              "world_exports.machines": 0.0,
+              "world_market.cloth": 0.0,
+              "world_exports.cloth": 0.0
+            }
+          },
+          "solver": {
+            "method": "integrated_endowments",
+            "production": {
+              "North": "diversified",
+              "South": "diversified"
+            },
+            "trade_pattern": "determinate",
+            "selection": null
+          },
+          "proposition": {
+            "status": "confirmed",
+            "holds": true,
+            "capital_intensive_good": "cloth",
+            "capital_abundant_country": "North",
+            "predicted_exporter": "North",
+            "observed_exporter": "North",
+            "capital_labor": {
+              "North": 2.0,
+              "South": 0.6363636363636364
+            },
+            "factor_price_equalization": true,
+            "scope": "Identical technologies and expenditure shares, positive endowments, free goods trade, nationally immobile factors."
+          }
+        },
+        "reverse_abundance": {
+          "capital": {
+            "North": "3150/61",
+            "South": "12100/61"
+          },
+          "capital_share": {
+            "machines": "7/10",
+            "cloth": "3/10"
+          },
+          "candidate": {
+            "prices": {
+              "machines": 0.680168467648811,
+              "cloth": 1.0
+            },
+            "countries": {
+              "North": {
+                "wage": 1.0914767734579944,
+                "rental": 0.8152663246645429,
+                "income": 140.33272801602786,
+                "price_index": 1.6731401154006564,
+                "real_income": 83.87386491084357,
+                "W": 4.4293140620955755,
+                "goods": {
+                  "machines": {
+                    "unit_cost": 0.6844955827337023,
+                    "output": 0.0,
+                    "labor": 0.0,
+                    "capital": 0.0,
+                    "consumption": 92.84424464060632,
+                    "net_exports": -92.84424464060632
+                  },
+                  "cloth": {
+                    "unit_cost": 1.0,
+                    "output": 140.33272801602786,
+                    "labor": 90.0,
+                    "capital": 51.63934426229508,
+                    "consumption": 77.18300040881532,
+                    "net_exports": 63.14972760721254
+                  }
+                }
+              },
+              "South": {
+                "wage": 1.0966804839372446,
+                "rental": 0.8062685721997876,
+                "income": 280.5668159153499,
+                "price_index": 1.6731401154006564,
+                "real_income": 167.68877473729347,
+                "W": 5.122109730019303,
+                "goods": {
+                  "machines": {
+                    "unit_cost": 0.680168467648811,
+                    "output": 278.46747354203234,
+                    "labor": 51.81220899157305,
+                    "capital": 164.44068503953886,
+                    "consumption": 185.62322890142602,
+                    "net_exports": 92.84424464060632
+                  },
+                  "cloth": {
+                    "unit_cost": 1.0,
+                    "output": 91.16202114622989,
+                    "labor": 58.18779100842695,
+                    "capital": 33.91997069816604,
+                    "consumption": 154.31174875344243,
+                    "net_exports": -63.14972760721254
+                  }
+                }
+              }
+            }
+          },
+          "checks": {
+            "valid": true,
+            "residual": 3.3306690738754696e-16,
+            "tolerance": 1e-10,
+            "residuals": {
+              "normalization": 0.0,
+              "cost.North.machines": 0.0,
+              "activity.North.machines": 0.0,
+              "no_entry.North.machines": 0.0,
+              "capital_demand.North.machines": 0.0,
+              "labor_demand.North.machines": 0.0,
+              "technology.North.machines": 0.0,
+              "profit.North.machines": 0.0,
+              "demand.North.machines": -1.1102230246251565e-16,
+              "exports.North.machines": 0.0,
+              "cost.North.cloth": 1.1102230246251565e-16,
+              "activity.North.cloth": 0.0,
+              "no_entry.North.cloth": 0.0,
+              "capital_demand.North.cloth": 2.220446049250313e-16,
+              "labor_demand.North.cloth": 0.0,
+              "technology.North.cloth": 2.220446049250313e-16,
+              "profit.North.cloth": 0.0,
+              "demand.North.cloth": -2.220446049250313e-16,
+              "exports.North.cloth": 0.0,
+              "labor_market.North": 0.0,
+              "capital_market.North": 0.0,
+              "income.North": 0.0,
+              "price_index.North": 1.1102230246251565e-16,
+              "budget.North": 0.0,
+              "trade_balance.North": 1.1102230246251565e-16,
+              "real_income.North": 0.0,
+              "utility.North": -2.220446049250313e-16,
+              "welfare.North": 0.0,
+              "cost.South.machines": -1.1102230246251565e-16,
+              "activity.South.machines": 0.0,
+              "no_entry.South.machines": 0.0,
+              "capital_demand.South.machines": 2.220446049250313e-16,
+              "labor_demand.South.machines": 1.1102230246251565e-16,
+              "technology.South.machines": 2.220446049250313e-16,
+              "profit.South.machines": -1.1102230246251565e-16,
+              "demand.South.machines": -2.220446049250313e-16,
+              "exports.South.machines": 0.0,
+              "cost.South.cloth": 0.0,
+              "activity.South.cloth": 0.0,
+              "no_entry.South.cloth": 0.0,
+              "capital_demand.South.cloth": 0.0,
+              "labor_demand.South.cloth": 0.0,
+              "technology.South.cloth": 3.3306690738754696e-16,
+              "profit.South.cloth": 1.1102230246251565e-16,
+              "demand.South.cloth": -2.220446049250313e-16,
+              "exports.South.cloth": 0.0,
+              "labor_market.South": 0.0,
+              "capital_market.South": 0.0,
+              "income.South": 0.0,
+              "price_index.South": 1.1102230246251565e-16,
+              "budget.South": -2.220446049250313e-16,
+              "trade_balance.South": -1.1102230246251565e-16,
+              "real_income.South": 0.0,
+              "utility.South": -2.220446049250313e-16,
+              "welfare.South": 0.0,
+              "world_market.machines": 0.0,
+              "world_exports.machines": 0.0,
+              "world_market.cloth": 0.0,
+              "world_exports.cloth": 0.0
+            }
+          },
+          "solver": {
+            "method": "specialization_bisection",
+            "production": {
+              "North": "specialized",
+              "South": "diversified"
+            },
+            "trade_pattern": "determinate",
+            "selection": null
+          },
+          "proposition": {
+            "status": "confirmed",
+            "holds": true,
+            "capital_intensive_good": "machines",
+            "capital_abundant_country": "South",
+            "predicted_exporter": "South",
+            "observed_exporter": "South",
+            "capital_labor": {
+              "North": 0.5737704918032787,
+              "South": 1.8032786885245902
+            },
+            "factor_price_equalization": false,
+            "scope": "Identical technologies and expenditure shares, positive endowments, free goods trade, nationally immobile factors."
+          }
+        },
+        "equal_abundance": {
+          "capital": {
+            "North": "225/2",
+            "South": "275/2"
+          },
+          "capital_share": {
+            "machines": "7/10",
+            "cloth": "3/10"
+          },
+          "candidate": {
+            "prices": {
+              "machines": 0.6813775180498833,
+              "cloth": 1.0
+            },
+            "countries": {
+              "North": {
+                "wage": 1.0952206805329152,
+                "rental": 0.8087783487012298,
+                "income": 189.5574254768507,
+                "price_index": 1.6744778211152442,
+                "real_income": 113.20390338201118,
+                "W": 4.72919064734783,
+                "goods": {
+                  "machines": {
+                    "unit_cost": 0.6813775180498833,
+                    "output": 125.18881120221815,
+                    "labor": 23.365384615384617,
+                    "capital": 73.828125,
+                    "consumption": 125.18881120221815,
+                    "net_exports": 0.0
+                  },
+                  "cloth": {
+                    "unit_cost": 1.0,
+                    "output": 104.2565840122679,
+                    "labor": 66.63461538461539,
+                    "capital": 38.671875,
+                    "consumption": 104.2565840122679,
+                    "net_exports": 0.0
+                  }
+                }
+              },
+              "South": {
+                "wage": 1.0952206805329152,
+                "rental": 0.8087783487012298,
+                "income": 231.68129780503978,
+                "price_index": 1.6744778211152442,
+                "real_income": 138.36032635579144,
+                "W": 4.929861342809981,
+                "goods": {
+                  "machines": {
+                    "unit_cost": 0.6813775180498833,
+                    "output": 153.00854702493328,
+                    "labor": 28.557692307692307,
+                    "capital": 90.234375,
+                    "consumption": 153.00854702493328,
+                    "net_exports": 0.0
+                  },
+                  "cloth": {
+                    "unit_cost": 1.0,
+                    "output": 127.42471379277187,
+                    "labor": 81.4423076923077,
+                    "capital": 47.265625,
+                    "consumption": 127.42471379277187,
+                    "net_exports": 0.0
+                  }
+                }
+              }
+            }
+          },
+          "checks": {
+            "valid": true,
+            "residual": 4.440892098500626e-16,
+            "tolerance": 1e-10,
+            "residuals": {
+              "normalization": 0.0,
+              "cost.North.machines": 0.0,
+              "activity.North.machines": 0.0,
+              "no_entry.North.machines": 0.0,
+              "capital_demand.North.machines": 0.0,
+              "labor_demand.North.machines": -1.1102230246251565e-16,
+              "technology.North.machines": 1.1102230246251565e-16,
+              "profit.North.machines": 0.0,
+              "demand.North.machines": 2.220446049250313e-16,
+              "exports.North.machines": 0.0,
+              "cost.North.cloth": 1.1102230246251565e-16,
+              "activity.North.cloth": 0.0,
+              "no_entry.North.cloth": 0.0,
+              "capital_demand.North.cloth": 1.1102230246251565e-16,
+              "labor_demand.North.cloth": 2.220446049250313e-16,
+              "technology.North.cloth": 2.220446049250313e-16,
+              "profit.North.cloth": 0.0,
+              "demand.North.cloth": 0.0,
+              "exports.North.cloth": 0.0,
+              "labor_market.North": 0.0,
+              "capital_market.North": 0.0,
+              "income.North": 0.0,
+              "price_index.North": 0.0,
+              "budget.North": 0.0,
+              "trade_balance.North": 0.0,
+              "real_income.North": 0.0,
+              "utility.North": -3.3306690738754696e-16,
+              "welfare.North": 0.0,
+              "cost.South.machines": 0.0,
+              "activity.South.machines": 0.0,
+              "no_entry.South.machines": 0.0,
+              "capital_demand.South.machines": 0.0,
+              "labor_demand.South.machines": -1.1102230246251565e-16,
+              "technology.South.machines": 2.220446049250313e-16,
+              "profit.South.machines": 0.0,
+              "demand.South.machines": -1.1102230246251565e-16,
+              "exports.South.machines": 0.0,
+              "cost.South.cloth": 1.1102230246251565e-16,
+              "activity.South.cloth": 0.0,
+              "no_entry.South.cloth": 0.0,
+              "capital_demand.South.cloth": 2.220446049250313e-16,
+              "labor_demand.South.cloth": 0.0,
+              "technology.South.cloth": 2.220446049250313e-16,
+              "profit.South.cloth": -1.1102230246251565e-16,
+              "demand.South.cloth": -1.1102230246251565e-16,
+              "exports.South.cloth": 0.0,
+              "labor_market.South": 0.0,
+              "capital_market.South": 0.0,
+              "income.South": 0.0,
+              "price_index.South": 0.0,
+              "budget.South": 0.0,
+              "trade_balance.South": 0.0,
+              "real_income.South": -1.1102230246251565e-16,
+              "utility.South": -4.440892098500626e-16,
+              "welfare.South": 0.0,
+              "world_market.machines": 0.0,
+              "world_exports.machines": 0.0,
+              "world_market.cloth": 0.0,
+              "world_exports.cloth": 0.0
+            }
+          },
+          "solver": {
+            "method": "integrated_endowments",
+            "production": {
+              "North": "diversified",
+              "South": "diversified"
+            },
+            "trade_pattern": "determinate",
+            "selection": null
+          },
+          "proposition": {
+            "status": "equal_abundance",
+            "holds": null,
+            "capital_intensive_good": "machines",
+            "capital_abundant_country": null,
+            "predicted_exporter": null,
+            "observed_exporter": null,
+            "capital_labor": {
+              "North": 1.25,
+              "South": 1.25
+            },
+            "factor_price_equalization": true,
+            "scope": "Identical technologies and expenditure shares, positive endowments, free goods trade, nationally immobile factors."
+          }
+        }
+      }
+    }
+  }
+}

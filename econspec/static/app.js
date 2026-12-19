@@ -394,6 +394,15 @@ function loadEditor(value) {
 }
 function compiledSummary(kind) {
   switch (kind) {
+    case 'economy.system':
+      return ['主体与市场条件', '从每个主体的目标和约束生成一阶条件。请核对乘子方向和留作复查的方程。']
+    case 'network.competitive':
+      return ['生产网络条件', '中间投入和最终消费都占用产量。请核对禀赋、技术和利润归属。']
+    case 'trade.heckscher_ohlin':
+    case 'trade.compute_data':
+      return ['贸易模型条件', '请分别核对两国的生产条件、预算和国际收支。']
+    case 'varieties.dixit_stiglitz':
+      return ['垄断竞争与自由进入', '检查定价、品种数量和进入占用的真实资源。']
     case 'exchange.cobb_douglas':
       return ['归一化价格方程', 'matrix × p = rhs，商品顺序见 goods。market_matrix 保留所有市场的出清条件。']
     case 'static.competitive':
@@ -417,6 +426,9 @@ function compiledSummary(kind) {
 function solutionSummary(kind, result) {
   // A successful HTTP request can carry a failed solve or an unverified candidate.
   const {checks, status, converged} = result
+  if (status === 'multiple_candidates') {
+    return ['多个一阶候选点', '已保留通过核验的不同候选点。需另行判定哪些点符合最优性和均衡要求。', true]
+  }
   if (status === 'multiple_equilibria') {
     return ['存在多个数值均衡', '已保留各组通过核验的候选解。未指定均衡选择规则，暂停福利比较。', true]
   }
@@ -430,6 +442,18 @@ function solutionSummary(kind, result) {
   }
   if (valid !== true) return ['求解结果', '缺少完整的核验状态，请查看下方记录。', true]
   switch (kind) {
+    case 'economy.system':
+      return ['一阶条件候选点', '私人成本与收益、约束和附加方程已回代。最优性、存在性与唯一性仍需另证。', true]
+    case 'network.competitive':
+      return ['生产网络均衡', '要素和中间投入、利润分配、家庭预算与市场出清通过核验。']
+    case 'trade.heckscher_ohlin':
+      return result.solver?.trade_pattern === 'indeterminate' ?
+        ['贸易方向未确定', '结果选取了无贸易配置。现有条件不能唯一确定贸易方向。', true] :
+        ['要素禀赋与贸易', '请在 solver.production 查看各国是否专业化，在 comparison 中比较封闭经济。']
+    case 'trade.compute_data':
+      return ['算力与数据贸易', '可分别与开放数据、禁止跨境读取和免关税情景比较。']
+    case 'varieties.dixit_stiglitz':
+      return ['品种与进入均衡', '对照基准和等额劳动壁垒，区分许可费返还与真实资源耗费。']
     case 'optimization.separable':
       if (status === 'candidate') {
         return ['一阶条件候选点', '数值 KKT 核验通过，但缺少最优性充分条件。这个点可能是极小值。', true]

@@ -1,0 +1,1735 @@
+{
+  "format_version": "2",
+  "tool": "run_model",
+  "arguments": {
+    "model": {
+      "kind": "trade.compute_data",
+      "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+      "numeraire": "South",
+      "countries": [
+        {
+          "id": "North",
+          "labor": "1.3",
+          "compute_productivity": "1.8",
+          "service_productivity": "1.1",
+          "compute_share": "0.38",
+          "home_weight": "0.62",
+          "substitution": "2.4",
+          "data": "1.4",
+          "data_elasticity": "0.4",
+          "outbound_privacy": "0.13",
+          "inbound_access": "0.32",
+          "iceberg": "1.16",
+          "tariff": "0.18",
+          "royalty": "0.27",
+          "origin_ownership": "0.85"
+        },
+        {
+          "id": "South",
+          "labor": "1.8",
+          "compute_productivity": "0.95",
+          "service_productivity": "0.9",
+          "compute_share": "0.3",
+          "home_weight": "0.55",
+          "substitution": "1.6",
+          "data": "1.0",
+          "data_elasticity": "0.35",
+          "outbound_privacy": "0.3",
+          "inbound_access": "0.9",
+          "iceberg": "1.08",
+          "tariff": "0.07",
+          "royalty": "0.14",
+          "origin_ownership": "0.6"
+        }
+      ]
+    }
+  },
+  "result": {
+    "compiled": {
+      "kind": "trade.compute_data",
+      "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+      "model_origin": "original_extension",
+      "numeraire": "South",
+      "parameters": {
+        "parameter.labor.North": 1.3,
+        "parameter.compute_productivity.North": 1.8,
+        "parameter.service_productivity.North": 1.1,
+        "parameter.data.North": 1.4,
+        "parameter.compute_share.North": 0.38,
+        "parameter.home_weight.North": 0.62,
+        "parameter.substitution.North": 2.4,
+        "parameter.iceberg.North": 1.16,
+        "parameter.data_elasticity.North": 0.4,
+        "parameter.inbound_access.North": 0.32,
+        "parameter.origin_ownership.North": 0.85,
+        "parameter.outbound_privacy.North": 0.13,
+        "parameter.tariff.North": 0.18,
+        "parameter.royalty.North": 0.27,
+        "parameter.labor.South": 1.8,
+        "parameter.compute_productivity.South": 0.95,
+        "parameter.service_productivity.South": 0.9,
+        "parameter.data.South": 1.0,
+        "parameter.compute_share.South": 0.3,
+        "parameter.home_weight.South": 0.55,
+        "parameter.substitution.South": 1.6,
+        "parameter.iceberg.South": 1.08,
+        "parameter.data_elasticity.South": 0.35,
+        "parameter.inbound_access.South": 0.9,
+        "parameter.origin_ownership.South": 0.6,
+        "parameter.outbound_privacy.South": 0.3,
+        "parameter.tariff.South": 0.07,
+        "parameter.royalty.South": 0.14
+      },
+      "variables": {
+        "wage.North": "positive",
+        "income.North": "positive",
+        "service_price.North": "positive",
+        "compute_price.North": "positive",
+        "import_price.North": "positive",
+        "compute_index.North": "positive",
+        "service_labor.North": "positive",
+        "compute_labor.North": "positive",
+        "compute_output.North": "positive",
+        "domestic_compute.North": "positive",
+        "imported_compute.North": "positive",
+        "exported_compute.North": "positive",
+        "compute_bundle.North": "positive",
+        "service_output.North": "positive",
+        "consumption.North": "positive",
+        "per_capita.North": "positive",
+        "data_available.North": "positive",
+        "import_value.North": "positive",
+        "export_value.North": "positive",
+        "external_payments.North": "positive",
+        "external_receipts.North": "positive",
+        "access.North": "nonnegative",
+        "access_shadow.North": "nonnegative",
+        "data_read.North": "nonnegative",
+        "shipping_loss.North": "nonnegative",
+        "tariff_revenue.North": "nonnegative",
+        "rebate.North": "nonnegative",
+        "royalty_paid.North": "nonnegative",
+        "royalty_retained.North": "nonnegative",
+        "royalty_inflow.North": "nonnegative",
+        "royalty_outflow.North": "nonnegative",
+        "privacy.North": "nonnegative",
+        "W.North": "real",
+        "wage.South": "positive",
+        "income.South": "positive",
+        "service_price.South": "positive",
+        "compute_price.South": "positive",
+        "import_price.South": "positive",
+        "compute_index.South": "positive",
+        "service_labor.South": "positive",
+        "compute_labor.South": "positive",
+        "compute_output.South": "positive",
+        "domestic_compute.South": "positive",
+        "imported_compute.South": "positive",
+        "exported_compute.South": "positive",
+        "compute_bundle.South": "positive",
+        "service_output.South": "positive",
+        "consumption.South": "positive",
+        "per_capita.South": "positive",
+        "data_available.South": "positive",
+        "import_value.South": "positive",
+        "export_value.South": "positive",
+        "external_payments.South": "positive",
+        "external_receipts.South": "positive",
+        "access.South": "nonnegative",
+        "access_shadow.South": "nonnegative",
+        "data_read.South": "nonnegative",
+        "shipping_loss.South": "nonnegative",
+        "tariff_revenue.South": "nonnegative",
+        "rebate.South": "nonnegative",
+        "royalty_paid.South": "nonnegative",
+        "royalty_retained.South": "nonnegative",
+        "royalty_inflow.South": "nonnegative",
+        "royalty_outflow.South": "nonnegative",
+        "privacy.South": "nonnegative",
+        "W.South": "real"
+      },
+      "equations": [
+        {
+          "id": "license.North",
+          "expression": "access.North = argmax[0,parameter.inbound_access.North] log(1-parameter.royalty.South*x) + parameter.data_elasticity.North*log(parameter.data.North+x*parameter.data.South), ties to 0",
+          "variables": [
+            "access.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "access_shadow.North",
+          "expression": "access_shadow.North = max(0, parameter.data_elasticity.North*parameter.data.South/data_available.North - parameter.royalty.South/(1-parameter.royalty.South*access.North)) if access.North=parameter.inbound_access.North else 0",
+          "variables": [
+            "access_shadow.North",
+            "data_available.North",
+            "access.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "data_read.North",
+          "expression": "data_read.North = access.North*parameter.data.South",
+          "variables": [
+            "data_read.North",
+            "access.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "nonrival_data.North",
+          "expression": "data_available.North = parameter.data.North + data_read.North",
+          "variables": [
+            "data_available.North",
+            "data_read.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "compute_price.North",
+          "expression": "compute_price.North*parameter.compute_productivity.North = wage.North",
+          "variables": [
+            "compute_price.North",
+            "wage.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "delivered_price.North",
+          "expression": "import_price.North = (1+parameter.tariff.North)*parameter.iceberg.North*compute_price.South",
+          "variables": [
+            "import_price.North",
+            "compute_price.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "bundle.North",
+          "expression": "compute_bundle.North = CES(domestic_compute.North,imported_compute.North,parameter.home_weight.North,parameter.substitution.North)",
+          "variables": [
+            "compute_bundle.North",
+            "domestic_compute.North",
+            "imported_compute.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "index.North",
+          "expression": "compute_index.North*compute_bundle.North = compute_price.North*domestic_compute.North + import_price.North*imported_compute.North",
+          "variables": [
+            "compute_index.North",
+            "compute_bundle.North",
+            "compute_price.North",
+            "domestic_compute.North",
+            "import_price.North",
+            "imported_compute.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "sourcing.North",
+          "expression": "import_price.North/compute_price.North = ((1-parameter.home_weight.North)*domestic_compute.North/(parameter.home_weight.North*imported_compute.North))^(1/parameter.substitution.North)",
+          "variables": [
+            "import_price.North",
+            "compute_price.North",
+            "domestic_compute.North",
+            "imported_compute.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "labor_demand.North",
+          "expression": "wage.North*service_labor.North = (1-parameter.compute_share.North)*(income.North-royalty_paid.North)",
+          "variables": [
+            "wage.North",
+            "service_labor.North",
+            "income.North",
+            "royalty_paid.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "compute_demand.North",
+          "expression": "compute_index.North*compute_bundle.North = parameter.compute_share.North*(income.North-royalty_paid.North)",
+          "variables": [
+            "compute_index.North",
+            "compute_bundle.North",
+            "income.North",
+            "royalty_paid.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "services.North",
+          "expression": "service_output.North = parameter.service_productivity.North*data_available.North^parameter.data_elasticity.North*(service_labor.North/(1-parameter.compute_share.North))^(1-parameter.compute_share.North)*(compute_bundle.North/parameter.compute_share.North)^parameter.compute_share.North",
+          "variables": [
+            "service_output.North",
+            "data_available.North",
+            "service_labor.North",
+            "compute_bundle.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "sales.North",
+          "expression": "income.North = service_price.North*service_output.North",
+          "variables": [
+            "income.North",
+            "service_price.North",
+            "service_output.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "service_market.North",
+          "expression": "consumption.North = service_output.North",
+          "variables": [
+            "consumption.North",
+            "service_output.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "per_capita.North",
+          "expression": "per_capita.North = consumption.North/parameter.labor.North",
+          "variables": [
+            "per_capita.North",
+            "consumption.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "royalty.North",
+          "expression": "royalty_paid.North = parameter.royalty.South*access.North*income.North",
+          "variables": [
+            "royalty_paid.North",
+            "access.North",
+            "income.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "retained.North",
+          "expression": "royalty_retained.North = (1-parameter.origin_ownership.South)*royalty_paid.North",
+          "variables": [
+            "royalty_retained.North",
+            "royalty_paid.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "outflow.North",
+          "expression": "royalty_outflow.North = parameter.origin_ownership.South*royalty_paid.North",
+          "variables": [
+            "royalty_outflow.North",
+            "royalty_paid.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "inflow.North",
+          "expression": "royalty_inflow.North = royalty_outflow.South",
+          "variables": [
+            "royalty_inflow.North",
+            "royalty_outflow.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "compute_market.North",
+          "expression": "compute_output.North = domestic_compute.North + exported_compute.North",
+          "variables": [
+            "compute_output.North",
+            "domestic_compute.North",
+            "exported_compute.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "compute_supply.North",
+          "expression": "compute_labor.North*parameter.compute_productivity.North = compute_output.North",
+          "variables": [
+            "compute_labor.North",
+            "compute_output.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "shipped.North",
+          "expression": "exported_compute.North = parameter.iceberg.South*imported_compute.South",
+          "variables": [
+            "exported_compute.North",
+            "imported_compute.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "loss.North",
+          "expression": "shipping_loss.North = (parameter.iceberg.South-1)*imported_compute.South",
+          "variables": [
+            "shipping_loss.North",
+            "imported_compute.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "imports.North",
+          "expression": "import_value.North = parameter.iceberg.North*compute_price.South*imported_compute.North",
+          "variables": [
+            "import_value.North",
+            "compute_price.South",
+            "imported_compute.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "exports.North",
+          "expression": "export_value.North = compute_price.North*exported_compute.North",
+          "variables": [
+            "export_value.North",
+            "compute_price.North",
+            "exported_compute.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "tariff.North",
+          "expression": "tariff_revenue.North = parameter.tariff.North*import_value.North",
+          "variables": [
+            "tariff_revenue.North",
+            "import_value.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "government.North",
+          "expression": "rebate.North = tariff_revenue.North",
+          "variables": [
+            "rebate.North",
+            "tariff_revenue.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "household.North",
+          "expression": "income.North = wage.North*parameter.labor.North + rebate.North + royalty_retained.North + royalty_inflow.North",
+          "variables": [
+            "income.North",
+            "wage.North",
+            "rebate.North",
+            "royalty_retained.North",
+            "royalty_inflow.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "privacy.North",
+          "expression": "privacy.North = parameter.outbound_privacy.North*data_read.South^2/2",
+          "variables": [
+            "privacy.North",
+            "data_read.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "welfare.North",
+          "expression": "W.North = log(per_capita.North)-privacy.North",
+          "variables": [
+            "W.North",
+            "per_capita.North",
+            "privacy.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "payments.North",
+          "expression": "external_payments.North = import_value.North + royalty_outflow.North",
+          "variables": [
+            "external_payments.North",
+            "import_value.North",
+            "royalty_outflow.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "receipts.North",
+          "expression": "external_receipts.North = export_value.North + royalty_inflow.North",
+          "variables": [
+            "external_receipts.North",
+            "export_value.North",
+            "royalty_inflow.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "labor_market.North",
+          "expression": "service_labor.North + compute_labor.North = parameter.labor.North",
+          "variables": [
+            "service_labor.North",
+            "compute_labor.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": false
+        },
+        {
+          "id": "service_zero_profit.North",
+          "expression": "service_price.North*service_output.North = royalty_paid.North + wage.North*service_labor.North + compute_index.North*compute_bundle.North",
+          "variables": [
+            "service_price.North",
+            "service_output.North",
+            "royalty_paid.North",
+            "wage.North",
+            "service_labor.North",
+            "compute_index.North",
+            "compute_bundle.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": false
+        },
+        {
+          "id": "household_budget.North",
+          "expression": "service_price.North*consumption.North = income.North",
+          "variables": [
+            "service_price.North",
+            "consumption.North",
+            "income.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": false
+        },
+        {
+          "id": "trade_balance.North",
+          "expression": "external_payments.North = external_receipts.North",
+          "variables": [
+            "external_payments.North",
+            "external_receipts.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "license.South",
+          "expression": "access.South = argmax[0,parameter.inbound_access.South] log(1-parameter.royalty.North*x) + parameter.data_elasticity.South*log(parameter.data.South+x*parameter.data.North), ties to 0",
+          "variables": [
+            "access.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "access_shadow.South",
+          "expression": "access_shadow.South = max(0, parameter.data_elasticity.South*parameter.data.North/data_available.South - parameter.royalty.North/(1-parameter.royalty.North*access.South)) if access.South=parameter.inbound_access.South else 0",
+          "variables": [
+            "access_shadow.South",
+            "data_available.South",
+            "access.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "data_read.South",
+          "expression": "data_read.South = access.South*parameter.data.North",
+          "variables": [
+            "data_read.South",
+            "access.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "nonrival_data.South",
+          "expression": "data_available.South = parameter.data.South + data_read.South",
+          "variables": [
+            "data_available.South",
+            "data_read.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "compute_price.South",
+          "expression": "compute_price.South*parameter.compute_productivity.South = wage.South",
+          "variables": [
+            "compute_price.South",
+            "wage.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "delivered_price.South",
+          "expression": "import_price.South = (1+parameter.tariff.South)*parameter.iceberg.South*compute_price.North",
+          "variables": [
+            "import_price.South",
+            "compute_price.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "bundle.South",
+          "expression": "compute_bundle.South = CES(domestic_compute.South,imported_compute.South,parameter.home_weight.South,parameter.substitution.South)",
+          "variables": [
+            "compute_bundle.South",
+            "domestic_compute.South",
+            "imported_compute.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "index.South",
+          "expression": "compute_index.South*compute_bundle.South = compute_price.South*domestic_compute.South + import_price.South*imported_compute.South",
+          "variables": [
+            "compute_index.South",
+            "compute_bundle.South",
+            "compute_price.South",
+            "domestic_compute.South",
+            "import_price.South",
+            "imported_compute.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "sourcing.South",
+          "expression": "import_price.South/compute_price.South = ((1-parameter.home_weight.South)*domestic_compute.South/(parameter.home_weight.South*imported_compute.South))^(1/parameter.substitution.South)",
+          "variables": [
+            "import_price.South",
+            "compute_price.South",
+            "domestic_compute.South",
+            "imported_compute.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "labor_demand.South",
+          "expression": "wage.South*service_labor.South = (1-parameter.compute_share.South)*(income.South-royalty_paid.South)",
+          "variables": [
+            "wage.South",
+            "service_labor.South",
+            "income.South",
+            "royalty_paid.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "compute_demand.South",
+          "expression": "compute_index.South*compute_bundle.South = parameter.compute_share.South*(income.South-royalty_paid.South)",
+          "variables": [
+            "compute_index.South",
+            "compute_bundle.South",
+            "income.South",
+            "royalty_paid.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "services.South",
+          "expression": "service_output.South = parameter.service_productivity.South*data_available.South^parameter.data_elasticity.South*(service_labor.South/(1-parameter.compute_share.South))^(1-parameter.compute_share.South)*(compute_bundle.South/parameter.compute_share.South)^parameter.compute_share.South",
+          "variables": [
+            "service_output.South",
+            "data_available.South",
+            "service_labor.South",
+            "compute_bundle.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "sales.South",
+          "expression": "income.South = service_price.South*service_output.South",
+          "variables": [
+            "income.South",
+            "service_price.South",
+            "service_output.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "service_market.South",
+          "expression": "consumption.South = service_output.South",
+          "variables": [
+            "consumption.South",
+            "service_output.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "per_capita.South",
+          "expression": "per_capita.South = consumption.South/parameter.labor.South",
+          "variables": [
+            "per_capita.South",
+            "consumption.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "royalty.South",
+          "expression": "royalty_paid.South = parameter.royalty.North*access.South*income.South",
+          "variables": [
+            "royalty_paid.South",
+            "access.South",
+            "income.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "retained.South",
+          "expression": "royalty_retained.South = (1-parameter.origin_ownership.North)*royalty_paid.South",
+          "variables": [
+            "royalty_retained.South",
+            "royalty_paid.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "outflow.South",
+          "expression": "royalty_outflow.South = parameter.origin_ownership.North*royalty_paid.South",
+          "variables": [
+            "royalty_outflow.South",
+            "royalty_paid.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "inflow.South",
+          "expression": "royalty_inflow.South = royalty_outflow.North",
+          "variables": [
+            "royalty_inflow.South",
+            "royalty_outflow.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "compute_market.South",
+          "expression": "compute_output.South = domestic_compute.South + exported_compute.South",
+          "variables": [
+            "compute_output.South",
+            "domestic_compute.South",
+            "exported_compute.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "compute_supply.South",
+          "expression": "compute_labor.South*parameter.compute_productivity.South = compute_output.South",
+          "variables": [
+            "compute_labor.South",
+            "compute_output.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "shipped.South",
+          "expression": "exported_compute.South = parameter.iceberg.North*imported_compute.North",
+          "variables": [
+            "exported_compute.South",
+            "imported_compute.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "loss.South",
+          "expression": "shipping_loss.South = (parameter.iceberg.North-1)*imported_compute.North",
+          "variables": [
+            "shipping_loss.South",
+            "imported_compute.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "imports.South",
+          "expression": "import_value.South = parameter.iceberg.South*compute_price.North*imported_compute.South",
+          "variables": [
+            "import_value.South",
+            "compute_price.North",
+            "imported_compute.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "exports.South",
+          "expression": "export_value.South = compute_price.South*exported_compute.South",
+          "variables": [
+            "export_value.South",
+            "compute_price.South",
+            "exported_compute.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "tariff.South",
+          "expression": "tariff_revenue.South = parameter.tariff.South*import_value.South",
+          "variables": [
+            "tariff_revenue.South",
+            "import_value.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "government.South",
+          "expression": "rebate.South = tariff_revenue.South",
+          "variables": [
+            "rebate.South",
+            "tariff_revenue.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "household.South",
+          "expression": "income.South = wage.South*parameter.labor.South + rebate.South + royalty_retained.South + royalty_inflow.South",
+          "variables": [
+            "income.South",
+            "wage.South",
+            "rebate.South",
+            "royalty_retained.South",
+            "royalty_inflow.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "privacy.South",
+          "expression": "privacy.South = parameter.outbound_privacy.South*data_read.North^2/2",
+          "variables": [
+            "privacy.South",
+            "data_read.North"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "welfare.South",
+          "expression": "W.South = log(per_capita.South)-privacy.South",
+          "variables": [
+            "W.South",
+            "per_capita.South",
+            "privacy.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "payments.South",
+          "expression": "external_payments.South = import_value.South + royalty_outflow.South",
+          "variables": [
+            "external_payments.South",
+            "import_value.South",
+            "royalty_outflow.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "receipts.South",
+          "expression": "external_receipts.South = export_value.South + royalty_inflow.South",
+          "variables": [
+            "external_receipts.South",
+            "export_value.South",
+            "royalty_inflow.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": true
+        },
+        {
+          "id": "labor_market.South",
+          "expression": "service_labor.South + compute_labor.South = parameter.labor.South",
+          "variables": [
+            "service_labor.South",
+            "compute_labor.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": false
+        },
+        {
+          "id": "service_zero_profit.South",
+          "expression": "service_price.South*service_output.South = royalty_paid.South + wage.South*service_labor.South + compute_index.South*compute_bundle.South",
+          "variables": [
+            "service_price.South",
+            "service_output.South",
+            "royalty_paid.South",
+            "wage.South",
+            "service_labor.South",
+            "compute_index.South",
+            "compute_bundle.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": false
+        },
+        {
+          "id": "household_budget.South",
+          "expression": "service_price.South*consumption.South = income.South",
+          "variables": [
+            "service_price.South",
+            "consumption.South",
+            "income.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": false
+        },
+        {
+          "id": "trade_balance.South",
+          "expression": "external_payments.South = external_receipts.South",
+          "variables": [
+            "external_payments.South",
+            "external_receipts.South"
+          ],
+          "source": "EconSpec 自拟两国情景，所有参数均为教学假设。",
+          "used_for_closure": false
+        },
+        {
+          "id": "normalization",
+          "expression": "wage.South = 1",
+          "variables": [
+            "wage.South"
+          ],
+          "source": "model.numeraire",
+          "used_for_closure": true
+        }
+      ],
+      "definitions": {
+        "CES": "[w*(X/w)^r+(1-w)*(M/(1-w))^r]^(1/r), r=(sigma-1)/sigma, geometric mean for sigma=1",
+        "access_shadow": "Marginal log net efficiency per unit of allowed inbound share.",
+        "license_branch": [
+          "closed",
+          "unused",
+          "interior",
+          "capped"
+        ],
+        "current_account": "Pre-tariff compute trade plus royalties by owner residence."
+      },
+      "reduced_system": {
+        "unknown": "u = log(w0/w1)",
+        "method": "monotone_bisection",
+        "condition": "u + log(L0/L1) + log(a0+b1) - log(a1+b0) = 0",
+        "definitions": [
+          "m = import_value/income, h = royalty_outflow/income",
+          "g = (wage*service_labor + compute_price*domestic_compute)/income",
+          "a = m/(m+h), b = g/(m+h)"
+        ]
+      },
+      "diagnostics": {
+        "unknowns": 66,
+        "active_equations": 66,
+        "structural_rank": 66,
+        "uniqueness": "positive normalized equilibrium with minimum-use tie rule",
+        "assumptions": [
+          "two countries",
+          "positive CES weights",
+          "finite trade costs",
+          "sigma >= 1"
+        ]
+      }
+    },
+    "solution": {
+      "status": "verified",
+      "converged": true,
+      "candidate": {
+        "countries": {
+          "North": {
+            "wage": 2.1465033294129903,
+            "income": 3.0916231133458063,
+            "service_price": 1.3487827206238394,
+            "compute_price": 1.1925018496738835,
+            "import_price": 1.4408421052631577,
+            "compute_index": 1.2740186618026255,
+            "service_labor": 0.852984191354046,
+            "compute_bundle": 0.8808230403799687,
+            "domestic_compute": 0.6400302542380591,
+            "imported_compute": 0.24912357006538008,
+            "service_output": 2.292158007418621,
+            "consumption": 2.292158007418621,
+            "per_capita": 1.7631984672450929,
+            "access": 0.32,
+            "license_branch": "capped",
+            "access_shadow": 0.08599197538077986,
+            "data_read": 0.32,
+            "data_available": 1.72,
+            "import_value": 0.30419299081667456,
+            "tariff_revenue": 0.05475473834700142,
+            "rebate": 0.05475473834700142,
+            "royalty_paid": 0.13850471547789214,
+            "royalty_retained": 0.05540188619115686,
+            "royalty_outflow": 0.08310282928673528,
+            "external_payments": 0.38729582010340985,
+            "compute_output": 0.8046284555627177,
+            "compute_labor": 0.44701580864595425,
+            "exported_compute": 0.1645982013246585,
+            "shipping_loss": 0.012192459357382121,
+            "export_value": 0.1962836595326495,
+            "royalty_inflow": 0.19101216057076034,
+            "external_receipts": 0.38729582010340985,
+            "privacy": 0.023679016109031854,
+            "W": 0.5434504545641293
+          },
+          "South": {
+            "wage": 1.0,
+            "income": 1.9305507137900375,
+            "service_price": 1.1207312839600885,
+            "compute_price": 1.0526315789473684,
+            "import_price": 1.37805513748314,
+            "compute_index": 1.181944410519864,
+            "service_labor": 1.1940813674182824,
+            "compute_bundle": 0.4329722725622024,
+            "domestic_compute": 0.28663935967679105,
+            "imported_compute": 0.15240574196727638,
+            "service_output": 1.7225812658396251,
+            "consumption": 1.7225812658396251,
+            "per_capita": 0.9569895921331251,
+            "access": 0.43111894963746816,
+            "license_branch": "interior",
+            "access_shadow": 0.0,
+            "data_read": 0.6035665294924554,
+            "data_available": 1.6035665294924555,
+            "import_value": 0.19628365953264953,
+            "tariff_revenue": 0.013739856167285468,
+            "rebate": 0.013739856167285468,
+            "royalty_paid": 0.22472018890677686,
+            "royalty_retained": 0.033708028336016535,
+            "royalty_outflow": 0.19101216057076034,
+            "external_payments": 0.3872958201034099,
+            "compute_output": 0.5756227009526319,
+            "compute_labor": 0.6059186325817179,
+            "exported_compute": 0.28898334127584085,
+            "shipping_loss": 0.03985977121046079,
+            "export_value": 0.30419299081667456,
+            "royalty_inflow": 0.08310282928673528,
+            "external_receipts": 0.38729582010340985,
+            "privacy": 0.01536,
+            "W": -0.05932276310229752
+          }
+        },
+        "residual": 3.3306690738754696e-16
+      },
+      "checks": {
+        "valid": true,
+        "residual": 3.3306690738754696e-16,
+        "tolerance": 1e-09,
+        "residuals": {
+          "normalization": 0.0,
+          "license_branch.North": 0.0,
+          "license_feasibility.North": 0.0,
+          "license_kkt.North": 0.0,
+          "access_shadow.North": 0.0,
+          "data_read.North": 0.0,
+          "nonrival_data.North": 0.0,
+          "privacy.North": 0.0,
+          "compute_price.North": 0.0,
+          "delivered_price.North": 0.0,
+          "bundle.North": 2.220446049250313e-16,
+          "index.North": 2.220446049250313e-16,
+          "sourcing.North": 8.326672684688674e-17,
+          "sourcing_ratio.North": 2.220446049250313e-16,
+          "sourcing_cost.North": 1.1102230246251565e-16,
+          "labor_demand.North": 1.1102230246251565e-16,
+          "compute_demand.North": 0.0,
+          "services.North": 3.3306690738754696e-16,
+          "service_zero_profit.North": 0.0,
+          "sales.North": 0.0,
+          "service_market.North": 0.0,
+          "per_capita.North": 0.0,
+          "welfare.North": 0.0,
+          "shipped.North": 0.0,
+          "loss.North": 0.0,
+          "compute_market.North": 0.0,
+          "compute_supply.North": 0.0,
+          "labor_market.North": 2.220446049250313e-16,
+          "imports.North": 0.0,
+          "exports.North": 0.0,
+          "tariff.North": 0.0,
+          "government.North": 0.0,
+          "royalty.North": 0.0,
+          "retained.North": 0.0,
+          "outflow.North": 0.0,
+          "inflow.North": 0.0,
+          "payments.North": 0.0,
+          "receipts.North": 0.0,
+          "trade_balance.North": 0.0,
+          "household.North": 1.1102230246251565e-16,
+          "household_budget.North": 1.1102230246251565e-16,
+          "license_branch.South": 0.0,
+          "license_feasibility.South": 0.0,
+          "license_kkt.South": 9.309090909090909e-18,
+          "access_shadow.South": 0.0,
+          "data_read.South": 0.0,
+          "nonrival_data.South": 0.0,
+          "privacy.South": 0.0,
+          "compute_price.South": 1.1102230246251565e-16,
+          "delivered_price.South": 0.0,
+          "bundle.South": 0.0,
+          "index.South": 0.0,
+          "sourcing.South": 5.551115123125783e-17,
+          "sourcing_ratio.South": 1.1102230246251565e-16,
+          "sourcing_cost.South": 3.3306690738754696e-16,
+          "labor_demand.South": 0.0,
+          "compute_demand.South": 0.0,
+          "services.South": 1.1102230246251565e-16,
+          "service_zero_profit.South": 0.0,
+          "sales.South": 0.0,
+          "service_market.South": 0.0,
+          "per_capita.South": 0.0,
+          "welfare.South": 0.0,
+          "shipped.South": 0.0,
+          "loss.South": 0.0,
+          "compute_market.South": 0.0,
+          "compute_supply.South": 0.0,
+          "labor_market.South": 1.1102230246251565e-16,
+          "imports.South": 0.0,
+          "exports.South": 0.0,
+          "tariff.South": 0.0,
+          "government.South": 0.0,
+          "royalty.South": 0.0,
+          "retained.South": 0.0,
+          "outflow.South": 0.0,
+          "inflow.South": 0.0,
+          "payments.South": 0.0,
+          "receipts.South": 0.0,
+          "trade_balance.South": 1.1102230246251565e-16,
+          "household.South": 1.1102230246251565e-16,
+          "household_budget.South": 1.1102230246251565e-16
+        }
+      },
+      "open": {
+        "countries": {
+          "North": {
+            "wage": 1.7930521020391796,
+            "income": 2.7259019284796047,
+            "service_price": 1.1174702443548397,
+            "compute_price": 0.9961400566884331,
+            "import_price": 1.4408421052631577,
+            "compute_index": 1.1219096583157082,
+            "service_labor": 0.8106016030501081,
+            "compute_bundle": 0.7940253866470007,
+            "domestic_compute": 0.654871417366983,
+            "imported_compute": 0.16551508214288146,
+            "service_output": 2.439350794573843,
+            "consumption": 2.439350794573843,
+            "per_capita": 1.8764236881337253,
+            "access": 1.0,
+            "license_branch": "capped",
+            "access_shadow": 0.003875968992248062,
+            "data_read": 1.0,
+            "data_available": 2.4,
+            "import_value": 0.20210262661657102,
+            "tariff_revenue": 0.03637847279098278,
+            "rebate": 0.03637847279098278,
+            "royalty_paid": 0.38162626998714466,
+            "royalty_retained": 0.15265050799485788,
+            "royalty_outflow": 0.22897576199228678,
+            "external_payments": 0.43107838860885783,
+            "compute_output": 0.8809171145098051,
+            "compute_labor": 0.48939839694989173,
+            "exported_compute": 0.22604569714282216,
+            "shipping_loss": 0.016744125714283138,
+            "export_value": 0.22517317356602726,
+            "royalty_inflow": 0.2059052150428309,
+            "external_receipts": 0.43107838860885817,
+            "privacy": 0.023679016109031854,
+            "W": 0.605688655528666
+          },
+          "South": {
+            "wage": 1.0,
+            "income": 2.081074098561232,
+            "service_price": 1.0954006248763302,
+            "compute_price": 1.0526315789473684,
+            "import_price": 1.1511394495091534,
+            "compute_index": 1.095221638942092,
+            "service_labor": 1.2871828683693547,
+            "compute_bundle": 0.5036878209077196,
+            "domestic_compute": 0.29517877976337065,
+            "imported_compute": 0.20930157142853903,
+            "service_output": 1.899829205224512,
+            "consumption": 1.899829205224512,
+            "per_capita": 1.0554606695691733,
+            "access": 0.43111894963746816,
+            "license_branch": "interior",
+            "access_shadow": 0.0,
+            "data_read": 0.6035665294924554,
+            "data_available": 1.6035665294924555,
+            "import_value": 0.22517317356602723,
+            "tariff_revenue": 0.01576212214962191,
+            "rebate": 0.01576212214962191,
+            "royalty_paid": 0.24224142946215402,
+            "royalty_retained": 0.03633621441932311,
+            "royalty_outflow": 0.2059052150428309,
+            "external_payments": 0.43107838860885817,
+            "compute_output": 0.4871762750491131,
+            "compute_labor": 0.5128171316306454,
+            "exported_compute": 0.19199749528574248,
+            "shipping_loss": 0.02648241314286102,
+            "export_value": 0.20210262661657102,
+            "royalty_inflow": 0.22897576199228678,
+            "external_receipts": 0.43107838860885783,
+            "privacy": 0.15,
+            "W": -0.09602267475735005
+          }
+        },
+        "residual": 7.771561172376096e-16
+      },
+      "restricted": {
+        "countries": {
+          "North": {
+            "wage": 1.8586510988039182,
+            "income": 2.455775279391604,
+            "service_price": 1.231276865324559,
+            "compute_price": 1.0325839437799544,
+            "import_price": 1.4408421052631577,
+            "compute_index": 1.151616108653105,
+            "service_labor": 0.8191858462314997,
+            "compute_bundle": 0.8103347974701791,
+            "domestic_compute": 0.6527905375655623,
+            "imported_compute": 0.17984869922981336,
+            "service_output": 1.9944947789986074,
+            "consumption": 1.9944947789986074,
+            "per_capita": 1.5342267530758518,
+            "access": 0.0,
+            "license_branch": "closed",
+            "access_shadow": 0.1457142857142857,
+            "data_read": 0.0,
+            "data_available": 1.4,
+            "import_value": 0.2196047274806142,
+            "tariff_revenue": 0.039528850946510555,
+            "rebate": 0.039528850946510555,
+            "royalty_paid": 0.0,
+            "royalty_retained": 0.0,
+            "royalty_outflow": 0.0,
+            "external_payments": 0.2196047274806142,
+            "compute_output": 0.8654654767833005,
+            "compute_labor": 0.4808141537685003,
+            "exported_compute": 0.21267493921773833,
+            "shipping_loss": 0.01575369920131396,
+            "export_value": 0.21960472748061435,
+            "royalty_inflow": 0.0,
+            "external_receipts": 0.21960472748061435,
+            "privacy": 0.0,
+            "W": 0.4280265101930374
+          },
+          "South": {
+            "wage": 1.0,
+            "income": 1.8153723309236431,
+            "service_price": 1.1472032059803399,
+            "compute_price": 1.0526315789473684,
+            "import_price": 1.1932540054321155,
+            "compute_index": 1.112438996983322,
+            "service_labor": 1.27076063164655,
+            "compute_bundle": 0.48956545100805915,
+            "domestic_compute": 0.2941529088291938,
+            "imported_compute": 0.19692124001642436,
+            "service_output": 1.5824331046672075,
+            "consumption": 1.5824331046672075,
+            "per_capita": 0.879129502592893,
+            "access": 0.0,
+            "license_branch": "closed",
+            "access_shadow": 0.22,
+            "data_read": 0.0,
+            "data_available": 1.0,
+            "import_value": 0.21960472748061433,
+            "tariff_revenue": 0.015372330923643004,
+            "rebate": 0.015372330923643004,
+            "royalty_paid": 0.0,
+            "royalty_retained": 0.0,
+            "royalty_outflow": 0.0,
+            "external_payments": 0.21960472748061433,
+            "compute_output": 0.5027773999357773,
+            "compute_labor": 0.5292393683534499,
+            "exported_compute": 0.2086244911065835,
+            "shipping_loss": 0.028775791876770124,
+            "export_value": 0.2196047274806142,
+            "royalty_inflow": 0.0,
+            "external_receipts": 0.2196047274806142,
+            "privacy": 0.0,
+            "W": -0.1288230626916625
+          }
+        },
+        "residual": 7.771561172376096e-16
+      },
+      "duty_free": {
+        "countries": {
+          "North": {
+            "wage": 1.9250098531224935,
+            "income": 2.7402965016819807,
+            "service_price": 1.2010857743727388,
+            "compute_price": 1.0694499184013853,
+            "import_price": 1.2210526315789472,
+            "compute_index": 1.1215016453918485,
+            "service_labor": 0.8430447006698214,
+            "compute_bundle": 0.8869018312023853,
+            "domestic_compute": 0.6163138866706043,
+            "imported_compute": 0.2747998067463365,
+            "service_output": 2.2815160749972976,
+            "consumption": 2.2815160749972976,
+            "per_capita": 1.7550123653825365,
+            "access": 0.32,
+            "license_branch": "capped",
+            "access_shadow": 0.08599197538077986,
+            "data_read": 0.32,
+            "data_available": 1.72,
+            "import_value": 0.3355450271850003,
+            "tariff_revenue": 0.0,
+            "rebate": 0.0,
+            "royalty_paid": 0.12276528327535276,
+            "royalty_retained": 0.04910611331014111,
+            "royalty_outflow": 0.07365916996521166,
+            "external_payments": 0.40920419715021195,
+            "compute_output": 0.8225195387943215,
+            "compute_labor": 0.4569552993301786,
+            "exported_compute": 0.20620565212371725,
+            "shipping_loss": 0.015274492749904993,
+            "export_value": 0.22052661783761385,
+            "royalty_inflow": 0.18867757931259807,
+            "external_receipts": 0.40920419715021195,
+            "privacy": 0.023679016109031854,
+            "W": 0.5387968865859908
+          },
+          "South": {
+            "wage": 1.0,
+            "income": 1.9069552133733174,
+            "service_price": 1.0958817277436543,
+            "compute_price": 1.0526315789473684,
+            "import_price": 1.155005911873496,
+            "compute_index": 1.096825874884298,
+            "service_labor": 1.1794871134568297,
+            "compute_bundle": 0.46087030655536615,
+            "domestic_compute": 0.27071946639026184,
+            "imported_compute": 0.19093115937381225,
+            "service_output": 1.7401104198530695,
+            "consumption": 1.7401104198530695,
+            "per_capita": 0.966728011029483,
+            "access": 0.43111894963746816,
+            "license_branch": "interior",
+            "access_shadow": 0.0,
+            "data_read": 0.6035665294924554,
+            "data_available": 1.6035665294924555,
+            "import_value": 0.22052661783761382,
+            "tariff_revenue": 0.0,
+            "rebate": 0.0,
+            "royalty_paid": 0.22197362272070362,
+            "royalty_retained": 0.03329604340810555,
+            "royalty_outflow": 0.18867757931259807,
+            "external_payments": 0.4092041971502119,
+            "compute_output": 0.5894872422160121,
+            "compute_labor": 0.6205128865431707,
+            "exported_compute": 0.3187677758257503,
+            "shipping_loss": 0.04396796907941381,
+            "export_value": 0.3355450271850003,
+            "royalty_inflow": 0.07365916996521166,
+            "external_receipts": 0.40920419715021195,
+            "privacy": 0.01536,
+            "W": -0.04919809400348992
+          }
+        },
+        "residual": 3.885780586188048e-16
+      },
+      "reference_checks": {
+        "open": {
+          "valid": true,
+          "residual": 7.771561172376096e-16,
+          "tolerance": 1e-09,
+          "residuals": {
+            "normalization": 0.0,
+            "license_branch.North": 0.0,
+            "license_feasibility.North": 0.0,
+            "license_kkt.North": 0.0,
+            "access_shadow.North": 0.0,
+            "data_read.North": 0.0,
+            "nonrival_data.North": 0.0,
+            "privacy.North": 0.0,
+            "compute_price.North": 0.0,
+            "delivered_price.North": 0.0,
+            "bundle.North": 0.0,
+            "index.North": 0.0,
+            "sourcing.North": 1.1102230246251565e-16,
+            "sourcing_ratio.North": 3.3306690738754696e-16,
+            "sourcing_cost.North": 0.0,
+            "labor_demand.North": 1.1102230246251565e-16,
+            "compute_demand.North": 2.220446049250313e-16,
+            "services.North": 0.0,
+            "service_zero_profit.North": 0.0,
+            "sales.North": 0.0,
+            "service_market.North": 0.0,
+            "per_capita.North": 0.0,
+            "welfare.North": 0.0,
+            "shipped.North": 0.0,
+            "loss.North": 0.0,
+            "compute_market.North": 0.0,
+            "compute_supply.North": 0.0,
+            "labor_market.North": 2.220446049250313e-16,
+            "imports.North": 0.0,
+            "exports.North": 0.0,
+            "tariff.North": 0.0,
+            "government.North": 0.0,
+            "royalty.North": 0.0,
+            "retained.North": 0.0,
+            "outflow.North": 0.0,
+            "inflow.North": 0.0,
+            "payments.North": 0.0,
+            "receipts.North": 0.0,
+            "trade_balance.North": 7.771561172376096e-16,
+            "household.North": 1.1102230246251565e-16,
+            "household_budget.North": 1.1102230246251565e-16,
+            "license_branch.South": 0.0,
+            "license_feasibility.South": 0.0,
+            "license_kkt.South": 9.309090909090909e-18,
+            "access_shadow.South": 0.0,
+            "data_read.South": 0.0,
+            "nonrival_data.South": 0.0,
+            "privacy.South": 0.0,
+            "compute_price.South": 1.1102230246251565e-16,
+            "delivered_price.South": 0.0,
+            "bundle.South": 0.0,
+            "index.South": 0.0,
+            "sourcing.South": 1.249000902703301e-16,
+            "sourcing_ratio.South": 1.942890293094024e-16,
+            "sourcing_cost.South": 8.326672684688674e-17,
+            "labor_demand.South": 0.0,
+            "compute_demand.South": 0.0,
+            "services.South": 0.0,
+            "service_zero_profit.South": 0.0,
+            "sales.South": 0.0,
+            "service_market.South": 0.0,
+            "per_capita.South": 0.0,
+            "welfare.South": 0.0,
+            "shipped.South": 0.0,
+            "loss.South": 0.0,
+            "compute_market.South": 0.0,
+            "compute_supply.South": 1.1102230246251565e-16,
+            "labor_market.South": 0.0,
+            "imports.South": 0.0,
+            "exports.South": 0.0,
+            "tariff.South": 0.0,
+            "government.South": 0.0,
+            "royalty.South": 0.0,
+            "retained.South": 0.0,
+            "outflow.South": 0.0,
+            "inflow.South": 0.0,
+            "payments.South": 0.0,
+            "receipts.South": 0.0,
+            "trade_balance.South": 7.771561172376096e-16,
+            "household.South": 2.220446049250313e-16,
+            "household_budget.South": 2.220446049250313e-16
+          }
+        },
+        "restricted": {
+          "valid": true,
+          "residual": 7.771561172376096e-16,
+          "tolerance": 1e-09,
+          "residuals": {
+            "normalization": 0.0,
+            "license_branch.North": 0.0,
+            "license_feasibility.North": 0.0,
+            "license_kkt.North": 0.0,
+            "access_shadow.North": 0.0,
+            "data_read.North": 0.0,
+            "nonrival_data.North": 0.0,
+            "privacy.North": 0.0,
+            "compute_price.North": 1.1102230246251565e-16,
+            "delivered_price.North": 0.0,
+            "bundle.North": 1.1102230246251565e-16,
+            "index.North": 1.1102230246251565e-16,
+            "sourcing.North": 2.220446049250313e-16,
+            "sourcing_ratio.North": 4.440892098500626e-16,
+            "sourcing_cost.North": 2.220446049250313e-16,
+            "labor_demand.North": 0.0,
+            "compute_demand.North": 1.1102230246251565e-16,
+            "services.North": 0.0,
+            "service_zero_profit.North": 0.0,
+            "sales.North": 0.0,
+            "service_market.North": 0.0,
+            "per_capita.North": 0.0,
+            "welfare.North": 0.0,
+            "shipped.North": 0.0,
+            "loss.North": 0.0,
+            "compute_market.North": 0.0,
+            "compute_supply.North": 0.0,
+            "labor_market.North": 0.0,
+            "imports.North": 0.0,
+            "exports.North": 0.0,
+            "tariff.North": 0.0,
+            "government.North": 0.0,
+            "royalty.North": 0.0,
+            "retained.North": 0.0,
+            "outflow.North": 0.0,
+            "inflow.North": 0.0,
+            "payments.North": 0.0,
+            "receipts.North": 0.0,
+            "trade_balance.North": 7.771561172376096e-16,
+            "household.North": 0.0,
+            "household_budget.North": 0.0,
+            "license_branch.South": 0.0,
+            "license_feasibility.South": 0.0,
+            "license_kkt.South": 0.0,
+            "access_shadow.South": 0.0,
+            "data_read.South": 0.0,
+            "nonrival_data.South": 0.0,
+            "privacy.South": 0.0,
+            "compute_price.South": 1.1102230246251565e-16,
+            "delivered_price.South": 0.0,
+            "bundle.South": 1.1102230246251565e-16,
+            "index.South": 0.0,
+            "sourcing.South": 1.3877787807814457e-16,
+            "sourcing_ratio.South": 2.220446049250313e-16,
+            "sourcing_cost.South": 1.1102230246251565e-16,
+            "labor_demand.South": 0.0,
+            "compute_demand.South": 0.0,
+            "services.South": 1.1102230246251565e-16,
+            "service_zero_profit.South": 0.0,
+            "sales.South": 0.0,
+            "service_market.South": 0.0,
+            "per_capita.South": 0.0,
+            "welfare.South": 0.0,
+            "shipped.South": 0.0,
+            "loss.South": 0.0,
+            "compute_market.South": 0.0,
+            "compute_supply.South": 0.0,
+            "labor_market.South": 1.1102230246251565e-16,
+            "imports.South": 0.0,
+            "exports.South": 0.0,
+            "tariff.South": 0.0,
+            "government.South": 0.0,
+            "royalty.South": 0.0,
+            "retained.South": 0.0,
+            "outflow.South": 0.0,
+            "inflow.South": 0.0,
+            "payments.South": 0.0,
+            "receipts.South": 0.0,
+            "trade_balance.South": 6.661338147750939e-16,
+            "household.South": 0.0,
+            "household_budget.South": 0.0
+          }
+        },
+        "duty_free": {
+          "valid": true,
+          "residual": 3.885780586188048e-16,
+          "tolerance": 1e-09,
+          "residuals": {
+            "normalization": 0.0,
+            "license_branch.North": 0.0,
+            "license_feasibility.North": 0.0,
+            "license_kkt.North": 0.0,
+            "access_shadow.North": 0.0,
+            "data_read.North": 0.0,
+            "nonrival_data.North": 0.0,
+            "privacy.North": 0.0,
+            "compute_price.North": 0.0,
+            "delivered_price.North": 0.0,
+            "bundle.North": 0.0,
+            "index.North": 1.1102230246251565e-16,
+            "sourcing.North": 1.6653345369377348e-16,
+            "sourcing_ratio.North": 3.885780586188048e-16,
+            "sourcing_cost.North": 0.0,
+            "labor_demand.North": 0.0,
+            "compute_demand.North": 1.1102230246251565e-16,
+            "services.North": 0.0,
+            "service_zero_profit.North": 0.0,
+            "sales.North": 0.0,
+            "service_market.North": 0.0,
+            "per_capita.North": 0.0,
+            "welfare.North": 0.0,
+            "shipped.North": 0.0,
+            "loss.North": 0.0,
+            "compute_market.North": 0.0,
+            "compute_supply.North": 0.0,
+            "labor_market.North": 0.0,
+            "imports.North": 0.0,
+            "exports.North": 0.0,
+            "tariff.North": 0.0,
+            "government.North": 0.0,
+            "royalty.North": 0.0,
+            "retained.North": 0.0,
+            "outflow.North": 0.0,
+            "inflow.North": 0.0,
+            "payments.North": 0.0,
+            "receipts.North": 0.0,
+            "trade_balance.North": 0.0,
+            "household.North": 0.0,
+            "household_budget.North": 0.0,
+            "license_branch.South": 0.0,
+            "license_feasibility.South": 0.0,
+            "license_kkt.South": 9.309090909090909e-18,
+            "access_shadow.South": 0.0,
+            "data_read.South": 0.0,
+            "nonrival_data.South": 0.0,
+            "privacy.South": 0.0,
+            "compute_price.South": 1.1102230246251565e-16,
+            "delivered_price.South": 0.0,
+            "bundle.South": 1.1102230246251565e-16,
+            "index.South": 2.220446049250313e-16,
+            "sourcing.South": 8.326672684688674e-17,
+            "sourcing_ratio.South": 1.3877787807814457e-16,
+            "sourcing_cost.South": 2.498001805406602e-16,
+            "labor_demand.South": 0.0,
+            "compute_demand.South": 2.220446049250313e-16,
+            "services.South": 1.1102230246251565e-16,
+            "service_zero_profit.South": 0.0,
+            "sales.South": 0.0,
+            "service_market.South": 0.0,
+            "per_capita.South": 0.0,
+            "welfare.South": 0.0,
+            "shipped.South": 0.0,
+            "loss.South": 0.0,
+            "compute_market.South": 0.0,
+            "compute_supply.South": 0.0,
+            "labor_market.South": 1.1102230246251565e-16,
+            "imports.South": 0.0,
+            "exports.South": 0.0,
+            "tariff.South": 0.0,
+            "government.South": 0.0,
+            "royalty.South": 0.0,
+            "retained.South": 0.0,
+            "outflow.South": 0.0,
+            "inflow.South": 0.0,
+            "payments.South": 0.0,
+            "receipts.South": 0.0,
+            "trade_balance.South": 1.1102230246251565e-16,
+            "household.South": 1.1102230246251565e-16,
+            "household_budget.South": 1.1102230246251565e-16
+          }
+        }
+      },
+      "comparison": {
+        "vs_open": {
+          "North": {
+            "delta_W": -0.062238200964536694,
+            "delta_per_capita": -0.1132252208886324,
+            "delta_privacy": 0.0,
+            "delta_access": -0.6799999999999999,
+            "delta_data_read": -0.6799999999999999,
+            "delta_imported_compute": 0.08360848792249861,
+            "delta_exported_compute": -0.06144749581816367,
+            "delta_tariff_revenue": 0.018376265556018637,
+            "delta_royalty_outflow": -0.14587293270555152,
+            "delta_royalty_inflow": -0.014893054472070566,
+            "sign_tolerance": 1e-09,
+            "welfare_gain": false
+          },
+          "South": {
+            "delta_W": 0.03669991165505253,
+            "delta_per_capita": -0.09847107743604822,
+            "delta_privacy": -0.13463999999999998,
+            "delta_access": 0.0,
+            "delta_data_read": 0.0,
+            "delta_imported_compute": -0.05689582946126265,
+            "delta_exported_compute": 0.09698584599009838,
+            "delta_tariff_revenue": -0.00202226598233644,
+            "delta_royalty_outflow": -0.014893054472070566,
+            "delta_royalty_inflow": -0.14587293270555152,
+            "sign_tolerance": 1e-09,
+            "welfare_gain": true
+          }
+        },
+        "vs_restricted": {
+          "North": {
+            "delta_W": 0.11542394437109194,
+            "delta_per_capita": 0.22897171416924111,
+            "delta_privacy": 0.023679016109031854,
+            "delta_access": 0.32,
+            "delta_data_read": 0.32,
+            "delta_imported_compute": 0.06927487083556672,
+            "delta_exported_compute": -0.04807673789307984,
+            "delta_tariff_revenue": 0.015225887400490863,
+            "delta_royalty_outflow": 0.08310282928673528,
+            "delta_royalty_inflow": 0.19101216057076034,
+            "sign_tolerance": 1e-09,
+            "welfare_gain": true
+          },
+          "South": {
+            "delta_W": 0.06950029958936497,
+            "delta_per_capita": 0.07786008954023205,
+            "delta_privacy": 0.01536,
+            "delta_access": 0.43111894963746816,
+            "delta_data_read": 0.6035665294924554,
+            "delta_imported_compute": -0.04451549804914798,
+            "delta_exported_compute": 0.08035885016925737,
+            "delta_tariff_revenue": -0.0016324747563575357,
+            "delta_royalty_outflow": 0.19101216057076034,
+            "delta_royalty_inflow": 0.08310282928673528,
+            "sign_tolerance": 1e-09,
+            "welfare_gain": true
+          }
+        },
+        "vs_duty_free": {
+          "North": {
+            "delta_W": 0.00465356797813854,
+            "delta_per_capita": 0.008186101862556416,
+            "delta_privacy": 0.0,
+            "delta_access": 0.0,
+            "delta_data_read": 0.0,
+            "delta_imported_compute": -0.025676236680956394,
+            "delta_exported_compute": -0.041607450799058754,
+            "delta_tariff_revenue": 0.05475473834700142,
+            "delta_royalty_outflow": 0.00944365932152362,
+            "delta_royalty_inflow": 0.0023345812581622716,
+            "sign_tolerance": 1e-09,
+            "welfare_gain": true
+          },
+          "South": {
+            "delta_W": -0.010124669098807597,
+            "delta_per_capita": -0.009738418896357959,
+            "delta_privacy": 0.0,
+            "delta_access": 0.0,
+            "delta_data_read": 0.0,
+            "delta_imported_compute": -0.03852541740653587,
+            "delta_exported_compute": -0.029784434549909422,
+            "delta_tariff_revenue": 0.013739856167285468,
+            "delta_royalty_outflow": 0.0023345812581622716,
+            "delta_royalty_inflow": 0.00944365932152362,
+            "sign_tolerance": 1e-09,
+            "welfare_gain": false
+          }
+        }
+      }
+    }
+  }
+}
