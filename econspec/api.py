@@ -11,6 +11,7 @@ from . import (
     data_compute,
     optimization,
     production,
+    propositions,
     replication,
     static_model,
     static_schema,
@@ -145,6 +146,29 @@ _CLAIM = _object(
     }
 )
 
+_PROPOSITION = {
+    "model": {"oneOf": [_MODEL, _PAPER_MODEL, _CAPACITY_MODEL]},
+    "transfer": _TRANSFER,
+    "domain": _object(
+        {
+            "parameter": _ID,
+            "values": _array(_NUMBER, 1, propositions.MAX_POINTS, unique=True),
+            "precision": _NUMBER,
+        }
+    ),
+    "comparison": _object(
+        {
+            "quantifier": {"enum": list(propositions.QUANTIFIERS)},
+            "left": _ID,
+            "right": _ID,
+            "metric": _ID,
+            "relation": {"enum": list(propositions.RELATIONS)},
+            "tolerance": _NUMBER,
+        },
+        ("tolerance",),
+    ),
+}
+
 # Keep descriptions close to their schemas. Numeric strings preserve exact decimals.
 _TOOLS = {
     "example_model": ("Get a runnable two-household economy and a transfer from B to A.", {}),
@@ -197,6 +221,14 @@ _TOOLS = {
     "audit_branches": (
         "Separate equation, price and branch conditions for resale and synthesis.",
         {"scenario": _extension_schema(("resale", "synthesis"))},
+    ),
+    "test_proposition": (
+        "Compare verified market/planner, after/baseline or equilibrium/reference outcomes on a strictly increasing grid. Bracket sign or branch changes.",
+        _PROPOSITION,
+    ),
+    "export_proposition": (
+        "Return a replayable test_proposition record including search domain and verified witness, if found.",
+        _PROPOSITION,
     ),
     "counterfactual": (
         "Transfer endowments before trade. Return both verified equilibria and exact price changes.",
@@ -262,7 +294,11 @@ _TOOLS = {
 }
 
 
-_OPTIONAL = {"verify_equilibrium": ("firms",)}
+_OPTIONAL = {
+    "verify_equilibrium": ("firms",),
+    "test_proposition": ("transfer",),
+    "export_proposition": ("transfer",),
+}
 
 
 def tool_definitions() -> list[dict]:
@@ -296,6 +332,11 @@ def call_tool(name: str, arguments: dict) -> dict:
         raise SpecError("unknown_tool", "name", "Select a tool from tool_definitions().")
     optional = _OPTIONAL.get(name, ())
     fields(arguments, "arguments", tuple(k for k in _TOOLS[name][1] if k not in optional), optional)
+    if name == "test_proposition":
+        return propositions.run(arguments)
+    if name == "export_proposition":
+        inputs = static_model.portable(arguments)
+        return {"tool": "test_proposition", "arguments": inputs, "result": propositions.run(inputs)}
     if name == "replay_experiment":
         from .replay import replay
 

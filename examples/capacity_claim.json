@@ -1,0 +1,11 @@
+{
+  "model": {
+    "kind": "equilibrium.capacity",
+    "parameters": {"time": 3, "productivity": 2, "consumption_share": "1/2", "capacity": 2}
+  },
+  "domain": {"parameter": "capacity", "values": [0.25, 0.5, 1.5, 2], "precision": "1e-7"},
+  "comparison": {
+    "quantifier": "exists", "left": "equilibrium", "right": "reference",
+    "metric": "shadow", "relation": "gt", "tolerance": "1e-8"
+  }
+}

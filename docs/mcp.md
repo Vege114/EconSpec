@@ -24,6 +24,10 @@ codex mcp add econspec -- "$PWD/.venv/bin/econspec-mcp"
 
 使用 [optimization.separable 或 equilibrium.capacity](optimization.md) 作为模型，仍可校验、编译、求解和导出。分别调用 `verify_optimization`、`verify_capacity`，传入 `model` 和求解结果的 `candidate`。调用 `audit_branches` 时传入与 `solve_extension` 相同的转售或合成 `scenario`。
 
+## 命题检验、反例与临界点
+
+`test_proposition` 和 `export_proposition` 直接接受[命题文件](../examples/privacy_claim.json)的内容。前者返回搜索结果，后者连同原始输入生成可交给 `replay_experiment` 的记录。[参数与证据范围](propositions.md)
+
 ## 声明式建模与重放
 
 按[静态模型约定](static.md)组织 `model`，可直接传给 `validate_model`、`compile_model`、`solve_equilibrium`。核验生产模型时向 `verify_equilibrium` 传入原模型和求解输出的 `prices`、`allocations`、`firms`。纯交换无需 `firms`。

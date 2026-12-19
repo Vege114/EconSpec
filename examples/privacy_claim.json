@@ -1,0 +1,15 @@
+{
+  "model": {
+    "kind": "data_compute.xie_wei_li_2026",
+    "parameters": {"eta1": 0.70, "eta2": 0.65}
+  },
+  "domain": {
+    "parameter": "phi",
+    "values": [0, 0.003, 0.004, 0.01],
+    "precision": "1e-12"
+  },
+  "comparison": {
+    "quantifier": "forall", "left": "market", "right": "planner",
+    "metric": "d", "relation": "gt", "tolerance": "1e-10"
+  }
+}

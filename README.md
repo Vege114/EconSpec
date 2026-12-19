@@ -21,6 +21,10 @@ python3 -m econspec serve --open
 
 用 `python3 -m econspec solve examples/capacity.json` 查看容量约束如何改变工资与用工。也可给出[消费](examples/optimization_consumer.json)或[企业](examples/optimization_firm.json)的目标、约束和边界，运行 `compile` 查看一阶条件。[求解、影子价格与充分条件](docs/optimization.md)
 
+## 命题检验、反例与临界点
+
+运行 `python3 -m econspec claim examples/privacy_claim.json` 检验市场是否总是过量共享数据。加 `--record` 可保存带完整反例的重放记录。同一接口可检查价格方向和容量切换。[命题语法与结果解释](docs/propositions.md)
+
 ## 从生产技术到均衡
 
 ```sh

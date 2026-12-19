@@ -54,6 +54,11 @@ def _parser() -> argparse.ArgumentParser:
     paper.add_argument(
         "--json", action="store_true", help="Write a compact, machine-readable summary to stdout."
     )
+    claim = commands.add_parser(
+        "claim", help="Test a cross-model proposition on its declared grid."
+    )
+    claim.add_argument("input", help="Proposition JSON file or - for stdin.")
+    claim.add_argument("--record", action="store_true", help="Include replayable inputs.")
     rerun = commands.add_parser(
         "replay", help="Recompute and compare a JSON record exported by the lab."
     )
@@ -156,6 +161,10 @@ def _execute(args: argparse.Namespace) -> dict | list | str | None:
             }
         return describe(data) + (
             f"\n离线报告    {(args.output / 'index.html').resolve()}" if args.output else ""
+        )
+    if cmd == "claim":
+        return call_tool(
+            "export_proposition" if args.record else "test_proposition", _read(args.input)
         )
     if cmd == "replay":
         return replay(_read(args.record))

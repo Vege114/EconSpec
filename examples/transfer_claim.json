@@ -1,0 +1,12 @@
+{
+  "model": {
+    "kind": "exchange.cobb_douglas", "goods": ["x", "y"], "numeraire": "y",
+    "agents": [
+      {"id": "A", "shares": {"x": "0.7", "y": "0.3"}, "endowment": {"x": 5, "y": 5}},
+      {"id": "B", "shares": {"x": "0.3", "y": "0.7"}, "endowment": {"x": 5, "y": 5}}
+    ]
+  },
+  "transfer": {"good": "y", "from": "B", "to": "A", "amount": 2},
+  "domain": {"parameter": "recipient_share", "values": ["1/5", "1/2", "4/5"], "precision": "1e-10"},
+  "comparison": {"quantifier": "forall", "left": "after", "right": "baseline", "metric": "x", "relation": "gt"}
+}
