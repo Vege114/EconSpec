@@ -1,6 +1,6 @@
 # EconSpec
 
-**EconSpec 1.4.1** 让研究者用一份模型描述推导均衡、检验命题并交付可复算的证据。在本地网页、命令行或 MCP 中，可以从一个政策问题开始，也可以直接写模型、检查候选解或复算论文。
+**EconSpec 1.5.0** 让研究者用一份模型描述推导均衡、检验命题并交付可复算的证据。在本地网页、命令行或 MCP 中，可以从一个政策问题开始，也可以直接写模型、检查候选解或复算论文。
 
 [开发路线图](ROADMAP.md) · [版本记录](CHANGELOG.md) · [政策研究指南](docs/research.md) · [论文复现基准](docs/benchmarks.md) · [接入 AI 客户端](docs/mcp.md)
 
@@ -86,6 +86,10 @@ python3 -m econspec trials --questions
 ```
 
 [新一轮建模试验](docs/trials.md)比较了直接编程、声明建模和加做独立核验与 Lean 检查三种方法。每组各有 12 个题次通过，样本不足以比较错误率。[方法与英文说明](docs/trials-en.md) · [可复算材料](docs/evidence/v1.4/)
+
+## 从格点走到连续区域
+
+[在网页逐块查看](docs/boxes-web.md)或运行 `python3 -m econspec enclose examples/policy_box.json --output output/boxes`。原扫描中一个包含 24 个格点的矩形，现在可用 63 个子区间核对[整个范围](docs/enclosures.md)。查看[独立复核](docs/enclosure-review.md)、[Lean 覆盖定理](docs/cover-proof.md)和[满额补贴的去向](docs/mix-proof.md)。
 
 ## 其他研究入口
 

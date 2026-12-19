@@ -63,3 +63,7 @@ $$
 当 $\tau>0$ 时，价格变动的符号等于 $\alpha_A-\alpha_B$ 的符号。零转移时，价格始终不变。
 
 这里验证了上述经济模型、对应的两行线性方程以及具体实例的输出。Python 解析、商品和主体名称的映射、矩阵生成与消元程序本身仍需测试。检查导出文件时应对照 `binding` 确认 A 是接收方、B 是转出方、$y$ 是计价商品。超出两人两商品范围的模型和实数域上的全称命题尚未形式化。
+
+## 政策组合与连续参数
+
+[InstrumentMix.lean](InstrumentMix.lean) 证明[容量满额、租金分配与税收](../docs/mix-proof.md)的条件结论。[PolicyCover.lean](PolicyCover.lean) 核对[闭区域切分、汇总界和条件推理](../docs/cover-proof.md)。后者只在每个局部变化量估计逐点成立的前提下推出全域结论。两套实例可从[归档记录](../docs/evidence/v1.5/)直接重放。

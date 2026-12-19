@@ -16,6 +16,9 @@ from .resources import bundled_dir
 
 _STATIC = Path(__file__).resolve().parent / "static"
 _ASSETS = {
+    "/boxes": (_STATIC / "boxes.html", "text/html"),
+    "/boxes.js": (_STATIC / "boxes.js", "text/javascript"),
+    "/boxes.css": (_STATIC / "boxes.css", "text/css"),
     "/library": (_STATIC / "library.html", "text/html"),
     "/library.js": (_STATIC / "library.js", "text/javascript"),
     "/library.css": (_STATIC / "library.css", "text/css"),
@@ -25,6 +28,7 @@ _ASSETS = {
     **{
         f"/{name}.json": (bundled_dir("examples") / f"{name}.json", "application/json")
         for name in (
+            "policy_box",
             "varieties",
             "production_network",
             "factor_trade",

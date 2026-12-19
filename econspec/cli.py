@@ -12,7 +12,7 @@ from .experiments import CONDITIONS, EFFECTS
 from .jsonio import MAX_INPUT, decode_json, encode_json
 from .model import SpecError, parse_model
 from .proof import check_lean
-from .records import make_record
+from .records import make_record, validate_record
 from .replay import replay, restore_research
 
 _SIMPLE = {
@@ -127,12 +127,23 @@ def _parser() -> argparse.ArgumentParser:
     benchmark.add_argument(
         "--record", action="store_true", help="Write a replayable record to stdout."
     )
-    certificate = commands.add_parser("certificate", help="Export a model-bound Lean record.")
-    certificate.add_argument("input", help="Model JSON or {model, transfer}.")
-    certificate.add_argument("--check", action="store_true", help="Run Lean and audit axioms.")
-    certificate.add_argument(
-        "--output", type=Path, help="Create a new directory with sources and the record."
+    verify = commands.add_parser("verify-box", help="Recheck a saved interval certificate.")
+    verify.add_argument("record", help="Record saved by enclose --record, or - for stdin.")
+    verify.add_argument(
+        "--independent",
+        action="store_true",
+        help="Also check geometry and interval estimates with integers and fractions.",
     )
+    for name, desc, source in (
+        ("certificate", "Export a model-bound Lean record.", "Model JSON or {model, transfer}."),
+        ("cover", "Export a continuous region coverage theorem.", "Policy boxes JSON."),
+    ):
+        certificate = commands.add_parser(name, help=desc)
+        certificate.add_argument("input", help=source)
+        certificate.add_argument("--check", action="store_true", help="Run Lean and audit axioms.")
+        certificate.add_argument(
+            "--output", type=Path, help="Create a new directory with sources and the record."
+        )
     claim = commands.add_parser(
         "claim", help="Test a cross-model proposition on its declared grid."
     )
@@ -326,10 +337,22 @@ def _execute(args: argparse.Namespace) -> dict | list | str | None:
         if args.record:
             return make_record("run_benchmarks", {}, result)
         return result
-    if cmd == "certificate":
+    if cmd == "verify-box":
+        record = _read(args.record)
+        validate_record(record)
+        if record["tool"] != "certify_box" or "comparative_statics" in record:
+            raise SpecError("wrong_record", "record.tool", "Expected an enclose --record export.")
+        return call_tool(
+            "audit_box" if args.independent else "verify_box",
+            {"spec": record["arguments"], "certificate": record["result"]},
+        )
+    if cmd in ("certificate", "cover"):
         raw = _read(args.input)
-        inputs = raw if "model" in raw else {"model": raw}
-        tool = "check_certificate" if args.check else "export_certificate"
+        if cmd == "cover":
+            inputs = {"spec": raw}
+        else:
+            inputs = raw if "model" in raw else {"model": raw}
+        tool = ("check_" if args.check else "export_") + cmd
         result = call_tool(tool, inputs)
         record = make_record(tool, inputs, result)
         if args.output:

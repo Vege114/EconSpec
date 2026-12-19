@@ -598,7 +598,77 @@ def _financing(r):
     }
 
 
+def _boxes(r):
+    def interval(pair):
+        return "—" if pair is None else f"[{pair[0]}, {pair[1]}]"
+
+    labels = {
+        "joint_improvement": "全域同时改善",
+        "joint_failure": "全域未同时改善",
+        "mixed": "分区结果不同",
+        "undetermined": "未决",
+    }
+    counts = r["counts"]
+    goal = "与社会最优的绝对差距缩小" if r["sharing"] == "closer_to_planner" else "共享量增加"
+    axes = ("eta1", "eta2", "rate", "phi")
+    metrics = ("delta_W", "delta_d", "gap_gain", "sharing_gain")
+    names = [f"{k}_{end}" for k in axes + metrics for end in ("lo", "hi")]
+    rows, leaves = [], []
+    for region in r["regions"]:
+        ranges = region["box"]
+        bounds = region["bounds"] or {}
+        fixed = {"rate": r["rate"], "phi": r["base"]["parameters"]["phi"]}
+        rows.append(
+            [
+                region["id"],
+                labels[region["status"]],
+                region["counts"]["leaves"],
+                region["certified_fraction"],
+                *(interval(ranges[k]) if k in ranges else fixed[k] for k in axes),
+                *(interval(bounds.get(k)) for k in metrics),
+            ]
+        )
+        for leaf in region["leaves"]:
+            values = leaf["box"] | (leaf["bounds"] or {})
+            leaves.append(
+                [
+                    region["id"],
+                    "root" + leaf["path"],
+                    leaf["status"],
+                    leaf.get("reason", ""),
+                    leaf.get("limit", ""),
+                    *(v for k in axes + metrics for v in values.get(k, (fixed.get(k),) * 2)),
+                ]
+            )
+    body = f"""<p>在 {counts["regions"]} 个闭区域内，分别比较有补贴与无补贴的市场。创新算力补贴由家庭当期定额税筹资。福利提高和{goal}是这里的两个目标。</p>
+    <p>总计 {counts["leaves"]} 个子区间，同时改善 {counts["joint_improvement"]} 个，未同时改善 {counts["joint_failure"]} 个，未决 {counts["undetermined"]} 个。子区间大小不等，各区域也可能重叠。</p>"""
+    body += table(
+        (
+            "区域",
+            "结论",
+            "子区间",
+            "已判定体积占比",
+            "生产弹性",
+            "创新弹性",
+            "补贴率",
+            "隐私系数",
+            "福利变化",
+            "共享量变化",
+            "差距缩小量",
+            "所选共享指标",
+        ),
+        rows,
+    )
+    body += """<h2>怎样读这些界</h2><p>上下界包住整个区域内的变化量。两项下界都严格高于 10⁻¹⁰ 才判为同时改善。未决部分不能当作政策失败。详见分区表中的原因和切分限制。</p>
+    <p>适用范围为正进入的对称内点。区间运算依赖模型推导和对数外舍入。报告本身未运行 Lean。可另用 <code>python3 -m econspec verify-box record.json --independent</code> 复核完整证书。</p>"""
+    return {
+        "index.html": page("补贴能否在整个参数区间同时改善两个目标？", body, ("leaves.csv",)),
+        "leaves.csv": csv_text(["region", "path", "status", "reason", "limit", *names], leaves),
+    }
+
+
 _RENDERERS = {
+    "certify_box": _boxes,
     "scan_regions": _regions,
     "choose_policy": _choice,
     "compare_portfolio": _portfolio,

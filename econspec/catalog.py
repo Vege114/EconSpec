@@ -24,6 +24,8 @@ _COMMANDS = {
     "solve_extension": "call solve_extension",
     "run_research": "research",
     "scan_regions": "regions",
+    "certify_box": "enclose",
+    "export_cover": "cover",
     "choose_policy": "choose",
     "compare_portfolio": "portfolio",
     "finance_policy": "finance",
@@ -84,6 +86,8 @@ def _arguments(tool, sample):
     value = deepcopy(sample)
     if tool == "solve_equilibrium" or (tool == "export_certificate" and "kind" in value):
         return {"model": value}
+    if tool == "export_cover":
+        return {"spec": value}
     if tool == "run_research":
         return {"plan": value}
     return value

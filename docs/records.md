@@ -38,3 +38,7 @@ python3 -m econspec verify-study output/recovered
 ## 数量与残差如何区分
 
 例如[跨境数据实验](evidence/v1.3/compute_trade.json)中，`solution.open.countries` 保存开放情景的实际配置，`solution.reference_checks.open.residuals` 保存同一情景的核验误差。两个系统的数学库可能给出 0 和约 $2.2\times10^{-16}$ 的劳动需求残差。v1.3.1 起按字段所在位置区分，前述残差按绝对容差 $10^{-13}$ 或相对容差 $10^{-12}$ 比对。普通价格和实物量使用相对容差，构造为零的免税收入必须保持零。若原版 v1.3.0 在此处报告重放差异，可以用修订版直接读取原文件。求解、证明和试验题目均无需改写。
+
+## 区间证书与派生报告
+
+对[区间报告](evidence/v1.5/boxes/)运行 `verify-report` 可重建并比较三个文件。`verify-box` 直接复验证书，`verify-box --independent` 加做整数和分数运算。请看返回的 `valid` 字段。部分记录也可以被完整重放，重放一致仅说明同一计算得到了同样的未决结果。另存的 `check_cover` 和 `check_certificate` 重放时会重新生成证明并运行 Lean。

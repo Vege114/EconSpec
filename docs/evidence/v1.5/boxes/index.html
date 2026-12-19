@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>补贴能否在整个参数区间同时改善两个目标？ · EconSpec</title><style>
+*{box-sizing:border-box}body{margin:0;color:#153634;background:#f6f8f5;font:16px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1120px,92%);margin:auto;padding:28px 0 50px}header,footer{display:flex;align-items:center;flex-wrap:wrap;gap:16px;padding:14px 0;border-bottom:1px solid #b6cec2}
+header span{color:#496b62}header b{font:600 24px Georgia,serif}h1{font-size:clamp(24px,4vw,36px);line-height:1.3;margin:26px 0 14px}
+h2{font-size:21px;margin:30px 0 10px}h3{font-size:16px;margin-top:20px}p,li{max-width:70ch}
+a{color:#086650}code{overflow-wrap:anywhere}footer{border:0;margin-top:28px}small{color:#4f695e}
+.scroll{overflow:auto;max-width:100%;background:#fff}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}
+td,th{padding:9px 12px;text-align:right;border-bottom:1px solid #dce6de}th{font-weight:550;background:#e7efea}
+td:first-child,th:first-child{text-align:left}strong{color:#0a6958}
+.matrix{border-collapse:separate;border-spacing:2px;font-size:13px}.matrix td,.matrix th{border:0;text-align:center;padding:4px;min-width:27px}
+.matrix td{background:#edf1f0}.matrix .yes{background:#137764;color:white}.matrix .less{background:#355a91;color:white}
+.matrix .lost{background:#f9dfcd;color:#863913}.matrix .unknown{background:#f6edc9;color:#775518}.matrix .over{background:#ecdff7;color:#513166}
+details{margin:18px 0}summary{cursor:pointer;font-weight:600;color:#0a6958}.note{font-size:14px;color:#445f58}
+@media print{body{background:white;font-size:11pt}main{width:100%}table{font-size:9pt}td,th{padding:3px}
+h2,h3{break-after:avoid}.matrix td,.matrix th{min-width:0;padding:1px}tr{break-inside:avoid}}
+</style></head>
+<body><main><header><b>EconSpec</b><span>离线分析报告</span></header>
+<h1>补贴能否在整个参数区间同时改善两个目标？</h1><p>在 4 个闭区域内，分别比较有补贴与无补贴的市场。创新算力补贴由家庭当期定额税筹资。福利提高和与社会最优的绝对差距缩小是这里的两个目标。</p>
+    <p>总计 66 个子区间，同时改善 65 个，未同时改善 1 个，未决 0 个。子区间大小不等，各区域也可能重叠。</p><div class="scroll"><table><thead><tr><th scope="col">区域</th><th scope="col">结论</th><th scope="col">子区间</th><th scope="col">已判定体积占比</th><th scope="col">生产弹性</th><th scope="col">创新弹性</th><th scope="col">补贴率</th><th scope="col">隐私系数</th><th scope="col">福利变化</th><th scope="col">共享量变化</th><th scope="col">差距缩小量</th><th scope="col">所选共享指标</th></tr></thead><tbody><tr><td>baseline</td><td>全域未同时改善</td><td>1</td><td>1</td><td>[16/25, 33/50]</td><td>[16/25, 33/50]</td><td>1/4</td><td>1/10</td><td>[0.007787282893376016, 0.03313134476108594]</td><td>[-0.03518856440093020, -0.02015767771253833]</td><td>[-0.03518856440093020, -0.02015767771253833]</td><td>[-0.03518856440093020, -0.02015767771253833]</td></tr><tr><td>more_data</td><td>全域同时改善</td><td>1</td><td>1</td><td>[19/100, 21/100]</td><td>[79/100, 81/100]</td><td>1/4</td><td>1/10</td><td>[0.001738541537673416, 0.004494355943104119]</td><td>[0.0009572841870137849, 0.004540431565015727]</td><td>[0.0009572841870137849, 0.004540431565015727]</td><td>[0.0009572841870137849, 0.004540431565015727]</td></tr><tr><td>less_data</td><td>全域同时改善</td><td>1</td><td>1</td><td>[899/1000, 901/1000]</td><td>[99/1000, 101/1000]</td><td>1/4</td><td>1/10</td><td>[0.02423631783226610, 0.02981915637972227]</td><td>[-0.1025906991990368, -0.09265545199275839]</td><td>[0.0254202443540, 0.0547580197435]</td><td>[0.0254202443540, 0.0547580197435]</td></tr><tr><td>v11_rectangle</td><td>全域同时改善</td><td>63</td><td>1</td><td>[1/10, 1/5]</td><td>[3/5, 19/20]</td><td>1/4</td><td>1/10</td><td>[0.000001407983638556846, 0.009247806183264914]</td><td>[0.00001941167194782504, 0.01581121534641467]</td><td>[0.00001941167194782504, 0.01581121534641467]</td><td>[0.00001941167194782504, 0.01581121534641467]</td></tr></tbody></table></div><h2>怎样读这些界</h2><p>上下界包住整个区域内的变化量。两项下界都严格高于 10⁻¹⁰ 才判为同时改善。未决部分不能当作政策失败。详见分区表中的原因和切分限制。</p>
+    <p>适用范围为正进入的对称内点。区间运算依赖模型推导和对数外舍入。报告本身未运行 Lean。可另用 <code>python3 -m econspec verify-box record.json --independent</code> 复核完整证书。</p>
+<footer><a href="record.json">完整记录</a><a href="leaves.csv">leaves.csv</a></footer>
+<small>在上级目录运行 <code>python3 -m econspec verify-report 报告目录</code> 可重新计算并核对全部文件。</small>
+</main></body></html>

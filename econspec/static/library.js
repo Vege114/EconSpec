@@ -395,6 +395,14 @@ function experiment(item, r) {
     case "scan_data_compute":
       return view("比较静态", "比较首尾两个取值下的市场共享量。",
         {"参数":r.parameter, "样本数":r.points.length, "首点":fmt(r.points[0].market.d), "末点":fmt(r.points.at(-1).market.d)});
+    case "certify_box":
+      return view(r.status === "complete" ? "全部区间有结论" : "仍有未决区间",
+        "各区域独立分析，子区间大小不等。查看完整结果里的福利界和共享变化界。",
+        {"区域":r.counts.regions,"子区间":r.counts.leaves,"同时改善":r.counts.joint_improvement,
+          "未同时改善":r.counts.joint_failure,"未决":r.counts.undetermined},r.status !== "complete");
+    case "export_cover":
+      return view("证书未核验", "已生成 Lean 源码。请单独运行 Lean 检查覆盖和条件推理，局部经济估计需要另行核对。",
+        {"子区间":r.verification.leaves, "定理":r.theorem, "工具链":r.toolchain}, true);
     case "export_certificate":
       return view("证书未核验", "已生成绑定该实例的 Lean 源码。要确认通过，请单独运行 Lean。",
         {"定理":r.theorem, "工具链":r.toolchain}, true);

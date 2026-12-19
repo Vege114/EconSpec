@@ -60,7 +60,7 @@ print(result["comparison"]["vs_open"])
 | `category` | `model` 经济模型和主体优化问题，`experiment` 研究实验，`extension` 论文第四节的九个拓展 |
 | `mechanism` | 经济机制，例如 `exchange`、`trade`、`network`、`incidence`、`budget`、`capacity` |
 | `paper` | `xie_wei_li_2026`、`korpela_2019`、`courtault_2014`、`dixit_stiglitz_1977`、`miller_pazgal_2002` 或 `econspec` |
-| `solver` | `exact` 有理数、`linear` 线性系统、`closed_form` 闭式、`numerical` 数值求根、`kkt` 最优与互补条件、`branches` 分支、`grid` 网格、`optimization` 约束搜索、`audit` 独立核对 |
+| `solver` | `exact` 有理数、`linear` 线性系统、`closed_form` 闭式、`numerical` 数值求根、`kkt` 最优与互补条件、`branches` 分支、`grid` 网格、`interval` 连续区间、`optimization` 约束搜索、`audit` 独立核对 |
 | `proof` | `lean` 有对应的 Lean 证明源码，`none` 没有直接对应的形式证明 |
 | `id` | 精确选择一个内置条目，例如 `production_network`、`economic_system` 或 `innovation_study`。不接受文件路径 |
 

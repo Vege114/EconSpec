@@ -153,6 +153,7 @@ def check_install(work, version, wheel, evidence, check_lean):
         ("v1.1/choice", 3),
         ("v1.2/portfolio", 4),
         ("v1.2/funding", 3),
+        ("v1.5/boxes", 3),
     ):
         result = json.loads(run(cli, "verify-report", evidence / rel))
         if result["status"] != "reproduced" or result["verified_files"] != count:
@@ -169,6 +170,16 @@ def check_install(work, version, wheel, evidence, check_lean):
             raise SystemExit(f"Independent audit failed for {rel}: {audit}")
         print(f"Verified {rel}: {count} files, {audit['checked']} independent checks")
 
+    audit = json.loads(run(cli, "verify-box", evidence / "v1.5/boxes/record.json", "--independent"))
+    if not audit["valid"] or audit["checked"] != 66 or audit["skipped"] or audit["failures"]:
+        raise SystemExit(f"Interval audit failed: {audit}")
+    print("Checked 66 policy leaves independently")
+    if check_lean:
+        for rel in ("v1.5/mix.json", "v1.5/cover.json"):
+            replay = json.loads(run(cli, "replay", evidence / rel))
+            if replay["status"] != "reproduced" or "current_lean" not in replay:
+                raise SystemExit(f"Lean replay failed: {rel}")
+            print(f"Replayed {rel} with Lean")
     expected = "checked" if check_lean else "unchecked"
     bundle = wheel.parent / f"econspec-{version}-study.zip"
     bundle.write_bytes(run(python, "-I", "-c", EXPORT_STUDY, expected))

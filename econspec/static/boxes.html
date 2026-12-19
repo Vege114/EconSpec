@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>连续区间分析 · EconSpec</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/research.css">
+  <link rel="stylesheet" href="/boxes.css">
+  <script type="module" src="/boxes.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="/"><img src="/mark.svg" width="32" height="32" alt="">EconSpec</a>
+      <nav aria-label="研究工具">
+        <a href="/library">模型库</a><a href="/research">政策研究</a>
+        <a href="/regions">有效区域</a><a href="/boxes" aria-current="page">连续区间</a>
+      </nav>
+      <span class="local">本机计算</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading row">
+      <div>
+        <p class="eyebrow">创新算力补贴 <span>/</span> 连续区间分析</p>
+        <h1>格点之间的政策效果也成立吗？</h1>
+      </div>
+      <div class="actions" id="exports" hidden>
+        <button type="button" id="print">打印</button>
+        <button type="button" id="spec-download">下载参数</button>
+        <button type="button" id="record-download">导出复算记录</button>
+      </div>
+    </div>
+    <noscript>请启用 JavaScript，或在命令行运行 python3 -m econspec enclose examples/policy_box.json。</noscript>
+    <form id="settings" class="panel">
+      <fieldset id="controls" disabled>
+        <div class="toolbar">
+          <label>固定补贴率 τ<input type="text" id="rate" required aria-describedby="units"></label>
+          <label>共享改善标准
+            <select id="sharing">
+              <option value="closer_to_planner">共享量更接近社会最优</option>
+              <option value="higher_quantity">共享量增加</option>
+            </select>
+          </label>
+          <label>最大切分深度<input id="depth" type="number" min="0" max="24" required></label>
+          <label>子区间总上限<input id="limit" type="number" min="1" max="512" required></label>
+          <button id="run" type="submit" class="primary">计算连续区间</button>
+        </div>
+        <div class="row presets">
+          <p id="units" class="fine">输入小数或分数，1/4 表示 25%。各区域共用子区间总上限。</p>
+          <div class="actions">
+            <button type="button" id="reset" class="text">恢复四个示例</button>
+            <button type="button" id="mixed-example" class="text">查看混合区域</button>
+            <button type="button" id="four-example" class="text">查看四维切片</button>
+          </div>
+        </div>
+        <details id="editor">
+          <summary id="edit-title">编辑区域与固定参数</summary>
+          <p class="fine">每个区域必须给出两项弹性的下界和上界，均大于 0 且小于 1。可为补贴率 τ、隐私成本 φ 指定区间，留空沿用固定值。所有区间都包含两个端点。</p>
+          <div id="inputs"></div>
+          <div class="row">
+            <button type="button" id="add">添加区域</button>
+            <p class="fine">可设 1 至 8 个区域。名称应唯一，最多 48 个字符。</p>
+          </div>
+          <h3>固定参数</h3>
+          <div id="constants"></div>
+          <p class="fine">补贴率满足 0 ≤ τ &lt; 1，隐私成本 φ ≥ 0。两项单位成本与初始品种数为正，替代弹性 γ &gt; 1，知识溢出参数 θ 介于 0 和 1 之间，含端点。</p>
+        </details>
+      </fieldset>
+    </form>
+    <p role="status" id="progress">正在读取示例…</p>
+    <p role="alert" id="error" hidden></p>
+    <button id="retry" type="button" hidden>重试加载</button>
+    <article id="outcome" hidden>
+      <section class="panel">
+        <div class="row">
+          <h2 id="headline"></h2>
+          <span id="overall" class="badge"></span>
+        </div>
+        <p id="context" class="fine"></p>
+        <div id="regions" role="group" aria-label="选择参数区域"></div>
+        <div class="row">
+          <h3 id="region-name"></h3>
+          <span class="fine" id="volume"></span>
+        </div>
+        <p id="ranges" class="fine"></p>
+        <p id="conclusion" class="tint"></p>
+        <details id="region-bounds">
+          <summary>查看整个区域的上下界</summary>
+          <div id="regional"></div>
+        </details>
+        <div class="row chart-tools">
+          <label>着色
+            <select id="coloring">
+              <option value="joint">双改善判定</option>
+              <option value="delta_W">福利变化符号</option>
+              <option value="delta_d">共享量变化符号</option>
+              <option value="gap_gain">差距缩小量符号</option>
+            </select>
+          </label>
+          <div id="slices" class="actions"></div>
+          <div class="actions zoom">
+            <button type="button" id="smaller" aria-label="缩小">−</button>
+            <button type="button" id="whole" aria-label="恢复全图">全图</button>
+            <button type="button" id="larger" aria-label="放大">+</button>
+            <span class="fine" id="magnification"></span>
+          </div>
+        </div>
+        <p class="fine" id="slice-note" hidden>切片取相邻端点之间的中点。区域判定与体积分数覆盖所有维度。选择其他子区间会自动切换到相应切片。</p>
+        <div class="work">
+          <div class="visual">
+            <svg id="map" role="group" tabindex="0" aria-label="连续参数区域的子区间" aria-describedby="guide"></svg>
+            <ul id="key" aria-label="图例"></ul>
+            <p class="fine" id="guide">悬停可预览，点击锁定子区间。聚焦图形后用方向键切换，按 + 或 − 缩放，按 Esc 恢复全图。</p>
+            <p class="fine">坐标轴标签为近似值。上下界表按证书原文显示，数值已向外舍入。</p>
+          </div>
+          <section class="inspector" aria-label="逐块查看">
+            <div class="row">
+              <h3>逐块查看</h3>
+              <label>筛选
+                <select id="filter">
+                  <option value="all">全部子区间</option>
+                  <option value="joint_improvement">同时改善</option>
+                  <option value="joint_failure">未同时改善</option>
+                  <option value="undetermined">未决</option>
+                </select>
+              </label>
+            </div>
+            <div class="pager">
+              <button type="button" id="previous" aria-label="上一个子区间">←</button>
+              <select id="piece" aria-label="选择子区间"></select>
+              <button type="button" id="next" aria-label="下一个子区间">→</button>
+            </div>
+            <div class="row">
+              <strong id="which" role="status"></strong>
+              <span id="leaf-status" class="badge"></span>
+            </div>
+            <p class="fine" id="leaf-ranges"></p>
+            <p id="reason" class="tint caution" hidden></p>
+            <div id="local"></div>
+            <details id="witness">
+              <summary>根区间与完整判断依据</summary>
+              <p class="fine">market、policy、planner 分别为零补贴市场、补贴市场和规划者。根区间 r 的两个端点分别对应进入方程的负、正符号。</p>
+              <pre id="leaf-json" tabindex="0"></pre>
+            </details>
+          </section>
+        </div>
+      </section>
+      <section class="panel" id="checks">
+        <h2>复验依据与范围</h2>
+        <p class="fine">计算结果只覆盖提交的闭区间。相邻块共用边界。已判定体积分数按各自区域计算，不能当作政策成功的概率。</p>
+        <div class="check-grid">
+          <div>
+            <h3>区间证书</h3>
+            <p>从给出的根区间重新核查端点、覆盖和上下界，与生成器共用区间算术。也可从输入重放完整计算。</p>
+            <div class="actions">
+              <button id="verify" type="button">复验证书</button>
+              <button id="replay" type="button">重新计算</button>
+            </div>
+            <p role="status" id="verify-status"></p>
+            <p role="status" id="replay-status"></p>
+          </div>
+          <div>
+            <h3>独立分数复核</h3>
+            <p>用独立实现的整数、分数与对数级数核对区间估计。沿用同一经济模型及代数推导。跳过的子区间仍待复核。</p>
+            <button id="audit" type="button">独立复核</button>
+            <p role="status" id="audit-status"></p>
+            <details id="audit-detail" hidden>
+              <summary>查看复核报告</summary>
+              <pre id="audit-json" tabindex="0"></pre>
+            </details>
+          </div>
+          <div>
+            <h3>Lean 覆盖证明</h3>
+            <p>若每个子区间的估计都逐点成立，Lean 可核对覆盖与全域推论。经济方程、求根和舍入仍需另外检验。</p>
+            <div class="actions">
+              <button id="export-lean" type="button">生成源码</button>
+              <button id="check-lean" type="button">用 Lean 检查</button>
+            </div>
+            <p role="status" id="lean-status"></p>
+            <div class="actions" id="lean-files" hidden>
+              <button id="library-source" type="button" class="text">PolicyCover.lean</button>
+              <button id="instance-source" type="button" class="text">Instance.lean</button>
+              <button id="lean-record" type="button" class="text">下载证明记录</button>
+            </div>
+          </div>
+        </div>
+        <details id="basis-notes">
+          <summary>数学前提、判定方法与局限</summary>
+          <p>仅考虑正进入的对称内点。创新算力支出获得补贴，家庭缴纳当期定额税平衡政府预算。福利为对数消费减隐私损失。无补贴市场、补贴市场和规划者在同一组参数下求解。</p>
+          <p>给定进入比率 r，存储方程对存储劳动严格递减，端点异号。代入唯一存储解后，进入方程的对数残差随 r 严格递增。程序用根区间端点的符号包围每个制度的内点解。证明依赖上述单调性推导、差分恒等式、十进制有向舍入和自然对数误差界。</p>
+          <p>福利变化是补贴后减补贴前。可选择共享量增加，或选择与同参数规划者的绝对差距缩小。后一指标等于原绝对差距减新绝对差距。共享量下降也可能缩小差距。</p>
+          <p>两项目标的下界都严格大于 10⁻¹⁰ 时判定同时改善。至少一项上界严格小于 −10⁻¹⁰ 时判定未同时改善。其他情况保留为未决，包括零补贴。图中单项符号只比较零点。</p>
+          <p>无法判定时沿最长边按有理中点二分。路径 0 表示下半区，1 表示上半区。预算耗尽或未能得到统一的根区间时，仍保留相应子区间。这种情况不能说明均衡不存在。</p>
+        </details>
+      </section>
+    </article>
+    <footer>
+      <span>EconSpec · 连续区间分析</span>
+      <a href="/regions">回到有限网格 ↗</a>
+      <a href="/choose">预算内选择补贴率 ↗</a>
+    </footer>
+  </main>
+</body>
+</html>

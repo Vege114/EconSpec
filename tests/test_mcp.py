@@ -43,6 +43,30 @@ class OptionalDependencyTests(unittest.TestCase):
 
 @unittest.skipUnless(HAS_MCP, "Install .[mcp] to run the stdio integration tests.")
 class StdioTests(unittest.IsolatedAsyncioTestCase):
+    async def test_uniform_boxes_and_fiscal_lean_exports(self):
+        spec = json.loads((ROOT / "examples/policy_box.json").read_bytes())
+        spec["boxes"] = spec["boxes"][:1]
+        async with asyncio.timeout(60), Client(SERVER) as client:
+            record = (await client.call_tool("export_box", spec)).structured_content
+            self.assertEqual(record["result"]["regions"][0]["status"], "joint_failure")
+            for check in ("verify_box", "audit_box"):
+                report = (
+                    await client.call_tool(check, {"spec": spec, "certificate": record["result"]})
+                ).structured_content
+                self.assertTrue(report["valid"])
+            replayed = (
+                await client.call_tool("replay_experiment", {"record": record})
+            ).structured_content
+            self.assertEqual(replayed["status"], "reproduced")
+            mix = json.loads((ROOT / "examples/instrument_mix.json").read_bytes())
+            for tool, args, library in (
+                ("export_cover", {"spec": spec}, "PolicyCover"),
+                ("export_certificate", {"model": mix}, "InstrumentMix"),
+            ):
+                result = (await client.call_tool(tool, args)).structured_content
+                self.assertEqual(result["library"], library)
+                self.assertEqual(result["status"], "unchecked")
+
     async def test_archived_trials_and_scoring(self):
         async with asyncio.timeout(45), Client(SERVER) as client:
             question = await client.call_tool("trial_brief", {})

@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from . import choice, financing, portfolio, regions
+from . import choice, enclosures, financing, portfolio, regions
 from .records import make_record
 
 
@@ -57,6 +57,14 @@ ANALYSES = (
         "Compare welfare under lump-sum and distortionary finance at each capacity.",
         financing.SCHEMA,
         financing.run,
+    ),
+    Analysis(
+        "enclose",
+        "certify_box",
+        "export_box",
+        "Bound policy effects on closed parameter boxes. Check coverage, limits and unresolved leaves.",
+        enclosures.SCHEMA,
+        enclosures.run,
     ),
 )
 BY_COMMAND = {a.name: a for a in ANALYSES}

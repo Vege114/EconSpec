@@ -171,3 +171,10 @@ MCP 不写入文件。将 `export_research` 的返回对象保存为 `research.j
 ## 如何验证反例
 
 将 `witness.model` 和 `witness.transfer` 组成新的参数对象传给 `check_lean`。该工具只支持两人两商品、转移计价物的情形。它为一次具体转移核验均衡、价格变化、方程系数、收入和消费量。检查通过后读取 `status: "checked"`、`binding` 与 `axioms`。若本机没有 Lean，会明确返回 `missing_lean`。可改用 `export_lean` 保存源码，状态为 `unchecked`。
+
+## 检查连续区间
+
+1. 用 `search_library` 查找 `policy_box`。把返回的 `arguments` 原样交给 `certify_box` 或 `export_box`。前者返回区间证书，后者带输入，可由 `replay_experiment` 复算。
+2. `verify_box` 和 `audit_box` 接收 `{"spec": 输入, "certificate": 证书}`。前者检查完整切分和给出的根，后者增加分数、整数和对数级数核验。存在未决叶子时不能确认全域结论。
+3. `export_cover` 与 `check_cover` 接收 `{"spec": 输入}`。只有后者执行 Lean。要报告全域结果，同时注明[局部区间前提](cover-proof.md)和证据状态。
+4. `export_certificate` 和 `check_certificate` 也接受 `{"model": 组合政策模型}`，可用正租金的 [instrument_mix](../examples/instrument_mix.json) 查看[财政与租金定理](mix-proof.md)。

@@ -11,6 +11,8 @@ from . import (
     catalog,
     certificates,
     data_compute,
+    enclosures,
+    instruments,
     optimization,
     policy,
     policy_plan,
@@ -214,6 +216,8 @@ _PROPOSITION = {
 }
 
 # Keep descriptions close to their schemas. Numeric strings preserve exact decimals.
+_PROOF_MODEL = {"oneOf": [_MODEL, _STATIC_MODEL, _PAPER_MODEL, instruments.MODEL_SCHEMA]}
+_BOX_EVIDENCE = {"spec": enclosures.SCHEMA, "certificate": {"type": "object"}}
 _TOOLS = {
     "example_model": ("Get a runnable two-household economy and a transfer from B to A.", {}),
     "validate_model": (
@@ -289,13 +293,29 @@ _TOOLS = {
         ),
         {**_SCENARIO, "claim": _CLAIM, "grid": _array(_NUMBER, 1, MAX_GRID, unique=True)},
     ),
+    "verify_box": (
+        "Recheck complete coverage and the supplied root brackets without solving again.",
+        _BOX_EVIDENCE,
+    ),
+    "audit_box": (
+        "Cross-check a continuous policy certificate with rational geometry and fixed-point logarithms. Inspect skipped leaves and failures.",
+        _BOX_EVIDENCE,
+    ),
+    "export_cover": (
+        "Generate the Lean library and instance for exact box coverage and conditional policy bounds. Requires a uniform verdict per region.",
+        {"spec": enclosures.SCHEMA},
+    ),
+    "check_cover": (
+        "Run Lean and audit axioms for coverage, summary bounds and conditional policy conclusions. Local economic estimates remain assumptions.",
+        {"spec": enclosures.SCHEMA},
+    ),
     "export_certificate": (
-        "Bind a two-good transfer, one-firm production or zero-privacy model to an unchecked Lean instance and library.",
-        {"model": {"oneOf": [_MODEL, _STATIC_MODEL, _PAPER_MODEL]}, "transfer": _TRANSFER},
+        "Bind a two-good transfer, one-firm production, zero-privacy or policy mix model to an unchecked Lean instance and library.",
+        {"model": _PROOF_MODEL, "transfer": _TRANSFER},
     ),
     "check_certificate": (
         "Generate and verify the model certificate in Lean with axiom audits.",
-        {"model": {"oneOf": [_MODEL, _STATIC_MODEL, _PAPER_MODEL]}, "transfer": _TRANSFER},
+        {"model": _PROOF_MODEL, "transfer": _TRANSFER},
     ),
     "check_lean": (
         (
@@ -456,6 +476,16 @@ def call_tool(name: str, arguments: dict) -> dict:
         detail = catalog.search(arguments)
         tool, inputs = detail["items"][0]["mcp"], detail["arguments"]
         return make_record(tool, inputs, call_tool(tool, inputs))
+    if name == "verify_box":
+        return enclosures.verify(arguments["spec"], arguments["certificate"])
+    if name == "audit_box":
+        from .box_audit import audit
+
+        return audit(arguments["spec"], arguments["certificate"])
+    if name in ("export_cover", "check_cover"):
+        from . import cover_proof
+
+        return cover_proof.proof(arguments["spec"], check=name == "check_cover")
     if name in ("check_certificate", "export_certificate"):
         return certificates.certificate(arguments, check=name == "check_certificate")
     if name == "test_proposition":
