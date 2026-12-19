@@ -32,6 +32,10 @@ codex mcp add econspec -- "$PWD/.venv/bin/econspec-mcp"
 
 `export_certificate` 导出未检查的实例，`check_certificate` 在本地重新生成实例并检查 Lean 版本与公理。生产和零成本模型传 `model`，两商品交换另传 `transfer`。[三类证明的范围](certificates.md)
 
+## 论文复现与建模基准
+
+`run_benchmarks` 接收空对象，离线重算[对照实验](benchmarks.md)，返回每组的误差、核验、负面测试与原文数据差异。
+
 ## 声明式建模与重放
 
 按[静态模型约定](static.md)组织 `model`，可直接传给 `validate_model`、`compile_model`、`solve_equilibrium`。核验生产模型时向 `verify_equilibrium` 传入原模型和求解输出的 `prices`、`allocations`、`firms`。纯交换无需 `firms`。

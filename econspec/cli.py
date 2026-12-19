@@ -54,6 +54,12 @@ def _parser() -> argparse.ArgumentParser:
     paper.add_argument(
         "--json", action="store_true", help="Write a compact, machine-readable summary to stdout."
     )
+    benchmark = commands.add_parser(
+        "benchmark", help="Run the fixed paper and mechanism benchmarks."
+    )
+    benchmark.add_argument(
+        "--record", action="store_true", help="Write a replayable record to stdout."
+    )
     certificate = commands.add_parser("certificate", help="Export a model-bound Lean record.")
     certificate.add_argument("input", help="Model JSON or {model, transfer}.")
     certificate.add_argument("--check", action="store_true", help="Run Lean and audit axioms.")
@@ -168,6 +174,11 @@ def _execute(args: argparse.Namespace) -> dict | list | str | None:
         return describe(data) + (
             f"\n离线报告    {(args.output / 'index.html').resolve()}" if args.output else ""
         )
+    if cmd == "benchmark":
+        result = call_tool("run_benchmarks", {})
+        if args.record:
+            return {"tool": "run_benchmarks", "arguments": {}, "result": result}
+        return result
     if cmd == "certificate":
         from .static_model import portable
 
@@ -200,7 +211,8 @@ def _execute(args: argparse.Namespace) -> dict | list | str | None:
         return replay(_read(args.record))
     if cmd == "call":
         if (
-            args.name in ("example_model", "data_compute_example", "check_paper_lean")
+            args.name
+            in ("example_model", "data_compute_example", "check_paper_lean", "run_benchmarks")
             and args.input is None
         ):
             return call_tool(args.name, {})

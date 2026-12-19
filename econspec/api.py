@@ -292,6 +292,10 @@ _TOOLS = {
         "Run a section IV extension with explicit assumptions. Examine branch checks before interpreting candidates.",
         {"scenario": _extension_schema()},
     ),
+    "run_benchmarks": (
+        "Compare the fixed benchmark models to independent programs, published data and invalid-input controls.",
+        {},
+    ),
     "reproduce_paper": (
         "Compare the supplied article's exhibits to recomputed outcomes. Begin with summary. Only printed uses Table 1 costs for figures 9 and 10.",
         {"section": {"type": "string", "enum": list(replication.SECTIONS)}},
@@ -366,6 +370,10 @@ def call_tool(name: str, arguments: dict) -> dict:
         return example_model()
     if name == "data_compute_example":
         return {"model": data_compute.Parameters().to_dict()}
+    if name == "run_benchmarks":
+        from .benchmark import run
+
+        return run()
     if name == "reproduce_paper":
         return replication.section(arguments["section"])
     if name == "check_paper_lean":

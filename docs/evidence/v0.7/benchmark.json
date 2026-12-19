@@ -1,0 +1,775 @@
+{
+  "tool": "run_benchmarks",
+  "arguments": {},
+  "result": {
+    "suite": "v0.7",
+    "engine_at_holdout": "284c2dd",
+    "relative_tolerance": 1e-10,
+    "absolute_tolerance": 1e-12,
+    "comparison_count": 11,
+    "passed_comparisons": 11,
+    "comparisons": [
+      {
+        "case": "heldout",
+        "quantities": [
+          "p.good1",
+          "p.good2",
+          "p.good3",
+          "income.consumer1",
+          "c.consumer1.good1",
+          "c.consumer1.good2",
+          "c.consumer1.good3",
+          "income.consumer2",
+          "c.consumer2.good1",
+          "c.consumer2.good2",
+          "c.consumer2.good3"
+        ],
+        "econspec": [
+          2.0,
+          1.0,
+          1.0,
+          4.0,
+          1.0,
+          1.0,
+          1.0,
+          4.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "direct": [
+          2.0,
+          1.0,
+          1.0,
+          4.0,
+          1.0,
+          1.0,
+          1.0,
+          4.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "matched": 11,
+        "total": 11,
+        "max_abs_difference": 0.0,
+        "engine_verified": true,
+        "direct_max_residual": 0.0,
+        "passed": true,
+        "exact_when_rational": {
+          "p.good1": "2",
+          "p.good2": "1",
+          "p.good3": "1",
+          "income.consumer1": "4",
+          "c.consumer1.good1": "1",
+          "c.consumer1.good2": "1",
+          "c.consumer1.good3": "1",
+          "income.consumer2": "4",
+          "c.consumer2.good1": "1",
+          "c.consumer2.good2": "1",
+          "c.consumer2.good3": "1"
+        }
+      },
+      {
+        "case": "heldout_change",
+        "quantities": [
+          "p.good1",
+          "p.good2",
+          "p.good3",
+          "income.consumer1",
+          "c.consumer1.good1",
+          "c.consumer1.good2",
+          "c.consumer1.good3",
+          "income.consumer2",
+          "c.consumer2.good1",
+          "c.consumer2.good2",
+          "c.consumer2.good3"
+        ],
+        "econspec": [
+          1.4285714285714286,
+          1.0,
+          1.0,
+          3.4285714285714284,
+          1.2,
+          0.8571428571428571,
+          0.8571428571428571,
+          3.4285714285714284,
+          0.8,
+          1.1428571428571428,
+          1.1428571428571428
+        ],
+        "direct": [
+          1.4285714285714286,
+          1.0,
+          1.0,
+          3.4285714285714284,
+          1.2,
+          0.8571428571428571,
+          0.8571428571428571,
+          3.4285714285714284,
+          0.8,
+          1.1428571428571428,
+          1.1428571428571428
+        ],
+        "matched": 11,
+        "total": 11,
+        "max_abs_difference": 0.0,
+        "engine_verified": true,
+        "direct_max_residual": 0.0,
+        "passed": true,
+        "exact_when_rational": {
+          "p.good1": "10/7",
+          "p.good2": "1",
+          "p.good3": "1",
+          "income.consumer1": "24/7",
+          "c.consumer1.good1": "6/5",
+          "c.consumer1.good2": "6/7",
+          "c.consumer1.good3": "6/7",
+          "income.consumer2": "24/7",
+          "c.consumer2.good1": "4/5",
+          "c.consumer2.good2": "8/7",
+          "c.consumer2.good3": "8/7"
+        }
+      },
+      {
+        "case": "two_sectors",
+        "quantities": [
+          "p.time",
+          "p.food",
+          "p.cloth",
+          "income.a",
+          "c.a.time",
+          "c.a.food",
+          "c.a.cloth",
+          "income.b",
+          "c.b.time",
+          "c.b.food",
+          "c.b.cloth",
+          "input.farm",
+          "output.farm",
+          "profit.farm",
+          "input.mill",
+          "output.mill",
+          "profit.mill"
+        ],
+        "econspec": [
+          1.0,
+          1.778001778002667,
+          1.5018904853112887,
+          7.053763440860215,
+          1.7634408602150538,
+          1.9836210312410707,
+          1.1741474344912406,
+          11.182795698924732,
+          0.0,
+          1.5723825247642633,
+          5.5843597494095585,
+          3.161290322580645,
+          3.556003556005334,
+          3.161290322580645,
+          5.075268817204301,
+          6.758507183900799,
+          5.075268817204301
+        ],
+        "direct": [
+          1.0,
+          1.778001778002667,
+          1.5018904853112887,
+          7.053763440860214,
+          1.7634408602150535,
+          1.9836210312410705,
+          1.1741474344912404,
+          11.18279569892473,
+          0.0,
+          1.5723825247642633,
+          5.5843597494095585,
+          3.161290322580645,
+          3.556003556005334,
+          3.161290322580644,
+          5.075268817204301,
+          6.758507183900799,
+          5.075268817204301
+        ],
+        "matched": 17,
+        "total": 17,
+        "max_abs_difference": 1.7763568394002505e-15,
+        "engine_verified": true,
+        "direct_max_residual": 8.881784197001252e-16,
+        "passed": true,
+        "exact_when_rational": {
+          "p.time": "1",
+          "income.a": "656/93",
+          "c.a.time": "164/93",
+          "income.b": "1040/93",
+          "c.b.time": "0",
+          "input.farm": "98/31",
+          "profit.farm": "98/31",
+          "input.mill": "472/93",
+          "profit.mill": "472/93"
+        }
+      },
+      {
+        "case": "benchmark_holdout",
+        "quantities": [
+          "p.x",
+          "p.y",
+          "income.h1",
+          "c.h1.x",
+          "c.h1.y",
+          "income.h2",
+          "c.h2.x",
+          "c.h2.y"
+        ],
+        "econspec": [
+          0.6,
+          1.0,
+          0.8,
+          0.6666666666666666,
+          0.4,
+          0.8,
+          0.3333333333333333,
+          0.6
+        ],
+        "direct": [
+          0.6,
+          1.0,
+          0.8,
+          0.6666666666666666,
+          0.4,
+          0.8,
+          0.3333333333333333,
+          0.6
+        ],
+        "matched": 8,
+        "total": 8,
+        "max_abs_difference": 0.0,
+        "engine_verified": true,
+        "direct_max_residual": 1.1102230246251565e-16,
+        "passed": true,
+        "exact_when_rational": {
+          "p.x": "3/5",
+          "p.y": "1",
+          "income.h1": "4/5",
+          "c.h1.x": "2/3",
+          "c.h1.y": "2/5",
+          "income.h2": "4/5",
+          "c.h2.x": "1/3",
+          "c.h2.y": "3/5"
+        }
+      },
+      {
+        "case": "benchmark_change",
+        "quantities": [
+          "p.x",
+          "p.y",
+          "income.h1",
+          "c.h1.x",
+          "c.h1.y",
+          "income.h2",
+          "c.h2.x",
+          "c.h2.y"
+        ],
+        "econspec": [
+          1.0,
+          1.0,
+          1.0,
+          0.75,
+          0.25,
+          1.0,
+          0.25,
+          0.75
+        ],
+        "direct": [
+          1.0,
+          1.0,
+          1.0,
+          0.75,
+          0.25,
+          1.0,
+          0.25,
+          0.75
+        ],
+        "matched": 8,
+        "total": 8,
+        "max_abs_difference": 0.0,
+        "engine_verified": true,
+        "direct_max_residual": 0.0,
+        "passed": true,
+        "exact_when_rational": {
+          "p.x": "1",
+          "p.y": "1",
+          "income.h1": "1",
+          "c.h1.x": "3/4",
+          "c.h1.y": "1/4",
+          "income.h2": "1",
+          "c.h2.x": "1/4",
+          "c.h2.y": "3/4"
+        }
+      },
+      {
+        "case": "transfer_baseline",
+        "quantities": [
+          "p.x",
+          "p.y",
+          "income.A",
+          "c.A.x",
+          "c.A.y",
+          "income.B",
+          "c.B.x",
+          "c.B.y"
+        ],
+        "econspec": [
+          1.0,
+          1.0,
+          10.0,
+          7.0,
+          3.0,
+          10.0,
+          3.0,
+          7.0
+        ],
+        "direct": [
+          1.0,
+          1.0,
+          10.0,
+          7.0,
+          3.0,
+          10.0,
+          3.0,
+          7.0
+        ],
+        "matched": 8,
+        "total": 8,
+        "max_abs_difference": 0.0,
+        "engine_verified": true,
+        "direct_max_residual": 0.0,
+        "passed": true,
+        "exact_when_rational": {
+          "p.x": "1",
+          "p.y": "1",
+          "income.A": "10",
+          "c.A.x": "7",
+          "c.A.y": "3",
+          "income.B": "10",
+          "c.B.x": "3",
+          "c.B.y": "7"
+        }
+      },
+      {
+        "case": "transfer_after",
+        "quantities": [
+          "p.x",
+          "p.y",
+          "income.A",
+          "c.A.x",
+          "c.A.y",
+          "income.B",
+          "c.B.x",
+          "c.B.y"
+        ],
+        "econspec": [
+          1.16,
+          1.0,
+          12.8,
+          7.724137931034483,
+          3.84,
+          8.8,
+          2.2758620689655173,
+          6.16
+        ],
+        "direct": [
+          1.16,
+          1.0,
+          12.8,
+          7.724137931034483,
+          3.84,
+          8.8,
+          2.2758620689655173,
+          6.16
+        ],
+        "matched": 8,
+        "total": 8,
+        "max_abs_difference": 0.0,
+        "engine_verified": true,
+        "direct_max_residual": 0.0,
+        "passed": true,
+        "exact_when_rational": {
+          "p.x": "29/25",
+          "p.y": "1",
+          "income.A": "64/5",
+          "c.A.x": "224/29",
+          "c.A.y": "96/25",
+          "income.B": "44/5",
+          "c.B.x": "66/29",
+          "c.B.y": "154/25"
+        }
+      },
+      {
+        "case": "table1_planner",
+        "quantities": [
+          "L_s",
+          "kappa",
+          "d",
+          "K_c",
+          "delta_N",
+          "log_c",
+          "W"
+        ],
+        "econspec": [
+          0.4867101930004151,
+          0.4628253076541043,
+          2.4335509650020755,
+          2.566449034997924,
+          1.8932967957033688,
+          2.089282637725681,
+          1.7931741227625544
+        ],
+        "direct": [
+          0.48671019300041507,
+          0.4628253076541043,
+          2.433550965002075,
+          2.5664490349979245,
+          1.8932967957033686,
+          2.0892826377256806,
+          1.793174122762554
+        ],
+        "matched": 7,
+        "total": 7,
+        "max_abs_difference": 4.440892098500626e-16,
+        "engine_verified": true,
+        "direct_max_residual": 4.440892098500626e-16,
+        "passed": true,
+        "engine_equations": [
+          "labor",
+          "storage",
+          "compute",
+          "compute_split",
+          "innovation_share",
+          "entry_8",
+          "production_6",
+          "ces_4",
+          "consumption",
+          "privacy",
+          "welfare_13",
+          "labor_foc_15",
+          "compute_foc_16"
+        ]
+      },
+      {
+        "case": "table1_market",
+        "quantities": [
+          "L_s",
+          "kappa",
+          "d",
+          "K_c",
+          "delta_N",
+          "log_c",
+          "W"
+        ],
+        "econspec": [
+          0.38129034888435503,
+          0.28303824294771374,
+          1.906451744421775,
+          3.0935482555782245,
+          1.4519527583080951,
+          1.8791118038368073,
+          1.697383891146366
+        ],
+        "direct": [
+          0.381290348884355,
+          0.2830382429477138,
+          1.9064517444217748,
+          3.093548255578225,
+          1.4519527583080953,
+          1.8791118038368073,
+          1.697383891146366
+        ],
+        "matched": 7,
+        "total": 7,
+        "max_abs_difference": 4.440892098500626e-16,
+        "engine_verified": true,
+        "direct_max_residual": 1.1102230246251565e-16,
+        "passed": true,
+        "engine_equations": [
+          "labor",
+          "storage",
+          "compute",
+          "compute_split",
+          "innovation_share",
+          "entry_8",
+          "production_6",
+          "ces_4",
+          "consumption",
+          "privacy",
+          "welfare_13",
+          "labor_foc_17",
+          "compute_foc_18",
+          "budget_2",
+          "supply_3",
+          "final_demand_5",
+          "profit_7",
+          "firm_data",
+          "firm_compute",
+          "entrant_data",
+          "entrant_compute",
+          "entry_profit_9",
+          "processor_10",
+          "intermediary_12"
+        ]
+      },
+      {
+        "case": "positive_cost_planner",
+        "quantities": [
+          "L_s",
+          "kappa",
+          "d",
+          "K_c",
+          "delta_N",
+          "log_c",
+          "W"
+        ],
+        "econspec": [
+          0.6683007882048888,
+          0.5183947769928184,
+          3.341503941024444,
+          1.658496058975556,
+          2.0777512720326268,
+          2.3134844960553975,
+          2.2911531988796336
+        ],
+        "direct": [
+          0.6683007882048888,
+          0.5183947769928184,
+          3.341503941024444,
+          1.658496058975556,
+          2.0777512720326268,
+          2.3134844960553975,
+          2.2911531988796336
+        ],
+        "matched": 7,
+        "total": 7,
+        "max_abs_difference": 0.0,
+        "engine_verified": true,
+        "direct_max_residual": 2.220446049250313e-16,
+        "passed": true,
+        "engine_equations": [
+          "labor",
+          "storage",
+          "compute",
+          "compute_split",
+          "innovation_share",
+          "entry_8",
+          "production_6",
+          "ces_4",
+          "consumption",
+          "privacy",
+          "welfare_13",
+          "labor_foc_15",
+          "compute_foc_16"
+        ]
+      },
+      {
+        "case": "positive_cost_market",
+        "quantities": [
+          "L_s",
+          "kappa",
+          "d",
+          "K_c",
+          "delta_N",
+          "log_c",
+          "W"
+        ],
+        "econspec": [
+          0.6677390660668894,
+          0.3323764491622532,
+          3.338695330334447,
+          1.6613046696655531,
+          1.7784954100564403,
+          2.2715875406455326,
+          2.2492937676279383
+        ],
+        "direct": [
+          0.6677390660668894,
+          0.33237644916225323,
+          3.338695330334447,
+          1.6613046696655531,
+          1.7784954100564403,
+          2.2715875406455326,
+          2.2492937676279383
+        ],
+        "matched": 7,
+        "total": 7,
+        "max_abs_difference": 5.551115123125783e-17,
+        "engine_verified": true,
+        "direct_max_residual": 2.220446049250313e-16,
+        "passed": true,
+        "engine_equations": [
+          "labor",
+          "storage",
+          "compute",
+          "compute_split",
+          "innovation_share",
+          "entry_8",
+          "production_6",
+          "ces_4",
+          "consumption",
+          "privacy",
+          "welfare_13",
+          "labor_foc_17",
+          "compute_foc_18",
+          "budget_2",
+          "supply_3",
+          "final_demand_5",
+          "profit_7",
+          "firm_data",
+          "firm_compute",
+          "entrant_data",
+          "entrant_compute",
+          "entry_profit_9",
+          "processor_10",
+          "intermediary_12"
+        ]
+      }
+    ],
+    "negative_controls": {
+      "negative_endowment": {
+        "econspec": {
+          "rejected": true,
+          "code": "negative_quantity",
+          "path": "model.households[0].endowment.good3"
+        },
+        "direct": {
+          "rejected": true,
+          "reason": "endowments must be nonnegative"
+        }
+      },
+      "incomplete_ownership": {
+        "econspec": {
+          "rejected": true,
+          "code": "ownership_sum",
+          "path": "model.firms[0].owners"
+        },
+        "direct": {
+          "rejected": true,
+          "reason": "profit shares must sum to one"
+        }
+      },
+      "infeasible_transfer": {
+        "econspec": {
+          "rejected": true,
+          "code": "infeasible_transfer",
+          "path": "transfer.amount"
+        },
+        "direct": {
+          "rejected": true,
+          "reason": "transfer must lie between zero and B's y endowment"
+        }
+      },
+      "invalid_share": {
+        "econspec": {
+          "rejected": true,
+          "code": "out_of_domain",
+          "path": "model.parameters.a1.value"
+        },
+        "direct": {
+          "rejected": true,
+          "reason": "a1 must lie strictly between 0 and 1"
+        }
+      },
+      "negative_privacy": {
+        "econspec": {
+          "rejected": true,
+          "code": "invalid_parameter",
+          "path": "model.parameters.phi"
+        },
+        "direct": {
+          "rejected": true,
+          "reason": "Require chi_s, chi_c, N > 0, gamma > 1 and phi >= 0"
+        }
+      }
+    },
+    "standalone_files": {
+      "direct": 236,
+      "direct07": 62,
+      "direct_data": 92
+    },
+    "published": {
+      "courtault_magnani_A1": [
+        {
+          "case": "benchmark_holdout",
+          "printed_percent": 3.29,
+          "computed_percent": 3.2901799202083826,
+          "direct_percent": 3.2901799202083826,
+          "matched": true
+        },
+        {
+          "case": "benchmark_change",
+          "printed_percent": 11.09,
+          "computed_percent": 11.094566345220768,
+          "direct_percent": 11.094566345220768,
+          "matched": true
+        }
+      ],
+      "xie_wei_li_tables": {
+        "2": {
+          "matched": 13,
+          "total": 14
+        },
+        "3": {
+          "matched": 20,
+          "total": 28
+        },
+        "A1": {
+          "matched": 0,
+          "total": 16
+        },
+        "A1_inferred": {
+          "matched": 12,
+          "total": 16
+        }
+      },
+      "figures_2_to_7": {
+        "matched": 108,
+        "total": 108
+      },
+      "figures_9_and_10": {
+        "printed": {
+          "matched": 1,
+          "total": 70
+        },
+        "inferred": {
+          "matched": 29,
+          "total": 70
+        },
+        "foc": {
+          "matched": 43,
+          "total": 70
+        },
+        "figure": {
+          "matched": 67,
+          "total": 70
+        }
+      },
+      "scope": "Tables use ±0.00005. Figures use digitized line tolerances. Modes other than printed are conditional reconstructions. Figures 9 and 10 require assumed beta2=0.5 and A=2 respectively."
+    },
+    "counterexample": {
+      "status": "counterexample",
+      "phi": "1/250"
+    },
+    "published_discrepancies": {
+      "xie_wei_li_tables": {
+        "2": 1,
+        "3": 8,
+        "A1": 16,
+        "A1_inferred": 4
+      },
+      "figures_9_and_10_by_mode": {
+        "printed": 69,
+        "inferred": 41,
+        "foc": 27,
+        "figure": 3
+      }
+    },
+    "comparison_failures": []
+  }
+}

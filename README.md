@@ -29,6 +29,10 @@ python3 -m econspec serve --open
 
 运行 `python3 -m econspec certificate examples/production.json --check` 可检查最优性、市场出清和编译等价性。加 `--output 新目录` 导出可在干净环境复验的源码和记录。[证书用法与证明范围](docs/certificates.md)
 
+## 论文复现与建模基准
+
+用 `python3 -m econspec benchmark` 对照独立程序、论文数值与错误输入。加 `--record` 导出重放记录。[研究设计、留出案例及未复现项目](docs/benchmarks.md)
+
 ## 从生产技术到均衡
 
 ```sh

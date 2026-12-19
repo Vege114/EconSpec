@@ -1,0 +1,39 @@
+{
+  "kind": "static.competitive",
+  "source": "Courtault & Magnani (2014), Economics Bulletin 34(3), Appendix 1, p. 1956, Table A.1, equal endowments.",
+  "goods": ["x", "y"],
+  "numeraire": "y",
+  "parameters": {
+    "a1": {"domain": "unit_interval", "value": "3/4", "source": "Table A.1, p. 1956, household 1, a_1."},
+    "b1": {"domain": "unit_interval", "value": "1/4", "source": "Section 2, eq. (1), b_1 = 1 - a_1."},
+    "a2": {"domain": "unit_interval", "value": "1/4", "source": "Table A.1, p. 1956, household 2, a_2."},
+    "b2": {"domain": "unit_interval", "value": "3/4", "source": "Section 2, eq. (1), b_2 = 1 - a_2."}
+  },
+  "resources": {"x": 1, "y": 1},
+  "households": [
+    {
+      "id": "h1",
+      "preferences": {
+        "kind": "cobb_douglas",
+        "shares": {"x": "$a1", "y": "$b1"}
+      },
+      "endowment": {"x": "1/2", "y": "1/2"},
+      "source": "Section 2, eq. (1) and Appendix 1, Table A.1, middle block, household 1."
+    },
+    {
+      "id": "h2",
+      "preferences": {
+        "kind": "cobb_douglas",
+        "shares": {"x": "$a2", "y": "$b2"}
+      },
+      "endowment": {"x": "1/2", "y": "1/2"},
+      "source": "Section 2, eq. (1) and Appendix 1, Table A.1, middle block, household 2."
+    }
+  ],
+  "firms": [],
+  "markets": ["x", "y"],
+  "market_sources": {
+    "x": "Appendix 1, p. 1956, total endowment of x.",
+    "y": "Appendix 1, p. 1956, total endowment of y. Good y is the numeraire."
+  }
+}
