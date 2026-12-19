@@ -1,0 +1,359 @@
+{
+  "tool": "run_model",
+  "arguments": {
+    "model": {
+      "kind": "static.competitive",
+      "source": "Korpela, Lombardi and Vartiainen (2019), MPRA 91474, p. 18, Example 1, u^2. https://mpra.ub.uni-muenchen.de/91474/",
+      "goods": [
+        "good1",
+        "good2",
+        "good3"
+      ],
+      "numeraire": "good3",
+      "resources": {
+        "good1": 2,
+        "good2": 2,
+        "good3": 2
+      },
+      "households": [
+        {
+          "id": "consumer1",
+          "preferences": {
+            "kind": "cobb_douglas",
+            "shares": {
+              "good1": "1/2",
+              "good2": "1/4",
+              "good3": "1/4"
+            }
+          },
+          "endowment": {
+            "good1": 1,
+            "good2": 2,
+            "good3": 0
+          },
+          "source": "MPRA 91474, p. 18, Example 1, consumer 1, endowment and utility x_11^2 x_12 x_13."
+        },
+        {
+          "id": "consumer2",
+          "preferences": {
+            "kind": "cobb_douglas",
+            "shares": {
+              "good1": "1/3",
+              "good2": "1/3",
+              "good3": "1/3"
+            }
+          },
+          "endowment": {
+            "good1": 1,
+            "good2": 0,
+            "good3": 2
+          },
+          "source": "MPRA 91474, p. 18, Example 1, consumer 2, endowment and utility x_21 x_22 x_23."
+        }
+      ],
+      "firms": [],
+      "markets": [
+        "good1",
+        "good2",
+        "good3"
+      ]
+    }
+  },
+  "result": {
+    "compiled": {
+      "goods": [
+        "good1",
+        "good2",
+        "good3"
+      ],
+      "numeraire": "good3",
+      "parameters": {},
+      "variables": {
+        "p.good1": "positive",
+        "p.good2": "positive",
+        "p.good3": "positive",
+        "I.consumer1": "positive",
+        "c.consumer1.good1": "positive",
+        "c.consumer1.good2": "positive",
+        "c.consumer1.good3": "positive",
+        "I.consumer2": "positive",
+        "c.consumer2.good1": "positive",
+        "c.consumer2.good2": "positive",
+        "c.consumer2.good3": "positive"
+      },
+      "equations": [
+        {
+          "id": "income.consumer1",
+          "expression": "I.consumer1 = (1)*p.good1 + (2)*p.good2",
+          "variables": [
+            "I.consumer1",
+            "p.good1",
+            "p.good2"
+          ],
+          "source": "MPRA 91474, p. 18, Example 1, consumer 1, endowment and utility x_11^2 x_12 x_13.",
+          "used_for_closure": true
+        },
+        {
+          "id": "demand.consumer1.good1",
+          "expression": "p.good1*c.consumer1.good1 = (1/2)*I.consumer1",
+          "variables": [
+            "p.good1",
+            "c.consumer1.good1",
+            "I.consumer1"
+          ],
+          "source": "MPRA 91474, p. 18, Example 1, consumer 1, endowment and utility x_11^2 x_12 x_13.",
+          "used_for_closure": true
+        },
+        {
+          "id": "demand.consumer1.good2",
+          "expression": "p.good2*c.consumer1.good2 = (1/4)*I.consumer1",
+          "variables": [
+            "p.good2",
+            "c.consumer1.good2",
+            "I.consumer1"
+          ],
+          "source": "MPRA 91474, p. 18, Example 1, consumer 1, endowment and utility x_11^2 x_12 x_13.",
+          "used_for_closure": true
+        },
+        {
+          "id": "demand.consumer1.good3",
+          "expression": "p.good3*c.consumer1.good3 = (1/4)*I.consumer1",
+          "variables": [
+            "p.good3",
+            "c.consumer1.good3",
+            "I.consumer1"
+          ],
+          "source": "MPRA 91474, p. 18, Example 1, consumer 1, endowment and utility x_11^2 x_12 x_13.",
+          "used_for_closure": true
+        },
+        {
+          "id": "budget.consumer1",
+          "expression": "p.good1*c.consumer1.good1 + p.good2*c.consumer1.good2 + p.good3*c.consumer1.good3 = I.consumer1",
+          "variables": [
+            "I.consumer1",
+            "p.good1",
+            "c.consumer1.good1",
+            "p.good2",
+            "c.consumer1.good2",
+            "p.good3",
+            "c.consumer1.good3"
+          ],
+          "source": "MPRA 91474, p. 18, Example 1, consumer 1, endowment and utility x_11^2 x_12 x_13.",
+          "used_for_closure": false
+        },
+        {
+          "id": "income.consumer2",
+          "expression": "I.consumer2 = (1)*p.good1 + (2)*p.good3",
+          "variables": [
+            "I.consumer2",
+            "p.good1",
+            "p.good3"
+          ],
+          "source": "MPRA 91474, p. 18, Example 1, consumer 2, endowment and utility x_21 x_22 x_23.",
+          "used_for_closure": true
+        },
+        {
+          "id": "demand.consumer2.good1",
+          "expression": "p.good1*c.consumer2.good1 = (1/3)*I.consumer2",
+          "variables": [
+            "p.good1",
+            "c.consumer2.good1",
+            "I.consumer2"
+          ],
+          "source": "MPRA 91474, p. 18, Example 1, consumer 2, endowment and utility x_21 x_22 x_23.",
+          "used_for_closure": true
+        },
+        {
+          "id": "demand.consumer2.good2",
+          "expression": "p.good2*c.consumer2.good2 = (1/3)*I.consumer2",
+          "variables": [
+            "p.good2",
+            "c.consumer2.good2",
+            "I.consumer2"
+          ],
+          "source": "MPRA 91474, p. 18, Example 1, consumer 2, endowment and utility x_21 x_22 x_23.",
+          "used_for_closure": true
+        },
+        {
+          "id": "demand.consumer2.good3",
+          "expression": "p.good3*c.consumer2.good3 = (1/3)*I.consumer2",
+          "variables": [
+            "p.good3",
+            "c.consumer2.good3",
+            "I.consumer2"
+          ],
+          "source": "MPRA 91474, p. 18, Example 1, consumer 2, endowment and utility x_21 x_22 x_23.",
+          "used_for_closure": true
+        },
+        {
+          "id": "budget.consumer2",
+          "expression": "p.good1*c.consumer2.good1 + p.good2*c.consumer2.good2 + p.good3*c.consumer2.good3 = I.consumer2",
+          "variables": [
+            "I.consumer2",
+            "p.good1",
+            "c.consumer2.good1",
+            "p.good2",
+            "c.consumer2.good2",
+            "p.good3",
+            "c.consumer2.good3"
+          ],
+          "source": "MPRA 91474, p. 18, Example 1, consumer 2, endowment and utility x_21 x_22 x_23.",
+          "used_for_closure": false
+        },
+        {
+          "id": "market.good1",
+          "expression": "c.consumer1.good1 + c.consumer2.good1 = 2",
+          "variables": [
+            "c.consumer1.good1",
+            "c.consumer2.good1"
+          ],
+          "source": "model.markets[0]",
+          "used_for_closure": true
+        },
+        {
+          "id": "market.good2",
+          "expression": "c.consumer1.good2 + c.consumer2.good2 = 2",
+          "variables": [
+            "c.consumer1.good2",
+            "c.consumer2.good2"
+          ],
+          "source": "model.markets[1]",
+          "used_for_closure": true
+        },
+        {
+          "id": "market.good3",
+          "expression": "c.consumer1.good3 + c.consumer2.good3 = 2",
+          "variables": [
+            "c.consumer1.good3",
+            "c.consumer2.good3"
+          ],
+          "source": "model.markets[2]",
+          "used_for_closure": false
+        },
+        {
+          "id": "normalization",
+          "expression": "p.good3 = 1",
+          "variables": [
+            "p.good3"
+          ],
+          "source": "model.numeraire",
+          "used_for_closure": true
+        }
+      ],
+      "reduced_system": {
+        "goods": [
+          "good1",
+          "good2",
+          "good3"
+        ],
+        "numeraire": "good3",
+        "supply": {
+          "good1": "2",
+          "good2": "2",
+          "good3": "2"
+        },
+        "market_matrix": [
+          [
+            "7/6",
+            "-1",
+            "-2/3"
+          ],
+          [
+            "-7/12",
+            "3/2",
+            "-2/3"
+          ],
+          [
+            "-7/12",
+            "-1/2",
+            "4/3"
+          ]
+        ],
+        "dropped_market": "good3",
+        "matrix": [
+          [
+            "7/6",
+            "-1",
+            "-2/3"
+          ],
+          [
+            "-7/12",
+            "3/2",
+            "-2/3"
+          ],
+          [
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "rhs": [
+          "0",
+          "0",
+          "1"
+        ]
+      },
+      "diagnostics": {
+        "unknowns": 11,
+        "active_equations": 11,
+        "structural_rank": 11,
+        "dropped_market": "good3",
+        "existence": "check_positive_solution",
+        "uniqueness": "at_most_one_positive_normalized_equilibrium",
+        "basis": "positive_exchange_shares"
+      }
+    },
+    "solution": {
+      "prices": {
+        "good1": "10/7",
+        "good2": "1",
+        "good3": "1"
+      },
+      "allocations": {
+        "consumer1": {
+          "good1": "6/5",
+          "good2": "6/7",
+          "good3": "6/7"
+        },
+        "consumer2": {
+          "good1": "4/5",
+          "good2": "8/7",
+          "good3": "8/7"
+        }
+      },
+      "incomes": {
+        "consumer1": "24/7",
+        "consumer2": "24/7"
+      },
+      "checks": {
+        "valid": true,
+        "prices_positive": true,
+        "allocations_positive": true,
+        "incomes_positive": true,
+        "numeraire_residual": "0",
+        "budget_residuals": {
+          "consumer1": "0",
+          "consumer2": "0"
+        },
+        "share_residuals": {
+          "consumer1": {
+            "good1": "0",
+            "good2": "0",
+            "good3": "0"
+          },
+          "consumer2": {
+            "good1": "0",
+            "good2": "0",
+            "good3": "0"
+          }
+        },
+        "market_residuals": {
+          "good1": "0",
+          "good2": "0",
+          "good3": "0"
+        },
+        "walras_residual": "0"
+      }
+    }
+  }
+}

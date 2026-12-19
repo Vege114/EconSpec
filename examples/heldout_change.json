@@ -1,0 +1,23 @@
+{
+  "kind": "static.competitive",
+  "source": "Korpela, Lombardi and Vartiainen (2019), MPRA 91474, p. 18, Example 1, u^2. https://mpra.ub.uni-muenchen.de/91474/",
+  "goods": ["good1", "good2", "good3"],
+  "numeraire": "good3",
+  "resources": {"good1": 2, "good2": 2, "good3": 2},
+  "households": [
+    {
+      "id": "consumer1",
+      "preferences": {"kind": "cobb_douglas", "shares": {"good1": "1/2", "good2": "1/4", "good3": "1/4"}},
+      "endowment": {"good1": 1, "good2": 2, "good3": 0},
+      "source": "MPRA 91474, p. 18, Example 1, consumer 1, endowment and utility x_11^2 x_12 x_13."
+    },
+    {
+      "id": "consumer2",
+      "preferences": {"kind": "cobb_douglas", "shares": {"good1": "1/3", "good2": "1/3", "good3": "1/3"}},
+      "endowment": {"good1": 1, "good2": 0, "good3": 2},
+      "source": "MPRA 91474, p. 18, Example 1, consumer 2, endowment and utility x_21 x_22 x_23."
+    }
+  ],
+  "firms": [],
+  "markets": ["good1", "good2", "good3"]
+}

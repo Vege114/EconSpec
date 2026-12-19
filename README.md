@@ -4,7 +4,7 @@
 
 [声明式静态模型](docs/static.md)可以组合家庭、企业、竞争性资源和市场。也可以用[数据与算力经济](docs/replication.md)复算论文、分解福利差距，或用[纯交换经济](docs/model.md)精确检验禀赋转移的价格效应。命令行与 MCP 共用模型和核验接口。网页包含纯交换和论文两个实验室。
 
-[开发路线图](ROADMAP.md) 记录各版本的目标与验收用例。
+[开发路线图](ROADMAP.md) · [版本记录](CHANGELOG.md) · [v0.3 留出论文复算](docs/evidence/v0.3/README.md)
 
 ## 先跑起来
 

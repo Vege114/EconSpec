@@ -1,6 +1,6 @@
-include ROADMAP.md
+include ROADMAP.md CHANGELOG.md
 include formal/README.md
-recursive-include docs *.md *.png
+recursive-include docs *.md *.png *.json
 recursive-include tests *.py
 recursive-include tools *.py
 include econspec/figure_refs.json econspec/paper_tables.json
