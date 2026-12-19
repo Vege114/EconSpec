@@ -229,7 +229,19 @@ class LibraryBrowser(unittest.TestCase):
                 expect(q("#numeric")).to_have_text(item["numeric_scope"])
                 if item["proof"] == "lean":
                     expect(q("#lean")).to_have_text(item["lean_scope"])
-                q("#execute").click()
+                # A full 361-point scan can outlast Playwright's default
+                # five-second UI assertion on a shared CI runner.
+                with self.page.expect_response("**/api/export_library", timeout=60000) as request:
+                    q("#execute").click()
+                response = request.value
+                self.assertTrue(response.ok, f"{item['id']} returned HTTP {response.status}")
+                result = response.json()
+                self.assertEqual(result["tool"], item["mcp"])
+                if item["id"] == "policy_regions":
+                    summary = result["result"]["summary"]
+                    self.assertEqual(summary["attempted"], 361)
+                    self.assertEqual(summary["verified"], 361)
+                    self.assertEqual(summary["joint_improvements"], 42)
                 expect(q("#outcome")).to_be_visible()
                 expect(q("#metrics")).not_to_be_empty()
                 self.assertNotRegex(
