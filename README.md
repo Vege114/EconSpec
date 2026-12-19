@@ -17,6 +17,10 @@ python3 -m econspec serve --open
 
 打开 [本地实验室](http://127.0.0.1:8765/)，按 Ctrl+C 停止。若端口被占用，加 `--port 0` 可自动选择可用端口。使用已安装 MCP 或 Lean 的虚拟环境时，把 `python3` 换成该环境的 Python。
 
+## 优化问题、互补条件与容量上限
+
+用 `python3 -m econspec solve examples/capacity.json` 查看容量约束如何改变工资与用工。也可给出[消费](examples/optimization_consumer.json)或[企业](examples/optimization_firm.json)的目标、约束和边界，运行 `compile` 查看一阶条件。[求解、影子价格与充分条件](docs/optimization.md)
+
 ## 从生产技术到均衡
 
 ```sh

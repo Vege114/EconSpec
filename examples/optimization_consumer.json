@@ -1,0 +1,16 @@
+{
+  "kind": "optimization.separable",
+  "source": "Cobb–Douglas consumer with income 10 and prices (2, 1)",
+  "variables": [
+    {"id": "food", "start": 1, "lower": 0},
+    {"id": "cloth", "start": 1, "lower": 0}
+  ],
+  "objective": {
+    "food": {"log": "3/5"},
+    "cloth": {"log": "2/5"}
+  },
+  "constraints": [
+    {"id": "budget", "coefficients": {"food": 2, "cloth": 1}, "sense": "<=", "rhs": 10,
+      "source": "Household expenditure cannot exceed income"}
+  ]
+}

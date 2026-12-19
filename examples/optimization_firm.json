@@ -1,0 +1,13 @@
+{
+  "kind": "optimization.separable",
+  "source": "Profit at price 1 and wage 1, with a labor capacity of 1/4",
+  "variables": [
+    {"id": "labor", "start": 1, "lower": 0}
+  ],
+  "objective": {
+    "labor": {"sqrt": 2, "linear": -1, "source": "Revenue 2√L less payroll L"}
+  },
+  "constraints": [
+    {"id": "capacity", "coefficients": {"labor": 1}, "sense": "<=", "rhs": "1/4"}
+  ]
+}

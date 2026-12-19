@@ -1,0 +1,9 @@
+{
+  "kind": "equilibrium.capacity",
+  "parameters": {
+    "time": 3,
+    "productivity": 2,
+    "consumption_share": "1/2",
+    "capacity": "1/2"
+  }
+}

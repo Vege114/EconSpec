@@ -20,6 +20,10 @@ codex mcp add econspec -- "$PWD/.venv/bin/econspec-mcp"
 
 其他支持 stdio 的客户端可把启动命令设为虚拟环境中 `econspec-mcp` 的绝对路径。也可以指定同一环境的 Python 解释器，参数填 `["-m", "econspec.mcp_server"]`。服务由客户端启动，在终端单独运行时会等待协议消息。
 
+## 优化问题、互补条件与容量上限
+
+使用 [optimization.separable 或 equilibrium.capacity](optimization.md) 作为模型，仍可校验、编译、求解和导出。分别调用 `verify_optimization`、`verify_capacity`，传入 `model` 和求解结果的 `candidate`。调用 `audit_branches` 时传入与 `solve_extension` 相同的转售或合成 `scenario`。
+
 ## 声明式建模与重放
 
 按[静态模型约定](static.md)组织 `model`，可直接传给 `validate_model`、`compile_model`、`solve_equilibrium`。核验生产模型时向 `verify_equilibrium` 传入原模型和求解输出的 `prices`、`allocations`、`firms`。纯交换无需 `firms`。

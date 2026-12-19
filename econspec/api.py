@@ -5,7 +5,16 @@ from __future__ import annotations
 import json
 from copy import deepcopy
 
-from . import data_compute, production, replication, static_model, static_schema
+from . import (
+    branches,
+    capacity,
+    data_compute,
+    optimization,
+    production,
+    replication,
+    static_model,
+    static_schema,
+)
 from .experiments import (
     CONDITIONS,
     EFFECTS,
@@ -95,12 +104,22 @@ _PAPER_MODEL = _object(
     }
 )
 _STATIC_MODEL = static_schema.schema(_object, _array)
-_SUPPORTED_MODEL = {"oneOf": [_MODEL, _PAPER_MODEL, _STATIC_MODEL]}
+_CAPACITY_MODEL = _object(
+    {
+        "kind": {"const": capacity.KIND},
+        "parameters": _object(dict.fromkeys(capacity.PARAMETERS, _NUMBER)),
+    }
+)
+_SUPPORTED_MODEL = {
+    "oneOf": [_MODEL, _PAPER_MODEL, _STATIC_MODEL, optimization.MODEL_SCHEMA, _CAPACITY_MODEL]
+}
 
 
-def _extension_schema() -> dict:
+def _extension_schema(only=None) -> dict:
     choices = []
     for name, (_, options) in EXTENSIONS.items():
+        if only and name not in only:
+            continue
         settings = {}
         for k, domain in options.items():
             if domain is float:
@@ -163,6 +182,21 @@ _TOOLS = {
     "replay_experiment": (
         "Recompute a saved experiment and report the first mismatch.",
         {"record": {"type": "object"}},
+    ),
+    "verify_optimization": (
+        "Check the primal, dual, stationarity and complementarity residuals of a candidate.",
+        {"model": optimization.MODEL_SCHEMA, "candidate": optimization.CANDIDATE_SCHEMA},
+    ),
+    "verify_capacity": (
+        "Check a capped competitive equilibrium against household and firm KKT conditions.",
+        {
+            "model": _CAPACITY_MODEL,
+            "candidate": _object(dict.fromkeys(capacity.QUANTITIES, _NUMBER)),
+        },
+    ),
+    "audit_branches": (
+        "Separate equation, price and branch conditions for resale and synthesis.",
+        {"scenario": _extension_schema(("resale", "synthesis"))},
     ),
     "counterfactual": (
         "Transfer endowments before trade. Return both verified equilibria and exact price changes.",
@@ -282,6 +316,8 @@ def call_tool(name: str, arguments: dict) -> dict:
         return replication.section(arguments["section"])
     if name == "check_paper_lean":
         return check_paper_lean()
+    if name == "audit_branches":
+        return branches.audit(arguments["scenario"])
     if name == "solve_extension":
         return run_extension(arguments["scenario"])
     if name == "verify_data_compute":
@@ -293,6 +329,19 @@ def call_tool(name: str, arguments: dict) -> dict:
             data_compute.parse_spec(arguments["model"]), arguments["parameter"], arguments["values"]
         )
     obj = arguments["model"]
+    if name == "verify_optimization":
+        return optimization.verify(optimization.parse(obj), arguments["candidate"])
+    if name == "verify_capacity":
+        return capacity.verify(capacity.parse(obj), arguments["candidate"])
+    if name in ("validate_model", "compile_model", "solve_equilibrium") and isinstance(obj, dict):
+        for backend in (optimization, capacity):
+            if obj.get("kind") == backend.KIND:
+                problem = backend.parse(obj)
+                if name == "validate_model":
+                    return {"valid": True, "model": problem.to_dict()}
+                if name == "compile_model":
+                    return backend.compile_problem(problem)
+                return backend.solve(problem)
     if (
         name in ("validate_model", "compile_model", "solve_equilibrium", "verify_equilibrium")
         and isinstance(obj, dict)

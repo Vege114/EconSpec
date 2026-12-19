@@ -10,6 +10,7 @@ from .model import SpecError, fields
 
 _SUPPORTED = (
     "run_model",
+    "audit_branches",
     "counterfactual",
     "search_counterexample",
     "solve_equilibrium",
