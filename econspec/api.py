@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from copy import deepcopy
 
-from . import data_compute, replication
+from . import data_compute, production, replication, static_model, static_schema
 from .experiments import (
     CONDITIONS,
     EFFECTS,
@@ -31,6 +31,7 @@ from .model import (
 from .proof import check_lean, check_paper_lean, export_lean
 from .resources import bundled_dir
 from .solver import compile_model, solve_equilibrium, verify_equilibrium
+from .static_compile import compile_static
 
 
 def example_model() -> dict:
@@ -93,7 +94,8 @@ _PAPER_MODEL = _object(
         },
     }
 )
-_SUPPORTED_MODEL = {"oneOf": [_MODEL, _PAPER_MODEL]}
+_STATIC_MODEL = static_schema.schema(_object, _array)
+_SUPPORTED_MODEL = {"oneOf": [_MODEL, _PAPER_MODEL, _STATIC_MODEL]}
 
 
 def _extension_schema() -> dict:
@@ -128,24 +130,39 @@ _CLAIM = _object(
 _TOOLS = {
     "example_model": ("Get a runnable two-household economy and a transfer from B to A.", {}),
     "validate_model": (
-        "Validate an exchange or data-compute model. Fill omitted paper parameters from Table 1.",
+        "Validate a supported model, including static.competitive. Fill omitted paper parameters from Table 1.",
         {"model": _SUPPORTED_MODEL},
     ),
     "compile_model": (
-        "Compile the exchange clearing matrix or the data-compute system (15)–(18).",
+        "Compile model equations, including source tags and closure diagnostics for static economies.",
         {"model": _SUPPORTED_MODEL},
     ),
     "solve_equilibrium": (
-        "Exchange returns exact rational strings. Data-compute returns numeric planner and market solutions, prices, welfare and residuals.",
+        "Static economies return rational strings and use floats for irrational roots. Data-compute returns numeric planner and market solutions, prices, welfare and residuals.",
         {"model": _SUPPORTED_MODEL},
     ),
     "verify_equilibrium": (
         "Independently check candidate prices and allocations from primitives. Read valid and residuals.",
         {
-            "model": _MODEL,
+            "model": {"oneOf": [_MODEL, _STATIC_MODEL]},
+            "firms": {
+                "type": "object",
+                "additionalProperties": _object(
+                    {key: _NUMBER for key in ("input", "output", "profit")}
+                ),
+            },
             "prices": _VECTOR,
             "allocations": {"type": "object", "additionalProperties": _VECTOR},
         },
+    ),
+    "run_model": ("Compile and solve a model together.", {"model": _SUPPORTED_MODEL}),
+    "export_experiment": (
+        "Return a portable run_model record with inputs, equations, solution and checks.",
+        {"model": _SUPPORTED_MODEL},
+    ),
+    "replay_experiment": (
+        "Recompute a saved experiment and report the first mismatch.",
+        {"record": {"type": "object"}},
     ),
     "counterfactual": (
         "Transfer endowments before trade. Return both verified equilibria and exact price changes.",
@@ -211,9 +228,16 @@ _TOOLS = {
 }
 
 
+_OPTIONAL = {"verify_equilibrium": ("firms",)}
+
+
 def tool_definitions() -> list[dict]:
     return [
-        {"name": name, "description": desc, "inputSchema": _object(deepcopy(props))}
+        {
+            "name": name,
+            "description": desc,
+            "inputSchema": _object(deepcopy(props), _OPTIONAL.get(name, ())),
+        }
         for name, (desc, props) in _TOOLS.items()
     ]
 
@@ -236,7 +260,20 @@ def call_tool(name: str, arguments: dict) -> dict:
     """Invoke only an allowlisted, stateless operation on JSON data."""
     if not isinstance(name, str) or name not in _TOOLS:
         raise SpecError("unknown_tool", "name", "Select a tool from tool_definitions().")
-    fields(arguments, "arguments", tuple(_TOOLS[name][1]))
+    optional = _OPTIONAL.get(name, ())
+    fields(arguments, "arguments", tuple(k for k in _TOOLS[name][1] if k not in optional), optional)
+    if name == "replay_experiment":
+        from .replay import replay
+
+        return replay(arguments["record"])
+    if name == "export_experiment":
+        inputs = static_model.portable(arguments)
+        return {"tool": "run_model", "arguments": inputs, "result": call_tool("run_model", inputs)}
+    if name == "run_model":
+        return {
+            "compiled": call_tool("compile_model", arguments),
+            "solution": call_tool("solve_equilibrium", arguments),
+        }
     if name == "example_model":
         return example_model()
     if name == "data_compute_example":
@@ -256,6 +293,31 @@ def call_tool(name: str, arguments: dict) -> dict:
             data_compute.parse_spec(arguments["model"]), arguments["parameter"], arguments["values"]
         )
     obj = arguments["model"]
+    if (
+        name in ("validate_model", "compile_model", "solve_equilibrium", "verify_equilibrium")
+        and isinstance(obj, dict)
+        and obj.get("kind") == static_model.KIND
+    ):
+        economy = static_model.parse(obj)
+        if name == "validate_model":
+            return {"valid": True, "model": economy.to_dict()}
+        if name == "compile_model":
+            return compile_static(economy)
+        if name == "solve_equilibrium":
+            if economy.firms:
+                return production.solve(economy)
+            return solve_equilibrium(economy.exchange()).to_dict()
+        if economy.firms:
+            if "firms" not in arguments:
+                raise SpecError("missing_field", "firms", "Include the firms' production plans.")
+            return production.verify(
+                economy, arguments["prices"], arguments["allocations"], arguments["firms"]
+            )
+        if "firms" in arguments:
+            raise SpecError("unexpected_field", "firms", "No firms in pure exchange.")
+        return _verify(economy.exchange(), arguments["prices"], arguments["allocations"])
+    if "firms" in arguments:
+        raise SpecError("unexpected_field", "firms", "Only production models have firm plans.")
     if (
         name in ("validate_model", "compile_model", "solve_equilibrium")
         and isinstance(obj, dict)

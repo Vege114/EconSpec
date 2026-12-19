@@ -43,6 +43,19 @@ class OptionalDependencyTests(unittest.TestCase):
 
 @unittest.skipUnless(HAS_MCP, "Install .[mcp] to run the stdio integration tests.")
 class StdioTests(unittest.IsolatedAsyncioTestCase):
+    async def test_declarative_experiment(self):
+        async with asyncio.timeout(30), Client(SERVER) as client:
+            model = json.loads((ROOT / "examples/production.json").read_text())
+            exported = await client.call_tool("export_experiment", {"model": model})
+            record = exported.structured_content
+            self.assertEqual(record["result"]["solution"]["firms"]["farm"]["profit"], "1")
+            checked = await client.call_tool("replay_experiment", {"record": record})
+            self.assertEqual(checked.structured_content["status"], "reproduced")
+            model["firms"][0].pop("owners")
+            invalid = await client.call_tool("validate_model", {"model": model})
+            self.assertTrue(invalid.is_error)
+            self.assertEqual(invalid.structured_content["error"]["path"], "model.firms[0].owners")
+
     async def test_paper_workflow(self):
         async with asyncio.timeout(120), Client(SERVER) as client:
 

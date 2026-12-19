@@ -12,13 +12,19 @@ python3 -m venv .venv
 .venv/bin/python -m unittest discover -s tests -p 'test_mcp.py' -v
 ```
 
-测试会启动服务子进程，并检查工具发现和错误恢复。要覆盖全部十六个工具，需在服务环境中准备 [Lean 4.24.0](../formal/README.md)，让虚拟环境的可执行文件目录或 PATH 包含 `lean`。用 [Codex CLI](https://developers.openai.com/codex/mcp/) 时，可在同一目录运行以下命令，将本地服务加入 Codex 配置。
+测试会启动服务子进程，并检查工具发现和错误恢复。要覆盖包含证明在内的全部工具，需在服务环境中准备 [Lean 4.24.0](../formal/README.md)，让虚拟环境的可执行文件目录或 PATH 包含 `lean`。用 [Codex CLI](https://developers.openai.com/codex/mcp/) 时，可在同一目录运行以下命令，将本地服务加入 Codex 配置。
 
 ```sh
 codex mcp add econspec -- "$PWD/.venv/bin/econspec-mcp"
 ```
 
 其他支持 stdio 的客户端可把启动命令设为虚拟环境中 `econspec-mcp` 的绝对路径。也可以指定同一环境的 Python 解释器，参数填 `["-m", "econspec.mcp_server"]`。服务由客户端启动，在终端单独运行时会等待协议消息。
+
+## 声明式建模与重放
+
+按[静态模型约定](static.md)组织 `model`，可直接传给 `validate_model`、`compile_model`、`solve_equilibrium`。核验生产模型时向 `verify_equilibrium` 传入原模型和求解输出的 `prices`、`allocations`、`firms`。纯交换无需 `firms`。
+
+`run_model` 合并编译与求解。`export_experiment` 接收同一个 `{"model": ...}`，返回包含参数、方程、解和各项核验的 JSON 记录。将记录放入 `{"record": ...}` 交给 `replay_experiment`，可逐字段重算比对。命令行的 `export` 和 `replay` 直接读取相应文件。重放只调用允许的工具，无法鉴别记录作者。
 
 ## 论文复算
 

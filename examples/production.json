@@ -1,0 +1,24 @@
+{
+  "kind": "static.competitive",
+  "goods": ["labor", "food"],
+  "numeraire": "food",
+  "parameters": {"A": {"domain": "positive", "value": 2, "source": "ROADMAP v0.3"}},
+  "resources": {"labor": 1},
+  "households": [
+    {
+      "id": "worker",
+      "preferences": {"kind": "cobb_douglas", "shares": {"food": 1}},
+      "endowment": {"labor": 1},
+      "source": "ROADMAP v0.3, fixed labor supply"
+    }
+  ],
+  "firms": [
+    {
+      "id": "farm",
+      "technology": {"kind": "sqrt", "input": "labor", "output": "food", "productivity": "$A"},
+      "owners": {"worker": 1},
+      "source": "ROADMAP v0.3, y = A sqrt(L)"
+    }
+  ],
+  "markets": ["labor", "food"]
+}

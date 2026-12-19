@@ -13,7 +13,12 @@ from .model import SpecError, parse_model
 from .proof import check_lean
 from .replay import replay
 
-_SIMPLE = {"solve": "solve_equilibrium", "validate": "validate_model", "compile": "compile_model"}
+_SIMPLE = {
+    "export": "export_experiment",
+    "solve": "solve_equilibrium",
+    "validate": "validate_model",
+    "compile": "compile_model",
+}
 _SCENARIOS = {
     "transfer": "counterfactual",
     "scan": "comparative_statics",
@@ -24,7 +29,7 @@ _SCENARIOS = {
 
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="econspec", description="Solve exchange or data-compute economies and verify results."
+        prog="econspec", description="Compile, solve and independently verify economic models."
     )
     parser.add_argument("--version", action="version", version=__version__)
     commands = parser.add_subparsers(dest="command", required=True)

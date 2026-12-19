@@ -9,6 +9,7 @@ from .api import call_tool
 from .model import SpecError, fields
 
 _SUPPORTED = (
+    "run_model",
     "counterfactual",
     "search_counterexample",
     "solve_equilibrium",

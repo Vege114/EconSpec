@@ -1,0 +1,24 @@
+{
+  "kind": "static.competitive",
+  "goods": ["time", "food", "cloth"],
+  "numeraire": "time",
+  "parameters": {"A": {"domain": "positive", "value": 2}},
+  "resources": {"time": 10},
+  "households": [
+    {
+      "id": "a",
+      "preferences": {"kind": "cobb_douglas", "shares": {"time": "1/4", "food": "1/2", "cloth": "1/4"}},
+      "endowment": {"time": 6}
+    },
+    {
+      "id": "b",
+      "preferences": {"kind": "cobb_douglas", "shares": {"food": "1/4", "cloth": "3/4"}},
+      "endowment": {"time": 4}
+    }
+  ],
+  "firms": [
+    {"id": "farm", "technology": {"kind": "sqrt", "input": "time", "output": "food", "productivity": "$A"}, "owners": {"a": "1/3", "b": "2/3"}},
+    {"id": "mill", "technology": {"kind": "sqrt", "input": "time", "output": "cloth", "productivity": 3}, "owners": {"b": 1}}
+  ],
+  "markets": ["food", "cloth", "time"]
+}
