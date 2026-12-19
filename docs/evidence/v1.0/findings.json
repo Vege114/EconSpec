@@ -1,0 +1,105 @@
+{
+  "answer": {
+    "text": "有些设定能同时改善共享和福利，也有设定不能。",
+    "quantifier": "exists_positive_grid_rate",
+    "status": "witness",
+    "assumptions": [
+      "target",
+      "financing",
+      "welfare",
+      "comparison",
+      "sharing"
+    ],
+    "based_on": [
+      "series",
+      "witness",
+      "counterexample"
+    ]
+  },
+  "claim": {
+    "quantifier": "forall_positive_grid_rates",
+    "comparison": "same_parameters_zero_subsidy",
+    "sharing": "closer_to_planner",
+    "welfare": "delta_W > 0",
+    "status": "counterexample"
+  },
+  "findings": [
+    {
+      "text": "弹性 (0.65, 0.65)，补贴率为 25% 时，共享量变化 -0.026766，与最优值的距离变化 +0.026766，福利变化 +0.018737。未能同时改善。",
+      "based_on": "series[0].points[5]",
+      "assumptions": [
+        "target",
+        "financing",
+        "welfare",
+        "comparison",
+        "sharing"
+      ],
+      "evidence": "numerically_verified"
+    },
+    {
+      "text": "弹性 (0.65, 0.65) 的福利差在补贴率 60.0888% 附近变号。",
+      "based_on": "series[0].crossings[0]",
+      "assumptions": [
+        "target",
+        "financing",
+        "welfare",
+        "comparison",
+        "sharing"
+      ],
+      "evidence": "bracketed"
+    },
+    {
+      "text": "弹性 (0.2, 0.8)，补贴率为 25% 时，共享量变化 +0.002432，与最优值的距离变化 -0.002432，福利变化 +0.002893。两项目标同时改善。",
+      "based_on": "series[1].points[5]",
+      "assumptions": [
+        "target",
+        "financing",
+        "welfare",
+        "comparison",
+        "sharing"
+      ],
+      "evidence": "numerically_verified"
+    },
+    {
+      "text": "弹性 (0.2, 0.8) 的福利差在补贴率 40.0590% 附近变号。",
+      "based_on": "series[1].crossings[0]",
+      "assumptions": [
+        "target",
+        "financing",
+        "welfare",
+        "comparison",
+        "sharing"
+      ],
+      "evidence": "bracketed"
+    },
+    {
+      "text": "弹性 (0.9, 0.1)，补贴率为 25% 时，共享量变化 -0.097476，与最优值的距离变化 -0.040092，福利变化 +0.026957。两项目标同时改善。",
+      "based_on": "series[2].points[5]",
+      "assumptions": [
+        "target",
+        "financing",
+        "welfare",
+        "comparison",
+        "sharing"
+      ],
+      "evidence": "numerically_verified"
+    },
+    {
+      "text": "弹性 (0.9, 0.1) 的福利差在补贴率 66.3820% 附近变号。",
+      "based_on": "series[2].crossings[0]",
+      "assumptions": [
+        "target",
+        "financing",
+        "welfare",
+        "comparison",
+        "sharing"
+      ],
+      "evidence": "bracketed"
+    }
+  ],
+  "open_questions": [
+    "福利交点是否唯一？网格之间是否还有其他符号变化？",
+    "若改用扭曲性税收、允许转售或存在容量上限，结论如何变化？",
+    "各弹性取值能否得到独立的经验支持？"
+  ]
+}

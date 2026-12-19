@@ -9,8 +9,7 @@ from econspec.growth import balanced_growth
 
 for a in (0.03, 0.40, 0.10, 0.28):
     p = balanced_growth(n=0.02, rho=0.04, delta=0.05, eta=0.60, beta=0.50, alpha=a)
-    print(a, p["regime"], p["s_s"], p["s_c"], p["retention"],
-          p["feasible"], p["kkt_consistent"])
+    print(a, p["regime"], p["s_s"], p["s_c"], p["retention"], p["feasible"], p["kkt_consistent"])
 ```
 
 | 数据生成系数 $\alpha$ | 原文判定 | 存储投资率 | 算力投资率 | 新数据保存率 | 消费占比 | 可行性与乘子检验 |

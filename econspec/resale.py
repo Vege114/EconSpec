@@ -6,7 +6,7 @@ are independent checks.  No published outcomes enter the root finder.
 
 from __future__ import annotations
 
-from math import exp, isfinite, log, tanh
+from math import exp, isclose, isfinite, log, tanh
 
 from .data_compute import METRICS, TOL, Parameters, bisect_zero, number, solve, storage, weights
 from .model import SpecError
@@ -118,7 +118,8 @@ def _audit(p: Parameters, branch: str, row: dict) -> dict:
         ratio = q * p.N ** (p.theta - 1) * (b * d / A) ** b * ((1 - b) * K / B) ** (1 - b)
         extra["entry_ratio"] = ratio
         margin = 1 - ratio
-        passed = margin > 0
+        # A strict corner requires a price gap distinguishable from a tie.
+        passed = margin > 0 and not isclose(ratio, 1.0, rel_tol=TOL)
         note = (
             "存在满足严格价差且可阻止进入的数据价格。"
             if passed
@@ -127,7 +128,7 @@ def _audit(p: Parameters, branch: str, row: dict) -> dict:
     elif branch == "mixed":
         margin = A * psi - b * u
         errors["data_price"] = margin
-        passed = 0 < psi < 1 and abs(margin) < TOL
+        passed = 0 < psi < 1 and A * psi > 0 and isclose(A * psi, b * u, rel_tol=TOL)
         extra["mixed_identity"] = _mixed_identity(p, k, dn)
         extra["implied_profit_share"] = extra["mixed_identity"]["left"] / r
         note = "两部门的边际数据收入相等。" if passed else "代入后两部门的边际数据收入未配平。"
@@ -135,7 +136,7 @@ def _audit(p: Parameters, branch: str, row: dict) -> dict:
         # No direct purchase by producers requires M p_D1 d/c ≥ A.
         # The intermediary requires M p_D1 < p_D2, where p_D2 d/c = b u.
         margin = b * u - A
-        passed = margin > 0
+        passed = margin > 0 and not isclose(b * u, A, rel_tol=TOL)
         note = (
             "存在与生产商零直接购买相容的严格价差。"
             if passed
@@ -144,6 +145,8 @@ def _audit(p: Parameters, branch: str, row: dict) -> dict:
     else:
         margin, passed = None, None
         note = "数据权保护列沿用基准市场解，两部门均获完整数据。"
+    if branch in ("production", "innovation") and margin > 0 and not passed:
+        note = "价差在相对容差范围内，无法确认严格价差。"
     return {
         "psi": psi,
         "D1": d if psi is None else (1 - psi) * d,

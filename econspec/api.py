@@ -11,9 +11,11 @@ from . import (
     certificates,
     data_compute,
     optimization,
+    policy,
     production,
     propositions,
     replication,
+    research,
     static_model,
     static_schema,
 )
@@ -39,7 +41,7 @@ from .model import (
     parse_model,
     rational,
 )
-from .proof import check_lean, check_paper_lean, export_lean
+from .proof import check_lean, check_paper_lean, export_lean, fiscal_proof
 from .resources import bundled_dir
 from .solver import compile_model, solve_equilibrium, verify_equilibrium
 from .static_compile import compile_static
@@ -112,8 +114,43 @@ _CAPACITY_MODEL = _object(
         "parameters": _object(dict.fromkeys(capacity.PARAMETERS, _NUMBER)),
     }
 )
+_ASSUMPTIONS = _object(
+    {
+        k: {"enum": list(research.SHARING)} if k == "sharing" else {"const": value}
+        for k, value in research.ASSUMPTIONS.items()
+    }
+)
+_POLICY_MODEL = _object(
+    {
+        "kind": {"const": policy.KIND},
+        "base": _PAPER_MODEL,
+        "rate": _NUMBER,
+        "assumptions": _ASSUMPTIONS,
+    }
+)
+_QUESTION = {"type": "string", "minLength": 1, "maxLength": 500}
+_PLAN = _object(
+    {
+        "question": _QUESTION,
+        "assumptions": _ASSUMPTIONS,
+        "confirmed": {"type": "boolean", "const": True},
+        "model": _PAPER_MODEL,
+        "focus_rate": _NUMBER,
+        "rates": _array(_NUMBER, 2, research.MAX_RATES, unique=True),
+        "alternative_elasticities": _array(
+            _object({"eta1": _NUMBER, "eta2": _NUMBER}), 0, research.MAX_ALTERNATIVES
+        ),
+    }
+)
 _SUPPORTED_MODEL = {
-    "oneOf": [_MODEL, _PAPER_MODEL, _STATIC_MODEL, optimization.MODEL_SCHEMA, _CAPACITY_MODEL]
+    "oneOf": [
+        _MODEL,
+        _PAPER_MODEL,
+        _STATIC_MODEL,
+        optimization.MODEL_SCHEMA,
+        _CAPACITY_MODEL,
+        _POLICY_MODEL,
+    ]
 }
 
 
@@ -174,7 +211,7 @@ _PROPOSITION = {
 _TOOLS = {
     "example_model": ("Get a runnable two-household economy and a transfer from B to A.", {}),
     "validate_model": (
-        "Validate a supported model, including static.competitive. Fill omitted paper parameters from Table 1.",
+        "Validate an exchange, static production, optimization, capacity, data-compute or innovation subsidy model. Fill omitted paper parameters from Table 1.",
         {"model": _SUPPORTED_MODEL},
     ),
     "compile_model": (
@@ -182,7 +219,7 @@ _TOOLS = {
         {"model": _SUPPORTED_MODEL},
     ),
     "solve_equilibrium": (
-        "Static economies return rational strings and use floats for irrational roots. Data-compute returns numeric planner and market solutions, prices, welfare and residuals.",
+        "Solve a supported model. Check convergence for optimization and capacity, and inspect candidate and checks for subsidies. Exchange uses rational strings. Data-compute returns planner and market solutions.",
         {"model": _SUPPORTED_MODEL},
     ),
     "verify_equilibrium": (
@@ -292,6 +329,32 @@ _TOOLS = {
         "Run a section IV extension with explicit assumptions. Examine branch checks before interpreting candidates.",
         {"scenario": _extension_schema()},
     ),
+    "plan_research": (
+        "Draft an innovation compute subsidy study from a Chinese or English question. Present the assumptions to the researcher for confirmation.",
+        {"question": _QUESTION},
+    ),
+    "run_research": (
+        "Run only a confirmed study. Compare zero policy, subsidized markets and planners across subsidy rates and elasticity pairs.",
+        {"plan": _PLAN},
+    ),
+    "export_research": (
+        "Export a replayable run_research record. Set confirmed only after reviewing the assumptions.",
+        {"plan": _PLAN},
+    ),
+    "verify_policy": (
+        "Check policy equilibrium decisions, fiscal settlement and household accounts independently.",
+        {
+            "model": _POLICY_MODEL,
+            "candidate": _object(
+                dict.fromkeys((*policy.CANDIDATE_FIELDS, "residual"), _NUMBER), ("residual",)
+            ),
+        },
+    ),
+    "check_fiscal_lean": (
+        "Audit the bundled fiscal, zero-rate and conditional comparative statics theorems. No user-supplied code.",
+        {},
+    ),
+    "export_fiscal_lean": ("Export the unchecked fiscal theorems and their assumptions.", {}),
     "run_benchmarks": (
         "Compare the fixed benchmark models to independent programs, published data and invalid-input controls.",
         {},
@@ -353,14 +416,22 @@ def call_tool(name: str, arguments: dict) -> dict:
         return propositions.run(arguments)
     if name == "export_proposition":
         inputs = static_model.portable(arguments)
-        return {"tool": "test_proposition", "arguments": inputs, "result": propositions.run(inputs)}
+        return {
+            "tool": "test_proposition",
+            "arguments": inputs,
+            "result": propositions.run(arguments),
+        }
     if name == "replay_experiment":
         from .replay import replay
 
         return replay(arguments["record"])
     if name == "export_experiment":
         inputs = static_model.portable(arguments)
-        return {"tool": "run_model", "arguments": inputs, "result": call_tool("run_model", inputs)}
+        return {
+            "tool": "run_model",
+            "arguments": inputs,
+            "result": call_tool("run_model", arguments),
+        }
     if name == "run_model":
         return {
             "compiled": call_tool("compile_model", arguments),
@@ -370,6 +441,19 @@ def call_tool(name: str, arguments: dict) -> dict:
         return example_model()
     if name == "data_compute_example":
         return {"model": data_compute.Parameters().to_dict()}
+    if name == "plan_research":
+        return research.plan_research(arguments["question"])
+    if name == "run_research":
+        return research.run(arguments["plan"])
+    if name == "export_research":
+        inputs = static_model.portable(arguments)
+        return {
+            "tool": "run_research",
+            "arguments": inputs,
+            "result": research.run(arguments["plan"]),
+        }
+    if name in ("check_fiscal_lean", "export_fiscal_lean"):
+        return fiscal_proof(check=name == "check_fiscal_lean")
     if name == "run_benchmarks":
         from .benchmark import run
 
@@ -391,11 +475,15 @@ def call_tool(name: str, arguments: dict) -> dict:
             data_compute.parse_spec(arguments["model"]), arguments["parameter"], arguments["values"]
         )
     obj = arguments["model"]
+    if name == "verify_policy":
+        return research.solve_model(obj, name, arguments["candidate"])
     if name == "verify_optimization":
         return optimization.verify(optimization.parse(obj), arguments["candidate"])
     if name == "verify_capacity":
         return capacity.verify(capacity.parse(obj), arguments["candidate"])
     if name in ("validate_model", "compile_model", "solve_equilibrium") and isinstance(obj, dict):
+        if obj.get("kind") == policy.KIND:
+            return research.solve_model(obj, name)
         for backend in (optimization, capacity):
             if obj.get("kind") == backend.KIND:
                 problem = backend.parse(obj)

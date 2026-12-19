@@ -7,7 +7,7 @@ their inequalities separately, as equalities alone are not sufficient.
 
 from __future__ import annotations
 
-from math import exp, isfinite, log
+from math import exp, isclose, isfinite, log, ulp
 
 from .data_compute import TOL, Parameters, logit_root, number, sigmoid, storage, weights
 from .model import SpecError
@@ -79,22 +79,30 @@ def _candidate(p: Parameters, case: str, beta: float, z1: float, z2: float) -> d
     marginal_compute = lhs - F / (1 - s)
     # A.8 omits r in one negative term. Keep its value alongside the KKT check.
     printed_a8 = marginal_storage - q * (1 - r) * (1 - p.eta2) / (1 - s)
+    # Compare capacities in their own units. A tie belongs only to the kink.
+    limit = beta * K
+    at_kink = isclose(d, limit, rel_tol=TOL)
     if case == "both":
         error = s - kink
-        eligible = printed_a8 >= -TOL
+        a8_cost = (J + q * (1 - p.eta2)) / (1 - s) + p.phi * d / p.chi_s
+        eligible = at_kink and (printed_a8 >= 0 or isclose((A + F) / s, a8_cost, rel_tol=TOL))
         p_fc = c * marginal_storage / (1 / (beta * p.chi_s) + 1 / p.chi_c)
     elif case == "storage":
         error = marginal_storage
-        eligible = d < beta * K - TOL
+        eligible = d < limit and not at_kink
         p_fc = 0.0
     else:
         error = marginal_compute
-        eligible = d > beta * K + TOL
+        eligible = d > limit and not at_kink
         p_fc = c * F / K
     # p_fc/β cannot exceed total marginal willingness to pay for synthetic
     # data: the multiplier on β K_fc ≤ K_s must be nonnegative.
     cap = c * beta * F / Df
-    price_valid = -TOL <= p_fc <= cap + TOL
+    # A subnormal price can round to the cap despite a material overcharge.
+    # Fail explicitly when even adjacent prices exceed the stated tolerance.
+    if cap <= 0 or ulp(cap) / cap > TOL:
+        raise ArithmeticError
+    price_valid = -TOL <= p_fc / cap <= 1 + TOL
     residual = max(
         abs(error),
         abs(t - log(delta / p.N)),

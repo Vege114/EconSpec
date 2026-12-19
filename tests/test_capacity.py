@@ -1,6 +1,8 @@
 """Analytic equilibrium checks and the distinction between equalities and constraints."""
 
 import json
+from fractions import Fraction
+from itertools import product
 from math import sqrt
 from pathlib import Path
 from unittest import TestCase
@@ -13,6 +15,49 @@ EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
 
 
 class EquilibriumTests(TestCase):
+    def test_switch_precision_is_not_the_kkt_tolerance(self):
+        claim = json.loads((EXAMPLES / "capacity_claim.json").read_text())
+        claim["domain"].update(values=[0.9, 1.1], precision="1e-12")
+        report = call_tool("test_proposition", claim)
+        (change,) = report["boundaries"]
+        self.assertLessEqual(Fraction(change["lower"]), 1)
+        self.assertGreater(Fraction(change["upper"]), 1)
+        self.assertLessEqual(change["width"], 1e-12)
+        self.assertTrue(change["resolved"])
+        claim["domain"]["precision"] = "1e-17"
+        too_fine = call_tool("test_proposition", claim)
+        self.assertFalse(too_fine["boundaries"])
+        self.assertEqual(too_fine["unresolved_intervals"][0]["kind"], "branch_switch")
+
+    def test_tiny_excess_capacity_does_not_erase_a_positive_shadow(self):
+        model = json.loads((EXAMPLES / "capacity.json").read_text())
+        model["parameters"].update(time=0.00300000003, productivity=1000, capacity=0.001)
+        solution = call_tool("solve_equilibrium", {"model": model})
+        q = solution["candidate"]
+        self.assertEqual(q["labor"], 0.001)
+        self.assertAlmostEqual(q["shadow"], 0.00023717082, places=10)
+        self.assertTrue(solution["checks"]["valid"])
+        for field, value in [("labor", 0.00100000001), ("shadow", 0), ("shadow", q["shadow"] / 2)]:
+            altered = {**q, field: value}
+            self.assertFalse(
+                call_tool("verify_capacity", {"model": model, "candidate": altered})["valid"]
+            )
+
+    def test_supported_extremes(self):
+        model = json.loads((EXAMPLES / "capacity.json").read_text())
+        for t, share, a, k in product(
+            (0.001, 1, 10, 1000), (0.001, 0.5, 0.999), (0.001, 1, 1000), (0.001, 1, 1000)
+        ):
+            with self.subTest(t=t, share=share, a=a, k=k):
+                model["parameters"].update(
+                    time=t, consumption_share=share, productivity=a, capacity=k
+                )
+                result = call_tool("solve_equilibrium", {"model": model})
+                self.assertTrue(result["checks"]["valid"])
+                self.assertLessEqual(result["candidate"]["labor"], k)
+                self.assertTrue(result["checks"]["household"]["valid"])
+                self.assertTrue(result["checks"]["firm"]["valid"])
+
     def test_decentralization(self):
         model = json.loads((EXAMPLES / "capacity.json").read_text())
         for share in (0.2, 0.5, 0.7):

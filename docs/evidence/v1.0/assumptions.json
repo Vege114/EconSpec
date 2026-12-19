@@ -1,0 +1,22 @@
+{
+  "target": {
+    "choice": "innovation_compute",
+    "meaning": "仅补贴创新部门采购的算力，生产部门按全价购买。"
+  },
+  "financing": {
+    "choice": "lump_sum",
+    "meaning": "向代表性家庭征收当期定额税，税额等于补贴支出。"
+  },
+  "welfare": {
+    "choice": "log_consumption_less_privacy",
+    "meaning": "用对数消费扣除隐私成本，不重复扣税。"
+  },
+  "comparison": {
+    "choice": "zero_subsidy",
+    "meaning": "同一组参数下的无补贴市场，社会最优作为共享参照。"
+  },
+  "sharing": {
+    "choice": "closer_to_planner",
+    "meaning": "缩小共享量与社会最优之间的绝对差距。"
+  }
+}

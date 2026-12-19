@@ -1,37 +1,51 @@
 # EconSpec
 
-**Specify. Solve. Verify.** 用同一份模型描述做一般均衡计算、反例搜索和 Lean 验证。
+**EconSpec 1.0** 让研究者用一份模型描述推导均衡、检验命题并交付可复算的证据。在本地网页、命令行或 MCP 中，可以从一个政策问题开始，也可以直接写模型、检查候选解或复算论文。
 
-[声明式静态模型](docs/static.md)可以组合家庭、企业、竞争性资源和市场。也可以用[数据与算力经济](docs/replication.md)复算论文、分解福利差距，或用[纯交换经济](docs/model.md)精确检验禀赋转移的价格效应。命令行与 MCP 共用模型和核验接口。网页包含纯交换和论文两个实验室。
-
-[开发路线图](ROADMAP.md) · [版本记录](CHANGELOG.md) · [v0.3 留出论文复算](docs/evidence/v0.3/README.md)
+[开发路线图](ROADMAP.md) · [版本记录](CHANGELOG.md) · [政策研究指南](docs/research.md) · [论文复现基准](docs/benchmarks.md) · [接入 AI 客户端](docs/mcp.md)
 
 ## 先跑起来
 
-在仓库根目录使用 Python 3.11 及以上版本。求解器、命令行和本地网页只依赖标准库。
+在仓库根目录使用 Python 3.11 及以上版本。求解、网页和研究包导出仅依赖标准库。Lean 和 MCP 分别用于内核核验和连接 AI 客户端。
 
 ```sh
 python3 -m econspec demo
 python3 -m econspec serve --open
 ```
 
-打开 [本地实验室](http://127.0.0.1:8765/)，按 Ctrl+C 停止。若端口被占用，加 `--port 0` 可自动选择可用端口。使用已安装 MCP 或 Lean 的虚拟环境时，把 `python3` 换成该环境的 Python。
+打开[政策研究](http://127.0.0.1:8765/research)、[纯交换实验](http://127.0.0.1:8765/)或[论文复现](http://127.0.0.1:8765/data-compute)。按 Ctrl+C 停止服务。端口被占用时加 `--port 0` 可自动选择可用端口。
 
-## 优化问题、互补条件与容量上限
+## 从一个问题开始
 
-用 `python3 -m econspec solve examples/capacity.json` 查看容量约束如何改变工资与用工。也可给出[消费](examples/optimization_consumer.json)或[企业](examples/optimization_firm.json)的目标、约束和边界，运行 `compile` 查看一阶条件。[求解、影子价格与充分条件](docs/optimization.md)
+> 政府只补贴创新部门使用的算力，能否改善数据共享并提高福利？
 
-## 命题检验、反例与临界点
+按[示例设定](examples/innovation_study.json)，只向创新部门补贴 25% 的算力支出，家庭以当期定额税筹资。原始校准下，福利上升 0.018737，共享量由 1.906452 降到 1.879685，离社会最优更远。把生产、创新数据弹性分别改为 0.20、0.80，两个目标可以同时改善。换用其他税制或调整“改善”的含义，需重新判断。
 
-运行 `python3 -m econspec claim examples/privacy_claim.json` 检验市场是否总是过量共享数据。加 `--record` 可保存带完整反例的重放记录。同一接口可检查价格方向和容量切换。[命题语法与结果解释](docs/propositions.md)
+![EconSpec 政策研究页，可先核对财政来源、比较基准和共享标准再求解](docs/research.png)
 
-## 模型绑定与 Lean 证明
+```sh
+python3 -m econspec plan '政府只补贴创新部门使用的算力，能否改善数据共享并提高福利？' > draft.json
+```
 
-运行 `python3 -m econspec certificate examples/production.json --check` 可检查最优性、市场出清和编译等价性。加 `--output 新目录` 导出可在干净环境复验的源码和记录。[证书用法与证明范围](docs/certificates.md)
+阅读 `draft.json`，检查五项假设、参数与补贴率。确认后，在同一目录执行以下命令。`--output` 使用尚不存在的新目录。
 
-## 论文复现与建模基准
+```sh
+python3 -m econspec research draft.json --confirm --output output/study
+python3 -m econspec verify-study output/study
+```
 
-用 `python3 -m econspec benchmark` 对照独立程序、论文数值与错误输入。加 `--record` 导出重放记录。[研究设计、留出案例及未复现项目](docs/benchmarks.md)
+打开 `output/study/index.html` 离线阅读。安装 [Lean 4.24.0](formal/README.md) 后可给第一条命令加 `--check`。网页下载的 ZIP 也可直接交给 `verify-study`。[完整示例包](docs/evidence/v1.0/)含 60 个样本、三幅图和 13 条定理的核验记录。详见[研究指南](docs/research.md)、[模型推导](docs/policy.md)与[财政证明](docs/fiscal.md)。
+
+## 其他研究入口
+
+| 任务 | 在 `python3 -m econspec` 后加 | 说明 |
+| --- | --- | --- |
+| 声明主体、技术、利润归属和市场 | `compile examples/two_sectors.json` | [静态竞争经济](docs/static.md) |
+| 从目标和约束生成一阶条件 | `compile examples/optimization_consumer.json` | [KKT 条件与求解](docs/optimization.md) |
+| 观察容量约束、工资与影子价格 | `solve examples/capacity.json` | [家庭与企业的分别核验](docs/optimization.md#带容量上限的竞争均衡) |
+| 检验过量共享命题、定位临界点 | `claim examples/privacy_claim.json --record` | [命题与反例](docs/propositions.md) |
+| 检查模型与 Lean 定理的对应 | `certificate examples/production.json --check` | [可重放证书](docs/certificates.md) |
+| 核对独立程序、原文数值和错误输入 | `benchmark` | [留出案例与未复现项目](docs/benchmarks.md) |
 
 ## 从生产技术到均衡
 
@@ -91,7 +105,7 @@ $$
 
 ## 给 AI 调用
 
-AI 客户端将研究问题转为结构化模型与待检验的命题。EconSpec 负责校验、计算和验证。无需把模型交给外部 API，也不内置自然语言聊天模型。
+本地问题解析器限定在创新算力补贴模板，能识别中英文问题、显式补贴率及命名参数。更一般的研究问题可由 AI 客户端转换成支持的结构化模型与待检验的命题。EconSpec 不内置聊天模型，计算过程无需外部 API。
 
 - **MCP**　运行 `python3 -m pip install -e '.[mcp]'` 后，客户端以 `econspec-mcp` 启动本地 stdio 服务。见[接入步骤、工具表和示例提示词](docs/mcp.md)。
 - **命令行**　`python3 -m econspec tools` 输出所有工具的 JSON Schema。`python3 -m econspec call 工具名` 从标准输入读取参数对象，或在工具名后传入参数文件。
@@ -148,13 +162,17 @@ python3 -m econspec lean --check
 
 | 功能 | 当前覆盖 |
 | --- | --- |
+| 政策研究 | 创新部门算力补贴、当期定额税、内点均衡、两种共享标准、反例与离线研究包 |
+| 约束优化 | 1–4 个变量、可分离目标、仿射约束和边界。容量均衡另验家庭与企业的 KKT |
+| 跨模型命题 | 交换、数据与算力、容量三类模型上的全称或存在命题。有限网格与变号区间不证明连续域上的普遍性 |
 | 声明式生产 | 单一要素、多个行业和企业、平方根技术、利润归属与休闲。按有理数消元，必要时数值开方 |
 | 建模、编译、精确求解、独立核验 | 静态竞争性纯交换，1–32 位消费者、2–12 种商品，各人对每种商品的支出份额严格为正 |
 | 禀赋转移与比较静态 | 任意两位消费者间转移一种商品，每次从同一基准模型出发 |
-| 反例搜索 | 两商品，正量转移计价物，改变双方对另一商品的份额。`no_counterexample_in_grid` 只涵盖当前网格 |
+| 禀赋转移反例搜索 | 两商品，正量转移计价物，改变双方对另一商品的份额。`no_counterexample_in_grid` 只涵盖当前网格 |
 | Lean 4 证明 | 两人两商品，有理数上的最优需求、均衡唯一性、编译等价性和价格变化条件。另核验每个实例的价格、矩阵、收入和配置 |
 | 论文模型 | 数据、存储、算力与创新，式（1）至（18）、数值图表和正文第四节九项拓展。拓展区分方程候选、分支约束和自设算例 |
 | 论文的 Lean 证明 | Γ 的取值范围、零隐私成本下的配置排序，以及表 2、表 3 的两项舍入相容性检验 |
+| 生产与财政的 Lean 证明 | 单户单企平方根技术的有理数均衡，创新补贴的收支、零补贴复原与有条件的局部方向 |
 
 Lean 源码导出时标记为 `unchecked`，实际编译并审计公理后才返回 `checked`。具体定义和限制见 [Lean 证明与复验](formal/README.md)。多商品情形、论文的数值求根和 Python 程序本身尚未形式化。静态生产使用有限技术模板，超出范围的设定会收到字段级错误。
 
@@ -164,6 +182,6 @@ Lean 源码导出时标记为 `unchecked`，实际编译并审计公理后才返
 python3 -m unittest discover -v
 ```
 
-完整测试需要 MCP 2.x 和 Lean 4.24.0。缺少可选依赖时对应联测会跳过。Lean 测试包含三组故意改动的价格、方程系数和消费量，均应被内核拒绝。
+完整测试需要 MCP 2.x 和 Lean 4.24.0。缺少可选依赖时对应联测会跳过。Lean 测试故意改变价格、方程系数、配置和补贴税基，检查内核能否拒绝错误的证明。
 
-如需测试网页，可在已安装 Playwright 和 Chromium 的 Python 环境中执行 `python3 -m unittest tests.browser tests.paper_browser -v`。测试仅启动临时本机服务，覆盖控件、价格精度、反例复算、证书检查、下载重放、断网查看与打印布局。
+如需测试网页，可在已安装 Playwright 和 Chromium 的 Python 环境中执行 `python3 -m unittest tests.browser tests.paper_browser tests.research_browser -v`。测试仅启动临时本机服务，覆盖控件、价格精度、反例复算、证书检查、下载重放、断网查看与打印布局。

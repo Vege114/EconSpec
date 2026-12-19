@@ -56,7 +56,7 @@ def _adapter(spec, parameter, comparison):
         validate(data_compute.PARAMETERS, data_compute.REGIMES, data_compute.QUANTITIES)
 
         def paper(x):
-            p = replace(base, **{parameter: float(x)})
+            p = replace(base, **{parameter: x})
             rows = {r: data_compute.solve(p, r) for r in (left, right)}
             checks = {r: data_compute.verify(p, r, rows[r]) for r in rows}
             return Evaluation(
@@ -77,7 +77,7 @@ def _adapter(spec, parameter, comparison):
 
         def capped(x):
             current = capacity.parse(
-                {"kind": kind, "parameters": {**base.to_dict()["parameters"], parameter: float(x)}}
+                {"kind": kind, "parameters": {**base.to_dict()["parameters"], parameter: x}}
             )
             eq = capacity.solve(current)
             if not eq["converged"]:
@@ -164,6 +164,10 @@ def _bracket(lo, hi, a, b, evaluate, width, what):
         if hi - lo <= width:
             break
         mid = (lo + hi) / 2
+        if not isinstance(a.gap, Fraction) and float(mid) in (float(lo), float(hi)):
+            # A narrower rational interval would no longer refine the numerical
+            # models. Leave this switch unresolved at the requested precision.
+            break
         value = evaluate(mid)
         if value is None:
             return None

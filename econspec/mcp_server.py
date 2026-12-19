@@ -54,6 +54,9 @@ async def _serve() -> None:
         "econspec",
         version=__version__,
         instructions=(
+            "For innovation compute subsidy questions, begin with plan_research. Present the "
+            "assumptions and proposed rates to the researcher. Only use confirmed=true after "
+            "their approval. Use export_research for a portable, independently replayable study. "
             "Start with example_model for a complete exchange economy. "
             "Include the model object in each subsequent call. Use strings for decimals, "
             "fractions and large integers. Keep exact prices and allocations when checking "

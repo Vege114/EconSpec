@@ -61,8 +61,16 @@ from econspec.energy import solve_energy
 
 for variant, cap in [("all", 6), ("all", 2.5), ("all", 1), ("printed", 2.5)]:
     row = solve_energy(Parameters(), E=cap, epsilon=1, variant=variant)
-    print(variant, cap, row["status"], row["p_e"], row["W"],
-          row["energy_all"], row["full_energy_feasible"], row["residual"])
+    print(
+        variant,
+        cap,
+        row["status"],
+        row["p_e"],
+        row["W"],
+        row["energy_all"],
+        row["full_energy_feasible"],
+        row["residual"],
+    )
 ```
 
 `residual` 给出所选口径下各方程的最大标准化误差。能源出清误差按禀赋和实际用量的较大值缩放，其他方程按两侧绝对值与 1 的最大值缩放。统一数据价格和全部产品线能耗两项单独报告。测试还直接扰动两类厂商的投入，检验它们在给定价格下的利润变化。

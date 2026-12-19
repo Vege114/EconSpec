@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>创新算力补贴 · EconSpec 政策研究</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/research.css">
+  <script type="module" src="/research.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="m4 16 12-12 4 4-12 12H4zm10-10 4 4"/></symbol>
+    <symbol id="printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11h1"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="/"><img src="/mark.svg" width="32" height="32" alt="">EconSpec</a>
+      <nav aria-label="研究工具">
+        <a href="/">交换实验</a>
+        <a href="/data-compute">论文复现</a>
+        <a href="/research" aria-current="page">政策研究</a>
+      </nav>
+      <span class="local">本机计算</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading row">
+      <div>
+        <p class="eyebrow">政策研究 <span>/</span> 数据与算力经济</p>
+        <h1>创新算力补贴的影响</h1>
+      </div>
+      <div class="actions" id="actions" hidden>
+        <button id="edit"><svg aria-hidden="true"><use href="#pen"/></svg>修改设定</button>
+        <button id="print"><svg aria-hidden="true"><use href="#printer"/></svg>打印</button>
+        <button class="primary" id="download"><svg aria-hidden="true"><use href="#down"/></svg>导出记录</button>
+      </div>
+    </div>
+    <noscript>请启用 JavaScript，或通过 EconSpec 命令行生成研究计划。</noscript>
+    <div id="setup">
+      <form id="intake" class="panel">
+        <div class="row">
+          <label for="question" class="title">研究问题</label>
+          <button class="text" id="example" type="button">恢复示例</button>
+        </div>
+        <div class="question-row">
+          <textarea id="question" rows="2" maxlength="500" required aria-describedby="scope">政府只补贴创新部门使用的算力，能否改善数据共享并提高福利？</textarea>
+          <button type="submit" id="prepare">生成研究计划<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <p class="fine" id="scope">当前支持创新算力的从价补贴。生成计划后，请核对经济假设再求解。</p>
+      </form>
+      <p id="progress" role="status"></p>
+      <div id="error" role="alert" hidden></div>
+      <form id="study" hidden>
+        <div class="columns">
+          <section class="panel">
+            <div class="row"><h2>经济假设</h2><span class="badge caution">待确认</span></div>
+            <dl class="assumptions">
+              <div><dt>补贴对象</dt><dd>仅创新部门购买的算力，生产部门按原价支付。</dd></div>
+              <div><dt>财政来源</dt><dd>向家庭征收当期定额税，税收等于补贴总额。</dd></div>
+              <div><dt>福利标准</dt><dd>消费的对数减去隐私成本，<i>W = ln c − φd²/2</i>。</dd></div>
+              <div><dt>比较基准</dt><dd>其他参数相同、补贴率为零的市场均衡。</dd></div>
+              <div><dt><label for="sharing">共享改善</label></dt><dd>
+                <select id="sharing">
+                  <option value="closer_to_planner">共享量更接近社会最优</option>
+                  <option value="higher_quantity">共享量增加</option>
+                </select>
+              </dd></div>
+            </dl>
+            <div class="tint" id="criterion"></div>
+            <details id="proposals"><summary>查看研究计划中的待确认项</summary><dl id="questions"></dl></details>
+          </section>
+          <section class="panel">
+            <div class="row"><h2>实验参数</h2><button class="text" type="button" id="reset">重置参数</button></div>
+            <div class="params">
+              <label>生产数据弹性 <i>η₁</i><input id="eta1" type="number" step="any" min="0" max="1" inputmode="decimal" required></label>
+              <label>创新数据弹性 <i>η₂</i><input id="eta2" type="number" step="any" min="0" max="1" inputmode="decimal" required></label>
+              <label>隐私成本系数 <i>φ</i><input id="phi" type="number" step="any" min="0" inputmode="decimal" required></label>
+              <label>关注的补贴率 <i>τ</i>（%）<input id="focus" type="number" step="any" min="0" max="100" inputmode="decimal" required></label>
+            </div>
+            <p class="fine" id="grid-note"></p>
+            <details>
+              <summary>弹性对照与其他参数</summary>
+              <p class="fine" id="other-params"></p>
+              <div id="alternatives"></div>
+            </details>
+            <div class="confirm">
+              <button id="run" type="button" class="primary"><svg aria-hidden="true"><use href="#check"/></svg>确认假设并求解</button>
+              <p class="fine">求解市场与社会最优，检查政府、企业和家庭收支。</p>
+            </div>
+          </section>
+        </div>
+      </form>
+    </div>
+    <article id="report" hidden>
+      <section class="panel lead">
+        <div class="row"><h2 id="study-title" tabindex="-1">研究结论</h2><span id="summary" class="badge"></span></div>
+        <p id="asked"></p>
+        <ul id="findings"></ul>
+        <p class="fine" id="basis"></p>
+        <div class="archive">
+          <div class="row">
+            <p class="fine" id="contents">研究包包含离线报告、图表、CSV 数据、复算说明和证明源码，默认不运行 Lean。</p>
+            <div class="actions">
+              <label><input type="checkbox" id="verify-lean"> 用本机 Lean 4.24.0 核验</label>
+              <button class="primary" id="bundle" aria-describedby="contents"><svg aria-hidden="true"><use href="#down"/></svg>下载研究包</button>
+            </div>
+          </div>
+          <p class="fine" id="bundle-progress" role="status"></p>
+          <p class="tint caution" id="bundle-error" role="alert" hidden></p>
+        </div>
+      </section>
+      <section class="panel exploration" id="explore">
+        <div class="row">
+          <h2>补贴率与均衡变化</h2>
+          <div class="actions">
+            <select id="metric" aria-label="纵轴指标">
+              <option value="delta_W">福利变化 ΔW</option>
+              <option value="gap_gain">共享差距缩小量</option>
+              <option value="delta_d">共享量变化 Δd</option>
+            </select>
+            <button id="zoom" aria-pressed="false">放大选点附近</button>
+            <button id="go-focus" class="text">回到关注点</button>
+          </div>
+        </div>
+        <div id="legend" role="group" aria-label="弹性组合"></div>
+        <div id="chart-container">
+          <svg id="chart" role="img" aria-labelledby="chart-title chart-description"></svg>
+        </div>
+        <div class="cursor">
+          <label for="cursor">补贴率 <output id="rate" for="cursor"></output></label>
+          <input id="cursor" type="range" min="0" step="1" value="0">
+          <span class="fine">点击曲线或用方向键选点</span>
+        </div>
+        <div class="row stats-heading">
+          <label for="scenario" class="title">当前情形</label>
+          <select id="scenario" aria-label="当前弹性组合"></select>
+          <span id="current" class="badge"></span>
+        </div>
+        <div class="stats" id="stats"></div>
+        <p class="tint" id="interpretation" role="status"></p>
+      </section>
+      <div class="columns details">
+        <section class="panel">
+          <div class="row"><h2>财政与资金流向</h2><span class="fine" id="units"></span></div>
+          <dl class="ledger" id="ledger"></dl>
+          <p class="fine">创新部门净付款与政府补贴之和等于供应商的创新算力收入。新增产品线利润支付进入成本后，剩余利润归家庭。</p>
+        </section>
+        <section class="panel">
+          <h2>临界点与反例</h2>
+          <p id="cross-note" class="fine"></p>
+          <ul id="crossings"></ul>
+          <div id="witness"></div>
+          <p class="fine">临界点按相邻样本定位。网格可能遗漏其他交点，无法由此证明唯一性。</p>
+        </section>
+      </div>
+      <section class="panel">
+        <div class="row"><h2>逐点核验</h2><span id="table-scenario" class="fine"></span></div>
+        <div class="scroll" tabindex="0" role="region" aria-label="补贴网格与均衡结果">
+          <table>
+            <thead><tr><th scope="col">补贴率</th><th scope="col">共享量 <i>d</i></th><th scope="col">共享差距缩小量</th><th scope="col">福利 <i>W</i></th><th scope="col">福利变化</th><th scope="col">政府收支差</th><th scope="col">最大残差</th><th scope="col">同时改善</th></tr></thead>
+            <tbody id="point-rows"></tbody>
+          </table>
+        </div>
+        <p class="fine">选择补贴率可查看对应的配置与账目。数值核验只针对所列假设和已求解的样本。</p>
+      </section>
+      <section class="panel verification">
+        <h2>证据与未决问题</h2>
+        <dl id="evidence" class="assumptions"></dl>
+        <ul id="questions-open"></ul>
+        <p class="fine">导出记录后可在项目目录运行 <code>python3 -m econspec replay research.json</code> 重放。页面展示数值核验，研究包可选用 Lean 检查财政恒等式与给定前提下的局部结论。</p>
+      </section>
+    </article>
+    <footer><span>EconSpec · 政策研究</span><a href="/data-compute">查阅原论文复算与模型口径 ↗</a></footer>
+  </main>
+</body>
+</html>

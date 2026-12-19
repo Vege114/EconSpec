@@ -16,6 +16,9 @@ from .resources import bundled_dir
 
 _STATIC = Path(__file__).resolve().parent / "static"
 _ASSETS = {
+    "/research": (_STATIC / "research.html", "text/html"),
+    "/research.js": (_STATIC / "research.js", "text/javascript"),
+    "/research.css": (_STATIC / "research.css", "text/css"),
     "/data-compute": (_STATIC / "paper.html", "text/html"),
     "/paper.js": (_STATIC / "paper.js", "text/javascript"),
     "/paper.css": (_STATIC / "paper.css", "text/css"),
@@ -45,7 +48,11 @@ class _Handler(BaseHTTPRequestHandler):
 
     def _send(self, status: int, data: bytes, mime: str) -> None:
         self.send_response(status)
-        self.send_header("Content-Type", mime + "; charset=utf-8")
+        if mime == "application/zip":
+            self.send_header("Content-Type", mime)
+            self.send_header("Content-Disposition", 'attachment; filename="econspec-study.zip"')
+        else:
+            self.send_header("Content-Type", mime + "; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
@@ -111,6 +118,11 @@ class _Handler(BaseHTTPRequestHandler):
             return
         try:
             args = decode_json(self.rfile.read(length))
+            if self.path == "/api/study.zip":
+                from .research_report import study_zip
+
+                self._send(200, study_zip(args), "application/zip")
+                return
             self._json(call_tool(self.path.removeprefix("/api/"), args))
         except SpecError as exc:
             self._json({"error": exc.to_dict()}, HTTPStatus.BAD_REQUEST)

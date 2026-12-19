@@ -1,0 +1,24 @@
+{
+  "kind": "policy.innovation_compute",
+  "base": {
+    "kind": "data_compute.xie_wei_li_2026",
+    "parameters": {
+      "eta1": 0.65,
+      "eta2": 0.65,
+      "chi_s": 0.2,
+      "chi_c": 0.2,
+      "gamma": 2.5,
+      "N": 1.0,
+      "theta": 0.85,
+      "phi": 0.1
+    }
+  },
+  "rate": 0.25,
+  "assumptions": {
+    "target": "innovation_compute",
+    "financing": "lump_sum",
+    "welfare": "log_consumption_less_privacy",
+    "comparison": "zero_subsidy",
+    "sharing": "closer_to_planner"
+  }
+}

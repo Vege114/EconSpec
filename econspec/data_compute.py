@@ -37,7 +37,7 @@ def number(value: object, path: str) -> float:
         parsed = (
             value
             if isinstance(value, (float, Decimal, int, Fraction))
-            else rational(value, path, digits=64)
+            else rational(value, path, digits=400)
         )
         result = float(parsed)
         if not math.isfinite(result) or (not result and parsed != 0):
@@ -64,12 +64,15 @@ class Parameters:
         for entry in data_fields(self):
             name = entry.name
             path = f"model.parameters.{name}"
-            value = number(getattr(self, name), path)
+            original = getattr(self, name)
+            value = number(original, path)
             object.__setattr__(self, name, value)
             if name in ("eta1", "eta2"):
                 valid, expected = 0 < value < 1, "in (0, 1)"
             elif name == "theta":
-                valid, expected = 0 <= value <= 1, "in [0, 1]"
+                # Enforce the closed upper end before rounding a long decimal to 1.0.
+                upper_ok = value < 1 or (value == 1 and rational(original, path, digits=400) <= 1)
+                valid, expected = 0 <= value and upper_ok, "in [0, 1]"
             elif name == "phi":
                 valid, expected = value >= 0, "nonnegative"
             elif name == "gamma":
@@ -295,7 +298,11 @@ def verify(p: Parameters, regime: str, candidate: dict) -> dict:
     def check(name: str, lhs: float, rhs: float) -> None:
         if not (math.isfinite(lhs) and math.isfinite(rhs)):
             raise _range_error()
-        residuals[name] = (lhs - rhs) / max(1.0, abs(lhs), abs(rhs))
+        # A tiny positive entry flow must still match its own scale. Signed
+        # log utility, in contrast, can vanish by cancellation.
+        unit = 1.0 if name in ("ces_4", "consumption", "welfare_13") else 0.0
+        scale = max(unit, abs(lhs), abs(rhs))
+        residuals[name] = (lhs - rhs) / scale if scale else 0.0
 
     try:
         M = p.N + delta

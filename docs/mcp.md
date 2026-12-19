@@ -20,6 +20,17 @@ codex mcp add econspec -- "$PWD/.venv/bin/econspec-mcp"
 
 其他支持 stdio 的客户端可把启动命令设为虚拟环境中 `econspec-mcp` 的绝对路径。也可以指定同一环境的 Python 解释器，参数填 `["-m", "econspec.mcp_server"]`。服务由客户端启动，在终端单独运行时会等待协议消息。
 
+## 创新算力补贴研究
+
+> 政府只补贴创新部门使用的算力，能否改善数据共享并提高福利？请先列出需要我决定的假设，等我确认后再开始求解。给出同时改善的例子和反例，报告未求解范围并解释每项证明适用的条件。
+
+1. 向 `plan_research` 提交 `{"question":"创新部门的算力补贴能否改善数据共享和福利？"}`。将返回的 `questions` 和 `plan` 展示给研究者。核对补贴对象、筹资、福利、无补贴参照、共享标准和扫描参数。
+2. 研究者确认后，才在 `plan` 上设置 `confirmed: true`。把 `{"plan": ...}` 传给 `run_research` 或 `export_research`。后者包含原始参数，可作为 `replay_experiment` 的 `record`。在 `result` 中，`answer` 回答是否存在成功样本，`claim` 检验较强的全称命题。
+3. 将 `result.model` 和对应弹性、补贴率的 `solution` 分别作为 `verify_policy` 的 `model` 与 `candidate`。要核查其他点，需同步修改 `model.base` 和 `model.rate`。模型也支持 `validate_model`、`compile_model`、`solve_equilibrium` 和 `export_experiment`。
+4. 向 `export_fiscal_lean` 或 `check_fiscal_lean` 传空对象，取得未核验源码或 13 条定理的公理报告。证明前提独立列出，不能把它当作有限补贴的数值证书。
+
+MCP 不写入文件。将 `export_research` 的返回对象保存为 `research.json`，用 `python3 -m econspec research research.json --output study` 复验并生成[完整研究包](research.md)。网页也提供 ZIP 下载。
+
 ## 优化问题、互补条件与容量上限
 
 使用 [optimization.separable 或 equilibrium.capacity](optimization.md) 作为模型，仍可校验、编译、求解和导出。分别调用 `verify_optimization`、`verify_capacity`，传入 `model` 和求解结果的 `candidate`。调用 `audit_branches` 时传入与 `solve_extension` 相同的转售或合成 `scenario`。

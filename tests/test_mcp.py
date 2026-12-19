@@ -43,6 +43,32 @@ class OptionalDependencyTests(unittest.TestCase):
 
 @unittest.skipUnless(HAS_MCP, "Install .[mcp] to run the stdio integration tests.")
 class StdioTests(unittest.IsolatedAsyncioTestCase):
+    async def test_research_requires_consent_and_exports_verified_evidence(self):
+        async with asyncio.timeout(45), Client(SERVER) as client:
+            draft = await client.call_tool(
+                "plan_research", {"question": "创新部门的算力补贴为 25%，能否改善共享和福利？"}
+            )
+            self.assertFalse(draft.is_error, draft.content)
+            plan = draft.structured_content["plan"]
+            rejected = await client.call_tool("export_research", {"plan": plan})
+            self.assertTrue(rejected.is_error)
+            self.assertEqual(rejected.structured_content["error"]["code"], "confirmation_required")
+            plan.update(confirmed=True, rates=[0, 0.25, 0.9])
+            exported = await client.call_tool("export_research", {"plan": plan})
+            self.assertFalse(exported.is_error, exported.content)
+            record = exported.structured_content
+            summary = record["result"]["summary"]
+            self.assertEqual((summary["verified"], summary["unsolved"]), (9, 0))
+            self.assertEqual(record["result"]["claim"]["status"], "counterexample")
+            model = record["result"]["model"]
+            row = record["result"]["series"][0]["points"][1]["solution"]
+            checked = await client.call_tool("verify_policy", {"model": model, "candidate": row})
+            self.assertTrue(checked.structured_content["valid"])
+            replayed = await client.call_tool("replay_experiment", {"record": record})
+            self.assertEqual(replayed.structured_content["status"], "reproduced")
+            proof = await client.call_tool("export_fiscal_lean", {})
+            self.assertEqual(proof.structured_content["status"], "unchecked")
+
     async def test_declarative_experiment(self):
         async with asyncio.timeout(30), Client(SERVER) as client:
             model = json.loads((ROOT / "examples/production.json").read_text())

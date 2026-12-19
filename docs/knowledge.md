@@ -10,7 +10,7 @@ from econspec.knowledge import solve_knowledge
 
 p = Parameters()
 for variant in ("foc", "printed"):
-    x = solve_knowledge(p, A=1, omega=.5, variant=variant)
+    x = solve_knowledge(p, A=1, omega=0.5, variant=variant)
     print(variant, x["d"], x["W"], x["foc_residual"], x["printed_residual"], x["global_gap"])
 ```
 

@@ -8,13 +8,21 @@
 from econspec.algorithm import solve_algorithm
 from econspec.data_compute import Parameters
 
-p = Parameters()                         # 表 1
-chart = Parameters(chi_s=.5, chi_c=.5)   # 据图 10 推断
+p = Parameters()  # 表 1
+chart = Parameters(chi_s=0.5, chi_c=0.5)  # 据图 10 推断
 for model, variant in [(p, "printed"), (chart, "figure"), (chart, "foc")]:
     for regime in ("closed", "open"):
         x = solve_algorithm(model, regime, 4, A=2, variant=variant)
-        print(variant, regime, x["K_c"], x["W"], x["profit"],
-              x["residual"], x["printed_residual"], x["foc_residual"])
+        print(
+            variant,
+            regime,
+            x["K_c"],
+            x["W"],
+            x["profit"],
+            x["residual"],
+            x["printed_residual"],
+            x["foc_residual"],
+        )
 ```
 
 `efficiency` 是图中横轴 $q_c$，曲线约从 1.1 画至 4。`A` 是开源带来的创新效率增益，与 $q_c$ 是两个独立参数。论文给出二者大于 1，未给 $A$ 的具体值。函数默认 `A=2`，来自下文的图形推算。允许取 1 以检查模型退化到基准市场的极限。`profit` 表示附录末尾用于比较的进入者总预期收益 $\Delta N\,\pi_n$，尚未扣除创新投入。

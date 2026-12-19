@@ -145,6 +145,53 @@ def check_paper_lean(*, executable: str | None = None) -> dict:
     return _check(proof, executable, paper=True)
 
 
+_FISCAL_THEOREMS = (
+    "settlement",
+    "ownership",
+    "budget_identity",
+    "balanced_budget",
+    "zero_accounts",
+    "zero_focs",
+    "aggregate_to_focs",
+    "sharing_direction",
+    "downward_crossing",
+    "welfare_identity",
+    "welfare_direction",
+    "table_sharing",
+    "table_welfare",
+)
+
+
+def fiscal_proof(*, check: bool) -> dict:
+    formal = bundled_dir("formal")
+    data = {
+        "status": "unchecked",
+        "source": (formal / "Fiscal.lean").read_text(encoding="utf-8"),
+        "toolchain": (formal / "lean-toolchain").read_text().strip(),
+        "binding": {
+            "theorems": ["EconSpec.Fiscal." + name for name in _FISCAL_THEOREMS],
+            "tau": "rate",
+            "q": "1-rate",
+            "s": "L_s",
+            "j": "chi_c*K_c2",
+            "u": "chi_c*K_c1",
+            "r": "delta_N/(N+delta_N)",
+            "v": "w/c",
+            "assumptions": [
+                "Account.Flows",
+                "Interior",
+                "Response",
+                "WelfareSlope",
+                "TableEntry for table results only",
+            ],
+            "scope": "Fiscal identities and conditional local algebra. Table results require Table 1 and rate zero. Does not certify finite changes or numerical roots.",
+        },
+    }
+    if check:
+        data.update(_check(data, None, paper=True))
+    return data
+
+
 def _check(proof: dict, executable: str | None, *, paper: bool = False) -> dict:
     lean = shutil.which(executable) if executable is not None else lean_executable()
     if not lean:
@@ -219,6 +266,14 @@ def _compile_and_audit(lean: str, proof: dict, *, paper: bool = False) -> dict:
                 else ["checked", "coefficients", "quantities"]
             ):
                 axioms[name] = _audit(check, name)
+        elif paper and "theorems" in proof["binding"]:
+            expected = proof["toolchain"].split(":v")[-1]
+            if not re.search(r"version " + re.escape(expected) + r"[, )]", version):
+                raise SpecError(
+                    "lean_version", "lean", f"Expected Lean {expected}, found {version}."
+                )
+            check = run(str(instance))
+            axioms = {name: _audit(check, name) for name in proof["binding"]["theorems"]}
         elif paper:
             check = run(str(instance))
             axioms = {

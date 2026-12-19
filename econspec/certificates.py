@@ -88,6 +88,12 @@ def _paper(raw):
         k: rational(raw["parameters"].get(k, v), f"model.parameters.{k}", digits=64)
         for k, v in p.to_dict()["parameters"].items()
     }
+    if params["eta1"] != params["eta2"] and p.eta1 == p.eta2:
+        raise SpecError(
+            "precision_loss",
+            "model.parameters.eta2",
+            "Distinct elasticities collapse to the same binary64 input. Rescale the comparison.",
+        )
     if params["phi"] != 0:
         raise SpecError(
             "unsupported_proof",

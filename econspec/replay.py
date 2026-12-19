@@ -7,9 +7,13 @@ from decimal import Decimal
 
 from .api import call_tool
 from .model import SpecError, fields
+from .policy import CANDIDATE_FIELDS
 
 _SUPPORTED = (
     "run_model",
+    "run_research",
+    "check_fiscal_lean",
+    "export_fiscal_lean",
     "run_benchmarks",
     "test_proposition",
     "audit_branches",
@@ -26,6 +30,27 @@ _SUPPORTED = (
 )
 
 
+# These inputs are copied verbatim after conversion to binary64. Fiscal entries
+# that are zero by construction must also stay zero, even for tiny subsidies.
+_EXACT_COORDINATES = {
+    "rate",
+    "focus_rate",
+    "eta1",
+    "eta2",
+    "phi",
+    "chi_s",
+    "chi_c",
+    "gamma",
+    "theta",
+    "N",
+    "production_subsidy",
+    "government_balance",
+}
+# Unit-free residuals and signed log utilities can have cancellation near zero.
+# Prices, quantities and transfers may genuinely be many orders below one.
+_LEVELS = set(CANDIDATE_FIELDS) - {"log_c", "W"}
+
+
 def _compare(saved, computed, path: str) -> None:
     """Find a discrepancy, keeping JSON booleans distinct from integers."""
     # A browser serializes 1.0 as 1, and the CLI parses decimals losslessly.
@@ -34,9 +59,19 @@ def _compare(saved, computed, path: str) -> None:
         isinstance(computed, float)
         and type(saved) in (float, Decimal, int)
         and -1e308 <= saved <= 1e308
-        and math.isclose(saved, computed, rel_tol=1e-12, abs_tol=1e-13)
     ):
-        return
+        key = path.rsplit(".", 1)[-1]
+        level = key in _LEVELS and ".differences." not in path and ".residuals." not in path
+        if key in _EXACT_COORDINATES or (level and computed == 0):
+            if Decimal(str(saved)) == Decimal(str(computed)):
+                return
+        elif math.isclose(
+            saved,
+            computed,
+            rel_tol=1e-12,
+            abs_tol=0 if level else 1e-13,
+        ):
+            return
     if type(saved) is type(computed):
         if isinstance(computed, dict) and saved.keys() == computed.keys():
             for key in computed:
@@ -63,7 +98,7 @@ def replay(record: dict) -> dict:
         )
     computed = call_tool(name, args)
     report = {"status": "reproduced", "tool": name}
-    if name in ("check_lean", "check_paper_lean", "check_certificate"):
+    if name in ("check_lean", "check_paper_lean", "check_certificate", "check_fiscal_lean"):
         # The Lean version string contains a platform-specific target. Verify the
         # proof, bindings and axiom reports, and disclose both toolchain strings.
         if not isinstance(saved, dict) or not isinstance(saved.get("lean"), str):

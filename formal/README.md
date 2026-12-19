@@ -4,6 +4,10 @@
 
 [统一导出与核验](../docs/certificates.md)将模型输入、方程、假设、变量映射、定理、实例和公理报告装入可重放记录。新增的 [Production.lean](Production.lean) 证明单户单企的原始优化、市场与求解方程等价，给出有理数均衡的存在条件和唯一性。参见[证明细节](../docs/production-lean.md)。
 
+## 政策研究的财政与局部比较静态
+
+[Fiscal.lean](Fiscal.lean) 检查创新算力补贴的融资与利润归属、零补贴时的预算和一阶条件，以及给定内点和线性化方程下的局部变化方向。运行 `lean formal/Fiscal.lean` 可查阅 13 条定理的公理报告。也可调用 `python3 -m econspec call check_fiscal_lean`，输入空 JSON 对象 `{}`。原始表 1 的局部结论仅适用于零补贴点。[证明范围和变量映射](../docs/fiscal.md)说明了假设，[政策研究指南](../docs/research.md)说明如何把结果和数值样本一起导出。
+
 ## 《数据与算力经济》
 
 运行 `lean formal/DataCompute.lean` 可独立检查 Γ 的取值、零隐私成本下的配置排序和两项舍入区间的代数结论。也可以在项目根目录运行 `python3 -m econspec reproduce --check`，同时复算论文数值并审计 Lean 的公理依赖。

@@ -5,7 +5,7 @@ the two price-taking agents' *separate* KKT systems and all market identities.
 """
 
 from dataclasses import asdict, dataclass
-from math import sqrt
+from math import isclose, sqrt
 
 from . import optimization as opt
 from .data_compute import number
@@ -83,7 +83,7 @@ def _allocation(m: Economy):
     )
 
 
-def _agents(m: Economy, wage: float, income: float):
+def _agents(m: Economy, wage: float, income: float, scale: float):
     a = m.consumption_share
     household = _problem(
         "Household: consumption and leisure, with all firm profits",
@@ -92,20 +92,74 @@ def _agents(m: Economy, wage: float, income: float):
         [
             {
                 "id": "budget",
-                "coefficients": {"food": 1, "leisure": wage},
+                "coefficients": {"food": scale, "leisure": scale * wage},
                 "sense": "<=",
-                "rhs": income,
-                "source": "wage * time + profit",
+                "rhs": scale * income,
+                "source": "wage * time + profit" if scale == 1 else "1000 * (wage * time + profit)",
             }
         ],
     )
     firm = _problem(
         "Firm: sell food at unit price, pay wage for labor",
         {"labor": 1},
-        {"labor": {"sqrt": m.productivity, "linear": -wage}},
+        {"labor": {"sqrt": scale * m.productivity, "linear": -scale * wage}},
         [_cap(m)],
     )
     return household, firm
+
+
+def _natural_labor(m: Economy) -> float:
+    """Zero of the unconstrained marginal utility of labor, in model units."""
+    return m.consumption_share * m.time / (2 - m.consumption_share)
+
+
+def _refine_allocation(m: Economy) -> dict:
+    """Polish the generated KKT solution when adjacent faces are close together.
+
+    Near a switch, a small absolute residual can admit *both* active sets.
+    Use the sign of the marginal utility at the cap to choose the face, then
+    solve the two linear equalities on that face and check the original KKT.
+    """
+    problem = _allocation(m)
+    result = opt.solve(problem)
+    free = _natural_labor(m)
+    binding = m.capacity <= free
+    labor = min(m.capacity, free)
+    leisure = m.time - labor
+    a = m.consumption_share
+    # Factor the difference before dividing to preserve small shadow prices.
+    multiplier = (2 - a) * (free - labor) / (2 * labor * leisure)
+    original = result["candidate"]
+    if (
+        result["converged"]
+        and ("capacity" in result["checks"]["binding"]) == binding
+        and isclose(original["values"]["labor"], labor, rel_tol=1e-13)
+        and original["values"]["labor"] <= m.capacity
+        and isclose(original["multipliers"]["capacity"], multiplier, rel_tol=1e-12)
+    ):
+        return result
+    candidate = {
+        "values": {"labor": labor, "leisure": leisure},
+        "multipliers": {
+            "time": (1 - a) / leisure,
+            "capacity": multiplier,
+            "lower.labor": 0.0,
+            "lower.leisure": 0.0,
+        },
+    }
+    checks = opt.verify(problem, candidate)
+    checks["binding"] = ["capacity"] if binding else []
+    result.update(
+        candidate=candidate,
+        checks=checks,
+        converged=checks["valid"],
+        status=checks["status"] if checks["valid"] else "not_converged",
+    )
+    result["solver"].update(
+        refinement="analytic_capacity_kkt",
+        termination="verified_kkt" if checks["valid"] else "no_verified_kkt_found",
+    )
+    return result
 
 
 def compile_problem(m: Economy) -> dict:
@@ -131,18 +185,25 @@ def verify(m: Economy, candidate: dict) -> dict:
     if min(labor, leisure, food, wage, profit, mu) <= 0 or max(map(abs, q.values())) > 1e12:
         return {"valid": False, "feasible": False, "reason": "positivity_or_range"}
     income = wage * m.time + profit
+    # In the supported corner of low productivity and long time endowment,
+    # the wage can be below the generic optimizer's coefficient floor. Use
+    # thousandths of the consumption good and transform the two duals too.
+    scale = 1000.0 if wage < 1e-9 else 1.0
     try:
-        household, firm = _agents(m, wage, income)
+        household, firm = _agents(m, wage, income, scale)
         consumer = opt.verify(
             household,
             {
                 "values": {"food": food, "leisure": leisure},
-                "multipliers": {"budget": mu, "lower.food": 0, "lower.leisure": 0},
+                "multipliers": {"budget": mu / scale, "lower.food": 0, "lower.leisure": 0},
             },
         )
         producer = opt.verify(
             firm,
-            {"values": {"labor": labor}, "multipliers": {"capacity": shadow, "lower.labor": 0}},
+            {
+                "values": {"labor": labor},
+                "multipliers": {"capacity": scale * shadow, "lower.labor": 0},
+            },
         )
     except SpecError as exc:
         if exc.code != "numeric_range":
@@ -154,15 +215,36 @@ def verify(m: Economy, candidate: dict) -> dict:
         "profit": profit - (m.productivity * sqrt(labor) - wage * labor),
         "budget": food + wage * leisure - income,
     }
+    # A near-zero complementarity product alone cannot distinguish a binding
+    # cap with a positive multiplier from an infeasible, uncapped allocation.
+    free = _natural_labor(m)
+    correct_face = (
+        labor <= m.capacity
+        and isclose(labor, min(free, m.capacity), rel_tol=opt.TOLERANCE)
+        and (shadow > 0 if m.capacity < free else shadow == 0)
+    )
+    if m.capacity < free and correct_face:
+        # Compare the shadow in output units, without subtracting the two
+        # nearly equal marginal values of labor.
+        a = m.consumption_share
+        expected = (
+            m.productivity
+            * (2 - a)
+            * (free - m.capacity)
+            / (2 * a * sqrt(m.capacity) * (m.time - m.capacity))
+        )
+        correct_face = isclose(shadow, expected, rel_tol=opt.TOLERANCE)
     feasible = (
         consumer["feasible"]
         and producer["feasible"]
+        and labor <= m.capacity
         and max(map(abs, gaps.values())) <= opt.TOLERANCE
     )
     maximum = max(*map(abs, gaps.values()), consumer["max_residual"], producer["max_residual"])
     return {
-        "valid": feasible and consumer["valid"] and producer["valid"],
+        "valid": feasible and correct_face and consumer["valid"] and producer["valid"],
         "feasible": feasible,
+        **({"reason": "capacity_regime"} if not correct_face else {}),
         "residuals": gaps,
         "max_residual": maximum,
         "household": consumer,
@@ -175,7 +257,7 @@ def verify(m: Economy, candidate: dict) -> dict:
 
 
 def solve(m: Economy) -> dict:
-    allocation = opt.solve(_allocation(m))
+    allocation = _refine_allocation(m)
     if not allocation["converged"]:
         return {
             "status": "not_converged",
@@ -205,5 +287,5 @@ def solve(m: Economy) -> dict:
         "candidate": candidate,
         "allocation": allocation,
         "checks": checks,
-        "capacity_binding": "capacity" in allocation["checks"]["binding"],
+        "capacity_binding": m.capacity <= _natural_labor(m),
     }

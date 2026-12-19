@@ -54,6 +54,32 @@ def _parser() -> argparse.ArgumentParser:
     paper.add_argument(
         "--json", action="store_true", help="Write a compact, machine-readable summary to stdout."
     )
+    plan = commands.add_parser(
+        "plan", help="Draft an innovation compute subsidy study without running it."
+    )
+    plan.add_argument("question", help="Chinese or English research question.")
+    study = commands.add_parser(
+        "research", help="Run a reviewed plan and save a reproducible study."
+    )
+    study.add_argument("input", help="Plan, draft, saved research record, or - for stdin.")
+    study.add_argument(
+        "--confirm", action="store_true", help="Confirm the proposed assumptions after review."
+    )
+    study.add_argument(
+        "--output",
+        type=Path,
+        help="Create a new study directory with charts, CSV and replay records.",
+    )
+    study.add_argument(
+        "--check", action="store_true", help="Run the Lean fiscal proofs with --output."
+    )
+    verify = commands.add_parser(
+        "verify-study", help="Recompute and verify a study directory or downloaded ZIP file."
+    )
+    verify.add_argument("bundle", type=Path, help="A study directory or ZIP file.")
+    verify.add_argument(
+        "--check", action="store_true", help="Also check Lean for an unchecked export."
+    )
     benchmark = commands.add_parser(
         "benchmark", help="Run the fixed paper and mechanism benchmarks."
     )
@@ -174,6 +200,33 @@ def _execute(args: argparse.Namespace) -> dict | list | str | None:
         return describe(data) + (
             f"\n离线报告    {(args.output / 'index.html').resolve()}" if args.output else ""
         )
+    if cmd == "plan":
+        return call_tool("plan_research", {"question": args.question})
+    if cmd == "research":
+        from .model import fields
+        from .research_report import save_study
+
+        raw = _read(args.input)
+        if raw.get("tool") == "run_research":
+            # Regenerate a report from a browser/MCP record only if the saved
+            # experiment itself verifies. A flag must never repair stale consent.
+            replay(raw)
+            raw = raw["arguments"]["plan"]
+        elif "plan" in raw:
+            fields(raw, "input", ("plan",), ("questions", "status"))
+            raw = raw["plan"]
+        if args.confirm and isinstance(raw, dict):
+            raw = {**raw, "confirmed": True}
+        if args.check and not args.output:
+            raise SpecError(
+                "missing_output", "--output", "Provide a new study directory for the checked proof."
+            )
+        record = call_tool("export_research", {"plan": raw})
+        return save_study(args.output, record, check=args.check) if args.output else record
+    if cmd == "verify-study":
+        from .research_report import verify_study
+
+        return verify_study(args.bundle, check=args.check)
     if cmd == "benchmark":
         result = call_tool("run_benchmarks", {})
         if args.record:
@@ -182,11 +235,11 @@ def _execute(args: argparse.Namespace) -> dict | list | str | None:
     if cmd == "certificate":
         from .static_model import portable
 
-        raw = portable(_read(args.input))
+        raw = _read(args.input)
         inputs = raw if "model" in raw else {"model": raw}
         tool = "check_certificate" if args.check else "export_certificate"
         result = call_tool(tool, inputs)
-        record = {"tool": tool, "arguments": inputs, "result": result}
+        record = {"tool": tool, "arguments": portable(inputs), "result": result}
         if args.output:
             directory = args.output
             directory.mkdir(parents=True, exist_ok=False)
@@ -212,7 +265,14 @@ def _execute(args: argparse.Namespace) -> dict | list | str | None:
     if cmd == "call":
         if (
             args.name
-            in ("example_model", "data_compute_example", "check_paper_lean", "run_benchmarks")
+            in (
+                "example_model",
+                "data_compute_example",
+                "check_paper_lean",
+                "run_benchmarks",
+                "check_fiscal_lean",
+                "export_fiscal_lean",
+            )
             and args.input is None
         ):
             return call_tool(args.name, {})
