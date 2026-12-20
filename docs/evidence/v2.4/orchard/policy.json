@@ -1,0 +1,38 @@
+{
+  "kind": "dynamic.system",
+  "source": "题面《果园转让款与家庭储蓄》。收入、本息兑付率、效用权重、付款日与合同金额在第 0 年决策前已知。金额单位为不变价万元。",
+  "periods": 5,
+  "parameters": {
+    "beta": {"value": 0.96, "domain": "positive", "source": "每隔一年折现一次。"},
+    "payment": {"value": 3.24, "domain": "positive", "source": "合同总金额，在第 3 年一次性支付。"},
+    "pension": {"value": 0.35, "domain": "positive", "source": "第 5 年的固定退休金。"},
+    "retire_weight": {"value": 0.90, "domain": "positive", "source": "退休消费对数的权重。"}
+  },
+  "series": {
+    "income": [1.65, 1.12, 0.89, 0.62, 0.82],
+    "gross": [1.02, 1.05, 1.01, 1.04, 1.03],
+    "weight": [1.00, 1.20, 1.00, 1.10, 1.00],
+    "due": [0, 0, 0, 1, 0]
+  },
+  "states": {
+    "deposit": {"initial": 0.50, "domain": "real", "guess": 0.5, "source": "本年初兑付前的存款本金，即前一年末的新存款。"}
+  },
+  "variables": [
+    {"id": "c", "domain": "positive", "initial": 1.2, "source": "家庭当年消费，要求严格为正。"}
+  ],
+  "agents": [
+    {
+      "id": "family",
+      "controls": ["c", "next_deposit"],
+      "discount": "beta",
+      "objective": "weight*log(c)",
+      "terminal": "retire_weight*log(pension+deposit)",
+      "constraints": [
+        {"id": "budget", "expression": "gross*deposit + income + due*payment = c + next_deposit", "source": "本息、当年收入和到期合同款全部分给当年消费和新存款。"},
+        {"id": "floor", "expression": "next_deposit >= 0", "source": "每年末存款非负，不能借款或抵押合同款。"}
+      ],
+      "source": "果农家庭安排五年收支，退休时按面值取回最后存款并与退休金一起消费。"
+    }
+  ],
+  "equations": []
+}

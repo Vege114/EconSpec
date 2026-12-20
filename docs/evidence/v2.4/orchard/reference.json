@@ -1,0 +1,156 @@
+{
+  "question_sha256": "0235a50c15f21f8ef6328c31d81d1fc6c1d44f83fb5c63e8ab35b76965da4c22",
+  "contracts": {
+    "A": {
+      "contract_amount": 0.24,
+      "path": [
+        {
+          "year": 0,
+          "opening_principal": 0.5,
+          "income_including_contract": 1.65,
+          "cash": 2.16,
+          "consumption": 1.0436186886700933,
+          "saving": 1.1163813113299066,
+          "slack": 1.1163813113299066,
+          "multiplier": 0.0,
+          "marginal_utility": 0.9582043814051685,
+          "discounted_utility": 0.04269418200634484
+        },
+        {
+          "year": 1,
+          "opening_principal": 1.1163813113299066,
+          "income_including_contract": 1.12,
+          "cash": 2.292200376896402,
+          "consumption": 1.262361165815345,
+          "saving": 1.0298392110810568,
+          "slack": 1.0298392110810568,
+          "multiplier": 0.0,
+          "marginal_utility": 0.9505995847273497,
+          "discounted_utility": 0.26839746253379676
+        },
+        {
+          "year": 2,
+          "opening_principal": 1.0298392110810568,
+          "income_including_contract": 0.89,
+          "cash": 1.9301376031918676,
+          "consumption": 1.0199878219787988,
+          "saving": 0.9101497812130687,
+          "slack": 0.9101497812130687,
+          "multiplier": 0.0,
+          "marginal_utility": 0.980403862136293,
+          "discounted_utility": 0.018239098050141386
+        },
+        {
+          "year": 3,
+          "opening_principal": 0.9101497812130687,
+          "income_including_contract": 0.86,
+          "cash": 1.8065557724615915,
+          "consumption": 1.1201914256099959,
+          "saving": 0.6863643468515955,
+          "slack": 0.6863643468515955,
+          "multiplier": 0.0,
+          "marginal_utility": 0.9819750221717678,
+          "discounted_utility": 0.11045888710560432
+        },
+        {
+          "year": 4,
+          "opening_principal": 0.6863643468515955,
+          "income_including_contract": 0.82,
+          "cash": 1.5269552772571433,
+          "consumption": 1.00695025603924,
+          "saving": 0.5200050212179034,
+          "slack": 0.5200050212179034,
+          "multiplier": 0.0,
+          "marginal_utility": 0.9930977165976617,
+          "discounted_utility": 0.005882756325837461
+        }
+      ],
+      "retirement_consumption": 0.8700050212179034,
+      "retirement_discounted_utility": -0.10219120343373397,
+      "welfare": 0.34348118258799076,
+      "binding_years": [],
+      "strictly_binding_years": []
+    },
+    "B": {
+      "contract_amount": 3.24,
+      "path": [
+        {
+          "year": 0,
+          "opening_principal": 0.5,
+          "income_including_contract": 1.65,
+          "cash": 2.16,
+          "consumption": 1.3228440416734468,
+          "saving": 0.8371559583265532,
+          "slack": 0.8371559583265532,
+          "multiplier": 0.0,
+          "marginal_utility": 0.7559470115123798,
+          "discounted_utility": 0.27978399585115465
+        },
+        {
+          "year": 1,
+          "opening_principal": 0.8371559583265532,
+          "income_including_contract": 1.12,
+          "cash": 1.999013756242881,
+          "consumption": 1.6001121528082012,
+          "saving": 0.39890160343467973,
+          "slack": 0.39890160343467973,
+          "multiplier": 0.0,
+          "marginal_utility": 0.7499474320559323,
+          "discounted_utility": 0.5415249280830177
+        },
+        {
+          "year": 2,
+          "opening_principal": 0.39890160343467973,
+          "income_including_contract": 0.89,
+          "cash": 1.2928906194690266,
+          "consumption": 1.2928906194690266,
+          "saving": 0.0,
+          "slack": 0.0,
+          "multiplier": 0.19602633888087567,
+          "marginal_utility": 0.7734606353712173,
+          "discounted_utility": 0.23674107048951812
+        },
+        {
+          "year": 3,
+          "opening_principal": 0.0,
+          "income_including_contract": 3.86,
+          "cash": 3.86,
+          "consumption": 1.9019306727624716,
+          "saving": 1.9580693272375282,
+          "slack": 1.9580693272375282,
+          "multiplier": 0.0,
+          "marginal_utility": 0.5783596719654864,
+          "discounted_utility": 0.6256467823844962
+        },
+        {
+          "year": 4,
+          "opening_principal": 1.9580693272375282,
+          "income_including_contract": 0.82,
+          "cash": 2.8368114070546544,
+          "consumption": 1.709662772025029,
+          "saving": 1.1271486350296251,
+          "slack": 1.1271486350296251,
+          "multiplier": 0.0,
+          "marginal_utility": 0.5849106714861311,
+          "discounted_utility": 0.45550128311468857
+        }
+      ],
+      "retirement_consumption": 1.477148635029625,
+      "retirement_discounted_utility": 0.28627920371183335,
+      "welfare": 2.4254772636347086,
+      "binding_years": [
+        2
+      ],
+      "strictly_binding_years": [
+        2
+      ]
+    }
+  },
+  "B_minus_A": {
+    "initial_consumption": 0.2792253530033533,
+    "welfare": 2.081996081046718,
+    "slack_to_positive_multiplier_years": [
+      2
+    ]
+  }
+}

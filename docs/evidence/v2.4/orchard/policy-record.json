@@ -1,0 +1,810 @@
+{
+  "format_version": "2",
+  "tool": "run_model",
+  "arguments": {
+    "model": {
+      "kind": "dynamic.system",
+      "source": "题面《果园转让款与家庭储蓄》。收入、本息兑付率、效用权重、付款日与合同金额在第 0 年决策前已知。金额单位为不变价万元。",
+      "periods": 5,
+      "parameters": {
+        "beta": {
+          "value": "0.96",
+          "domain": "positive",
+          "source": "每隔一年折现一次。"
+        },
+        "payment": {
+          "value": "3.24",
+          "domain": "positive",
+          "source": "合同总金额，在第 3 年一次性支付。"
+        },
+        "pension": {
+          "value": "0.35",
+          "domain": "positive",
+          "source": "第 5 年的固定退休金。"
+        },
+        "retire_weight": {
+          "value": "0.90",
+          "domain": "positive",
+          "source": "退休消费对数的权重。"
+        }
+      },
+      "series": {
+        "income": [
+          "1.65",
+          "1.12",
+          "0.89",
+          "0.62",
+          "0.82"
+        ],
+        "gross": [
+          "1.02",
+          "1.05",
+          "1.01",
+          "1.04",
+          "1.03"
+        ],
+        "weight": [
+          "1.00",
+          "1.20",
+          "1.00",
+          "1.10",
+          "1.00"
+        ],
+        "due": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "states": {
+        "deposit": {
+          "initial": "0.50",
+          "domain": "real",
+          "guess": "0.5",
+          "source": "本年初兑付前的存款本金，即前一年末的新存款。"
+        }
+      },
+      "variables": [
+        {
+          "id": "c",
+          "domain": "positive",
+          "initial": "1.2",
+          "source": "家庭当年消费，要求严格为正。"
+        }
+      ],
+      "agents": [
+        {
+          "id": "family",
+          "controls": [
+            "c",
+            "next_deposit"
+          ],
+          "discount": "beta",
+          "objective": "weight*log(c)",
+          "terminal": "retire_weight*log(pension+deposit)",
+          "constraints": [
+            {
+              "id": "budget",
+              "expression": "gross*deposit + income + due*payment = c + next_deposit",
+              "source": "本息、当年收入和到期合同款全部分给当年消费和新存款。"
+            },
+            {
+              "id": "floor",
+              "expression": "next_deposit >= 0",
+              "source": "每年末存款非负，不能借款或抵押合同款。"
+            }
+          ],
+          "source": "果农家庭安排五年收支，退休时按面值取回最后存款并与退休金一起消费。"
+        }
+      ],
+      "equations": []
+    }
+  },
+  "result": {
+    "compiled": {
+      "kind": "dynamic.system",
+      "model": {
+        "kind": "dynamic.system",
+        "source": "题面《果园转让款与家庭储蓄》。收入、本息兑付率、效用权重、付款日与合同金额在第 0 年决策前已知。金额单位为不变价万元。",
+        "periods": 5,
+        "parameters": {
+          "beta": {
+            "value": "0.96",
+            "domain": "positive",
+            "source": "每隔一年折现一次。"
+          },
+          "payment": {
+            "value": "3.24",
+            "domain": "positive",
+            "source": "合同总金额，在第 3 年一次性支付。"
+          },
+          "pension": {
+            "value": "0.35",
+            "domain": "positive",
+            "source": "第 5 年的固定退休金。"
+          },
+          "retire_weight": {
+            "value": "0.90",
+            "domain": "positive",
+            "source": "退休消费对数的权重。"
+          }
+        },
+        "series": {
+          "income": [
+            "1.65",
+            "1.12",
+            "0.89",
+            "0.62",
+            "0.82"
+          ],
+          "gross": [
+            "1.02",
+            "1.05",
+            "1.01",
+            "1.04",
+            "1.03"
+          ],
+          "weight": [
+            "1.00",
+            "1.20",
+            "1.00",
+            "1.10",
+            "1.00"
+          ],
+          "due": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        "states": {
+          "deposit": {
+            "initial": "0.50",
+            "domain": "real",
+            "guess": "0.5",
+            "source": "本年初兑付前的存款本金，即前一年末的新存款。"
+          }
+        },
+        "variables": [
+          {
+            "id": "c",
+            "domain": "positive",
+            "initial": "1.2",
+            "source": "家庭当年消费，要求严格为正。"
+          }
+        ],
+        "agents": [
+          {
+            "id": "family",
+            "controls": [
+              "c",
+              "next_deposit"
+            ],
+            "discount": "beta",
+            "objective": "weight*log(c)",
+            "terminal": "retire_weight*log(pension+deposit)",
+            "constraints": [
+              {
+                "id": "budget",
+                "expression": "gross*deposit + income + due*payment = c + next_deposit",
+                "source": "本息、当年收入和到期合同款全部分给当年消费和新存款。"
+              },
+              {
+                "id": "floor",
+                "expression": "next_deposit >= 0",
+                "source": "每年末存款非负，不能借款或抵押合同款。"
+              }
+            ],
+            "source": "果农家庭安排五年收支，退休时按面值取回最后存款并与退休金一起消费。"
+          }
+        ],
+        "equations": []
+      },
+      "unknowns_per_history": [
+        "next_deposit",
+        "c",
+        "mu_family_budget",
+        "mu_family_floor"
+      ],
+      "diagnostics": {
+        "unknowns": 20,
+        "closure_equations": 20,
+        "check_only": 0,
+        "conditional_euler": 4,
+        "terminal": 1,
+        "complementarity": 5
+      },
+      "terminal_payoffs": [
+        {
+          "agent": "family",
+          "field": "model.agents[0].terminal",
+          "expression": "(retire_weight * log((pension + deposit)))",
+          "discount": 0.96
+        }
+      ],
+      "states": [
+        {
+          "id": "deposit",
+          "next": "next_deposit",
+          "initial": 0.5,
+          "source": "本年初兑付前的存款本金，即前一年末的新存款。"
+        }
+      ],
+      "histories": [
+        {
+          "id": 0,
+          "period": 0,
+          "shock": 0,
+          "conditional_probability": 1.0,
+          "parent": null,
+          "children": [
+            1
+          ],
+          "exogenous": {
+            "income": 1.65,
+            "gross": 1.02,
+            "weight": 1.0,
+            "due": 0.0
+          }
+        },
+        {
+          "id": 1,
+          "period": 1,
+          "shock": 0,
+          "conditional_probability": 1.0,
+          "parent": 0,
+          "children": [
+            2
+          ],
+          "exogenous": {
+            "income": 1.12,
+            "gross": 1.05,
+            "weight": 1.2,
+            "due": 0.0
+          }
+        },
+        {
+          "id": 2,
+          "period": 2,
+          "shock": 0,
+          "conditional_probability": 1.0,
+          "parent": 1,
+          "children": [
+            3
+          ],
+          "exogenous": {
+            "income": 0.89,
+            "gross": 1.01,
+            "weight": 1.0,
+            "due": 0.0
+          }
+        },
+        {
+          "id": 3,
+          "period": 3,
+          "shock": 0,
+          "conditional_probability": 1.0,
+          "parent": 2,
+          "children": [
+            4
+          ],
+          "exogenous": {
+            "income": 0.62,
+            "gross": 1.04,
+            "weight": 1.1,
+            "due": 1.0
+          }
+        },
+        {
+          "id": 4,
+          "period": 4,
+          "shock": 0,
+          "conditional_probability": 1.0,
+          "parent": 3,
+          "children": [],
+          "exogenous": {
+            "income": 0.82,
+            "gross": 1.03,
+            "weight": 1.0,
+            "due": 0.0
+          }
+        }
+      ],
+      "equations": [
+        {
+          "node": 0,
+          "timing": "within_period",
+          "agent": "family",
+          "control": "c",
+          "id": "stationarity.family.c",
+          "expression": "((weight * (1 / c)) + mu_family_budget) = 0",
+          "source": "果农家庭安排五年收支，退休时按面值取回最后存款并与退休金一起消费。",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression",
+            "model.agents[0].constraints[1].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 0,
+          "timing": "conditional_expectation",
+          "agent": "family",
+          "control": "next_deposit",
+          "id": "stationarity.family.next_deposit",
+          "expression": "(mu_family_budget + mu_family_floor) + 0.96 * (1.0 * n1((mu_family_budget * (0 - gross)))) = 0",
+          "source": "果农家庭安排五年收支，退休时按面值取回最后存款并与退休金一起消费。",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression",
+            "model.agents[0].constraints[1].expression",
+            "model.agents[0].discount",
+            "model.states.deposit"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 0,
+          "variables": [
+            "c",
+            "deposit",
+            "next_deposit"
+          ],
+          "timing": "equality",
+          "multiplier": "mu_family_budget",
+          "id": "family.budget",
+          "expression": "(((gross * deposit) + income) + (due * payment)) = (c + next_deposit)",
+          "source": "本息、当年收入和到期合同款全部分给当年消费和新存款。",
+          "field": "model.agents[0].constraints[0].expression",
+          "inputs": [
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 0,
+          "variables": [
+            "mu_family_floor",
+            "next_deposit"
+          ],
+          "timing": "complementarity",
+          "multiplier": "mu_family_floor",
+          "id": "family.floor",
+          "expression": "0 <= mu_family_floor ⟂ next_deposit >= 0",
+          "source": "每年末存款非负，不能借款或抵押合同款。",
+          "field": "model.agents[0].constraints[1].expression",
+          "inputs": [
+            "model.agents[0].constraints[1].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 1,
+          "timing": "within_period",
+          "agent": "family",
+          "control": "c",
+          "id": "stationarity.family.c",
+          "expression": "((weight * (1 / c)) + mu_family_budget) = 0",
+          "source": "果农家庭安排五年收支，退休时按面值取回最后存款并与退休金一起消费。",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression",
+            "model.agents[0].constraints[1].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 1,
+          "timing": "conditional_expectation",
+          "agent": "family",
+          "control": "next_deposit",
+          "id": "stationarity.family.next_deposit",
+          "expression": "(mu_family_budget + mu_family_floor) + 0.96 * (1.0 * n2((mu_family_budget * (0 - gross)))) = 0",
+          "source": "果农家庭安排五年收支，退休时按面值取回最后存款并与退休金一起消费。",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression",
+            "model.agents[0].constraints[1].expression",
+            "model.agents[0].discount",
+            "model.states.deposit"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 1,
+          "variables": [
+            "c",
+            "deposit",
+            "next_deposit"
+          ],
+          "timing": "equality",
+          "multiplier": "mu_family_budget",
+          "id": "family.budget",
+          "expression": "(((gross * deposit) + income) + (due * payment)) = (c + next_deposit)",
+          "source": "本息、当年收入和到期合同款全部分给当年消费和新存款。",
+          "field": "model.agents[0].constraints[0].expression",
+          "inputs": [
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 1,
+          "variables": [
+            "mu_family_floor",
+            "next_deposit"
+          ],
+          "timing": "complementarity",
+          "multiplier": "mu_family_floor",
+          "id": "family.floor",
+          "expression": "0 <= mu_family_floor ⟂ next_deposit >= 0",
+          "source": "每年末存款非负，不能借款或抵押合同款。",
+          "field": "model.agents[0].constraints[1].expression",
+          "inputs": [
+            "model.agents[0].constraints[1].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 2,
+          "timing": "within_period",
+          "agent": "family",
+          "control": "c",
+          "id": "stationarity.family.c",
+          "expression": "((weight * (1 / c)) + mu_family_budget) = 0",
+          "source": "果农家庭安排五年收支，退休时按面值取回最后存款并与退休金一起消费。",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression",
+            "model.agents[0].constraints[1].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 2,
+          "timing": "conditional_expectation",
+          "agent": "family",
+          "control": "next_deposit",
+          "id": "stationarity.family.next_deposit",
+          "expression": "(mu_family_budget + mu_family_floor) + 0.96 * (1.0 * n3((mu_family_budget * (0 - gross)))) = 0",
+          "source": "果农家庭安排五年收支，退休时按面值取回最后存款并与退休金一起消费。",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression",
+            "model.agents[0].constraints[1].expression",
+            "model.agents[0].discount",
+            "model.states.deposit"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 2,
+          "variables": [
+            "c",
+            "deposit",
+            "next_deposit"
+          ],
+          "timing": "equality",
+          "multiplier": "mu_family_budget",
+          "id": "family.budget",
+          "expression": "(((gross * deposit) + income) + (due * payment)) = (c + next_deposit)",
+          "source": "本息、当年收入和到期合同款全部分给当年消费和新存款。",
+          "field": "model.agents[0].constraints[0].expression",
+          "inputs": [
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 2,
+          "variables": [
+            "mu_family_floor",
+            "next_deposit"
+          ],
+          "timing": "complementarity",
+          "multiplier": "mu_family_floor",
+          "id": "family.floor",
+          "expression": "0 <= mu_family_floor ⟂ next_deposit >= 0",
+          "source": "每年末存款非负，不能借款或抵押合同款。",
+          "field": "model.agents[0].constraints[1].expression",
+          "inputs": [
+            "model.agents[0].constraints[1].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 3,
+          "timing": "within_period",
+          "agent": "family",
+          "control": "c",
+          "id": "stationarity.family.c",
+          "expression": "((weight * (1 / c)) + mu_family_budget) = 0",
+          "source": "果农家庭安排五年收支，退休时按面值取回最后存款并与退休金一起消费。",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression",
+            "model.agents[0].constraints[1].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 3,
+          "timing": "conditional_expectation",
+          "agent": "family",
+          "control": "next_deposit",
+          "id": "stationarity.family.next_deposit",
+          "expression": "(mu_family_budget + mu_family_floor) + 0.96 * (1.0 * n4((mu_family_budget * (0 - gross)))) = 0",
+          "source": "果农家庭安排五年收支，退休时按面值取回最后存款并与退休金一起消费。",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression",
+            "model.agents[0].constraints[1].expression",
+            "model.agents[0].discount",
+            "model.states.deposit"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 3,
+          "variables": [
+            "c",
+            "deposit",
+            "next_deposit"
+          ],
+          "timing": "equality",
+          "multiplier": "mu_family_budget",
+          "id": "family.budget",
+          "expression": "(((gross * deposit) + income) + (due * payment)) = (c + next_deposit)",
+          "source": "本息、当年收入和到期合同款全部分给当年消费和新存款。",
+          "field": "model.agents[0].constraints[0].expression",
+          "inputs": [
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 3,
+          "variables": [
+            "mu_family_floor",
+            "next_deposit"
+          ],
+          "timing": "complementarity",
+          "multiplier": "mu_family_floor",
+          "id": "family.floor",
+          "expression": "0 <= mu_family_floor ⟂ next_deposit >= 0",
+          "source": "每年末存款非负，不能借款或抵押合同款。",
+          "field": "model.agents[0].constraints[1].expression",
+          "inputs": [
+            "model.agents[0].constraints[1].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 4,
+          "timing": "within_period",
+          "agent": "family",
+          "control": "c",
+          "id": "stationarity.family.c",
+          "expression": "((weight * (1 / c)) + mu_family_budget) = 0",
+          "source": "果农家庭安排五年收支，退休时按面值取回最后存款并与退休金一起消费。",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression",
+            "model.agents[0].constraints[1].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 4,
+          "timing": "terminal",
+          "agent": "family",
+          "control": "next_deposit",
+          "id": "stationarity.family.next_deposit",
+          "expression": "(mu_family_budget + mu_family_floor) + 0.96 * (terminal((retire_weight * (1 / (pension + deposit))))) = 0",
+          "source": "果农家庭安排五年收支，退休时按面值取回最后存款并与退休金一起消费。",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression",
+            "model.agents[0].constraints[1].expression",
+            "model.agents[0].terminal",
+            "model.agents[0].discount",
+            "model.states.deposit"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 4,
+          "variables": [
+            "c",
+            "deposit",
+            "next_deposit"
+          ],
+          "timing": "equality",
+          "multiplier": "mu_family_budget",
+          "id": "family.budget",
+          "expression": "(((gross * deposit) + income) + (due * payment)) = (c + next_deposit)",
+          "source": "本息、当年收入和到期合同款全部分给当年消费和新存款。",
+          "field": "model.agents[0].constraints[0].expression",
+          "inputs": [
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 4,
+          "variables": [
+            "mu_family_floor",
+            "next_deposit"
+          ],
+          "timing": "complementarity",
+          "multiplier": "mu_family_floor",
+          "id": "family.floor",
+          "expression": "0 <= mu_family_floor ⟂ next_deposit >= 0",
+          "source": "每年末存款非负，不能借款或抵押合同款。",
+          "field": "model.agents[0].constraints[1].expression",
+          "inputs": [
+            "model.agents[0].constraints[1].expression"
+          ],
+          "used_for_closure": true
+        }
+      ],
+      "scope": "Current-value KKT on each observed history. Check-only markets do not close the system."
+    },
+    "solution": {
+      "status": "candidate",
+      "converged": true,
+      "candidate": {
+        "nodes": [
+          {
+            "id": 0,
+            "states": {
+              "deposit": 0.5
+            },
+            "values": {
+              "next_deposit": 0.8371559583265532,
+              "c": 1.322844041673447
+            },
+            "multipliers": {
+              "mu_family_budget": -0.7559470115123796,
+              "mu_family_floor": 0.0
+            }
+          },
+          {
+            "id": 1,
+            "states": {
+              "deposit": 0.8371559583265532
+            },
+            "values": {
+              "next_deposit": 0.3989016034346797,
+              "c": 1.6001121528082014
+            },
+            "multipliers": {
+              "mu_family_budget": -0.7499474320559322,
+              "mu_family_floor": 0.0
+            }
+          },
+          {
+            "id": 2,
+            "states": {
+              "deposit": 0.3989016034346797
+            },
+            "values": {
+              "next_deposit": 1.6543612251060553e-24,
+              "c": 1.2928906194690264
+            },
+            "multipliers": {
+              "mu_family_budget": -0.7734606353712172,
+              "mu_family_floor": 0.19602633888087548
+            }
+          },
+          {
+            "id": 3,
+            "states": {
+              "deposit": 1.6543612251060553e-24
+            },
+            "values": {
+              "next_deposit": 1.9580693272375285,
+              "c": 1.9019306727624716
+            },
+            "multipliers": {
+              "mu_family_budget": -0.5783596719654864,
+              "mu_family_floor": 0.0
+            }
+          },
+          {
+            "id": 4,
+            "states": {
+              "deposit": 1.9580693272375285
+            },
+            "values": {
+              "next_deposit": 1.1271486350296254,
+              "c": 1.709662772025029
+            },
+            "multipliers": {
+              "mu_family_budget": -0.5849106714861311,
+              "mu_family_floor": 0.0
+            }
+          }
+        ],
+        "utilities": {
+          "family": 2.425477263634709
+        }
+      },
+      "checks": {
+        "valid": true,
+        "residual": 1.7174276120606563e-16,
+        "residuals": {
+          "n0.inherit.deposit": 0.0,
+          "n0.family.budget": 0.0,
+          "n0.family.floor": 0.0,
+          "n0.dual.family.floor": 0.0,
+          "n0.complementarity.family.floor": 0.0,
+          "n1.inherit.deposit": 0.0,
+          "n1.family.budget": -1.1107707699939048e-16,
+          "n1.family.floor": 0.0,
+          "n1.dual.family.floor": 0.0,
+          "n1.complementarity.family.floor": 0.0,
+          "n2.inherit.deposit": 0.0,
+          "n2.family.budget": 1.7174276120606563e-16,
+          "n2.family.floor": 0.0,
+          "n2.dual.family.floor": 0.0,
+          "n2.complementarity.family.floor": 1.6543612251060553e-24,
+          "n3.inherit.deposit": 0.0,
+          "n3.family.budget": 0.0,
+          "n3.family.floor": 0.0,
+          "n3.dual.family.floor": 0.0,
+          "n3.complementarity.family.floor": 0.0,
+          "n4.inherit.deposit": 0.0,
+          "n4.family.budget": 0.0,
+          "n4.family.floor": 0.0,
+          "n4.dual.family.floor": 0.0,
+          "n4.complementarity.family.floor": 0.0,
+          "n0.stationarity.family.c": -7.343259565270304e-17,
+          "n0.stationarity.family.next_deposit": 0.0,
+          "n1.stationarity.family.c": 0.0,
+          "n1.stationarity.family.next_deposit": 0.0,
+          "n2.stationarity.family.c": 7.176984670281975e-17,
+          "n2.stationarity.family.next_deposit": -8.971230837852471e-17,
+          "n3.stationarity.family.c": 0.0,
+          "n3.stationarity.family.next_deposit": 0.0,
+          "n4.stationarity.family.c": 0.0,
+          "n4.stationarity.family.next_deposit": -9.490534869233288e-17,
+          "utility.family": 0.0
+        },
+        "binding": [
+          {
+            "node": 2,
+            "constraint": "family.floor",
+            "multiplier": 0.19602633888087548
+          }
+        ],
+        "tolerance": 1e-08,
+        "scope": "Conditional Euler, feasibility, complementary slackness, inheritance and market checks.",
+        "optimality_proved": false
+      },
+      "solver": {
+        "method": "semismooth Newton on history-specific KKT",
+        "optimality_proved": false,
+        "histories": 5,
+        "unknowns": 20,
+        "tolerance": 1e-08,
+        "iterations": 5,
+        "residual": 2.220446049250313e-16
+      }
+    }
+  }
+}

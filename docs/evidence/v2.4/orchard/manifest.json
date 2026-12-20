@@ -1,0 +1,23 @@
+{
+  "frozen_commit": "72557ad38cb3b28854082fc88667f862748ec2cf3399e65676f58eb0552599b3",
+  "engine_manifest": "../freeze.json",
+  "assembled_utc": "2026-12-20T07:12:55.324321+00:00",
+  "roles": {
+    "author": "A fresh AI session wrote and committed the question to a digest before delivering a separate rational calculation.",
+    "modeler": "A second fresh AI session received the question, public declaration instructions and three examples. It ran the frozen CLI. No reference or other answer was provided.",
+    "check": "The coordinator compared each date with independent block-budget enumeration. All sessions shared one machine. The isolation is procedural and does not establish external custody."
+  },
+  "engine_edits_after_freeze": 0,
+  "solver_code_for_application": 0,
+  "files": {
+    "baseline-record.json": "beae485727aa5449290f7d926aa908c527006f54e93f7e432955bfb43f3b8f04",
+    "baseline.json": "7fbcb198df00d57177bb2381a46c8216d6c77369611ba277d9ef8c910ca38f74",
+    "control.py": "5082a1f0a84f1a8cae56e571fe3cf3bf94ae0dedc8d3ab0d7c38e9a7c8c39407",
+    "policy-record.json": "8f8cedece052f081fd9395e288abffe91de564b0c4d3d2c93740b2aa58aad25e",
+    "policy.json": "6eab4ebb720467f736ae69fe679d142178b9702d1f9b3ea27f92c305d280e498",
+    "question.md": "0235a50c15f21f8ef6328c31d81d1fc6c1d44f83fb5c63e8ab35b76965da4c22",
+    "reference.json": "08bed43ca0e11f192b4b7285a921eae26a5562f53909385b6b5430cf06630d61",
+    "report.md": "972d2a3bffcafb5ba0e33d7c3774542ea7a43e992538df1f20962ba5386ef73f"
+  },
+  "original_report_sha256": "2ae42af9c216eea7feb5f364873065bbd0f785da66eb5af8a603a9051a28c555"
+}
