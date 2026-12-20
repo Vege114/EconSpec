@@ -182,6 +182,7 @@ def check_install(work, version, wheel, evidence, check_lean):
         "v2.4/orchard/policy-record.json",
         "v2.5/solow.json",
         "v2.5/romer.json",
+        "v2.6/climate.json",
     ):
         replay = json.loads(run(cli, "replay", evidence / rel))
         if replay["status"] != "reproduced":
@@ -213,6 +214,7 @@ def check_install(work, version, wheel, evidence, check_lean):
         ("v2.0/generations", 4),
         ("v2.0/knowledge_growth", 4),
         ("v2.1/pension", 7),
+        ("v2.6/estimation", 7),
     ):
         result = json.loads(run(cli, "verify-report", evidence / rel))
         if result["status"] != "reproduced" or result["verified_files"] != count:

@@ -36,5 +36,5 @@ python3 -m econspec verify-report output/pension
 ## 换一个问题
 
 - 对明确的私人目标，如 `最大化 -(x-2)**2，约束 x <= 1`，程序尝试生成并校验 `economy.system` 声明。把符号视作决策是一项假设。可将 `model` 另存后交给 [compile 和 solve](system.md)。还需核对产权、参数、市场与计价。
-- 对已有补贴题，`handoff` 返回相应的 `plan_growth`、`plan_policies` 或 `plan_research` 草案。也可按模型库关键词寻找示例。没有足够信息时列出仍缺少的内容。
+- 对已有补贴题，`handoff` 返回相应的 `plan_growth`、`plan_policies` 或 `plan_research` 草案。还可用模型库的名称和关键词寻找示例。“投入产出”对应生产网络，“碳税”对应气候模型。多个模型共用同一机制且名称仍有歧义时，`needs_input` 提示先选模型。
 - 调用 `ask` 时只传 `question` 得到草案。经用户审阅后，将原 `question` 和 `review` 交给 `export_ask`，后者包含 `model`、`assumptions`、`confirmed: true`。避免让客户端未经审阅自动确认。确认表示接受本次研究假设，复算不能验证确认者身份。

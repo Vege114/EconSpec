@@ -10,6 +10,7 @@ from types import ModuleType
 from . import (
     aiyagari,
     automation,
+    climate,
     dynamic,
     heckscher,
     incidence,
@@ -48,6 +49,11 @@ class Family:
 
 
 FAMILIES = (
+    Family(
+        climate,
+        "verify_climate",
+        "Check sector emissions, carbon-tax revenue, household rebates, investment and damage paths for both policies.",
+    ),
     Family(
         romer,
         "verify_romer",

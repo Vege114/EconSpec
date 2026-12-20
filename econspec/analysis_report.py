@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+from fractions import Fraction
 from html import escape
 from pathlib import Path
 
@@ -667,6 +668,370 @@ def _boxes(r):
     }
 
 
+_SHARES = {
+    "labor_share": "劳动份额",
+    "depreciation_share": "折旧份额",
+    "net_surplus_share": "净营业盈余份额",
+}
+_COHORTS = {"initial_old": "初始老人", "birth_0": "第 0 期出生者", "steady": "稳态代表代"}
+_WINDOWS = {"early": "训练前窗", "late": "训练后窗", "holdout": "留出期"}
+
+
+def _annual_rows(r):
+    for row in r["cleaned"]:
+        window = next(
+            name
+            for name, bounds in r["sample"].items()
+            if bounds["first"] <= row["year"] <= bounds["last"]
+        )
+        yield window, row
+
+
+def _estimation_csv(r, source):
+    # Reattach the six original series by year, including the opening stock.
+    raw = {
+        (code, int(year)): int(value.replace(",", ""))
+        for key in ("nipa", "assets")
+        for code, year, value in csv.reader(source[key]["rows"], strict=True)
+    }
+    flows = ("A455RC", "W325RC", "A460RC", "B456RC", "W326RC")
+    stock = "k1pnofi2es00"
+    cleaned = ("factor_income", "average_stock", "accounting_gap", "stock_to_income", *_SHARES)
+    annual = []
+    for window, row in _annual_rows(r):
+        y = row["year"]
+        annual.append(
+            [
+                y,
+                window,
+                *(raw[k, y] for k in flows),
+                raw[stock, y - 1],
+                raw[stock, y],
+                *(row[k] for k in cleaned),
+            ]
+        )
+    fits = {"simulation": r["simulation"], "estimated": r["estimate"], **r["alternative_estimates"]}
+    cols = (
+        "window",
+        "moment",
+        "weight",
+        "target",
+        "fitted",
+        "error",
+        "weighted_squared_error",
+        "slope",
+    )
+    targets, parameters = [], []
+    for name, fit in fits.items():
+        for target in fit["targets"]:
+            sample = {} if name == "simulation" else r["sample"][target["window"]]
+            targets.append(
+                [name, sample.get("first"), sample.get("last"), *(target[k] for k in cols)]
+            )
+        boot = r["uncertainty"] if name == "estimated" else {}
+        ranges = boot.get("percentile_95", {})
+        truth = fit.get("truth", {})
+        parameters.append(
+            [
+                name,
+                fit["assumed_markup"],
+                fit["parameters"]["alpha"],
+                fit["parameters"]["annual_depreciation"],
+                fit["objective"],
+                fit["jacobian_rank"],
+                fit["max_scaled_score"],
+                truth.get("alpha"),
+                truth.get("annual_depreciation"),
+                fit.get("max_parameter_error"),
+                *ranges.get("alpha", (None, None)),
+                *ranges.get("annual_depreciation", (None, None)),
+                boot.get("block_years"),
+                boot.get("draws"),
+                boot.get("seed"),
+            ]
+        )
+    validation, policy = r["validation"], r["policy"]
+    cases = []
+    for name, case in policy["cases"].items():
+        model = case["model"]["parameters"]
+        cases.append(
+            [
+                name,
+                case["annual_parameters"]["alpha"],
+                case["annual_parameters"]["annual_depreciation"],
+                case["years_per_period"],
+                case["period_depreciation"],
+                *(float(Fraction(model[key])) for key in ("baseline_tax", "payroll_tax")),
+                *(case["consumption_equivalent"][group] for group in _COHORTS),
+                *(case["preferred"][group] for group in _COHORTS),
+                *(name in policy["reversals_vs_estimated"][group] for group in _COHORTS),
+                case["equation_residual"],
+            ]
+        )
+    return {
+        "data.csv": csv_text(
+            ["year", "window", *flows, stock + "_open", stock + "_close", *cleaned], annual
+        ),
+        "targets.csv": csv_text(["case", "first_year", "last_year", *cols], targets),
+        "parameters.csv": csv_text(
+            [
+                "case",
+                "assumed_markup",
+                "alpha",
+                "annual_depreciation",
+                "objective",
+                "jacobian_rank",
+                "max_scaled_score",
+                "truth_alpha",
+                "truth_annual_depreciation",
+                "max_parameter_error",
+                "alpha_p025",
+                "alpha_p975",
+                "annual_depreciation_p025",
+                "annual_depreciation_p975",
+                "block_years",
+                "draws",
+                "seed",
+            ],
+            parameters,
+        ),
+        "holdout.csv": csv_text(
+            ["year", "moment", "actual", "fitted", "error", "mean_error", "rmse"],
+            (
+                [
+                    row["year"],
+                    key,
+                    row[key]["actual"],
+                    row[key]["fitted"],
+                    row[key]["error"],
+                    validation["holdout_errors"][key]["mean_error"],
+                    validation["holdout_errors"][key]["rmse"],
+                ]
+                for row in validation["holdout"]
+                for key in _SHARES
+            ),
+        ),
+        "policy.csv": csv_text(
+            [
+                "case",
+                "alpha",
+                "annual_depreciation",
+                "years_per_period",
+                "period_depreciation",
+                "baseline_tax",
+                "payroll_tax",
+                *(f"ce_{key}" for key in _COHORTS),
+                *(f"preferred_{key}" for key in _COHORTS),
+                *(f"reversed_{key}" for key in _COHORTS),
+                "equation_residual",
+            ],
+            cases,
+        ),
+    }
+
+
+def _estimation_policy(r):
+    policy = r["policy"]
+    params = policy["cases"]["estimated"]["model"]["parameters"]
+    old, new = (float(Fraction(params[k])) for k in ("baseline_tax", "payroll_tax"))
+    markup = r["alternative_estimates"]["markup"]
+    labels = {
+        "estimated": "估计基准",
+        "late_weight_x4": "后窗权重乘 4",
+        "low_alpha_draw": "α 低分位抽样对",
+        "high_alpha_draw": "α 高分位抽样对",
+        "markup": f"估计时毛加成 μ = {markup['assumed_markup']:.5g}",
+        "alternative_period": "替代换算期",
+    }
+
+    def effect(case, group):
+        ce = case["consumption_equivalent"][group]
+        flag = "（待定）" if case["preferred"][group] == "unresolved" else ""
+        return f"{100 * ce:+.5g}%{flag}"
+
+    text = f"""<h2>养老金政策与敏感性</h2>
+<p>永久缴费率由 {100 * old:.7g}% 调整为 {100 * new:.7g}%。下表给出各代的消费等价福利变化，正值偏好新制，负值偏好原制。
+以比例表示时绝对值不超过 {policy["preference_tolerance"]:.1g} 的变化暂不排序。</p>"""
+    text += table(
+        ("情景", "资本弹性 α", "年折旧率", "每代年数", "代际折旧率", *_COHORTS.values()),
+        (
+            [
+                labels[name],
+                number(case["annual_parameters"]["alpha"]),
+                number(case["annual_parameters"]["annual_depreciation"], ".4%"),
+                case["years_per_period"],
+                number(case["period_depreciation"], ".4%"),
+                *(effect(case, group) for group in _COHORTS),
+            ]
+            for name, case in policy["cases"].items()
+        ),
+    )
+    text += "<h3>哪些情景改变了基准排序？</h3><ul>"
+    for group, label in _COHORTS.items():
+        names = "、".join(labels[name] for name in policy["reversals_vs_estimated"][group])
+        text += f"<li>{label}　{names or '未发现严格反转'}</li>"
+    text += f"""</ul><p>用固定年存留率换算，h 年折旧率为 1 − (1 − δ)ʰ。两行分位抽样沿用同一次抽样的折旧率，
+没有据此构造福利置信区间。模型方程的最大核验残差为 {r["checks"]["residual"]:.4g}。</p>
+<p>只有资本弹性和折旧率取自样本。生产率 {escape(params["productivity"])}、折现因子 {escape(params["beta"])}、
+每代人口增长率 {escape(params["population_growth"])} 和初始人均资本 {escape(params["initial_capital"])} 都是教学假设。
+变动期长只改变折旧换算。加成仅用于推断资本弹性，政策比较仍使用竞争性代际模型，不能据此推断真实改革的因果效应。</p>"""
+    return text
+
+
+def _estimation_data(r):
+    source = r["source"]
+    text = f"""<h2>年度数据与清洗</h2>
+<p>美国经济分析局（BEA）非金融公司账户，单位为当年价百万美元。输入标注的提取日期为 {escape(source["retrieved_utc"])}。
+去除千位分隔符后按年度对齐，检查重复和缺失，不做插值。总增加值减去生产和进口税净额得到要素收入，
+再减去雇员报酬、固定资本消耗和净营业盈余得到会计差额。最大绝对差额为 {r["checks"]["max_accounting_gap_millions"]}，
+取整允许上限为 2。</p>
+<p>相邻两年末的固定资产净存量取均值。先算逐年份额，再在每个窗口内平均。名义存量还受价格和资产构成变化影响。
+<code>data.csv</code> 同列原始流量、期初期末存量和转换值。未修改的 CSV 原始行保存在完整记录的输入中。</p>"""
+    text += table(
+        ("来源", "行数", "版本标记", "样本行与参考一致", "元数据与参考一致"),
+        (
+            [
+                name,
+                info["row_count"],
+                info["last_modified"],
+                *(
+                    ("是" if info[k] else "否")
+                    for k in ("matches_reference_rows", "matches_reference_metadata")
+                ),
+            ]
+            for name, info in (
+                ("NIPA 表 1.14", source["nipa"]),
+                ("固定资产表 6.1", source["assets"]),
+            )
+        ),
+    )
+    text += "<details><summary>序列代码、来源地址与所选行的 SHA-256</summary>"
+    text += table(
+        ("代码", "表与行", "指标"),
+        (
+            ("A455RC", "1.14 · 17", "总增加值"),
+            ("W325RC", "1.14 · 23", "生产和进口税减补贴"),
+            ("A460RC", "1.14 · 20", "雇员报酬"),
+            ("B456RC", "1.14 · 18", "固定资本消耗"),
+            ("W326RC", "1.14 · 24", "净营业盈余"),
+            ("k1pnofi2es00", "6.1 · 4", "年末按当期重置成本计的固定资产净存量"),
+        ),
+    )
+    for key in ("nipa", "assets"):
+        info = source[key]
+        text += f"<p><code>{escape(info['url'])}</code><br><code>{escape(info['rows_sha256'])}</code></p>"
+    text += "</details><details><summary>逐年清洗结果</summary>"
+    text += table(
+        ("年", "样本", "要素收入", "平均存量", "存量收入比", *_SHARES.values(), "会计差额"),
+        (
+            [
+                row["year"],
+                _WINDOWS[window],
+                row["factor_income"],
+                row["average_stock"],
+                number(row["stock_to_income"]),
+                *(number(row[k], ".4%") for k in _SHARES),
+                row["accounting_gap"],
+            ]
+            for window, row in _annual_rows(r)
+        ),
+    )
+    return text + "</details>"
+
+
+def _estimation(r, source):
+    data = _estimation_csv(r, source)
+    sample, sim, fit = r["sample"], r["simulation"], r["estimate"]
+    boot, validation = r["uncertainty"], r["validation"]
+    years = {k: f"{v['first']}–{v['last']}" for k, v in sample.items()}
+    params = fit["parameters"]
+    gains = r["policy"]["cases"]["estimated"]["consumption_equivalent"]
+    changes = "、".join(f"{label} {100 * gains[key]:+.5g}%" for key, label in _COHORTS.items())
+    text = f"""<p>用美国非金融公司 {sample["early"]["first"]}–{sample["late"]["last"]} 年的账户估计，
+基准资本弹性 <strong>α = {params["alpha"]:.8f}</strong>，年折旧率 <strong>δ = {params["annual_depreciation"]:.5%}</strong>。
+{years["holdout"]} 年的 {sample["holdout"]["years"]} 个观测仅用于留出检验，劳动份额的均方根误差为
+{100 * validation["holdout_errors"]["labor_share"]["rmse"]:.4f} 个百分点。</p>
+<p>在基准代际模型中，调整养老金缴费率带来的消费等价福利变化为{changes}。</p>"""
+    if any(
+        not r["source"][key][field]
+        for key in ("nipa", "assets")
+        for field in ("matches_reference_rows", "matches_reference_metadata")
+    ):
+        text += "<p><strong>数据或元数据与发布时的参考快照不一致，请另外核对来源。</strong></p>"
+    text += f"""<h2>模拟恢复与参数估计</h2>
+<p>先用 {sim["observations"]} 个模拟年度做已知参数恢复。份额扰动在每窗内成对抵消，
+最大参数误差为 {sim["max_parameter_error"]:.4g}。此项检查用于验证计算程序。</p>"""
+    text += table(
+        ("参数", "模拟真值", "模拟恢复", "公开数据估计", "分块重抽样 95% 区间"),
+        (
+            [
+                label,
+                sim["truth"][key],
+                sim["parameters"][key],
+                number(params[key], ".9g"),
+                " ～ ".join(number(v, ".7g") for v in boot["percentile_95"][key]),
+            ]
+            for key, label in (("alpha", "资本弹性 α"), ("annual_depreciation", "年折旧率 δ"))
+        ),
+    )
+    text += f"""<p>训练前后两窗分别循环抽取连续 {boot["block_years"]} 年的块，保留各窗长度，随机种子 {boot["seed"]}，
+共 {boot["draws"]} 次。区间取各参数的 2.5% 和 97.5% 分位点，依赖样本、窗口与块长，未包含模型设定误差。</p>
+<h2>目标矩与拟合误差</h2><p>误差取拟合减观测。按份额计算的加权平方误差之和为 {fit["objective"]:.8g}，
+固定加成时雅可比矩阵的秩为 {fit["jacobian_rank"]}。</p>"""
+    text += table(
+        ("训练窗口", "目标矩", "权重", "观测均值", "拟合均值", "误差（百分点）", "加权平方误差"),
+        (
+            [
+                years[t["window"]],
+                _SHARES[t["moment"]],
+                number(t["weight"]),
+                number(t["target"], ".5%"),
+                number(t["fitted"], ".5%"),
+                number(100 * t["error"], "+.5g"),
+                number(t["weighted_squared_error"]),
+            ]
+            for t in fit["targets"]
+        ),
+    )
+    alt = r["alternative_estimates"]["markup"]
+    sd = validation["untargeted_train_labor_share_sd"]
+    text += f"""<p><strong>识别局限</strong>　劳动份额只能识别 (1 − α) / μ，不能单独识别弹性和毛加成。
+把 μ 从 {fit["assumed_markup"]:.5g} 改到 {alt["assumed_markup"]:.5g}，α 为 {alt["parameters"]["alpha"]:.8f}，
+加权平方误差之和为 {alt["objective"]:.8g}。折旧份额拟合值等于年折旧率乘平均存量收入比。</p>
+<h2>未参与估计的检验矩与留出检验</h2>
+<p>训练期劳动份额的总体标准差为 {100 * sd["observed"]:.4f} 个百分点，常数份额模型给出 {sd["fitted"]}。
+下表汇总 {years["holdout"]} 年的误差。折旧份额以留出年实际存量和要素收入为条件，
+净营业盈余份额由会计恒等式联系到另两项，不能作为独立的识别证据。</p>"""
+    text += table(
+        ("留出检验", "平均误差（百分点）", "均方根误差（百分点）"),
+        (
+            [
+                _SHARES[k],
+                number(100 * values["mean_error"], "+.5g"),
+                number(100 * values["rmse"], ".5g"),
+            ]
+            for k, values in validation["holdout_errors"].items()
+        ),
+    )
+    text += "<details><summary>逐年核对留出预测</summary>"
+    text += table(
+        ("年份", "份额", "观测", "拟合", "误差（百分点）"),
+        (
+            [
+                row["year"],
+                label,
+                number(row[key]["actual"], ".5%"),
+                number(row[key]["fitted"], ".5%"),
+                number(100 * row[key]["error"], "+.5g"),
+            ]
+            for row in validation["holdout"]
+            for key, label in _SHARES.items()
+        ),
+    )
+    text += "</details>" + _estimation_policy(r) + _estimation_data(r)
+    return {"index.html": page("资本弹性、折旧率与养老金政策", text, tuple(data)), **data}
+
+
 def _paths(result):
     from .path_report import render
 
@@ -680,6 +1045,7 @@ def _ask(result):
 
 
 _RENDERERS = {
+    "estimate_moments": _estimation,
     "ask": _ask,
     "run_model": _paths,
     "certify_box": _boxes,
@@ -694,9 +1060,10 @@ def _files(record):
     name = record.get("tool")
     if not isinstance(name, str) or name not in _RENDERERS:
         raise SpecError("unsupported_report", "record.tool", "Expected an analysis record.")
+    inputs = (record["arguments"]["source"],) if name == "estimate_moments" else ()
     return {
         "record.json": encode_json(record, pretty=True) + "\n",
-        **_RENDERERS[name](record["result"]),
+        **_RENDERERS[name](record["result"], *inputs),
     }
 
 

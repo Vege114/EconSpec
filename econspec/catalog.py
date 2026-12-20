@@ -29,6 +29,7 @@ _COMMANDS = {
     "choose_policy": "choose",
     "compare_portfolio": "portfolio",
     "finance_policy": "finance",
+    "estimate_moments": "estimate",
 }
 
 

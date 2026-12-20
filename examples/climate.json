@@ -1,0 +1,65 @@
+{
+  "kind": "climate.network",
+  "base": {
+    "kind": "network.competitive",
+    "source": "EconSpec two-sector circular production example",
+    "factors": ["labor", "capital"],
+    "goods": ["grain", "tools"],
+    "numeraire": "grain",
+    "parameters": {
+      "farm_A": {"domain": "positive", "value": 4, "source": "Farm technology in docs/network.md"},
+      "share": {"domain": "unit_interval", "value": "1/2", "source": "Equal shares in the workshop"}
+    },
+    "resources": {"labor": 2, "capital": "1/2"},
+    "households": [
+      {
+        "id": "workers",
+        "endowment": {"labor": 2},
+        "shares": {"grain": "3/4", "tools": "1/4"},
+        "source": "Workers own labor and half of the workshop"
+      },
+      {
+        "id": "owners",
+        "endowment": {"capital": "1/2"},
+        "shares": {"grain": "3/8", "tools": "5/8"},
+        "source": "Capital owners hold the other half of the workshop"
+      }
+    ],
+    "firms": [
+      {
+        "id": "farm",
+        "output": "grain",
+        "productivity": "$farm_A",
+        "inputs": {"labor": "1/2", "tools": "1/2"},
+        "owners": {"workers": 1},
+        "source": "The farm combines labor and tools with constant returns"
+      },
+      {
+        "id": "workshop",
+        "output": "tools",
+        "productivity": 4,
+        "inputs": {"capital": "1/4", "grain": "1/4"},
+        "owners": {"workers": "$share", "owners": "$share"},
+        "source": "The workshop uses capital and grain with decreasing returns"
+      }
+    ],
+    "markets": ["grain", "tools", "labor", "capital"],
+    "market_sources": {"grain": "Household grain demand plus workshop use equals farm output"}
+  },
+  "carbon_tax": "1/2",
+  "emissions_intensity": {"grain": "1/10", "tools": "4/5"},
+  "population": {"workers": 3, "owners": 1},
+  "transition": {
+    "periods": 51,
+    "capital_factor": "capital",
+    "investment_good": "tools",
+    "reinvestment_rate": "1/5",
+    "depreciation": "1/10",
+    "initial_carbon": 0,
+    "retention": "9/10",
+    "damage_coefficient": "1/10000",
+    "productivity_growth": "1/100",
+    "discount": "19/20",
+    "reference_prices": {"grain": 1, "tools": 2}
+  }
+}

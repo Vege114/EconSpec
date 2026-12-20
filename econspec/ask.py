@@ -310,7 +310,30 @@ def _handoff(question, text):
         )
         return draft
     if len(text) <= 200:
-        items = catalog.search({"query": text, "category": "model"})["items"]
+        query = text.strip()
+        items = catalog.search({"query": query, "category": "model"})["items"]
+        if len(items) > 1:
+            # Shared mechanism labels also match extensions of a model. Prefer
+            # an unambiguous name or keyword, never the catalogue insertion order.
+            exact = [
+                i
+                for i in items
+                if query == i["id"] or query in (word.lower() for word in i["keywords"])
+            ]
+            named = [i for i in items if query in i["title"].lower()]
+            items = exact or named or items
+        if len(items) > 1:
+            choices = "、".join(i["title"] for i in items[:5])
+            draft.update(
+                status="needs_input",
+                recommendation={
+                    "id": "ambiguous",
+                    "title": "有多个可选模型",
+                    "reason": "这些模型共享部分机制，请先核对政策变化和研究对象。",
+                },
+                questions=[{"field": "model", "text": f"请说明要用哪个模型，例如{choices}。"}],
+            )
+            return draft
         if len(items) == 1:
             item = items[0]
             draft.update(

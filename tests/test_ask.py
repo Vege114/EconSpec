@@ -131,6 +131,21 @@ class Intake(unittest.TestCase):
         )
         self.assertEqual(planned("投入产出")["status"], "handoff")
 
+    def test_model_names_take_priority_over_shared_mechanisms(self):
+        for question, expected in (
+            (" 投入产出 ", "production_network"),
+            ("production network", "production_network"),
+            ("碳税", "climate"),
+            ("carbon tax", "climate"),
+        ):
+            draft = planned(question)
+            self.assertEqual(draft["status"], "handoff")
+            self.assertEqual(draft["recommendation"]["id"], expected)
+        broad = planned("growth")
+        self.assertEqual(broad["status"], "needs_input")
+        self.assertIsNone(broad["model"])
+        self.assertEqual(broad["questions"][0]["field"], "model")
+
     def test_replay_retains_input_and_edits_and_detects_tampering(self):
         args = confirm(planned())
         args["review"]["model"]["parameters"]["alpha"] = 0.2

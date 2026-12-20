@@ -9,7 +9,9 @@ from sys import float_info
 
 from . import (
     aiyagari,
+    climate,
     dynamic,
+    estimation,
     heckscher,
     instruments,
     knowledge_growth,
@@ -193,7 +195,14 @@ def _compare(saved, computed, path: str, *, model=None) -> None:
         # Decimal backends publish deterministic levels.
         # Near the income, investment and discount boundaries, accepting a
         # small relative change in a gross factor can erase the net margin.
-        if kind in (knowledge_growth.KIND, olg.KIND, melitz.KIND, romer.KIND, solow.KIND):
+        if kind in (
+            climate.KIND,
+            knowledge_growth.KIND,
+            olg.KIND,
+            melitz.KIND,
+            romer.KIND,
+            solow.KIND,
+        ):
             if Decimal(str(saved)) == Decimal(str(computed)):
                 return
             raise SpecError("replay_mismatch", path, "The published dynamic path changed.")
@@ -244,7 +253,7 @@ def _compare(saved, computed, path: str, *, model=None) -> None:
 def _audit_path(model, saved, path):
     if saved["candidate"] is None or not saved["checks"]["valid"]:
         return
-    backend = dynamic if model["kind"] == dynamic.KIND else aiyagari
+    backend = {dynamic.KIND: dynamic, aiyagari.KIND: aiyagari, climate.KIND: climate}[model["kind"]]
     try:
         audit = backend.verify(backend.parse(model), saved["candidate"])
         if audit["valid"]:
@@ -363,6 +372,12 @@ def _recompute(record: dict) -> tuple[dict, dict]:
             for point in current.get("candidates", [current]):
                 point["checks"].pop("optimality", None)
     _compare(saved, computed, "record.result", model=model)
+    if name == "estimate_moments" and not estimation.verify(args, saved)["valid"]:
+        raise SpecError(
+            "replay_mismatch",
+            "record.result",
+            "The saved estimates or policy cases fail independent verification.",
+        )
     if name == "test_proposition" and "observation" in args["comparison"]:
         from .dynamic_claim import audit_saved
 
@@ -373,6 +388,7 @@ def _recompute(record: dict) -> tuple[dict, dict]:
             system.KIND: _audit_system,
             dynamic.KIND: _audit_path,
             aiyagari.KIND: _audit_path,
+            climate.KIND: _audit_path,
         }.get(args["model"].get("kind"))
         if audit:
             if name == "run_model":

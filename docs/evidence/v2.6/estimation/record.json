@@ -1,0 +1,2023 @@
+{
+  "format_version": "2",
+  "tool": "estimate_moments",
+  "arguments": {
+    "source": {
+      "publisher": "U.S. Bureau of Economic Analysis",
+      "sector": "Nonfinancial corporate business",
+      "frequency": "annual",
+      "unit": "million current USD",
+      "retrieved_utc": "2026-12-20",
+      "nipa": {
+        "url": "https://apps.bea.gov/national/Release/TXT/NipaDataA.txt",
+        "last_modified": "Wed, 25 Nov 2026 13:30:02 GMT",
+        "file_sha256": "ee5f1db60c96fa17784a6efe7c728f57a993187318b2989bea2fd296fd7f5b3c",
+        "rows_sha256": "cc5b6d8a4fc3acc84be7b595ba751e3a06ed9c9b4e3b26b2a242c87d893c856d",
+        "rows": [
+          "A455RC,1991,\"3,231,237\"",
+          "A455RC,1992,\"3,376,497\"",
+          "A455RC,1993,\"3,534,936\"",
+          "A455RC,1994,\"3,816,575\"",
+          "A455RC,1995,\"4,041,486\"",
+          "A455RC,1996,\"4,296,356\"",
+          "A455RC,1997,\"4,609,353\"",
+          "A455RC,1998,\"4,875,176\"",
+          "A455RC,1999,\"5,168,284\"",
+          "A455RC,2000,\"5,510,787\"",
+          "A455RC,2001,\"5,470,157\"",
+          "A455RC,2002,\"5,543,551\"",
+          "A455RC,2003,\"5,733,743\"",
+          "A455RC,2004,\"6,133,641\"",
+          "A455RC,2005,\"6,575,529\"",
+          "A455RC,2006,\"7,021,572\"",
+          "A455RC,2007,\"7,257,367\"",
+          "A455RC,2008,\"7,327,703\"",
+          "A455RC,2009,\"6,904,035\"",
+          "A455RC,2010,\"7,287,190\"",
+          "A455RC,2011,\"7,661,063\"",
+          "A455RC,2012,\"8,110,944\"",
+          "A455RC,2013,\"8,417,763\"",
+          "A455RC,2014,\"8,851,699\"",
+          "A455RC,2015,\"9,222,330\"",
+          "A455RC,2016,\"9,346,389\"",
+          "A455RC,2017,\"9,771,449\"",
+          "A455RC,2018,\"10,337,804\"",
+          "A455RC,2019,\"10,799,812\"",
+          "A455RC,2020,\"10,498,662\"",
+          "A455RC,2021,\"12,070,248\"",
+          "A455RC,2022,\"13,445,180\"",
+          "A455RC,2023,\"14,275,620\"",
+          "A455RC,2024,\"14,980,925\"",
+          "A455RC,2025,\"15,736,706\"",
+          "A460RC,1991,\"2,071,121\"",
+          "A460RC,1992,\"2,188,674\"",
+          "A460RC,1993,\"2,271,015\"",
+          "A460RC,1994,\"2,398,673\"",
+          "A460RC,1995,\"2,524,557\"",
+          "A460RC,1996,\"2,667,703\"",
+          "A460RC,1997,\"2,862,551\"",
+          "A460RC,1998,\"3,093,832\"",
+          "A460RC,1999,\"3,309,975\"",
+          "A460RC,2000,\"3,597,328\"",
+          "A460RC,2001,\"3,582,304\"",
+          "A460RC,2002,\"3,540,451\"",
+          "A460RC,2003,\"3,594,306\"",
+          "A460RC,2004,\"3,761,333\"",
+          "A460RC,2005,\"3,928,746\"",
+          "A460RC,2006,\"4,127,501\"",
+          "A460RC,2007,\"4,307,101\"",
+          "A460RC,2008,\"4,364,267\"",
+          "A460RC,2009,\"4,094,885\"",
+          "A460RC,2010,\"4,166,597\"",
+          "A460RC,2011,\"4,372,725\"",
+          "A460RC,2012,\"4,608,338\"",
+          "A460RC,2013,\"4,773,788\"",
+          "A460RC,2014,\"5,032,917\"",
+          "A460RC,2015,\"5,303,853\"",
+          "A460RC,2016,\"5,448,417\"",
+          "A460RC,2017,\"5,727,599\"",
+          "A460RC,2018,\"6,047,036\"",
+          "A460RC,2019,\"6,344,263\"",
+          "A460RC,2020,\"6,350,094\"",
+          "A460RC,2021,\"6,998,574\"",
+          "A460RC,2022,\"7,593,487\"",
+          "A460RC,2023,\"8,032,480\"",
+          "A460RC,2024,\"8,453,183\"",
+          "A460RC,2025,\"8,811,794\"",
+          "B456RC,1991,\"423,556\"",
+          "B456RC,1992,\"436,252\"",
+          "B456RC,1993,\"455,844\"",
+          "B456RC,1994,\"482,344\"",
+          "B456RC,1995,\"520,836\"",
+          "B456RC,1996,\"554,164\"",
+          "B456RC,1997,\"594,612\"",
+          "B456RC,1998,\"634,096\"",
+          "B456RC,1999,\"679,076\"",
+          "B456RC,2000,\"737,452\"",
+          "B456RC,2001,\"781,460\"",
+          "B456RC,2002,\"805,024\"",
+          "B456RC,2003,\"818,191\"",
+          "B456RC,2004,\"851,954\"",
+          "B456RC,2005,\"913,610\"",
+          "B456RC,2006,\"984,445\"",
+          "B456RC,2007,\"1,047,219\"",
+          "B456RC,2008,\"1,108,750\"",
+          "B456RC,2009,\"1,114,626\"",
+          "B456RC,2010,\"1,123,495\"",
+          "B456RC,2011,\"1,173,463\"",
+          "B456RC,2012,\"1,234,809\"",
+          "B456RC,2013,\"1,282,795\"",
+          "B456RC,2014,\"1,352,680\"",
+          "B456RC,2015,\"1,408,263\"",
+          "B456RC,2016,\"1,441,019\"",
+          "B456RC,2017,\"1,509,413\"",
+          "B456RC,2018,\"1,582,147\"",
+          "B456RC,2019,\"1,664,696\"",
+          "B456RC,2020,\"1,728,115\"",
+          "B456RC,2021,\"1,815,304\"",
+          "B456RC,2022,\"2,011,435\"",
+          "B456RC,2023,\"2,156,046\"",
+          "B456RC,2024,\"2,283,242\"",
+          "B456RC,2025,\"2,417,719\"",
+          "W325RC,1991,\"285,729\"",
+          "W325RC,1992,\"302,501\"",
+          "W325RC,1993,\"319,322\"",
+          "W325RC,1994,\"350,747\"",
+          "W325RC,1995,\"358,667\"",
+          "W325RC,1996,\"371,681\"",
+          "W325RC,1997,\"388,899\"",
+          "W325RC,1998,\"402,904\"",
+          "W325RC,1999,\"424,636\"",
+          "W325RC,2000,\"449,868\"",
+          "W325RC,2001,\"441,507\"",
+          "W325RC,2002,\"467,032\"",
+          "W325RC,2003,\"491,120\"",
+          "W325RC,2004,\"531,742\"",
+          "W325RC,2005,\"575,663\"",
+          "W325RC,2006,\"611,790\"",
+          "W325RC,2007,\"631,279\"",
+          "W325RC,2008,\"637,442\"",
+          "W325RC,2009,\"608,503\"",
+          "W325RC,2010,\"638,215\"",
+          "W325RC,2011,\"670,848\"",
+          "W325RC,2012,\"695,082\"",
+          "W325RC,2013,\"726,674\"",
+          "W325RC,2014,\"754,668\"",
+          "W325RC,2015,\"771,216\"",
+          "W325RC,2016,\"785,159\"",
+          "W325RC,2017,\"825,905\"",
+          "W325RC,2018,\"873,481\"",
+          "W325RC,2019,\"928,990\"",
+          "W325RC,2020,\"507,876\"",
+          "W325RC,2021,\"703,260\"",
+          "W325RC,2022,\"1,106,533\"",
+          "W325RC,2023,\"1,114,242\"",
+          "W325RC,2024,\"1,168,440\"",
+          "W325RC,2025,\"1,369,831\"",
+          "W326RC,1991,\"450,831\"",
+          "W326RC,1992,\"449,070\"",
+          "W326RC,1993,\"488,755\"",
+          "W326RC,1994,\"584,811\"",
+          "W326RC,1995,\"637,426\"",
+          "W326RC,1996,\"702,808\"",
+          "W326RC,1997,\"763,291\"",
+          "W326RC,1998,\"744,345\"",
+          "W326RC,1999,\"754,597\"",
+          "W326RC,2000,\"726,139\"",
+          "W326RC,2001,\"664,885\"",
+          "W326RC,2002,\"731,045\"",
+          "W326RC,2003,\"830,127\"",
+          "W326RC,2004,\"988,613\"",
+          "W326RC,2005,\"1,157,510\"",
+          "W326RC,2006,\"1,297,836\"",
+          "W326RC,2007,\"1,271,768\"",
+          "W326RC,2008,\"1,217,245\"",
+          "W326RC,2009,\"1,086,020\"",
+          "W326RC,2010,\"1,358,883\"",
+          "W326RC,2011,\"1,444,027\"",
+          "W326RC,2012,\"1,572,715\"",
+          "W326RC,2013,\"1,634,506\"",
+          "W326RC,2014,\"1,711,433\"",
+          "W326RC,2015,\"1,738,998\"",
+          "W326RC,2016,\"1,671,794\"",
+          "W326RC,2017,\"1,708,532\"",
+          "W326RC,2018,\"1,835,141\"",
+          "W326RC,2019,\"1,861,862\"",
+          "W326RC,2020,\"1,912,578\"",
+          "W326RC,2021,\"2,553,110\"",
+          "W326RC,2022,\"2,733,725\"",
+          "W326RC,2023,\"2,972,852\"",
+          "W326RC,2024,\"3,076,060\"",
+          "W326RC,2025,\"3,137,362\""
+        ]
+      },
+      "assets": {
+        "url": "https://apps.bea.gov/national/FixedAssets/Release/TXT/FixedAssets.txt",
+        "last_modified": "Wed, 30 Sep 2026 12:41:55 GMT",
+        "file_sha256": "486d6b364cfcdf15b6d3779256563b911865920ade7d96566413baa9114b7a93",
+        "rows_sha256": "0e5072bfd04d09a9887630fc45b3d0d5c04abc946b0250c459be253956cb5d20",
+        "rows": [
+          "k1pnofi2es00,1990,\"4,905,710\"",
+          "k1pnofi2es00,1991,\"5,028,760\"",
+          "k1pnofi2es00,1992,\"5,205,412\"",
+          "k1pnofi2es00,1993,\"5,454,732\"",
+          "k1pnofi2es00,1994,\"5,759,417\"",
+          "k1pnofi2es00,1995,\"6,106,995\"",
+          "k1pnofi2es00,1996,\"6,431,219\"",
+          "k1pnofi2es00,1997,\"6,811,804\"",
+          "k1pnofi2es00,1998,\"7,180,238\"",
+          "k1pnofi2es00,1999,\"7,599,121\"",
+          "k1pnofi2es00,2000,\"8,137,294\"",
+          "k1pnofi2es00,2001,\"8,540,556\"",
+          "k1pnofi2es00,2002,\"8,810,698\"",
+          "k1pnofi2es00,2003,\"9,081,233\"",
+          "k1pnofi2es00,2004,\"9,838,424\"",
+          "k1pnofi2es00,2005,\"10,724,500\"",
+          "k1pnofi2es00,2006,\"11,601,575\"",
+          "k1pnofi2es00,2007,\"12,248,970\"",
+          "k1pnofi2es00,2008,\"13,060,201\"",
+          "k1pnofi2es00,2009,\"12,692,474\"",
+          "k1pnofi2es00,2010,\"13,078,839\"",
+          "k1pnofi2es00,2011,\"13,738,372\"",
+          "k1pnofi2es00,2012,\"14,229,170\"",
+          "k1pnofi2es00,2013,\"14,783,467\"",
+          "k1pnofi2es00,2014,\"15,515,241\"",
+          "k1pnofi2es00,2015,\"15,792,586\"",
+          "k1pnofi2es00,2016,\"16,251,521\"",
+          "k1pnofi2es00,2017,\"16,888,542\"",
+          "k1pnofi2es00,2018,\"17,670,681\"",
+          "k1pnofi2es00,2019,\"18,471,301\"",
+          "k1pnofi2es00,2020,\"18,843,167\"",
+          "k1pnofi2es00,2021,\"20,907,230\"",
+          "k1pnofi2es00,2022,\"23,327,500\"",
+          "k1pnofi2es00,2023,\"24,329,396\"",
+          "k1pnofi2es00,2024,\"25,282,063\"",
+          "k1pnofi2es00,2025,\"26,701,482\""
+        ]
+      }
+    },
+    "design": {
+      "early_end": 2005,
+      "fit_end": 2020,
+      "weights": {
+        "early": {
+          "labor_share": 1,
+          "depreciation_share": 1
+        },
+        "late": {
+          "labor_share": 1,
+          "depreciation_share": 1
+        }
+      },
+      "bootstrap": {
+        "block_years": 3,
+        "draws": 499,
+        "seed": 2601
+      }
+    },
+    "policy": {
+      "years_per_period": 25,
+      "alternative_years_per_period": 15,
+      "markup_sensitivity": "6/5",
+      "parameters": {
+        "productivity": 6,
+        "beta": 1,
+        "population_growth": "1/4",
+        "initial_capital": 8,
+        "baseline_tax": "1/10",
+        "payroll_tax": "3/20"
+      }
+    }
+  },
+  "result": {
+    "status": "estimated",
+    "simulation": {
+      "kind": "synthetic_paired_shocks",
+      "observations": 20,
+      "truth": {
+        "alpha": 0.32,
+        "annual_depreciation": 0.08
+      },
+      "max_parameter_error": 0.0,
+      "parameters": {
+        "alpha": 0.32,
+        "annual_depreciation": 0.08
+      },
+      "assumed_markup": 1.0,
+      "targets": [
+        {
+          "window": "early",
+          "moment": "labor_share",
+          "weight": 1.0,
+          "target": 0.68,
+          "fitted": 0.68,
+          "error": 0.0,
+          "weighted_squared_error": 0.0,
+          "slope": -1.0
+        },
+        {
+          "window": "early",
+          "moment": "depreciation_share",
+          "weight": 1.0,
+          "target": 0.130629090943586,
+          "fitted": 0.130629090943586,
+          "error": 0.0,
+          "weighted_squared_error": 0.0,
+          "slope": 1.63286363679482
+        },
+        {
+          "window": "late",
+          "moment": "labor_share",
+          "weight": 1.0,
+          "target": 0.68,
+          "fitted": 0.68,
+          "error": 0.0,
+          "weighted_squared_error": 0.0,
+          "slope": -1.0
+        },
+        {
+          "window": "late",
+          "moment": "depreciation_share",
+          "weight": 1.0,
+          "target": 0.147262042199703,
+          "fitted": 0.147262042199703,
+          "error": 0.0,
+          "weighted_squared_error": 0.0,
+          "slope": 1.84077552749628
+        }
+      ],
+      "objective": 0.0,
+      "jacobian_rank": 2,
+      "max_scaled_score": 0.0
+    },
+    "source": {
+      "publisher": "U.S. Bureau of Economic Analysis",
+      "sector": "Nonfinancial corporate business",
+      "frequency": "annual",
+      "unit": "million current USD",
+      "retrieved_utc": "2026-12-20",
+      "nipa": {
+        "url": "https://apps.bea.gov/national/Release/TXT/NipaDataA.txt",
+        "last_modified": "Wed, 25 Nov 2026 13:30:02 GMT",
+        "file_sha256": "ee5f1db60c96fa17784a6efe7c728f57a993187318b2989bea2fd296fd7f5b3c",
+        "rows_sha256": "cc5b6d8a4fc3acc84be7b595ba751e3a06ed9c9b4e3b26b2a242c87d893c856d",
+        "series": {
+          "A455RC": "1.14 line 17, gross value added",
+          "B456RC": "1.14 line 18, consumption of fixed capital",
+          "A460RC": "1.14 line 20, compensation of employees",
+          "W325RC": "1.14 line 23, taxes on production and imports less subsidies",
+          "W326RC": "1.14 line 24, net operating surplus"
+        },
+        "row_count": 175,
+        "matches_reference_rows": true,
+        "matches_reference_metadata": true
+      },
+      "assets": {
+        "url": "https://apps.bea.gov/national/FixedAssets/Release/TXT/FixedAssets.txt",
+        "last_modified": "Wed, 30 Sep 2026 12:41:55 GMT",
+        "file_sha256": "486d6b364cfcdf15b6d3779256563b911865920ade7d96566413baa9114b7a93",
+        "rows_sha256": "0e5072bfd04d09a9887630fc45b3d0d5c04abc946b0250c459be253956cb5d20",
+        "series": {
+          "k1pnofi2es00": "6.1 line 4, year-end current-cost net fixed assets"
+        },
+        "row_count": 36,
+        "matches_reference_rows": true,
+        "matches_reference_metadata": true
+      }
+    },
+    "sample": {
+      "early": {
+        "first": 1991,
+        "last": 2005,
+        "years": 15
+      },
+      "late": {
+        "first": 2006,
+        "last": 2020,
+        "years": 15
+      },
+      "holdout": {
+        "first": 2021,
+        "last": 2025,
+        "years": 5
+      }
+    },
+    "cleaning": [
+      "Validate selected CSV rows and units, remove thousands separators, align years.",
+      "Require a complete panel, including one opening stock. No interpolation.",
+      "Subtract production taxes net of subsidies from gross value added.",
+      "Check compensation + fixed capital consumption + net surplus within USD 2 million.",
+      "Average consecutive year-end net stocks. Divide by factor income before averaging."
+    ],
+    "cleaned": [
+      {
+        "year": 1991,
+        "factor_income": 2945508,
+        "average_stock": 4967235.0,
+        "accounting_gap": 0,
+        "labor_share": 0.703145603406951,
+        "depreciation_share": 0.143797266889107,
+        "stock_to_income": 1.6863763398368,
+        "net_surplus_share": 0.153057129703942
+      },
+      {
+        "year": 1992,
+        "factor_income": 3073996,
+        "average_stock": 5117086.0,
+        "accounting_gap": 0,
+        "labor_share": 0.711996372148825,
+        "depreciation_share": 0.141916905552252,
+        "stock_to_income": 1.66463651872026,
+        "net_surplus_share": 0.146086722298923
+      },
+      {
+        "year": 1993,
+        "factor_income": 3215614,
+        "average_stock": 5330072.0,
+        "accounting_gap": 0,
+        "labor_share": 0.706246147703051,
+        "depreciation_share": 0.141759551986028,
+        "stock_to_income": 1.65755964490763,
+        "net_surplus_share": 0.15199430031092
+      },
+      {
+        "year": 1994,
+        "factor_income": 3465828,
+        "average_stock": 5607074.5,
+        "accounting_gap": 0,
+        "labor_share": 0.692092336953825,
+        "depreciation_share": 0.139171361071582,
+        "stock_to_income": 1.61781672373817,
+        "net_surplus_share": 0.168736301974593
+      },
+      {
+        "year": 1995,
+        "factor_income": 3682819,
+        "average_stock": 5933206.0,
+        "accounting_gap": 0,
+        "labor_share": 0.685495811768105,
+        "depreciation_share": 0.141423186966289,
+        "stock_to_income": 1.61105012220258,
+        "net_surplus_share": 0.173081001265607
+      },
+      {
+        "year": 1996,
+        "factor_income": 3924675,
+        "average_stock": 6269107.0,
+        "accounting_gap": 0,
+        "labor_share": 0.679725837171231,
+        "depreciation_share": 0.141199971972202,
+        "stock_to_income": 1.59735697860332,
+        "net_surplus_share": 0.179074190856568
+      },
+      {
+        "year": 1997,
+        "factor_income": 4220454,
+        "average_stock": 6621511.5,
+        "accounting_gap": 0,
+        "labor_share": 0.678256652009476,
+        "depreciation_share": 0.140888160373268,
+        "stock_to_income": 1.56890976657961,
+        "net_surplus_share": 0.180855187617256
+      },
+      {
+        "year": 1998,
+        "factor_income": 4472272,
+        "average_stock": 6996021.0,
+        "accounting_gap": -1,
+        "labor_share": 0.691780821917808,
+        "depreciation_share": 0.14178386287775,
+        "stock_to_income": 1.56431026556524,
+        "net_surplus_share": 0.166435538804438
+      },
+      {
+        "year": 1999,
+        "factor_income": 4743648,
+        "average_stock": 7389679.5,
+        "accounting_gap": 0,
+        "labor_share": 0.697769944144254,
+        "depreciation_share": 0.143154804066406,
+        "stock_to_income": 1.55780519549511,
+        "net_surplus_share": 0.15907525178934
+      },
+      {
+        "year": 2000,
+        "factor_income": 5060919,
+        "average_stock": 7868207.5,
+        "accounting_gap": 0,
+        "labor_share": 0.710805290501587,
+        "depreciation_share": 0.145715037130608,
+        "stock_to_income": 1.55469935401061,
+        "net_surplus_share": 0.143479672367805
+      },
+      {
+        "year": 2001,
+        "factor_income": 5028650,
+        "average_stock": 8338925.0,
+        "accounting_gap": 1,
+        "labor_share": 0.712378869080171,
+        "depreciation_share": 0.155401549123522,
+        "stock_to_income": 1.65828303819116,
+        "net_surplus_share": 0.132219382935778
+      },
+      {
+        "year": 2002,
+        "factor_income": 5076519,
+        "average_stock": 8675627.0,
+        "accounting_gap": -1,
+        "labor_share": 0.697417068664571,
+        "depreciation_share": 0.158577954696909,
+        "stock_to_income": 1.70897163981854,
+        "net_surplus_share": 0.144005173623895
+      },
+      {
+        "year": 2003,
+        "factor_income": 5242623,
+        "average_stock": 8945965.5,
+        "accounting_gap": -1,
+        "labor_share": 0.685593070491622,
+        "depreciation_share": 0.156065198661052,
+        "stock_to_income": 1.70639115191003,
+        "net_surplus_share": 0.158341921591539
+      },
+      {
+        "year": 2004,
+        "factor_income": 5601899,
+        "average_stock": 9459828.5,
+        "accounting_gap": -1,
+        "labor_share": 0.671438917409971,
+        "depreciation_share": 0.152083070401662,
+        "stock_to_income": 1.6886824450066,
+        "net_surplus_share": 0.176478190699261
+      },
+      {
+        "year": 2005,
+        "factor_income": 5999866,
+        "average_stock": 10281462.0,
+        "accounting_gap": 0,
+        "labor_share": 0.654805623992269,
+        "depreciation_share": 0.152271734068728,
+        "stock_to_income": 1.71361527074105,
+        "net_surplus_share": 0.192922641939003
+      },
+      {
+        "year": 2006,
+        "factor_income": 6409782,
+        "average_stock": 11163037.5,
+        "accounting_gap": 0,
+        "labor_share": 0.643937812549631,
+        "depreciation_share": 0.15358478650288,
+        "stock_to_income": 1.74156273957523,
+        "net_surplus_share": 0.202477400947489
+      },
+      {
+        "year": 2007,
+        "factor_income": 6626088,
+        "average_stock": 11925272.5,
+        "accounting_gap": 0,
+        "labor_share": 0.65002170209632,
+        "depreciation_share": 0.158044837315774,
+        "stock_to_income": 1.79974556631303,
+        "net_surplus_share": 0.191933460587906
+      },
+      {
+        "year": 2008,
+        "factor_income": 6690261,
+        "average_stock": 12654585.5,
+        "accounting_gap": -1,
+        "labor_share": 0.652331351497348,
+        "depreciation_share": 0.165725970929983,
+        "stock_to_income": 1.89149354561803,
+        "net_surplus_share": 0.181942827043668
+      },
+      {
+        "year": 2009,
+        "factor_income": 6295532,
+        "average_stock": 12876337.5,
+        "accounting_gap": 1,
+        "labor_share": 0.650443044368609,
+        "depreciation_share": 0.177050327120885,
+        "stock_to_income": 2.04531364466101,
+        "net_surplus_share": 0.172506469667694
+      },
+      {
+        "year": 2010,
+        "factor_income": 6648975,
+        "average_stock": 12885656.5,
+        "accounting_gap": 0,
+        "labor_share": 0.62665252914923,
+        "depreciation_share": 0.168972661199659,
+        "stock_to_income": 1.93799141973011,
+        "net_surplus_share": 0.204374809651112
+      },
+      {
+        "year": 2011,
+        "factor_income": 6990215,
+        "average_stock": 13408605.5,
+        "accounting_gap": 0,
+        "labor_share": 0.62554942873717,
+        "depreciation_share": 0.167872232828318,
+        "stock_to_income": 1.91819643601806,
+        "net_surplus_share": 0.206578338434512
+      },
+      {
+        "year": 2012,
+        "factor_income": 7415862,
+        "average_stock": 13983771.0,
+        "accounting_gap": 0,
+        "labor_share": 0.621416364004616,
+        "depreciation_share": 0.166509166432709,
+        "stock_to_income": 1.88565685283788,
+        "net_surplus_share": 0.212074469562675
+      },
+      {
+        "year": 2013,
+        "factor_income": 7691089,
+        "average_stock": 14506318.5,
+        "accounting_gap": 0,
+        "labor_share": 0.620690776039648,
+        "depreciation_share": 0.166789774503975,
+        "stock_to_income": 1.88612022302693,
+        "net_surplus_share": 0.212519449456377
+      },
+      {
+        "year": 2014,
+        "factor_income": 8097031,
+        "average_stock": 15149354.0,
+        "accounting_gap": 1,
+        "labor_share": 0.621575612097817,
+        "depreciation_share": 0.167058765120203,
+        "stock_to_income": 1.87097641098324,
+        "net_surplus_share": 0.211365499279921
+      },
+      {
+        "year": 2015,
+        "factor_income": 8451114,
+        "average_stock": 15653913.5,
+        "accounting_gap": 0,
+        "labor_share": 0.627592173055529,
+        "depreciation_share": 0.166636374802186,
+        "stock_to_income": 1.85228994662715,
+        "net_surplus_share": 0.205771452142286
+      },
+      {
+        "year": 2016,
+        "factor_income": 8561230,
+        "average_stock": 16022053.5,
+        "accounting_gap": 0,
+        "labor_share": 0.636405866913983,
+        "depreciation_share": 0.16831915507468,
+        "stock_to_income": 1.87146630799546,
+        "net_surplus_share": 0.195274978011337
+      },
+      {
+        "year": 2017,
+        "factor_income": 8945544,
+        "average_stock": 16570031.5,
+        "accounting_gap": 0,
+        "labor_share": 0.640273973276527,
+        "depreciation_share": 0.168733505754373,
+        "stock_to_income": 1.85232239649148,
+        "net_surplus_share": 0.190992520969099
+      },
+      {
+        "year": 2018,
+        "factor_income": 9464323,
+        "average_stock": 17279611.5,
+        "accounting_gap": -1,
+        "labor_share": 0.638929588518904,
+        "depreciation_share": 0.1671695904715,
+        "stock_to_income": 1.82576307888055,
+        "net_surplus_share": 0.193900926669557
+      },
+      {
+        "year": 2019,
+        "factor_income": 9870822,
+        "average_stock": 18070991.0,
+        "accounting_gap": 1,
+        "labor_share": 0.642728943952186,
+        "depreciation_share": 0.168648163243142,
+        "stock_to_income": 1.83074834091831,
+        "net_surplus_share": 0.188622791495987
+      },
+      {
+        "year": 2020,
+        "factor_income": 9990786,
+        "average_stock": 18657234.0,
+        "accounting_gap": -1,
+        "labor_share": 0.635595037267338,
+        "depreciation_share": 0.172970875364561,
+        "stock_to_income": 1.86744406295961,
+        "net_surplus_share": 0.191434187460326
+      },
+      {
+        "year": 2021,
+        "factor_income": 11366988,
+        "average_stock": 19875198.5,
+        "accounting_gap": 0,
+        "labor_share": 0.615692917068268,
+        "depreciation_share": 0.159699649546564,
+        "stock_to_income": 1.74850175789752,
+        "net_surplus_share": 0.224607433385168
+      },
+      {
+        "year": 2022,
+        "factor_income": 12338647,
+        "average_stock": 22117365.0,
+        "accounting_gap": 0,
+        "labor_share": 0.615422987625791,
+        "depreciation_share": 0.163019089532264,
+        "stock_to_income": 1.79252757615969,
+        "net_surplus_share": 0.221557922841945
+      },
+      {
+        "year": 2023,
+        "factor_income": 13161378,
+        "average_stock": 23828448.0,
+        "accounting_gap": 0,
+        "labor_share": 0.610306914671093,
+        "depreciation_share": 0.163816129283727,
+        "stock_to_income": 1.81048276251924,
+        "net_surplus_share": 0.22587695604518
+      },
+      {
+        "year": 2024,
+        "factor_income": 13812485,
+        "average_stock": 24805729.5,
+        "accounting_gap": 0,
+        "labor_share": 0.611995813932106,
+        "depreciation_share": 0.165302767749612,
+        "stock_to_income": 1.79589186884185,
+        "net_surplus_share": 0.222701418318282
+      },
+      {
+        "year": 2025,
+        "factor_income": 14366875,
+        "average_stock": 25991772.5,
+        "accounting_gap": 0,
+        "labor_share": 0.613341036237874,
+        "depreciation_share": 0.168284265019359,
+        "stock_to_income": 1.80914586505416,
+        "net_surplus_share": 0.218374698742768
+      }
+    ],
+    "estimate": {
+      "parameters": {
+        "alpha": 0.336230247637048,
+        "annual_depreciation": 0.0892763639125861
+      },
+      "assumed_markup": 1.0,
+      "targets": [
+        {
+          "window": "early",
+          "moment": "labor_share",
+          "weight": 1.0,
+          "target": 0.691929891157581,
+          "fitted": 0.663769752362952,
+          "error": -0.0281601387946286,
+          "weighted_squared_error": 0.000792993416932749,
+          "slope": -1.0
+        },
+        {
+          "window": "early",
+          "moment": "depreciation_share",
+          "weight": 1.0,
+          "target": 0.146347307722491,
+          "fitted": 0.146154123808016,
+          "error": -0.000193183914475471,
+          "weighted_squared_error": 3.73200248120661e-08,
+          "slope": 1.63709763035511
+        },
+        {
+          "window": "late",
+          "moment": "labor_share",
+          "weight": 1.0,
+          "target": 0.635609613568324,
+          "fitted": 0.663769752362952,
+          "error": 0.0281601387946286,
+          "weighted_squared_error": 0.000792993416932749,
+          "slope": -1.0
+        },
+        {
+          "window": "late",
+          "moment": "depreciation_share",
+          "weight": 1.0,
+          "target": 0.166939079110988,
+          "fitted": 0.167108039418656,
+          "error": 0.000168960307667956,
+          "weighted_squared_error": 2.85475855672503e-08,
+          "slope": 1.87180606484241
+        }
+      ],
+      "objective": 0.00158605270147588,
+      "jacobian_rank": 2,
+      "max_scaled_score": 0.0
+    },
+    "validation": {
+      "untargeted_train_labor_share_sd": {
+        "observed": 0.0312543119423193,
+        "fitted": 0,
+        "error": -0.0312543119423193
+      },
+      "holdout": [
+        {
+          "year": 2021,
+          "labor_share": {
+            "actual": 0.615692917068268,
+            "fitted": 0.663769752362952,
+            "error": 0.0480768352946842
+          },
+          "depreciation_share": {
+            "actual": 0.159699649546564,
+            "fitted": 0.156099879239855,
+            "error": -0.00359977030670875
+          },
+          "net_surplus_share": {
+            "actual": 0.224607433385168,
+            "fitted": 0.180130368397192,
+            "error": -0.0444770649879754
+          }
+        },
+        {
+          "year": 2022,
+          "labor_share": {
+            "actual": 0.615422987625791,
+            "fitted": 0.663769752362952,
+            "error": 0.0483467647371617
+          },
+          "depreciation_share": {
+            "actual": 0.163019089532264,
+            "fitted": 0.160030344212578,
+            "error": -0.0029887453196858
+          },
+          "net_surplus_share": {
+            "actual": 0.221557922841945,
+            "fitted": 0.176199903424469,
+            "error": -0.0453580194174759
+          }
+        },
+        {
+          "year": 2023,
+          "labor_share": {
+            "actual": 0.610306914671093,
+            "fitted": 0.663769752362952,
+            "error": 0.0534628376918595
+          },
+          "depreciation_share": {
+            "actual": 0.163816129283727,
+            "fitted": 0.161633317964132,
+            "error": -0.00218281131959478
+          },
+          "net_surplus_share": {
+            "actual": 0.22587695604518,
+            "fitted": 0.174596929672915,
+            "error": -0.0512800263722647
+          }
+        },
+        {
+          "year": 2024,
+          "labor_share": {
+            "actual": 0.611995813932106,
+            "fitted": 0.663769752362952,
+            "error": 0.0517739384308468
+          },
+          "depreciation_share": {
+            "actual": 0.165302767749612,
+            "fitted": 0.160330696030379,
+            "error": -0.00497207171923283
+          },
+          "net_surplus_share": {
+            "actual": 0.222701418318282,
+            "fitted": 0.175899551606668,
+            "error": -0.046801866711614
+          }
+        },
+        {
+          "year": 2025,
+          "labor_share": {
+            "actual": 0.613341036237874,
+            "fitted": 0.663769752362952,
+            "error": 0.0504287161250788
+          },
+          "depreciation_share": {
+            "actual": 0.168284265019359,
+            "fitted": 0.161513964619526,
+            "error": -0.00677030039983311
+          },
+          "net_surplus_share": {
+            "actual": 0.218374698742768,
+            "fitted": 0.174716283017522,
+            "error": -0.0436584157252457
+          }
+        }
+      ],
+      "holdout_errors": {
+        "labor_share": {
+          "mean_error": 0.0504178184559262,
+          "rmse": 0.0504592169523739
+        },
+        "depreciation_share": {
+          "mean_error": -0.00410273981301106,
+          "rmse": 0.00440940074815461
+        },
+        "net_surplus_share": {
+          "mean_error": -0.0463150786429151,
+          "rmse": 0.0463932588454205
+        }
+      },
+      "conditional_on": [
+        "factor_income",
+        "average_stock"
+      ],
+      "surplus_is_accounting_residual": true
+    },
+    "uncertainty": {
+      "method": "circular_blocks_within_window",
+      "block_years": 3,
+      "draws": 499,
+      "seed": 2601,
+      "percentile_95": {
+        "alpha": [
+          0.330522088484969,
+          0.342403135746708
+        ],
+        "annual_depreciation": [
+          0.0880014751962565,
+          0.0907047350056435
+        ]
+      }
+    },
+    "alternative_estimates": {
+      "late_weight_x4": {
+        "parameters": {
+          "alpha": 0.353126330913825,
+          "annual_depreciation": 0.0892195326053548
+        },
+        "assumed_markup": 1.0,
+        "targets": [
+          {
+            "window": "early",
+            "moment": "labor_share",
+            "weight": 1.0,
+            "target": 0.691929891157581,
+            "fitted": 0.646873669086175,
+            "error": -0.0450562220714058,
+            "weighted_squared_error": 0.00203006314734784,
+            "slope": -1.0
+          },
+          {
+            "window": "early",
+            "moment": "depreciation_share",
+            "weight": 1.0,
+            "target": 0.146347307722491,
+            "fitted": 0.146061085409617,
+            "error": -0.000286222312873779,
+            "weighted_squared_error": 8.19232123868154e-08,
+            "slope": 1.63709763035511
+          },
+          {
+            "window": "late",
+            "moment": "labor_share",
+            "weight": 4.0,
+            "target": 0.635609613568324,
+            "fitted": 0.646873669086175,
+            "error": 0.0112640555178515,
+            "weighted_squared_error": 0.000507515786836959,
+            "slope": -1.0
+          },
+          {
+            "window": "late",
+            "moment": "depreciation_share",
+            "weight": 4.0,
+            "target": 0.166939079110988,
+            "fitted": 0.167001662233108,
+            "error": 6.25831221195282e-05,
+            "weighted_squared_error": 1.56665886969111e-08,
+            "slope": 1.87180606484241
+          }
+        ],
+        "objective": 0.00253767652398588,
+        "jacobian_rank": 2,
+        "max_scaled_score": 0.0
+      },
+      "markup": {
+        "parameters": {
+          "alpha": 0.203476297164457,
+          "annual_depreciation": 0.0892763639125861
+        },
+        "assumed_markup": 1.2,
+        "targets": [
+          {
+            "window": "early",
+            "moment": "labor_share",
+            "weight": 1.0,
+            "target": 0.691929891157581,
+            "fitted": 0.663769752362952,
+            "error": -0.0281601387946286,
+            "weighted_squared_error": 0.000792993416932749,
+            "slope": -0.833333333333333
+          },
+          {
+            "window": "early",
+            "moment": "depreciation_share",
+            "weight": 1.0,
+            "target": 0.146347307722491,
+            "fitted": 0.146154123808016,
+            "error": -0.000193183914475471,
+            "weighted_squared_error": 3.73200248120661e-08,
+            "slope": 1.63709763035511
+          },
+          {
+            "window": "late",
+            "moment": "labor_share",
+            "weight": 1.0,
+            "target": 0.635609613568324,
+            "fitted": 0.663769752362952,
+            "error": 0.0281601387946286,
+            "weighted_squared_error": 0.000792993416932749,
+            "slope": -0.833333333333333
+          },
+          {
+            "window": "late",
+            "moment": "depreciation_share",
+            "weight": 1.0,
+            "target": 0.166939079110988,
+            "fitted": 0.167108039418656,
+            "error": 0.000168960307667956,
+            "weighted_squared_error": 2.85475855672503e-08,
+            "slope": 1.87180606484241
+          }
+        ],
+        "objective": 0.00158605270147588,
+        "jacobian_rank": 2,
+        "max_scaled_score": 0.0
+      }
+    },
+    "identification": {
+      "at_fixed_markup": "Four share moments, two parameters, rank two.",
+      "free_markup": "Only (1-alpha)/markup and annual depreciation are identified.",
+      "limitations": [
+        "Nominal current-cost stocks mix price and asset-composition changes.",
+        "Constant shares omit rents, changing technology and sectoral shifts.",
+        "Block percentiles condition on the selected windows and data vintage.",
+        "Only alpha and depreciation enter the teaching OLG from these estimates.",
+        "Policy rankings are conditional model comparisons, not causal estimates."
+      ]
+    },
+    "policy": {
+      "cases": {
+        "estimated": {
+          "annual_parameters": {
+            "alpha": 0.336230247637048,
+            "annual_depreciation": 0.0892763639125861
+          },
+          "years_per_period": 25,
+          "period_depreciation": 0.903469356775726,
+          "model": {
+            "kind": "olg.diamond",
+            "periods": 1,
+            "parameters": {
+              "productivity": "6",
+              "alpha": "336230247637/1000000000000",
+              "beta": "1",
+              "depreciation": "112933669597/125000000000",
+              "population_growth": "1/4",
+              "initial_capital": "8",
+              "payroll_tax": "3/20",
+              "baseline_tax": "1/10"
+            }
+          },
+          "candidate": {
+            "baseline": {
+              "tax_rate": 0.1,
+              "path": [
+                {
+                  "t": 0,
+                  "workers": 1.0,
+                  "retirees": 0.8,
+                  "capital": 8.0,
+                  "output": 12.07250573405461,
+                  "wage": 8.013364141494327,
+                  "rental": 0.5073926990700355,
+                  "gross_return": 0.6039233422940355,
+                  "contribution": 0.8013364141494327,
+                  "benefit": 1.0016705176867908,
+                  "saving": 3.3068980620086177,
+                  "gross_investment": 2.5346529162166176,
+                  "net_investment": -4.693101937991383,
+                  "young_consumption": 3.9051296653362764,
+                  "old_consumption": 7.040903940627146,
+                  "next_capital": 2.645518449606894,
+                  "next_wage": 5.523694073573816,
+                  "next_gross_return": 1.1541713198634753,
+                  "next_benefit": 0.690461759196727,
+                  "retirement_consumption": 4.507188660079182,
+                  "W": 2.8679645898719817
+                }
+              ],
+              "steady": {
+                "capital": 1.505294561609903,
+                "output": 6.884508949425008,
+                "wage": 4.5697288005006955,
+                "rental": 1.5377589263649971,
+                "gross_return": 1.6342895695889972,
+                "contribution": 0.45697288005006953,
+                "benefit": 0.5712161000625869,
+                "saving": 1.8816182020123786,
+                "gross_investment": 1.7363111497385857,
+                "net_investment": 0.37632364040247573,
+                "young_consumption": 2.231137718438247,
+                "old_consumption": 3.64632510156022,
+                "next_capital": 1.505294561609903,
+                "next_wage": 4.5697288005006955,
+                "next_gross_return": 1.6342895695889972,
+                "next_benefit": 0.5712161000625869,
+                "retirement_consumption": 3.64632510156022,
+                "W": 2.0962314819298657
+              }
+            },
+            "policy": {
+              "tax_rate": 0.15,
+              "path": [
+                {
+                  "t": 0,
+                  "workers": 1.0,
+                  "retirees": 0.8,
+                  "capital": 8.0,
+                  "output": 12.07250573405461,
+                  "wage": 8.013364141494327,
+                  "rental": 0.5073926990700355,
+                  "gross_return": 0.6039233422940355,
+                  "contribution": 1.202004621224149,
+                  "benefit": 1.5025057765301861,
+                  "saving": 2.9969032478313156,
+                  "gross_investment": 2.2246581020393155,
+                  "net_investment": -5.003096752168684,
+                  "young_consumption": 3.814456272438862,
+                  "old_consumption": 7.541739199470541,
+                  "next_capital": 2.3975225982650525,
+                  "next_wage": 5.343876565978999,
+                  "next_gross_return": 1.2255802693679052,
+                  "next_benefit": 1.0019768561210622,
+                  "retirement_consumption": 4.674922345867716,
+                  "W": 2.881010683064967
+                }
+              ],
+              "steady": {
+                "capital": 1.295825026967243,
+                "output": 6.546252338302924,
+                "wage": 4.345204293501042,
+                "rental": 1.6985688646199626,
+                "gross_return": 1.7950995078439627,
+                "contribution": 0.6517806440251562,
+                "benefit": 0.8147258050314453,
+                "saving": 1.619781283709054,
+                "gross_investment": 1.4946944603501486,
+                "net_investment": 0.3239562567418108,
+                "young_consumption": 2.0736423657668315,
+                "old_consumption": 3.72239439023243,
+                "next_capital": 1.295825026967243,
+                "next_wage": 4.345204293501042,
+                "next_gross_return": 1.7950995078439627,
+                "next_benefit": 0.8147258050314453,
+                "retirement_consumption": 3.72239439023243,
+                "W": 2.0436737725063296
+              }
+            },
+            "comparison": {
+              "initial_old": {
+                "delta_old_consumption": 0.5008352588433954,
+                "delta_W": 0.0687162558964275,
+                "consumption_equivalent": 0.07113223856861554
+              },
+              "cohorts": [
+                {
+                  "birth": 0,
+                  "delta_capital": 0.0,
+                  "delta_output": 0.0,
+                  "delta_saving": -0.3099948141773019,
+                  "delta_young_consumption": -0.09067339289741444,
+                  "delta_retirement_consumption": 0.1677336857885339,
+                  "delta_W": 0.013046093192985737,
+                  "consumption_equivalent": 0.006544367999900438
+                }
+              ],
+              "steady": {
+                "delta_capital": -0.20946953464265988,
+                "delta_output": -0.3382566111220844,
+                "delta_saving": -0.26183691830332484,
+                "delta_young_consumption": -0.15749535267141543,
+                "delta_retirement_consumption": 0.07606928867220998,
+                "delta_W": -0.05255770942353618,
+                "consumption_equivalent": -0.025936570443225955
+              }
+            }
+          },
+          "equation_residual": 1.7732769939795946e-16,
+          "consumption_equivalent": {
+            "initial_old": 0.07113223856861554,
+            "birth_0": 0.006544367999900438,
+            "steady": -0.025936570443225955
+          },
+          "preferred": {
+            "initial_old": "policy",
+            "birth_0": "policy",
+            "steady": "baseline"
+          }
+        },
+        "late_weight_x4": {
+          "annual_parameters": {
+            "alpha": 0.353126330913825,
+            "annual_depreciation": 0.0892195326053548
+          },
+          "years_per_period": 25,
+          "period_depreciation": 0.903318650446297,
+          "model": {
+            "kind": "olg.diamond",
+            "periods": 1,
+            "parameters": {
+              "productivity": "6",
+              "alpha": "176563165457/500000000000",
+              "beta": "1",
+              "depreciation": "451659325223/500000000000",
+              "population_growth": "1/4",
+              "initial_capital": "8",
+              "payroll_tax": "3/20",
+              "baseline_tax": "1/10"
+            }
+          },
+          "candidate": {
+            "baseline": {
+              "tax_rate": 0.1,
+              "path": [
+                {
+                  "t": 0,
+                  "workers": 1.0,
+                  "retirees": 0.8,
+                  "capital": 8.0,
+                  "output": 12.504205543347048,
+                  "wage": 8.088641318830405,
+                  "rental": 0.5519455280645803,
+                  "gross_return": 0.6486268776185804,
+                  "contribution": 0.8088641318830405,
+                  "benefit": 1.0110801648538006,
+                  "saving": 3.3568896019374415,
+                  "gross_investment": 2.5834388055054416,
+                  "net_investment": -4.643110398062558,
+                  "young_consumption": 3.9228875850099234,
+                  "old_consumption": 7.497348941039604,
+                  "next_capital": 2.6855116815499533,
+                  "next_wage": 5.501377799373654,
+                  "next_gross_return": 1.2149729247951109,
+                  "next_benefit": 0.6876722249217068,
+                  "retirement_consumption": 4.766202202801936,
+                  "W": 2.9283778153321283
+                }
+              ],
+              "steady": {
+                "capital": 1.475263398289131,
+                "output": 6.883091473416644,
+                "wage": 4.452490636063586,
+                "rental": 1.6475707593449656,
+                "gross_return": 1.7442521088989655,
+                "contribution": 0.44524906360635863,
+                "benefit": 0.5565613295079482,
+                "saving": 1.8440792478614136,
+                "gross_investment": 1.7014487915672003,
+                "net_investment": 0.36881584957228275,
+                "young_consumption": 2.163162324595814,
+                "old_consumption": 3.773100446567037,
+                "next_capital": 1.475263398289131,
+                "next_wage": 4.452490636063586,
+                "next_gross_return": 1.7442521088989655,
+                "next_benefit": 0.5565613295079482,
+                "retirement_consumption": 3.773100446567037,
+                "W": 2.0994682532948787
+              }
+            },
+            "policy": {
+              "tax_rate": 0.15,
+              "path": [
+                {
+                  "t": 0,
+                  "workers": 1.0,
+                  "retirees": 0.8,
+                  "capital": 8.0,
+                  "output": 12.504205543347048,
+                  "wage": 8.088641318830405,
+                  "rental": 0.5519455280645803,
+                  "gross_return": 0.6486268776185804,
+                  "contribution": 1.2132961978245609,
+                  "benefit": 1.5166202472807009,
+                  "saving": 3.050113849537182,
+                  "gross_investment": 2.2766630531051817,
+                  "net_investment": -4.949886150462818,
+                  "young_consumption": 3.8252312714686627,
+                  "old_consumption": 8.002889023466505,
+                  "next_capital": 2.4400910796297453,
+                  "next_wage": 5.318314262568301,
+                  "next_gross_return": 1.2864940149928743,
+                  "next_benefit": 0.9971839242315566,
+                  "retirement_consumption": 4.921137136708017,
+                  "W": 2.9351585577257664
+                }
+              ],
+              "steady": {
+                "capital": 1.2702446030213006,
+                "output": 6.52884881609368,
+                "wage": 4.2233403885743055,
+                "rental": 1.8150113938966392,
+                "gross_return": 1.9116927434506392,
+                "contribution": 0.6335010582861459,
+                "benefit": 0.7918763228576823,
+                "saving": 1.5878057537766257,
+                "gross_investment": 1.4649967912928412,
+                "net_investment": 0.31756115075532515,
+                "young_consumption": 2.002033576511534,
+                "old_consumption": 3.82727306036163,
+                "next_capital": 1.2702446030213006,
+                "next_wage": 4.2233403885743055,
+                "next_gross_return": 1.9116927434506392,
+                "next_benefit": 0.7918763228576823,
+                "retirement_consumption": 3.82727306036163,
+                "W": 2.0363160071569877
+              }
+            },
+            "comparison": {
+              "initial_old": {
+                "delta_old_consumption": 0.5055400824269003,
+                "delta_W": 0.06525312089478572,
+                "consumption_equivalent": 0.06742917882074737
+              },
+              "cohorts": [
+                {
+                  "birth": 0,
+                  "delta_capital": 0.0,
+                  "delta_output": 0.0,
+                  "delta_saving": -0.30677575240025967,
+                  "delta_young_consumption": -0.0976563135412606,
+                  "delta_retirement_consumption": 0.1549349339060817,
+                  "delta_W": 0.006780742393638111,
+                  "consumption_equivalent": 0.003396125005923809
+                }
+              ],
+              "steady": {
+                "delta_capital": -0.2050187952678304,
+                "delta_output": -0.3542426573229645,
+                "delta_saving": -0.256273494084788,
+                "delta_young_consumption": -0.16112874808427988,
+                "delta_retirement_consumption": 0.054172613794592844,
+                "delta_W": -0.06315224613789072,
+                "consumption_equivalent": -0.031082803304200685
+              }
+            }
+          },
+          "equation_residual": 1.6295890462255968e-16,
+          "consumption_equivalent": {
+            "initial_old": 0.06742917882074737,
+            "birth_0": 0.003396125005923809,
+            "steady": -0.031082803304200685
+          },
+          "preferred": {
+            "initial_old": "policy",
+            "birth_0": "policy",
+            "steady": "baseline"
+          }
+        },
+        "low_alpha_draw": {
+          "annual_parameters": {
+            "alpha": 0.330522088484969,
+            "annual_depreciation": 0.0879041116032125
+          },
+          "years_per_period": 25,
+          "period_depreciation": 0.899766602874467,
+          "model": {
+            "kind": "olg.diamond",
+            "periods": 1,
+            "parameters": {
+              "productivity": "6",
+              "alpha": "66104417697/200000000000",
+              "beta": "1",
+              "depreciation": "449883301437/500000000000",
+              "population_growth": "1/4",
+              "initial_capital": "8",
+              "payroll_tax": "3/20",
+              "baseline_tax": "1/10"
+            }
+          },
+          "candidate": {
+            "baseline": {
+              "tax_rate": 0.1,
+              "path": [
+                {
+                  "t": 0,
+                  "workers": 1.0,
+                  "retirees": 0.8,
+                  "capital": 8.0,
+                  "output": 11.930054810801554,
+                  "wage": 7.986908178994902,
+                  "rental": 0.4928933289758314,
+                  "gross_return": 0.5931267261018314,
+                  "contribution": 0.7986908178994903,
+                  "benefit": 0.9983635223743628,
+                  "saving": 3.290244899245822,
+                  "gross_investment": 2.4883777222378223,
+                  "net_investment": -4.709755100754178,
+                  "young_consumption": 3.89797246184959,
+                  "old_consumption": 6.9296307833926765,
+                  "next_capital": 2.6321959193966578,
+                  "next_wage": 5.531105676677185,
+                  "next_gross_return": 1.137661432735488,
+                  "next_benefit": 0.6913882095846481,
+                  "retirement_consumption": 4.434572935711282,
+                  "W": 2.8498878534083567
+                }
+              ],
+              "steady": {
+                "capital": 1.5150937532054995,
+                "output": 6.883201657317911,
+                "wage": 4.6081514700777815,
+                "rental": 1.5015903685344765,
+                "gross_return": 1.6018237656604764,
+                "contribution": 0.46081514700777815,
+                "benefit": 0.5760189337597227,
+                "saving": 1.8938671915068743,
+                "gross_investment": 1.7420041976587057,
+                "net_investment": 0.3787734383013749,
+                "young_consumption": 2.2534691315631292,
+                "old_consumption": 3.609660410120095,
+                "next_capital": 1.5150937532054995,
+                "next_wage": 4.6081514700777815,
+                "next_gross_return": 1.6018237656604764,
+                "next_benefit": 0.5760189337597227,
+                "retirement_consumption": 3.609660410120095,
+                "W": 2.09608456375866
+              }
+            },
+            "policy": {
+              "tax_rate": 0.15,
+              "path": [
+                {
+                  "t": 0,
+                  "workers": 1.0,
+                  "retirees": 0.8,
+                  "capital": 8.0,
+                  "output": 11.930054810801554,
+                  "wage": 7.986908178994902,
+                  "rental": 0.4928933289758314,
+                  "gross_return": 0.5931267261018314,
+                  "contribution": 1.1980362268492353,
+                  "benefit": 1.4975452835615441,
+                  "saving": 2.97935641395324,
+                  "gross_investment": 2.17748923694524,
+                  "net_investment": -5.02064358604676,
+                  "young_consumption": 3.8095155381924273,
+                  "old_consumption": 7.428812544579858,
+                  "next_capital": 2.3834851311625918,
+                  "next_wage": 5.352597030583136,
+                  "next_gross_return": 1.2089392430085184,
+                  "next_benefit": 1.003611943234338,
+                  "retirement_consumption": 4.605472830971541,
+                  "W": 2.8647473678952915
+                }
+              ],
+              "steady": {
+                "capital": 1.3041982463276376,
+                "output": 6.550506197739031,
+                "wage": 4.38541920862839,
+                "rental": 1.6600904005254526,
+                "gross_return": 1.7603237976514527,
+                "contribution": 0.6578128812942585,
+                "benefit": 0.8222661016178232,
+                "saving": 1.630247807909547,
+                "gross_investment": 1.4995235871543562,
+                "net_investment": 0.3260495615819094,
+                "young_consumption": 2.0973585194245845,
+                "old_consumption": 3.692030113950113,
+                "next_capital": 1.3041982463276376,
+                "next_wage": 4.38541920862839,
+                "next_gross_return": 1.7603237976514527,
+                "next_benefit": 0.8222661016178232,
+                "retirement_consumption": 3.692030113950113,
+                "W": 2.046855178230196
+              }
+            },
+            "comparison": {
+              "initial_old": {
+                "delta_old_consumption": 0.4991817611871814,
+                "delta_W": 0.06955949315080516,
+                "consumption_equivalent": 0.07203583809739242
+              },
+              "cohorts": [
+                {
+                  "birth": 0,
+                  "delta_capital": 0.0,
+                  "delta_output": 0.0,
+                  "delta_saving": -0.3108884852925827,
+                  "delta_young_consumption": -0.08845692365716247,
+                  "delta_retirement_consumption": 0.1708998952602596,
+                  "delta_W": 0.014859514486934797,
+                  "consumption_equivalent": 0.00745742637233805
+                }
+              ],
+              "steady": {
+                "delta_capital": -0.21089550687786188,
+                "delta_output": -0.3326954595788795,
+                "delta_saving": -0.26361938359732734,
+                "delta_young_consumption": -0.15611061213854438,
+                "delta_retirement_consumption": 0.08236970383001804,
+                "delta_W": -0.04922938552846433,
+                "consumption_equivalent": -0.024314221598080155
+              }
+            }
+          },
+          "equation_residual": 2.1275012086803977e-16,
+          "consumption_equivalent": {
+            "initial_old": 0.07203583809739242,
+            "birth_0": 0.00745742637233805,
+            "steady": -0.024314221598080155
+          },
+          "preferred": {
+            "initial_old": "policy",
+            "birth_0": "policy",
+            "steady": "baseline"
+          }
+        },
+        "high_alpha_draw": {
+          "annual_parameters": {
+            "alpha": 0.342403135746708,
+            "annual_depreciation": 0.0898968418323905
+          },
+          "years_per_period": 25,
+          "period_depreciation": 0.905100147896017,
+          "model": {
+            "kind": "olg.diamond",
+            "periods": 1,
+            "parameters": {
+              "productivity": "6",
+              "alpha": "342403135747/1000000000000",
+              "beta": "1",
+              "depreciation": "113137518487/125000000000",
+              "population_growth": "1/4",
+              "initial_capital": "8",
+              "payroll_tax": "3/20",
+              "baseline_tax": "1/10"
+            }
+          },
+          "candidate": {
+            "baseline": {
+              "tax_rate": 0.1,
+              "path": [
+                {
+                  "t": 0,
+                  "workers": 1.0,
+                  "retirees": 0.8,
+                  "capital": 8.0,
+                  "output": 12.22846919336546,
+                  "wage": 8.041402996171538,
+                  "rental": 0.5233832746492402,
+                  "gross_return": 0.6182831267532402,
+                  "contribution": 0.8041402996171538,
+                  "benefit": 1.0051753745214422,
+                  "saving": 3.325129012843858,
+                  "gross_investment": 2.565930196011858,
+                  "net_investment": -4.674870987156142,
+                  "young_consumption": 3.9121336837105263,
+                  "old_consumption": 7.1880066420538435,
+                  "next_capital": 2.6601032102750866,
+                  "next_wage": 5.515660903723134,
+                  "next_gross_return": 1.1745351394690937,
+                  "next_benefit": 0.6894576129653918,
+                  "retirement_consumption": 4.594938481818683,
+                  "W": 2.889038291964438
+                }
+              ],
+              "steady": {
+                "capital": 1.494547525855501,
+                "output": 6.884999754915042,
+                "wage": 4.5275542492148055,
+                "rental": 1.577364028186926,
+                "gross_return": 1.672263880290926,
+                "contribution": 0.4527554249214806,
+                "benefit": 0.5659442811518507,
+                "saving": 1.8681844073193763,
+                "gross_investment": 1.7263520681532902,
+                "net_investment": 0.37363688146387525,
+                "young_consumption": 2.2066144169739488,
+                "old_consumption": 3.6900415872347545,
+                "next_capital": 1.494547525855501,
+                "next_wage": 4.5275542492148055,
+                "next_gross_return": 1.672263880290926,
+                "next_benefit": 0.5659442811518507,
+                "retirement_consumption": 3.6900415872347545,
+                "W": 2.097097131134242
+              }
+            },
+            "policy": {
+              "tax_rate": 0.15,
+              "path": [
+                {
+                  "t": 0,
+                  "workers": 1.0,
+                  "retirees": 0.8,
+                  "capital": 8.0,
+                  "output": 12.22846919336546,
+                  "wage": 8.041402996171538,
+                  "rental": 0.5233832746492402,
+                  "gross_return": 0.6182831267532402,
+                  "contribution": 1.2062104494257309,
+                  "benefit": 1.5077630617821633,
+                  "saving": 3.0162278533350873,
+                  "gross_investment": 2.257029036503087,
+                  "net_investment": -4.983772146664913,
+                  "young_consumption": 3.8189646934107206,
+                  "old_consumption": 7.690594329314565,
+                  "next_capital": 2.41298228266807,
+                  "next_wage": 5.334561407397869,
+                  "next_gross_return": 1.2460251155196258,
+                  "next_benefit": 1.0002302638871003,
+                  "retirement_consumption": 4.758525923272465,
+                  "W": 2.899917303515657
+                }
+              ],
+              "steady": {
+                "capital": 1.286668595535297,
+                "output": 6.540831963312968,
+                "wage": 4.301230588680401,
+                "rental": 1.7406202206255121,
+                "gross_return": 1.8355200727295122,
+                "contribution": 0.6451845883020602,
+                "benefit": 0.8064807353775753,
+                "saving": 1.6083357444191213,
+                "gross_investment": 1.4862310849959601,
+                "net_investment": 0.32166714888382425,
+                "young_consumption": 2.0477102559592195,
+                "old_consumption": 3.758613277947235,
+                "next_capital": 1.286668595535297,
+                "next_wage": 4.301230588680401,
+                "next_gross_return": 1.8355200727295122,
+                "next_benefit": 0.8064807353775753,
+                "retirement_consumption": 3.758613277947235,
+                "W": 2.0407723009045236
+              }
+            },
+            "comparison": {
+              "initial_old": {
+                "delta_old_consumption": 0.5025876872607211,
+                "delta_W": 0.06758417355939304,
+                "consumption_equivalent": 0.06992031480887945
+              },
+              "cohorts": [
+                {
+                  "birth": 0,
+                  "delta_capital": 0.0,
+                  "delta_output": 0.0,
+                  "delta_saving": -0.30890115950877095,
+                  "delta_young_consumption": -0.09316899029980595,
+                  "delta_retirement_consumption": 0.16358744145378282,
+                  "delta_W": 0.01087901155121895,
+                  "consumption_equivalent": 0.0054543267478866534
+                }
+              ],
+              "steady": {
+                "delta_capital": -0.20787893032020402,
+                "delta_output": -0.3441677916020749,
+                "delta_saving": -0.25984866290025505,
+                "delta_young_consumption": -0.158904161014729,
+                "delta_retirement_consumption": 0.06857169071248008,
+                "delta_W": -0.05632483022971842,
+                "consumption_equivalent": -0.027769550942573502
+              }
+            }
+          },
+          "equation_residual": 2.155511089493416e-16,
+          "consumption_equivalent": {
+            "initial_old": 0.06992031480887945,
+            "birth_0": 0.0054543267478866534,
+            "steady": -0.027769550942573502
+          },
+          "preferred": {
+            "initial_old": "policy",
+            "birth_0": "policy",
+            "steady": "baseline"
+          }
+        },
+        "markup": {
+          "annual_parameters": {
+            "alpha": 0.203476297164457,
+            "annual_depreciation": 0.0892763639125861
+          },
+          "years_per_period": 25,
+          "period_depreciation": 0.903469356775726,
+          "model": {
+            "kind": "olg.diamond",
+            "periods": 1,
+            "parameters": {
+              "productivity": "6",
+              "alpha": "50869074291/250000000000",
+              "beta": "1",
+              "depreciation": "112933669597/125000000000",
+              "population_growth": "1/4",
+              "initial_capital": "8",
+              "payroll_tax": "3/20",
+              "baseline_tax": "1/10"
+            }
+          },
+          "candidate": {
+            "baseline": {
+              "tax_rate": 0.1,
+              "path": [
+                {
+                  "t": 0,
+                  "workers": 1.0,
+                  "retirees": 0.8,
+                  "capital": 8.0,
+                  "output": 9.160278061626526,
+                  "wage": 7.296378600654138,
+                  "rental": 0.23298743262154864,
+                  "gross_return": 0.32951807584554865,
+                  "contribution": 0.7296378600654138,
+                  "benefit": 0.9120473250817672,
+                  "saving": 2.8060226352555695,
+                  "gross_investment": 2.0337774894635694,
+                  "net_investment": -5.1939773647444305,
+                  "young_consumption": 3.7607181053331544,
+                  "old_consumption": 4.207228083537253,
+                  "next_capital": 2.2448181082044556,
+                  "next_wage": 5.6338722611911285,
+                  "next_gross_return": 0.7376530576725793,
+                  "next_benefit": 0.7042340326488911,
+                  "retirement_consumption": 2.7741052094436305,
+                  "W": 2.3449381727811773
+                }
+              ],
+              "steady": {
+                "capital": 1.6133328253431614,
+                "output": 6.613298942575299,
+                "wage": 5.267649361701481,
+                "rental": 0.8340805813503449,
+                "gross_return": 0.9306112245743449,
+                "contribution": 0.5267649361701481,
+                "benefit": 0.6584561702126851,
+                "saving": 2.0166660316789518,
+                "gross_investment": 1.860929976314183,
+                "net_investment": 0.40333320633579034,
+                "young_consumption": 2.7242183938523805,
+                "old_consumption": 2.535188215510919,
+                "next_capital": 1.6133328253431614,
+                "next_wage": 5.267649361701481,
+                "next_gross_return": 0.9306112245743449,
+                "next_benefit": 0.6584561702126851,
+                "retirement_consumption": 2.535188215510919,
+                "W": 1.932449440064987
+              }
+            },
+            "policy": {
+              "tax_rate": 0.15,
+              "path": [
+                {
+                  "t": 0,
+                  "workers": 1.0,
+                  "retirees": 0.8,
+                  "capital": 8.0,
+                  "output": 9.160278061626526,
+                  "wage": 7.296378600654138,
+                  "rental": 0.23298743262154864,
+                  "gross_return": 0.32951807584554865,
+                  "contribution": 1.0944567900981206,
+                  "benefit": 1.368070987622651,
+                  "saving": 2.4640131941296066,
+                  "gross_investment": 1.6917680483376067,
+                  "net_investment": -5.535986805870393,
+                  "young_consumption": 3.7379086164264104,
+                  "old_consumption": 4.663251746078137,
+                  "next_capital": 1.9712105553036854,
+                  "next_wage": 5.4868253583167,
+                  "next_gross_return": 0.8075857222483109,
+                  "next_benefit": 1.0287797546843813,
+                  "retirement_consumption": 3.0186816296949073,
+                  "W": 2.423346451164581
+                }
+              ],
+              "steady": {
+                "capital": 1.367245907441201,
+                "output": 6.394297231217752,
+                "wage": 5.093209307643547,
+                "rental": 0.951612227539368,
+                "gross_return": 1.048142870763368,
+                "contribution": 0.763981396146532,
+                "benefit": 0.954976745183165,
+                "saving": 1.7090573843015011,
+                "gross_investment": 1.5770762574108204,
+                "net_investment": 0.3418114768603002,
+                "young_consumption": 2.620170527195514,
+                "old_consumption": 2.746313058264273,
+                "next_capital": 1.367245907441201,
+                "next_wage": 5.093209307643547,
+                "next_gross_return": 1.048142870763368,
+                "next_benefit": 0.954976745183165,
+                "retirement_consumption": 2.746313058264273,
+                "W": 1.973498708413047
+              }
+            },
+            "comparison": {
+              "initial_old": {
+                "delta_old_consumption": 0.4560236625408836,
+                "delta_W": 0.10290898599204841,
+                "consumption_equivalent": 0.10839052542106983
+              },
+              "cohorts": [
+                {
+                  "birth": 0,
+                  "delta_capital": 0.0,
+                  "delta_output": 0.0,
+                  "delta_saving": -0.34200944112596277,
+                  "delta_young_consumption": -0.022809488906744103,
+                  "delta_retirement_consumption": 0.24457642025127704,
+                  "delta_W": 0.07840827838340315,
+                  "consumption_equivalent": 0.03998276322279833
+                }
+              ],
+              "steady": {
+                "delta_capital": -0.24608691790196047,
+                "delta_output": -0.21900171135754629,
+                "delta_saving": -0.3076086473774506,
+                "delta_young_consumption": -0.10404786665686702,
+                "delta_retirement_consumption": 0.21112484275335425,
+                "delta_W": 0.041049268348060115,
+                "consumption_equivalent": 0.020736712939308278
+              }
+            }
+          },
+          "equation_residual": 2.26958881482129e-16,
+          "consumption_equivalent": {
+            "initial_old": 0.10839052542106983,
+            "birth_0": 0.03998276322279833,
+            "steady": 0.020736712939308278
+          },
+          "preferred": {
+            "initial_old": "policy",
+            "birth_0": "policy",
+            "steady": "policy"
+          }
+        },
+        "alternative_period": {
+          "annual_parameters": {
+            "alpha": 0.336230247637048,
+            "annual_depreciation": 0.0892763639125861
+          },
+          "years_per_period": 15,
+          "period_depreciation": 0.754077015894047,
+          "model": {
+            "kind": "olg.diamond",
+            "periods": 1,
+            "parameters": {
+              "productivity": "6",
+              "alpha": "336230247637/1000000000000",
+              "beta": "1",
+              "depreciation": "377038507947/500000000000",
+              "population_growth": "1/4",
+              "initial_capital": "8",
+              "payroll_tax": "3/20",
+              "baseline_tax": "1/10"
+            }
+          },
+          "candidate": {
+            "baseline": {
+              "tax_rate": 0.1,
+              "path": [
+                {
+                  "t": 0,
+                  "workers": 1.0,
+                  "retirees": 0.8,
+                  "capital": 8.0,
+                  "output": 12.07250573405461,
+                  "wage": 8.013364141494327,
+                  "rental": 0.5073926990700355,
+                  "gross_return": 0.7533156831760355,
+                  "contribution": 0.8013364141494327,
+                  "benefit": 1.0016705176867908,
+                  "saving": 3.338935382172482,
+                  "gross_investment": 1.3715515093244819,
+                  "net_investment": -4.661064617827518,
+                  "young_consumption": 3.8730923451724117,
+                  "old_consumption": 8.534827349447147,
+                  "next_capital": 2.6711483057379857,
+                  "next_wage": 5.541629454670063,
+                  "next_gross_return": 1.296816722079964,
+                  "next_benefit": 0.6927036818337579,
+                  "retirement_consumption": 5.022690919379488,
+                  "W": 2.9680190733695313
+                }
+              ],
+              "steady": {
+                "capital": 1.5217611032547953,
+                "output": 6.90973914413716,
+                "wage": 4.58647584059685,
+                "rental": 1.5266938408211603,
+                "gross_return": 1.7726168249271603,
+                "contribution": 0.45864758405968503,
+                "benefit": 0.5733094800746062,
+                "saving": 1.902201379068494,
+                "gross_investment": 1.527965347459636,
+                "net_investment": 0.3804402758136988,
+                "young_consumption": 2.225626877468671,
+                "old_consumption": 3.945183649011066,
+                "next_capital": 1.5217611032547953,
+                "next_wage": 4.58647584059685,
+                "next_gross_return": 1.7726168249271603,
+                "next_benefit": 0.5733094800746062,
+                "retirement_consumption": 3.945183649011066,
+                "W": 2.1725341241805918
+              }
+            },
+            "policy": {
+              "tax_rate": 0.15,
+              "path": [
+                {
+                  "t": 0,
+                  "workers": 1.0,
+                  "retirees": 0.8,
+                  "capital": 8.0,
+                  "output": 12.07250573405461,
+                  "wage": 8.013364141494327,
+                  "rental": 0.5073926990700355,
+                  "gross_return": 0.7533156831760355,
+                  "contribution": 1.202004621224149,
+                  "benefit": 1.5025057765301861,
+                  "saving": 3.037024023016431,
+                  "gross_investment": 1.0696401501684312,
+                  "net_investment": -4.962975976983569,
+                  "young_consumption": 3.7743354972537464,
+                  "old_consumption": 9.035662608290542,
+                  "next_capital": 2.429619218413145,
+                  "next_wage": 5.3678246156705525,
+                  "next_gross_return": 1.3650501187158814,
+                  "next_benefit": 1.0064671154382285,
+                  "retirement_consumption": 5.152157118599792,
+                  "W": 2.967639824948499
+                }
+              ],
+              "steady": {
+                "capital": 1.3147535037352718,
+                "output": 6.5782490426256635,
+                "wage": 4.366442738005778,
+                "rental": 1.6822973267126096,
+                "gross_return": 1.9282203108186096,
+                "contribution": 0.6549664107008667,
+                "benefit": 0.8187080133760835,
+                "saving": 1.6434418796690897,
+                "gross_investment": 1.3201137746666927,
+                "net_investment": 0.32868837593381794,
+                "young_consumption": 2.0680344476358217,
+                "old_consumption": 3.987626025403936,
+                "next_capital": 1.3147535037352718,
+                "next_wage": 4.366442738005778,
+                "next_gross_return": 1.9282203108186096,
+                "next_benefit": 0.8187080133760835,
+                "retirement_consumption": 3.987626025403936,
+                "W": 2.109794686700085
+              }
+            },
+            "comparison": {
+              "initial_old": {
+                "delta_old_consumption": 0.5008352588433954,
+                "delta_W": 0.057024131789361235,
+                "consumption_equivalent": 0.05868135796277562
+              },
+              "cohorts": [
+                {
+                  "birth": 0,
+                  "delta_capital": 0.0,
+                  "delta_output": 0.0,
+                  "delta_saving": -0.3019113591560507,
+                  "delta_young_consumption": -0.0987568479186656,
+                  "delta_retirement_consumption": 0.12946619922030436,
+                  "delta_W": -0.00037924842103231583,
+                  "consumption_equivalent": -0.00018960623298189418
+                }
+              ],
+              "steady": {
+                "delta_capital": -0.20700759951952336,
+                "delta_output": -0.33149010151149666,
+                "delta_saving": -0.2587594993994042,
+                "delta_young_consumption": -0.15759242983284938,
+                "delta_retirement_consumption": 0.04244237639286998,
+                "delta_W": -0.06273943748050649,
+                "consumption_equivalent": -0.030882793959971306
+              }
+            }
+          },
+          "equation_residual": 1.9741300440432202e-16,
+          "consumption_equivalent": {
+            "initial_old": 0.05868135796277562,
+            "birth_0": -0.00018960623298189418,
+            "steady": -0.030882793959971306
+          },
+          "preferred": {
+            "initial_old": "policy",
+            "birth_0": "baseline",
+            "steady": "baseline"
+          }
+        }
+      },
+      "reversals_vs_estimated": {
+        "initial_old": [],
+        "birth_0": [
+          "alternative_period"
+        ],
+        "steady": [
+          "markup"
+        ]
+      },
+      "preference_tolerance": 1e-10
+    },
+    "checks": {
+      "valid": true,
+      "max_accounting_gap_millions": 1,
+      "max_scaled_score": 0.0,
+      "residual": 2.26958881482129e-16,
+      "tolerance": 1e-10
+    }
+  }
+}

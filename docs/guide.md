@@ -4,6 +4,8 @@
 
 想自建模型，可比较[静态最优性](optimality.md)、[跨期声明](dynamic.md)和[动态命题](dynamic-claims.md)。[冻结引擎后的储蓄实验](evidence/v2.4/orchard/report.md)提供一份从问题到回代的样例。
 
+复现研究可从[论文表格和图形](shaaf.md)、[公开数据与估计](estimation.md)或[两行业碳税实验](climate.md)入手。要让别人核对多个模型及其共同命题，按[研究包说明](research-package.md)导出清单和逐项依据。
+
 [回到入门页](../README.md) · [命令行](#常用命令) · [Python 与 MCP](#给-ai-调用) · [证据强度](#支持范围与证据) · [复核旧结果](records.md)
 
 所有命令都在含有 `pyproject.toml` 的项目根目录运行。Windows 上可将 `python3` 换成 `py -3`。本文的网页链接使用默认端口。在一个终端启动服务，再打开网页链接。想同时使用命令行，在项目根目录另开一个终端。

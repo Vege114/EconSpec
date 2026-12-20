@@ -148,6 +148,7 @@ class StdioTests(unittest.IsolatedAsyncioTestCase):
                 ("aiyagari", "verify_aiyagari"),
                 ("solow", "verify_solow"),
                 ("romer", "verify_romer"),
+                ("climate", "verify_climate"),
                 ("ramsey", "verify_ramsey"),
                 ("economic_system", "verify_system"),
                 ("cournot", "verify_system"),
@@ -212,6 +213,7 @@ class StdioTests(unittest.IsolatedAsyncioTestCase):
             for tool, path in (
                 ("export_regions", "policy_regions"),
                 ("export_choice", "budget_choice"),
+                ("export_estimation", "estimation"),
             ):
                 spec = json.loads((ROOT / f"examples/{path}.json").read_text())
                 if "axes" in spec:

@@ -1,0 +1,5 @@
+case,assumed_markup,alpha,annual_depreciation,objective,jacobian_rank,max_scaled_score,truth_alpha,truth_annual_depreciation,max_parameter_error,alpha_p025,alpha_p975,annual_depreciation_p025,annual_depreciation_p975,block_years,draws,seed
+simulation,1.0,0.32,0.08,0.0,2,0.0,0.32,0.08,0.0,,,,,,,
+estimated,1.0,0.336230247637048,0.0892763639125861,0.00158605270147588,2,0.0,,,,0.330522088484969,0.342403135746708,0.0880014751962565,0.0907047350056435,3,499,2601
+late_weight_x4,1.0,0.353126330913825,0.0892195326053548,0.00253767652398588,2,0.0,,,,,,,,,,
+markup,1.2,0.203476297164457,0.0892763639125861,0.00158605270147588,2,0.0,,,,,,,,,,

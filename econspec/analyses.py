@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from . import choice, enclosures, financing, portfolio, regions
+from . import choice, enclosures, estimation, financing, portfolio, regions
 from .records import make_record
 
 
@@ -22,6 +22,15 @@ class Analysis:
 
 
 ANALYSES = (
+    Analysis(
+        "estimate",
+        "estimate_moments",
+        "export_estimation",
+        "Recover synthetic parameters, estimate weighted moments from annual accounts, "
+        "evaluate held-out years and check pension welfare under alternative assumptions.",
+        estimation.SCHEMA,
+        estimation.run,
+    ),
     Analysis(
         "regions",
         "scan_regions",

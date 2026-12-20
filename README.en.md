@@ -1,6 +1,6 @@
 # EconSpec
 
-[中文](README.md) · [Download v2.5.0](https://github.com/Vege114/EconSpec/archive/refs/tags/v2.5.0.zip) · [Model library](docs/catalog.md) · [Research pilot in English](docs/trials-en.md)
+[中文](README.md) · [Download v2.6.0](https://github.com/Vege114/EconSpec/archive/refs/tags/v2.6.0.zip) · [Model library](docs/catalog.md) · [Research pilot in English](docs/trials-en.md)
 
 **I started EconSpec so researchers could ask an economic question and have AI build a general equilibrium model to explore it.** Given the objectives and constraints of households and firms, EconSpec can already derive equilibrium conditions, solve the model and save the assumptions and results so others can reproduce the analysis.
 
@@ -16,9 +16,11 @@ The [finite-horizon language](docs/dynamic.md) expands decisions on observed his
 
 [Replicate a published Solow worksheet](docs/shaaf.md) from documented inputs and compare it with a separately programmed calculation. [Romer growth](docs/romer.md) separates the original balanced growth equations from a new wage subsidy experiment.
 
+[Fit annual US accounts](docs/estimation.md) and see how two equally good fits can reverse the pension welfare ranking. [Trace carbon revenues](docs/climate.md) from producers to households or [package several experiments](docs/research-package.md) for offline review.
+
 ## Try an experiment
 
-**To read a finished report**, unzip the [source archive](https://github.com/Vege114/EconSpec/archive/refs/tags/v2.5.0.zip) and open `docs/evidence/v2.0/knowledge_growth/index.html` in your browser. The two CSV files next to it contain the time series and comparisons. This works offline without Python.
+**To read a finished report**, unzip the [source archive](https://github.com/Vege114/EconSpec/archive/refs/tags/v2.6.0.zip) and open `docs/evidence/v2.0/knowledge_growth/index.html` in your browser. The two CSV files next to it contain the time series and comparisons. This works offline without Python.
 
 **To change the assumptions**, use Python 3.11 or later. Open a terminal in the folder that contains `pyproject.toml`. On Windows, replace `python3` with `py -3`. The core lab runs from source using the Python standard library.
 
@@ -77,7 +79,7 @@ print(path["path"][5]["knowledge"])  # about 1.14474
 | How do I write my own objectives and constraints? | `compile examples/economic_system.json` | [Model language](docs/system.md). A first-order candidate needs a separate sufficiency argument. |
 | Which replication results differ from the paper? | `reproduce` | [Tables, figures and discrepancies](docs/replication.md) and [independent controls](docs/benchmarks.md). |
 
-Search the 67 library entries by mechanism, paper, solution method or proof coverage. The following commands also work from an installed package without an `examples` folder.
+Search the 69 library entries by mechanism, paper, solution method or proof coverage. The following commands also work from an installed package without an `examples` folder.
 
 ```sh
 python3 -m econspec library 'international trade' --category model

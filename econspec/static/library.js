@@ -372,6 +372,13 @@ function solution(id, r) {
         {"原负债家庭":percent(c.baseline.debt_share),"新负债家庭":percent(c.policy.debt_share),
          "原利率":percent(c.baseline.interest),"新利率":percent(c.policy.interest),
          "原资产中位数":fmt(c.baseline.p50),"新资产中位数":fmt(c.policy.p50)});
+    case "climate": {
+      const a = c.baseline.static, b = c.policy.static;
+      return view("碳税和分红已核验", "先比较单期排放和返还，再检查资本及大气碳存量改变后的路径。",
+        {"零税排放":fmt(a.total_emissions),"征税后排放":fmt(b.total_emissions),
+         "税收":fmt(b.tax_revenue),"返还":fmt(b.total_rebates),
+         "累计排放变化":signed(c.comparison.transition.delta_cumulative_emissions)});
+    }
     case "solow": {
       const a = c.steady.baseline, b = c.steady.policy;
       return view("两组稳态已核验", "给定储蓄率比较正稳态。更高的资本存量未必提高消费。",
@@ -448,6 +455,12 @@ function experiment(item, r) {
     case "scan_regions":
       return view("有限网格", r.focus_answer?.text || "统计只覆盖给定网格，不能外推到相邻区域。",
         {"全网格样本":s.attempted, "已核验":s.verified, "同时改善":s.joint_improvements, "未求解":s.unsolved});
+    case "estimate_moments":
+      return view("估计与留出检验已复算", "收入和资本账户不足以同时识别价格加成和生产弹性。政策结论取决于额外假设。",
+        {"资本弹性":fmt(r.estimate.parameters.alpha),
+         "年折旧率":percent(r.estimate.parameters.annual_depreciation),
+         "留出劳动份额均方根误差":percent(r.validation.holdout_errors.labor_share.rmse),
+         "稳态排序反转情景数":r.policy.reversals_vs_estimated.steady.length});
     case "choose_policy":
       return view("补贴率候选", "以相同预算比较主设定与最差情景。连续区间的全局最优性尚未证明。",
         {"主设定":percent(r.nominal.candidate?.rate), "稳健选择":percent(r.robust.candidate?.rate), "预算":fmt(r.budget)});

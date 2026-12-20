@@ -1438,6 +1438,40 @@
       "mcp": "solve_equilibrium",
       "web": null,
       "docs": "docs/romer.md"
+    },
+    {
+      "id": "climate",
+      "title": "碳税、分红与长期增长",
+      "summary": "比较两行业的排放、碳税收入、按人返还与家庭福利，加入资本和大气碳存量观察增长。",
+      "category": "model",
+      "kind": "climate.network",
+      "mechanisms": ["network", "production", "tax", "incidence", "growth", "welfare", "energy"],
+      "paper": "econspec",
+      "source": "两行业生产网络和自拟损害机制。参数为教学假设。",
+      "solver": "transition",
+      "numeric_scope": "核验零税基准和征税情景中的排放、返还、资本积累、碳存量与损害。",
+      "keywords": ["碳税", "环境", "气候", "排放", "气候损害", "碳存量", "人均返还", "carbon tax", "climate"],
+      "example_file": "examples/climate.json",
+      "mcp": "solve_equilibrium",
+      "web": null,
+      "docs": "docs/climate.md"
+    },
+    {
+      "id": "estimation",
+      "title": "养老金参数估计与样本外检验",
+      "summary": "用收入与资本账户估算弹性和折旧率，检验价格加成与世代长度是否会改变养老金的福利排序。",
+      "category": "experiment",
+      "kind": "olg.diamond",
+      "mechanisms": ["generations", "saving", "production", "growth", "welfare"],
+      "paper": "econspec",
+      "source": "美国 BEA 非金融公司收入和固定资产表，1991–2025 年。政策情景为教学假设。",
+      "solver": "audit",
+      "numeric_scope": "模拟恢复、分窗加权矩估计、年频留出检验、分块重抽样与六种养老金情景。",
+      "keywords": ["矩估计", "校准", "BEA", "折旧率", "样本外", "识别", "价格加成", "GMM", "estimation"],
+      "example_file": "examples/estimation.json",
+      "mcp": "estimate_moments",
+      "web": null,
+      "docs": "docs/estimation.md"
     }
   ]
 }
