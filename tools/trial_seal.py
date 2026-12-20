@@ -191,7 +191,7 @@ def lock(args):
         audits=audits,
         submissions=texts,
     )
-    meter.verify(
+    costs = meter.verify(
         accounting,
         registration=reg,
         plan=plan,
@@ -199,6 +199,7 @@ def lock(args):
         ledger_tip=args.ledger_tip,
         receipts=receipts,
     )
+    pub.check_closed(meter, accounting, reg, costs)
     pub.bind_logs(replays, accounting, args.ledger_tip)
     replay.verify(replays, plan=plan, receipts=receipts, audits=audits, submissions=texts)
     deviations = read(args.deviations)

@@ -359,6 +359,57 @@ def verify(data, *, registration, plan, audits, ledger_tip, receipts=None) -> di
         raise ValueError("Malformed trial meter or linked records") from exc
 
 
+def check_collection(data, registration, summary, record):
+    """Check independently published checkpoints against an already verified projection."""
+    totals = summary["overall"]
+    _check(
+        record["schema"] == "econspec.study.collection.v2"
+        and record["registration_sha256"] == data["registration_sha256"]
+        and record["ledger_tip"] == summary["ledger_tip"] == data["ledger_tip"]
+        and record["closed"] == record["scheduled"] == totals["sessions"]
+        and record["pending"] == 0
+        and record["held_usd"] == record["breach_usd"] == totals["breach_usd"] == "0"
+        and record["metered_usd"] == totals["metered_usd"]
+        and record["unverified_max_usd"] == totals["unknown_reserved_usd"]
+        and record["cap_usd"] == summary["cap_usd"]
+        and record["uncommitted_usd"] == summary["available_usd"]
+        and record["preflight_cap_usd"] == registration["preflight_cap_usd"]
+        and record["preflight_estimate_usd"]
+        == budget._usd(sum(probe["charge_pico"] for probe in registration["probes"].values())),
+        "Collection totals differ from the published record",
+    )
+    statuses = {t["ticket"]: t["http_status"] for t in data["turns"]}
+    unknown = Counter()
+    previous = registration["ledger_sha256"]
+    checkpoints = iter(record["stops"])
+    stop = next(checkpoints, None)
+    closed = balance = measured = reserved = 0
+    for event in data["events"]:
+        previous = budget._hash(previous + budget._json(event))
+        closed += event["outcome"] in budget.TERMINAL
+        balance += event["delta"]
+        if event["kind"] == "settle":
+            if event["basis"] == "metered":
+                measured += event["charge_pico"]
+            else:
+                reserved += event["charge_pico"]
+                unknown[statuses[event["ticket"]] or "no_http"] += 1
+        if stop and previous == stop["last_tip"]:
+            _check(
+                stop["closed"] == closed
+                and stop["held_usd"] == budget._usd(balance - measured - reserved) == "0"
+                and stop["measured_usd"] == budget._usd(measured)
+                and stop["unverified_usd"] == budget._usd(reserved),
+                "Collection checkpoint balance mismatch",
+            )
+            stop = next(checkpoints, None)
+    _check(stop is None and previous == record["ledger_tip"], "Missing or unordered checkpoint")
+    declared = Counter()
+    for row in record["unconfirmed"]:
+        declared[row["http"]] += row["n"]
+    _check(unknown == declared, "Unconfirmed HTTP counts changed")
+
+
 def _chronology(audit, history):
     """Recover exact chain order from verified hashes without querying a database.
 

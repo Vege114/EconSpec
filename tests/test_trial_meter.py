@@ -201,6 +201,51 @@ class MeterTests(unittest.TestCase):
         self.assertIsNone(self.inputs["audits"][0]["cost"]["usd"])
         self.assertIsNotNone(self.inputs["audits"][5]["cost"]["usd"])
 
+    def test_collection_balances_and_published_prefixes(self):
+        costs = meter.verify(self.data, **self.inputs)
+        reg = dict(self.inputs["registration"], probes={"example": {"charge_pico": 0}})
+        tip = reg["ledger_sha256"]
+        # The first conversation finishes a tool call before the timeout.
+        for event in self.data["events"][:4]:
+            tip = budget._hash(tip + budget._json(event))
+        checkpoint = {
+            "last_tip": tip,
+            "closed": 1,
+            "measured_usd": budget._usd(self.data["events"][1]["charge_pico"]),
+            "unverified_usd": budget._usd(self.data["events"][2]["reserved_pico"]),
+            "held_usd": "0",
+        }
+        record = {
+            "schema": "econspec.study.collection.v2",
+            "registration_sha256": self.data["registration_sha256"],
+            "ledger_tip": self.data["ledger_tip"],
+            "scheduled": 2160,
+            "closed": 2160,
+            "pending": 0,
+            "held_usd": "0",
+            "breach_usd": "0",
+            "cap_usd": costs["cap_usd"],
+            "metered_usd": self.ledger["metered_usd"],
+            "unverified_max_usd": self.ledger["unknown_usd"],
+            "uncommitted_usd": self.ledger["available_usd"],
+            "preflight_cap_usd": "3",
+            "preflight_estimate_usd": "0",
+            "stops": [checkpoint],
+            "unconfirmed": [{"http": x, "n": 1} for x in ("no_http", 429, 200)],
+        }
+        meter.check_collection(self.data, reg, costs, record)
+        for change in (
+            {"stops": [checkpoint, checkpoint]},
+            {"stops": [dict(checkpoint, measured_usd="1")]},
+            {"stops": [dict(checkpoint, closed=2)]},
+            {"stops": [dict(checkpoint, last_tip="0" * 64)]},
+            {"preflight_estimate_usd": "0.1"},
+            {"unverified_max_usd": "0"},
+            {"unconfirmed": [{"http": "no_http", "n": 3}]},
+        ):
+            with self.assertRaises(ValueError):
+                meter.check_collection(self.data, reg, costs, record | change)
+
     def test_incomplete_or_tampered_private_archive_fails_closed(self):
         with self.assertRaises(ValueError):
             meter.export(**dict(self.options, ledger_tip="0" * 64))

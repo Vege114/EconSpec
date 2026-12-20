@@ -19,6 +19,7 @@ from tests.test_trial_session import message, response
 from tools import protocol_v2 as design
 from tools import trial_audits as audits
 from tools import trial_dispatch as dispatch
+from tools import trial_meter as meter
 from tools import trial_packets as packets
 from tools import trial_release as pub
 from tools import trial_review as review
@@ -129,6 +130,8 @@ class Rehearsal(unittest.TestCase):
         def fixture_registration(*args):
             data = registration(*args)
             data["eligibility"]["review.json"] = theorem
+            for probe in data["probes"].values():
+                probe["charge_pico"] = 0
             return data
 
         study = runner.RerunTests()
@@ -140,18 +143,55 @@ class Rehearsal(unittest.TestCase):
         study.worker.side_effect = fixtures._simulate
         with (
             closing(sqlite3.connect(study.study / "ledger.sqlite")) as db,
-            patch.object(study.ledger, "_transaction", side_effect=lambda: nullcontext(db)),
+            patch.object(study.ledger, "_transaction", side_effect=lambda **_: nullcontext(db)),
         ):
             for i in range(3):
                 study.deliver(i, fixtures._send)
             with self.assertRaises(RuntimeError):
                 study.deliver(3, Mock(side_effect=TimeoutError))
+            checkpoint = study.ledger.audit()["summary"]
             for i in range(4, len(study.plan)):
                 study.deliver(i, clarify)
             db.commit()
         progress = study.rerun()
         self.assertEqual(progress["written"], 2160)
         study.blocked.assert_not_called()
+        last = study.ledger.audit()["summary"]
+        record = {
+            "schema": "econspec.study.collection.v2",
+            "registration_sha256": study.expected,
+            "ledger_tip": last["tip"],
+            "scheduled": 2160,
+            "closed": 2160,
+            "pending": 0,
+            "held_usd": "0",
+            "breach_usd": "0",
+            "metered_usd": last["metered_usd"],
+            "unverified_max_usd": last["unknown_usd"],
+            "cap_usd": last["cap_usd"],
+            "uncommitted_usd": last["available_usd"],
+            "preflight_cap_usd": "3",
+            "preflight_estimate_usd": "0",
+            "unconfirmed": [{"http": "no_http", "n": 1}],
+            "stops": [
+                {
+                    "last_tip": checkpoint["tip"],
+                    "closed": 4,
+                    "held_usd": "0",
+                    "measured_usd": checkpoint["metered_usd"],
+                    "unverified_usd": checkpoint["unknown_usd"],
+                }
+            ],
+        }
+        collection_sha = wire.write(root / "collection.json", record)
+        self.enterContext(patch.object(pub, "COLLECTION", collection_sha))
+        projection = meter.export(
+            study.study,
+            registration_sha256=study.expected,
+            ledger_tip=last["tip"],
+            eligibility=study.flags,
+        )
+        self.enterContext(patch.object(pub, "ACCOUNTING", review.digest(projection)))
         return root, study, progress["ledger_tip"]
 
     def test_from_unfinished_key_to_rebuilt_exhibits(self):

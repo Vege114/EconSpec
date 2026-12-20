@@ -35,6 +35,8 @@ else:
 
 ROOT = design.PUBLIC.parent
 REGISTRATION = "78fe2d66ed80a31aa86673f0b1b312a71af0e919fd26041bc6bf7da2b5741b16"
+COLLECTION = "e9f3a71c250ae020a89144bb992bd91ecb328055897e3c55b6b41fe9741ae0aa"
+ACCOUNTING = "83222039e34f2074bc74c96b97ff7394d35df32b100c330b37d5abe74f373f41"
 DISPUTED = "5b81cbbe1f9a9160e4fdd842e4ea8850235abea2318ec652625aac4423b37633"
 LOCK = "econspec.study.blind-lock.v2"
 BOUND = frozenset(
@@ -328,6 +330,13 @@ def reconstruct(plan, eligible, files, lock):
     return texts, receipts, first, second, third, audits, merged, agreement
 
 
+def check_closed(meter, accounting, reg, costs):
+    collection = binary(ROOT / "collection.json")
+    need(digest(collection) == COLLECTION, "Published collection record changed")
+    need(review.digest(accounting) == ACCOUNTING, "Independent meter export changed")
+    meter.check_collection(accounting, reg, costs, decode(collection))
+
+
 def rebuild(files, lock):
     """Validate provenance, replay the merge and return anonymous paper outputs."""
     if __package__:
@@ -358,6 +367,7 @@ def rebuild(files, lock):
         ledger_tip=lock["ledger_tip"],
         receipts=receipts,
     )
+    check_closed(meter, accounting, reg, costs)
     check_questions(files, reg, plan, accounting["events"])
     replay_log = decode(files["replays.json"])
     audit_binding(lock, replay_log)
