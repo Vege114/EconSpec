@@ -12,7 +12,9 @@ import os
 import socket
 import ssl
 import sys
+import threading
 import time
+from contextlib import suppress
 from pathlib import Path
 
 if __package__:
@@ -71,6 +73,87 @@ def observe(send):
     return once
 
 
+def _remaining(deadline):
+    stop = dispatch._BATCH_STOP.get()
+    if stop is not None and stop.is_set():
+        raise ConnectionAbortedError
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        raise TimeoutError
+    return min(600, remaining)
+
+
+def _connect(context, deadline):
+    """No HTTP headers, body or credential are in scope during connection setup."""
+    if not context.check_hostname or context.verify_mode != ssl.CERT_REQUIRED:
+        raise ValueError("A verified TLS connection is required")
+    for attempt in range(1, 6):
+        client = http.client.HTTPSConnection(
+            dispatch.wire.HOST, 443, context=context, timeout=min(15, _remaining(deadline))
+        )
+        try:
+            client.connect()
+            return client
+        except (ssl.SSLEOFError, ConnectionResetError, TimeoutError) as exc:
+            client.close()
+            print(
+                json.dumps({"connect_failure": failure_kind(exc), "attempt": attempt}), flush=True
+            )
+            if attempt == 5:
+                raise
+            time.sleep(min(0.25 * 2 ** (attempt - 1), _remaining(deadline)))
+        except BaseException:
+            client.close()
+            raise
+    raise AssertionError("Unreachable")
+
+
+class PreparedResponses(dispatch.wire.Responses):
+    """Complete the handshake before a single POST. Never replay an HTTP request."""
+
+    def send(self, body, timeout):
+        deadline = time.monotonic() + timeout
+        client = _connect(self._context, deadline)
+        timer = None
+        try:
+            connection = client.sock
+            if connection is None:
+                raise ConnectionError
+            client.auto_open = 0
+            connection.settimeout(_remaining(deadline))
+
+            def interrupt():
+                with suppress(OSError):
+                    connection.shutdown(socket.SHUT_RDWR)
+
+            timer = threading.Timer(_remaining(deadline), interrupt)
+            timer.daemon = True
+            timer.start()
+            _remaining(deadline)
+            client.request(
+                "POST",
+                "/v1/responses",
+                body=body,
+                headers={
+                    "Authorization": "Bearer " + self._secret,
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                    "User-Agent": "EconSpec/paired-study-v2",
+                },
+            )
+            response = client.getresponse()
+            raw = response.read(dispatch.wire.MAX_RESPONSE_BYTES + 1)
+            if len(raw) > dispatch.wire.MAX_RESPONSE_BYTES:
+                raise ValueError("Exceeded the response size limit")
+            if self._secret.encode() in raw:
+                raise ValueError("Response contained a credential")
+            return response.status, raw
+        finally:
+            if timer:
+                timer.cancel()
+            client.close()
+
+
 def resume(directory, expected, probes, send, *, tip, parallel):
     """Use the registered run_blocks(parallel=...) with an extra endpoint check."""
     check = dispatch.require
@@ -120,7 +203,7 @@ def main():
         sys.flags.isolated and sys.flags.no_site and sys.flags.dont_write_bytecode,
         "Run the authorized client with python3 -I -B -S",
     )
-    client = dispatch.wire.Responses(os.environ.pop("OPENAI_API_KEY", ""))
+    client = PreparedResponses(os.environ.pop("OPENAI_API_KEY", ""))
     result = resume(
         dispatch.RUNS,
         args.registration_sha256,
