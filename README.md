@@ -2,11 +2,11 @@
 
 [下载 v2.0.1](https://github.com/Vege114/EconSpec/archive/refs/tags/v2.0.1.zip) · [English](README.en.md) · [使用手册](docs/guide.md) · [更新记录](CHANGELOG.md)
 
-政府今天宣布，三期以后才开始补贴研发。企业会等到补贴生效再增加投入吗？补贴停了以后，还会留下什么？
-
-**EconSpec 是一个在自己电脑上运行的经济学实验室。** 你可以改一个假设，在图上看变化从哪一期开始，查清谁受益、谁承担成本，再把模型和结果一起交给别人复算。
+**我创建 EconSpec 的初衷，是让研究者只需提出一个经济学问题，就能借助 AI 自动建立一般均衡模型。** 目前，EconSpec 已能从家庭和企业的目标与约束出发，自动推导均衡条件、求解模型，并保存模型设定和结果，供他人独立复算。
 
 ## 先看一个结果
+
+如果政府今天宣布三期后开始补贴研发，今天的研发投入就会改变吗？补贴退出后，影响能持续多久？
 
 [下载并解压项目](https://github.com/Vege114/EconSpec/archive/refs/tags/v2.0.1.zip)，打开 `docs → evidence → v2.0 → knowledge_growth` 文件夹，双击 **`index.html`**。这份报告可以离线阅读，无需安装任何软件包。旁边的 `paths.csv` 是逐期数据，`comparison.csv` 汇总了六种情景。
 

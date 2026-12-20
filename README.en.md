@@ -2,7 +2,7 @@
 
 [中文](README.md) · [Download v2.0.1](https://github.com/Vege114/EconSpec/archive/refs/tags/v2.0.1.zip) · [Model library](docs/catalog.md) · [Research pilot in English](docs/trials-en.md)
 
-EconSpec is a local economics lab. Change an assumption, solve the model and see which prices, quantities or households are affected. A saved experiment includes the inputs and the results so someone else can repeat it.
+**I started EconSpec so researchers could ask an economic question and have AI build a general equilibrium model to explore it.** Given the objectives and constraints of households and firms, EconSpec can already derive equilibrium conditions, solve the model and save the assumptions and results so others can reproduce the analysis.
 
 ## Try an experiment
 
