@@ -37,7 +37,7 @@ def fabricate(root):
         "artifacts": {},
     }
     opening = root / "opening"
-    salts, dispatch_index = {}, {}
+    salts, dispatch_index, brief_index = {}, {}, {}
 
     def commit(name, data):
         path = opening / name
@@ -70,6 +70,10 @@ def fabricate(root):
             }
             raw = (json.dumps(q, ensure_ascii=False, indent=2) + "\n").encode()
             dispatch_index[key] = pub.digest(raw)
+            brief = q | {"criteria": ref["assumptions"]}
+            brief_index[key] = pub.digest(
+                json.dumps(brief, ensure_ascii=False, separators=(",", ":")).encode()
+            )
             manifest["items"].append(
                 {
                     "id": key,
@@ -79,7 +83,11 @@ def fabricate(root):
             )
     wire.write(opening / "salts.json", salts)
     wire.write(root / "verify.py", (pub.ROOT / "verify.py").read_bytes())
-    return wire.write(root / "commitments.json", manifest), review.digest(dispatch_index)
+    return (
+        wire.write(root / "commitments.json", manifest),
+        review.digest(dispatch_index),
+        review.digest(brief_index),
+    )
 
 
 def clarify(raw, timeout):
@@ -117,7 +125,8 @@ class Rehearsal(unittest.TestCase):
                 },
             )
         )
-        committed, index = fabricate(root)
+        committed, index, briefs = fabricate(root)
+        self.enterContext(patch.object(pub.ballots, "BRIEF_PIN", briefs))
         theorem = wire.write(root / "theorem.json", {"synthetic": True})
         five = wire.write(root / "disputed.json", [f"H{i:016x}" for i in range(5)])
         self.enterContext(patch.object(pub, "ROOT", root))

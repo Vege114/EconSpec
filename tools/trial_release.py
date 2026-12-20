@@ -20,6 +20,7 @@ from pathlib import Path
 
 if __package__:
     from . import protocol_v2 as design
+    from . import trial_ballots as ballots
     from . import trial_packets as packets
     from . import trial_review as review
     from . import trial_submission as submission
@@ -28,6 +29,7 @@ else:
     if sys.flags.isolated:
         sys.path.append(str(Path(__file__).resolve().parent))
     import protocol_v2 as design
+    import trial_ballots as ballots
     import trial_packets as packets
     import trial_review as review
     import trial_submission as submission
@@ -166,6 +168,7 @@ def verify_design(files, reg, ids):
                 target.parent.mkdir(exist_ok=True)
                 target.write_bytes(files[name])
         references = verify(root, design.PUBLIC)
+    ballots.verify_opening(files, references)
     return plan, references, eligible, disputed
 
 

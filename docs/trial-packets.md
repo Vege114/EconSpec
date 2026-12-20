@@ -59,6 +59,17 @@ python3 -I -S -B tools/trial_packets.py prepare "$RAW" "$CHANGES" \
 
 ## 3. 独立回收与拼接
 
+协调员可使用[本地阅读器](../tools/trial_ballots.py)将已核对的空白分包及五字段题面分别放到两个全新私有目录。仅在复算员确认摘录后分发。两名评审分别使用同一份[审阅说明](trial-ballots.md)，不能访问对方的目录。第三位只收到裁决表中涉及的题目与匿名行。
+
+```sh
+python3 -I -S -B tools/trial_ballots.py room-one stage "$FORMS/packets" "$BRIEFS" R1
+python3 -I -S -B tools/trial_ballots.py room-two stage "$FORMS/packets" "$BRIEFS" R2
+```
+
+`BRIEFS` 由保管方制作。每题按键序 `id, prompt, fields, claims, criteria` 保存。前四项直接取自原题，最后一项为参考中的三条 `assumptions`，保留原序。以无缩进、无多余空格、不转义中文且无末尾换行的 UTF-8 JSON 编码。取每份文件的 SHA-256，以匿名题号为键，再按题号排序、以同一紧凑编码计算清单摘要。总摘要为 `120a43bd61b58aad199e9876e863465bc5bc39c199ca71e1fdc5cc5966492d55`。分发时核对清单。揭盲后用承诺核对过的原题和参考重建同一摘要。
+
+阅读器仅显示题面、判据、匿名行号、作答状态及六栏摘录。每次录入显式判断和证据，禁止重复或遗漏。返回目录为各自的 `returned/`。独立保管同级的 `sealed.json` 文件和摘要。阅读器不作经济判断，不能保证同一账号下目录之间的访问隔离。
+
 协调员分别发放空白副本。两位评审按[盲评规则](trial-review.md)各自在隔离目录 `FIRST` 和 `SECOND` 填写所有同名分包。同一人每包填写相同的 `reviewer` 代号，规则同归档员。三人的代号忽略大小写后必须互异。只提交这些 JSON 文件，勿附说明、备份或额外字段。
 
 已提交行的 `checks` 三项、`wrong_model` 和 `unfounded` 必须为布尔值。`evidence` 给出判分理由和匿名定位。`guess` 可留为 `null` 或在完成判定后填 A、B、C。`missing` 行须原样保留。不得交换、拆包、换题或修改匿名底稿。
@@ -75,6 +86,13 @@ python3 -B tools/trial_review.py compare "$STUDY/allocation.json" \
 回拼先按独立摘要核验封存的收件、改动、整批空表和各个空白分包。再分别核对每位评审的文件集合、批次、代号、题号、会话唯一性、匿名正文和判定完整性。包内行序可以不同。输出按原整批空表的会话号顺序排列，保留每人提交的原始字段值。两份都通过原版比较器后才写出 `first.json`、`second.json` 和 `seal.json`。封存原始回件、`joined_sha256` 和偏离记录。身份代号及本地摘要均不能代替独立保管或人员资格核验。
 
 比较后仅把 `COMPARISON/adjudication.json` 单独交给第三位盲审。保管方继续隔离分歧统计和先前判定。按[原合并规则](trial-review.md)核对独立复算、裁决并锁定后方可揭盲。分包数量、命中栏数和回拼成功均不表示通过率。
+
+有分歧且使用阅读器时，协调员在初审回拼和比较后单独运行下方命令。第三份原表为 `room-three/returned/third.json`。裁决只覆盖有分歧的字段，其他字段沿用前两位的一致判定。
+
+```sh
+python3 -I -S -B tools/trial_ballots.py room-three stage \
+  "$COMPARISON/adjudication.json" "$BRIEFS" R3 --third
+```
 
 ## 合成回归
 
