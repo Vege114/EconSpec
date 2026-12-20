@@ -133,15 +133,42 @@ class EnvelopeTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 pub.decode(raw)
 
+    def test_escaped_private_data_in_nested_or_incomplete_submissions(self):
+        def inspect(original):
+            seal.screen({"deliveries.json": encode({"run": {"raw_submission": original}})})
+
+        inspect(None)
+        inspect(r'{"example":"\u002fmath\u002fvalue"}')
+        for original in (
+            r'{"example":"\u002fUsers\u002fexample"}',
+            r'{"example":"\/home\/example"}',
+            r'{"partial":"\u004fPENAI_API_KEY',
+            r'{"example":"somebody\u0040example.org"}',
+            r'{"example":"\uFF0FUsers\uFF0Fexample"}',
+        ):
+            with self.assertRaisesRegex(ValueError, "in deliveries.json$"):
+                inspect(original)
+
     def test_locked_hash_of_every_file(self):
         files = dict.fromkeys(pub.BOUND, b"{}")
         lock = {
             "schema": pub.LOCK,
             "registration_sha256": pub.REGISTRATION,
             "ledger_tip": "f" * 64,
+            "prepared_sha256": "a" * 64,
+            "joined_sha256": "b" * 64,
+            "audit_manifest_sha256": "c" * 64,
+            "findings_sha256": "d" * 64,
+            "raw_batch": "e" * 64,
+            "batch": "1" * 64,
+            "reviewed_sha256": "2" * 64,
+            "agreement_sha256": "3" * 64,
             "files": {name: pub.digest(data) for name, data in files.items()},
         }
         pub.verify_lock(lock, files)
+        for bad in ({"extra": "side channel"}, {"prepared_sha256": "missing"}):
+            with self.assertRaisesRegex(ValueError, "handoff field"):
+                pub.verify_lock(lock | bad, files)
         for name in files:
             with self.assertRaisesRegex(ValueError, "Locked input"):
                 pub.verify_lock(lock, {**files, name: b"{}\n"})
@@ -190,6 +217,8 @@ class ReceiptTests(unittest.TestCase):
         third = mark(disputed, "r3")
         third["rows"][0]["checks"] = [False, False, False]
         audits = [audit(row) for row in self.receipts]
+        for entry in audits:
+            entry["evidence"] = "auditor=mock_auditor original_sha256=example | mock"
         self.merged, agreement = blind.merge(
             self.mapping, self.receipts, first, second, audits, third
         )
@@ -218,6 +247,17 @@ class ReceiptTests(unittest.TestCase):
         self.assertEqual(agreement["missing"], 4)
         self.assertIsNone(rows[0]["answer"])
         self.assertIsNone(rows[1]["answer"])
+
+    def test_extra_metadata_and_reused_aliases(self):
+        original = pub.decode(self.files["reviews/third.json"])
+        for extra, reason in (
+            ({"reviewer": "MOCK_AUDITOR"}, "Overlapping"),
+            ({"reviewer": "Anonymous"}, "Overlapping"),
+            ({"extra": "do not publish"}, "Extra review metadata"),
+        ):
+            self.files["reviews/third.json"] = encode(original | extra)
+            with self.assertRaisesRegex(ValueError, reason):
+                pub.reconstruct(self.plan, self.eligible, self.files, self.lock)
 
     def test_reject_missing_or_replaced_originals(self):
         for key, value in (

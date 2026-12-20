@@ -48,7 +48,9 @@ python3 -I -S -B tools/trial_release.py "$BUNDLE" --sha256 "$BUNDLE_SHA" \
 ```sh
 python3 -I -S -B tools/trial_seal.py lock \
   --study "$STUDY" --eligibility "$ELIGIBLE" --reports "$REPORTS" \
-  --forms "$FORMS" --joined "$JOINED" --third "$THIRD" \
+  --forms "$FORMS" --prepared-sha256 "$PREPARED_SHA" \
+  --joined "$JOINED" --joined-sha256 "$JOINED_SHA" \
+  --third "$THIRD" --third-sha256 "$THIRD_SHA" \
   --audit "$AUDIT" --findings "$FINDINGS" --merged "$MERGED" \
   --ledger-tip "$LEDGER_TIP" --audit-manifest-sha256 "$AUDIT_SHA" \
   --deviations "$DEVIATIONS" --output "$SEALED"
@@ -59,7 +61,11 @@ python3 -I -S -B tools/trial_seal.py pack \
   --theorem-review "$SCOPE" --disputed-ids "$FIVE" --output "$BUNDLE_DIR"
 ```
 
-`AUDIT` 指向审计导出的目录，`AUDIT_SHA` 是其 `manifest.json` 的独立封存摘要。`MERGED` 是原合并命令的输出目录，无分歧时省略 `--third`。身份、同机隔离及机构独立性无法由工具确认。完成这些步骤后，仍需未参与开发的研究者复算、检查失败案例和记录差异。
+`PREPARED_SHA` 和 `JOINED_SHA` 分别来自[分包与回拼](trial-packets.md)完成时独立留存的摘要。`THIRD_SHA` 是第三位评审交回时记录的文件原字节摘要。无分歧时同时省略 `--third` 和 `--third-sha256`。`AUDIT` 指向审计导出的目录，`AUDIT_SHA` 是其 `manifest.json` 的独立封存摘要。`MERGED` 是原合并命令的输出目录。
+
+锁定时重验空白分包、遮蔽记录、收件和回拼后的两份原表，保留评审交接摘要与评审原表字节。猜组不影响主判分，改动猜组也会使交接核对失败。归档、复算、两次初审及第三次裁决须使用不同代号。若需进一步检查每个原始回件，应将评审独立保管的逐包摘要与回拼清单中的 `first_returns`、`second_returns` 逐项比对。公开包不含内部交接目录，无法单凭公开文件证明各角色相互独立、交接时间真实或同机权限完全隔离。
+
+揭盲后，打包程序在写出前先完整重建一次，检查发题副本格式和首轮请求。隐私筛查同时检查交付文本中的 JSON 转义，不能据此免去人工审阅。完成这些步骤后，仍需未参与开发的研究者复算、检查失败案例和记录差异。
 
 ## 离线自测
 

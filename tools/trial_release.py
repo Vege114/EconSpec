@@ -238,7 +238,22 @@ def raw_receipts(mapping, deliveries):
 
 def verify_lock(lock, files):
     need(lock["schema"] == LOCK and lock["registration_sha256"] == REGISTRATION, "Wrong study")
-    need(HASH.fullmatch(lock["ledger_tip"]), "Missing ledger endpoint")
+    pins = {
+        "ledger_tip",
+        "prepared_sha256",
+        "joined_sha256",
+        "audit_manifest_sha256",
+        "findings_sha256",
+        "raw_batch",
+        "batch",
+        "reviewed_sha256",
+        "agreement_sha256",
+    }
+    need(
+        set(lock) == pins | {"schema", "registration_sha256", "files"}
+        and all(isinstance(lock[key], str) and HASH.fullmatch(lock[key]) for key in pins),
+        "Missing or unexpected handoff field",
+    )
     need(set(lock["files"]) == BOUND, "Incomplete pre-unblinding lock")
     for name in BOUND:
         need(digest(files[name]) == lock["files"][name], f"Locked input mismatch in {name}")
@@ -277,18 +292,36 @@ def bind_logs(replays, accounting, tip):
     need(not history, "Missing replay history")
 
 
+def check_roles(archivist, forms, audits):
+    names = [archivist]
+    for form in forms:
+        if form is not None:
+            need(set(form) == {"schema", "batch", "reviewer", "rows"}, "Extra review metadata")
+            names.append(form["reviewer"])
+    # The replay verifier checks the same auditor on every technical finding.
+    attribution = re.match(
+        r"(?:reproduction_sha256=[0-9a-f]{64} \| )?auditor=([A-Za-z0-9_-]{1,48}) ",
+        audits[0]["evidence"],
+    )
+    need(attribution is not None, "Missing technical auditor")
+    names.append(attribution[1])
+    need(len({name.lower() for name in names}) == len(names), "Overlapping review roles")
+
+
 def reconstruct(plan, eligible, files, lock):
     mapping = review.registry(plan, eligible.keys())
     texts, raw = raw_receipts(mapping, decode(files["deliveries.json"]))
     original_hash = review.digest(review.index(raw, mapping.keys(), "original receipts"))
     need(original_hash == lock["raw_batch"], "Original receipts changed")
-    receipts = packets.redact(raw, mapping, decode(files["changes.json"]), original_hash)
+    changes = decode(files["changes.json"])
+    receipts = packets.redact(raw, mapping, changes, original_hash)
     need(review.prepare(mapping, receipts)["batch"] == lock["batch"], "Anonymous receipts changed")
     first, second, third = [
         decode(files[f"reviews/{k}.json"]) for k in ("first", "second", "third")
     ]
     audits = decode(files["audits.json"])
     merged, agreement = review.merge(mapping, receipts, first, second, audits, third)
+    check_roles(changes["archivist"], (first, second, third), audits)
     need(all(a["eligible"] is eligible[mapping[a["run"]]] for a in audits), "Eligibility drift")
     need(review.digest(merged) == lock["reviewed_sha256"], "Final reviews changed")
     need(review.digest(agreement) == lock["agreement_sha256"], "Review agreement changed")

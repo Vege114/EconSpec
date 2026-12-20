@@ -39,13 +39,33 @@ PRIVATE = re.compile(
 )
 
 
+def _inspect_text(name, text):
+    # The first answer is a JSON string inside a second JSON document. Scan
+    # the decoded text as well, including malformed submissions with escapes.
+    text = unicodedata.normalize("NFKC", text)
+    need(not PRIVATE.search(text), f"Check possible private material in {name}")
+    if "\\" in text:
+        unescaped = re.sub(
+            r"\\(?:u([a-fA-F0-9]{4})|/)",
+            lambda m: chr(int(m[1], 16)) if m[1] else "/",
+            text,
+        )
+        need(
+            not PRIVATE.search(unicodedata.normalize("NFKC", unescaped)),
+            f"Check possible private material in {name}",
+        )
+
+
 def screen(files):
     for name, data in files.items():
         if name == "seed.bin":
             need(len(data) == 32, "Unexpected seed length")
             continue
-        text = unicodedata.normalize("NFKC", data.decode("utf-8"))
-        need(not PRIVATE.search(text), f"Check possible private material in {name}")
+        _inspect_text(name, data.decode("utf-8"))
+        if name == "deliveries.json":
+            for entry in decode(data).values():
+                if entry["raw_submission"] is not None:
+                    _inspect_text(name, entry["raw_submission"])
 
 
 def read(path):
@@ -79,6 +99,40 @@ def deliveries(study, mapping):
         "First delivery projection changed a receipt",
     )
     return result, texts, originals
+
+
+def review_inputs(args):
+    """Use the independently retained seals, including votes outside merge()."""
+    packet = pub.packets
+    blank, expected, _ = packet._blanks(args.forms, args.prepared_sha256)
+    prepared = packet._read_seal(args.forms, args.prepared_sha256, "prepared")
+    joined = packet._read_seal(args.joined, args.joined_sha256, "joined")
+    need(
+        joined["prepared_sha256"] == args.prepared_sha256 and joined["batch"] == blank["batch"],
+        "Mixed review handoffs",
+    )
+    reviews = {}
+    for who in ("first", "second"):
+        hashes = joined[f"{who}_returns"]
+        need(
+            hashes.keys() == expected.keys()
+            and all(pub.HASH.fullmatch(value) for value in hashes.values()),
+            "Incomplete return manifest",
+        )
+        name = f"{who}.json"
+        original = binary(args.joined / name)
+        need(digest(original) == joined[f"{who}_sha256"], "Joined review changed")
+        reviews[f"reviews/{name}"] = original
+    need((args.third is None) == (args.third_sha256 is None), "Pin the third return separately")
+    third = binary(args.third) if args.third is not None else encode(None)
+    if args.third is not None:
+        need(
+            digest(third) == args.third_sha256 and decode(third) is not None, "Third review changed"
+        )
+    reviews["reviews/third.json"] = third
+    changes = packet._pinned(args.forms / "changes.json", prepared["changes_sha256"])
+    receipts = packet._pinned(args.forms / "receipts.json", prepared["receipts_sha256"])
+    return changes, receipts, reviews
 
 
 def lock(args):
@@ -123,10 +177,10 @@ def lock(args):
     )
     projected, texts, originals = deliveries(args.study, mapping)
     raw_batch = review.digest(originals)
-    changes = read(args.forms / "changes.json")
+    changes, prepared, reviews = review_inputs(args)
     receipts = pub.packets.redact(list(originals.values()), mapping, changes, raw_batch)
     need(
-        review.digest(receipts) == review.digest(read(args.forms / "receipts.json")),
+        review.digest(receipts) == review.digest(prepared),
         "Prepared receipts differ from the original plus masking log",
     )
     replays = replay.export(
@@ -152,9 +206,7 @@ def lock(args):
     files = {
         "deliveries.json": encode(projected),
         "changes.json": encode(changes),
-        "reviews/first.json": encode(read(args.joined / "first.json")),
-        "reviews/second.json": encode(read(args.joined / "second.json")),
-        "reviews/third.json": encode(read(args.third) if args.third else None),
+        **reviews,
         "audits.json": audit_raw,
         "accounting.json": encode(accounting),
         "replays.json": encode(replays),
@@ -165,6 +217,8 @@ def lock(args):
         "schema": pub.LOCK,
         "registration_sha256": pub.REGISTRATION,
         "ledger_tip": args.ledger_tip,
+        "prepared_sha256": args.prepared_sha256,
+        "joined_sha256": args.joined_sha256,
         "audit_manifest_sha256": args.audit_manifest_sha256,
         "findings_sha256": digest(findings),
         "raw_batch": raw_batch,
@@ -202,7 +256,6 @@ def pack(args):
     document = decode(locked)
     files = {name: binary(args.sealed / name) for name in pub.BOUND}
     pub.verify_lock(document, files)
-    reg = pub.registration()
     ids = pub.design.item_ids(pub.design.read(pub.design.PUBLIC))
     for name in pub.members(ids):
         if name.startswith("opening/"):
@@ -217,7 +270,9 @@ def pack(args):
     )
     need(set(files) == pub.members(ids), "Unexpected release inventory")
     screen(files)
-    pub.verify_design(files, reg, ids)
+    # Do not produce even a draft archive that the public reproducer cannot
+    # rebuild, including the exact dispatch copy format and first requests.
+    pub.rebuild(files, document)
     blob = zip_bytes(files)
     save({"replication.zip": blob}, args.output)
     return {"archive_sha256": digest(blob), "bytes": len(blob), "files": len(files)}
@@ -241,6 +296,9 @@ def main():
     ):
         before.add_argument("--" + field, type=Path, required=True)
     before.add_argument("--third", type=Path)
+    before.add_argument("--prepared-sha256", required=True)
+    before.add_argument("--joined-sha256", required=True)
+    before.add_argument("--third-sha256")
     before.add_argument("--ledger-tip", required=True)
     before.add_argument("--audit-manifest-sha256", required=True)
     after = commands.add_parser("pack")

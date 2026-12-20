@@ -178,31 +178,61 @@ class Rehearsal(unittest.TestCase):
             findings_sha256=pin,
         )
         audit_rows = seal.read(root / "audit/audits.json")
-        receipts = [seal.read(study.sessions / row["run"] / "receipt.json") for row in study.plan]
-        receipts.sort(key=lambda row: row["run"])
+        source = packets.extract(
+            study.study,
+            eligibility=study.flags,
+            ledger_tip=tip,
+            registration_sha256=study.expected,
+            output=root / "raw",
+        )
+        edits = seal.read(root / "raw/changes.template.json")
+        edits.update(archivist="mock", reviewed_all=True)
+        if not edits["changes"]:
+            receipt = next(
+                row for row in seal.read(root / "raw/original.json") if row["summary"] is not None
+            )
+            edits["changes"].append(
+                {
+                    "run": receipt["run"],
+                    "field": "conclusion",
+                    "before": receipt["summary"]["conclusion"],
+                }
+            )
+        for edit in edits["changes"]:
+            edit.update(after="合成材料的匿名摘录", evidence="演练底稿", reason="验证遮蔽后的核对")
+        wire.write(root / "edits.json", edits)
+        prepared = packets.prepare(
+            root / "raw",
+            root / "edits.json",
+            source_sha256=source["source_sha256"],
+            output=root / "forms",
+        )
+        receipts = seal.read(root / "forms/receipts.json")
         mapping = review.registry(study.plan, {row["id"] for row in study.plan})
-        form = review.prepare(mapping, receipts)
-        first, second = (fixtures._review(form, who) for who in ("mock_one", "mock_two"))
-        next(row for row in second["rows"] if row["status"] != "missing")["checks"][1] = False
+        form = seal.read(root / "forms/blind.json")
+        for who in ("mock_one", "mock_two"):
+            forms = {
+                name: fixtures._review(part, who) for name, part in packets.split(form, 12).items()
+            }
+            if who == "mock_two":
+                valid = (
+                    r for part in forms.values() for r in part["rows"] if r["status"] != "missing"
+                )
+                next(valid)["checks"][1] = False
+            review.write_new(root / who, forms)
+        joined = packets.join(
+            root / "forms",
+            root / "mock_one",
+            root / "mock_two",
+            prepared_sha256=prepared["prepared_sha256"],
+            output=root / "joined",
+        )
+        first, second = [seal.read(root / f"joined/{name}.json") for name in ("first", "second")]
         _, disputed = review.compare(form, first, second)
         third = fixtures._review(disputed, "mock_three")
         merged, agreement = review.merge(mapping, receipts, first, second, audit_rows, third)
         review.write_new(root / "merged", {"reviewed.json": merged, "agreement.json": agreement})
-        review.write_new(root / "joined", {"first.json": first, "second.json": second})
-        review.write_new(
-            root / "forms",
-            {
-                "changes.json": {
-                    "schema": packets.SCHEMA,
-                    "raw_batch": form["batch"],
-                    "archivist": "mock",
-                    "reviewed_all": True,
-                    "changes": [],
-                },
-                "receipts.json": receipts,
-            },
-        )
-        wire.write(root / "third.json", third)
+        third_hash = wire.write(root / "third.json", third)
         wire.write(root / "deviations.json", {"synthetic": True})
         options = SimpleNamespace(
             study=study.study,
@@ -211,6 +241,9 @@ class Rehearsal(unittest.TestCase):
             forms=root / "forms",
             joined=root / "joined",
             third=root / "third.json",
+            prepared_sha256=prepared["prepared_sha256"],
+            joined_sha256=joined["joined_sha256"],
+            third_sha256=third_hash,
             merged=root / "merged",
             audit=root / "audit",
             findings=root / "findings.json",
@@ -219,6 +252,26 @@ class Rehearsal(unittest.TestCase):
             ledger_tip=tip,
             audit_manifest_sha256=result["manifest_sha256"],
         )
+        with patch.object(options, "third_sha256", None), self.assertRaisesRegex(ValueError, "Pin"):
+            seal.review_inputs(options)
+        with (
+            patch.object(options, "third_sha256", "0" * 64),
+            self.assertRaisesRegex(ValueError, "Third review changed"),
+        ):
+            seal.review_inputs(options)
+        with patch.object(options, "third", None), patch.object(options, "third_sha256", None):
+            self.assertEqual(seal.review_inputs(options)[2]["reviews/third.json"], b"null")
+        # Use the real seal and perturb only a guess, which merge() does not score.
+        (root / "swap").mkdir()
+        for name in ("seal.json", "second.json"):
+            (root / "swap" / name).write_bytes((root / "joined" / name).read_bytes())
+        next(row for row in first["rows"] if row["status"] != "missing")["guess"] = "A"
+        packets._write(root / "swap/first.json", first)
+        with (
+            patch.object(options, "joined", root / "swap"),
+            self.assertRaisesRegex(ValueError, "Joined review changed"),
+        ):
+            seal.review_inputs(options)
         before = seal.lock(options)
         args = SimpleNamespace(
             sealed=options.output,
