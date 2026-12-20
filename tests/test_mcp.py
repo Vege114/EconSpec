@@ -43,6 +43,19 @@ class OptionalDependencyTests(unittest.TestCase):
 
 @unittest.skipUnless(HAS_MCP, "Install .[mcp] to run the stdio integration tests.")
 class StdioTests(unittest.IsolatedAsyncioTestCase):
+    async def test_reviewed_ask_round_trip(self):
+        async with asyncio.timeout(45), Client(SERVER) as client:
+            question = "养老金缴费率从 10% 提高到 15%，哪一代受益？"
+            draft = (await client.call_tool("ask", {"question": question})).structured_content
+            self.assertEqual(draft["status"], "needs_confirmation")
+            review = {k: draft[k] for k in ("model", "assumptions")}
+            review["confirmed"] = True
+            args = {"question": question, "review": review}
+            record = (await client.call_tool("export_ask", args)).structured_content
+            self.assertTrue(record["result"]["lifetime_check"]["valid"])
+            check = await client.call_tool("replay_experiment", {"record": record})
+            self.assertEqual(check.structured_content["status"], "reproduced")
+
     async def test_review_timed_subsidy_before_solving(self):
         async with asyncio.timeout(45), Client(SERVER) as client:
 
@@ -116,6 +129,7 @@ class StdioTests(unittest.IsolatedAsyncioTestCase):
             for stem, verifier in (
                 ("knowledge_growth", "verify_knowledge_growth"),
                 ("generations", "verify_olg"),
+                ("automation", "verify_automation"),
                 ("ramsey", "verify_ramsey"),
                 ("economic_system", "verify_system"),
                 ("cournot", "verify_system"),

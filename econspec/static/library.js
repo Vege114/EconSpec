@@ -323,6 +323,11 @@ function view(status, text, metrics, caution = false) {
 const mapValues = (obj, fn) => Object.fromEntries(Object.entries(obj).map(([k,v]) => [k, fn(v)]));
 const amounts = obj => mapValues(obj, value => typeof value === "string" ? value : fmt(value));
 
+function ratio(value) {
+  const [numerator, denominator = 1] = String(value).split("/");
+  return Number(numerator) / Number(denominator);
+}
+
 function solution(id, r) {
   const c = r.candidate, d = r.comparison;
   if (r.converged === false || r.candidate === null) {
@@ -350,6 +355,10 @@ function solution(id, r) {
   }
   const status = "均衡已核验";
   switch (id) {
+    case "automation":
+      return view("四种配置已核验", "劳动收入份额随产能与许可费归属变化。表中最后一项同时改变这两个条件。",
+        {"基准份额":percent(ratio(r.baseline.labor_share)),"只扩容":percent(ratio(r.capacity_only.labor_share)),
+         "只改收益权":percent(ratio(r.rights_only.labor_share)),"两项同时改变":percent(ratio(c.labor_share))});
     case "knowledge_growth":
       return view(status, "长期增长率由恒定政策下的尾部决定，知识水平还取决于此前的投资。",
         {"首期消费":fmt(c.path[0].consumption),"尾期起点":c.tail.start,"长期增长率":percent(c.long_run_growth),"终身效用":fmt(c.W)});

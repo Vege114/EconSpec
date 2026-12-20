@@ -1,0 +1,321 @@
+[
+  {
+    "id": "initial",
+    "expression": "capital[0] = initial_capital",
+    "variables": [
+      "capital"
+    ],
+    "source": "EconSpec comparison at common inherited capital",
+    "used_for_closure": true
+  },
+  {
+    "id": "workers",
+    "expression": "workers[t] = G^t",
+    "variables": [
+      "workers"
+    ],
+    "source": "Diamond (1965), American Economic Review 55(5), 1127, 1130–1132, (1), (8)–(10)",
+    "used_for_closure": true
+  },
+  {
+    "id": "retirees",
+    "expression": "G*retirees = workers",
+    "variables": [
+      "retirees",
+      "workers"
+    ],
+    "source": "Diamond (1965), American Economic Review 55(5), 1127, 1130–1132, (1), (8)–(10)",
+    "used_for_closure": true
+  },
+  {
+    "id": "output",
+    "expression": "output = productivity*capital^alpha",
+    "variables": [
+      "output",
+      "capital"
+    ],
+    "source": "EconSpec log utility, Cobb–Douglas technology and partial depreciation",
+    "used_for_closure": true
+  },
+  {
+    "id": "wage",
+    "expression": "wage = (1-alpha)*output",
+    "variables": [
+      "wage",
+      "output"
+    ],
+    "source": "Diamond (1965), American Economic Review 55(5), 1127, 1130–1132, (1), (8)–(10)",
+    "used_for_closure": true
+  },
+  {
+    "id": "rental",
+    "expression": "rental*capital = alpha*output",
+    "variables": [
+      "rental",
+      "capital",
+      "output"
+    ],
+    "source": "Diamond (1965), American Economic Review 55(5), 1127, 1130–1132, (1), (8)–(10)",
+    "used_for_closure": true
+  },
+  {
+    "id": "profit",
+    "expression": "output = wage + rental*capital",
+    "variables": [
+      "output",
+      "wage",
+      "rental",
+      "capital"
+    ],
+    "source": "Diamond (1965), American Economic Review 55(5), 1127, 1130–1132, (1), (8)–(10)",
+    "used_for_closure": false
+  },
+  {
+    "id": "gross_return",
+    "expression": "gross_return = 1-depreciation+rental",
+    "variables": [
+      "gross_return",
+      "rental"
+    ],
+    "source": "EconSpec log utility, Cobb–Douglas technology and partial depreciation",
+    "used_for_closure": true
+  },
+  {
+    "id": "contribution",
+    "expression": "contribution = tax_rate*wage",
+    "variables": [
+      "contribution",
+      "wage"
+    ],
+    "source": "MIT 14.451, OLG Handout, p. 11, with a wage-based contribution",
+    "used_for_closure": true
+  },
+  {
+    "id": "benefit",
+    "expression": "benefit = G*contribution",
+    "variables": [
+      "benefit",
+      "contribution"
+    ],
+    "source": "MIT 14.451, OLG Handout, p. 11, with a wage-based contribution",
+    "used_for_closure": true
+  },
+  {
+    "id": "fund",
+    "expression": "workers*contribution = retirees*benefit",
+    "variables": [
+      "workers",
+      "contribution",
+      "retirees",
+      "benefit"
+    ],
+    "source": "MIT 14.451, OLG Handout, p. 11, with a wage-based contribution",
+    "used_for_closure": false
+  },
+  {
+    "id": "young_budget",
+    "expression": "young_consumption+saving+contribution = wage",
+    "variables": [
+      "young_consumption",
+      "saving",
+      "contribution",
+      "wage"
+    ],
+    "source": "MIT 14.451, OLG Handout, p. 11, with a wage-based contribution",
+    "used_for_closure": true
+  },
+  {
+    "id": "net_budget",
+    "expression": "young_consumption+saving = (1-tax_rate)*w(capital)",
+    "variables": [
+      "young_consumption",
+      "saving",
+      "capital"
+    ],
+    "source": "MIT 14.451, OLG Handout, p. 11, with a wage-based contribution",
+    "used_for_closure": false
+  },
+  {
+    "id": "old_budget",
+    "expression": "old_consumption = G*capital*gross_return+benefit",
+    "variables": [
+      "old_consumption",
+      "capital",
+      "gross_return",
+      "benefit"
+    ],
+    "source": "MIT 14.451, OLG Handout, p. 11, with a wage-based contribution",
+    "used_for_closure": true
+  },
+  {
+    "id": "accumulation",
+    "expression": "saving = G*next_capital",
+    "variables": [
+      "saving",
+      "next_capital"
+    ],
+    "source": "Diamond (1965), American Economic Review 55(5), 1127, 1130–1132, (1), (8)–(10)",
+    "used_for_closure": true
+  },
+  {
+    "id": "gross_investment",
+    "expression": "gross_investment = saving-(1-depreciation)*capital",
+    "variables": [
+      "gross_investment",
+      "saving",
+      "capital"
+    ],
+    "source": "EconSpec log utility, Cobb–Douglas technology and partial depreciation",
+    "used_for_closure": true
+  },
+  {
+    "id": "net_investment",
+    "expression": "net_investment = saving-capital",
+    "variables": [
+      "net_investment",
+      "saving",
+      "capital"
+    ],
+    "source": "EconSpec log utility, Cobb–Douglas technology and partial depreciation",
+    "used_for_closure": true
+  },
+  {
+    "id": "forward_wage",
+    "expression": "next_wage = (1-alpha)*productivity*next_capital^alpha",
+    "variables": [
+      "next_wage",
+      "next_capital"
+    ],
+    "source": "EconSpec log utility, Cobb–Douglas technology and partial depreciation",
+    "used_for_closure": true
+  },
+  {
+    "id": "forward_return",
+    "expression": "next_gross_return = 1-depreciation+alpha*productivity*next_capital^(alpha-1)",
+    "variables": [
+      "next_gross_return",
+      "next_capital"
+    ],
+    "source": "EconSpec log utility, Cobb–Douglas technology and partial depreciation",
+    "used_for_closure": true
+  },
+  {
+    "id": "forward_benefit",
+    "expression": "next_benefit = G*tax_rate*next_wage",
+    "variables": [
+      "next_benefit",
+      "next_wage"
+    ],
+    "source": "MIT 14.451, OLG Handout, p. 11, with a wage-based contribution",
+    "used_for_closure": true
+  },
+  {
+    "id": "retirement_budget",
+    "expression": "retirement_consumption = saving*next_gross_return+next_benefit",
+    "variables": [
+      "retirement_consumption",
+      "saving",
+      "next_gross_return",
+      "next_benefit"
+    ],
+    "source": "MIT 14.451, OLG Handout, p. 11, with a wage-based contribution",
+    "used_for_closure": true
+  },
+  {
+    "id": "lifetime_budget",
+    "expression": "young_consumption+retirement_consumption/next_gross_return = (1-tax_rate)*wage+next_benefit/next_gross_return",
+    "variables": [
+      "young_consumption",
+      "retirement_consumption",
+      "next_gross_return",
+      "wage",
+      "next_benefit"
+    ],
+    "source": "MIT 14.451, OLG Handout, p. 11, with a wage-based contribution",
+    "used_for_closure": false
+  },
+  {
+    "id": "euler",
+    "expression": "retirement_consumption = beta*next_gross_return*young_consumption",
+    "variables": [
+      "retirement_consumption",
+      "next_gross_return",
+      "young_consumption"
+    ],
+    "source": "EconSpec log utility, Cobb–Douglas technology and partial depreciation",
+    "used_for_closure": true
+  },
+  {
+    "id": "saving_euler",
+    "expression": "R(x)*G*x+G*tax_rate*w(x) = beta*R(x)*((1-tax_rate)*w(capital)-G*x), x=next_capital",
+    "variables": [
+      "capital",
+      "next_capital"
+    ],
+    "source": "EconSpec log utility, Cobb–Douglas technology and partial depreciation",
+    "used_for_closure": false
+  },
+  {
+    "id": "welfare",
+    "expression": "W = log(young_consumption)+beta*log(retirement_consumption)",
+    "variables": [
+      "W",
+      "young_consumption",
+      "retirement_consumption"
+    ],
+    "source": "EconSpec log utility, Cobb–Douglas technology and partial depreciation",
+    "used_for_closure": true
+  },
+  {
+    "id": "resources",
+    "expression": "young_consumption+old_consumption/G+G*next_capital = output+(1-depreciation)*capital",
+    "variables": [
+      "young_consumption",
+      "old_consumption",
+      "next_capital",
+      "output",
+      "capital"
+    ],
+    "source": "Diamond (1965), American Economic Review 55(5), 1127, 1130–1132, (1), (8)–(10) with partial depreciation",
+    "used_for_closure": false
+  },
+  {
+    "id": "link",
+    "expression": "capital[t+1] = next_capital[t]",
+    "variables": [
+      "capital",
+      "next_capital"
+    ],
+    "source": "Diamond (1965), American Economic Review 55(5), 1127, 1130–1132, (1), (8)–(10)",
+    "used_for_closure": true
+  },
+  {
+    "id": "cohort_link",
+    "expression": "old_consumption[t+1] = retirement_consumption[t]",
+    "variables": [
+      "old_consumption",
+      "retirement_consumption"
+    ],
+    "source": "MIT 14.451, OLG Handout, p. 11, with a wage-based contribution",
+    "used_for_closure": false
+  },
+  {
+    "id": "stationarity",
+    "expression": "next_capital = capital",
+    "variables": [
+      "next_capital",
+      "capital"
+    ],
+    "source": "EconSpec log utility, Cobb–Douglas technology and partial depreciation",
+    "used_for_closure": true
+  },
+  {
+    "id": "stationary_euler",
+    "expression": "R(k)*G*k+G*tax_rate*w(k) = beta*R(k)*((1-tax_rate)*w(k)-G*k), k=capital",
+    "variables": [
+      "capital"
+    ],
+    "source": "EconSpec log utility, Cobb–Douglas technology and partial depreciation",
+    "used_for_closure": false
+  }
+]

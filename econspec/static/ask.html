@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>从问题到模型 · EconSpec</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/research.css">
+  <link rel="stylesheet" href="/ask.css">
+  <script type="module" src="/ask.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="/"><img src="/mark.svg" width="32" height="32" alt="">EconSpec</a>
+      <nav aria-label="研究工具">
+        <a href="/ask" aria-current="page">研究提问</a><a href="/library">模型库</a>
+        <a href="/models">模型工作台</a><a href="/paths">跨期路径</a>
+      </nav>
+      <span class="local">本机计算</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading row">
+      <div>
+        <p class="eyebrow">研究提问 <span>/</span> 模型草案</p>
+        <h1>从研究问题到模型</h1>
+      </div>
+      <span class="fine">先核对设定，再比较基准与改革</span>
+    </div>
+    <noscript>请启用 JavaScript，或使用命令行 python3 -m econspec ask。</noscript>
+    <form class="panel" id="intake">
+      <div class="row">
+        <label for="question" class="title">你想研究什么？</label>
+        <button type="button" class="text" id="example">恢复示例</button>
+      </div>
+      <div class="question-row">
+        <textarea id="question" aria-describedby="scope" rows="2" maxlength="1500" required>养老金缴费率从 10% 提高到 15%，哪一代受益？</textarea>
+        <button type="submit" id="prepare">起草模型 <span aria-hidden="true">→</span></button>
+      </div>
+      <p class="fine" id="scope">本地规则解析中英文问题。养老金改革可在这里求解，其他问题会列出可用模型和仍缺少的条件。</p>
+    </form>
+    <p id="progress" role="status"></p>
+    <p id="error" role="alert" hidden></p>
+
+    <article id="draft" hidden>
+      <div class="panel" id="recommendation">
+        <div class="row">
+          <h2 id="title" tabindex="-1"></h2>
+          <span class="badge caution" id="state"></span>
+        </div>
+        <p id="reason"></p>
+        <ul id="limitations" class="tint caution" hidden></ul>
+        <div id="followup" hidden>
+          <h3>还有哪些条件需要补充？</h3>
+          <ul id="pending"></ul>
+        </div>
+        <details id="handoff" hidden>
+          <summary>查看候选模型 JSON</summary>
+          <pre id="candidate" tabindex="0"></pre>
+        </details>
+        <div class="actions">
+          <a id="library" href="/library">在模型库中查看 ↗</a>
+          <button type="button" class="text" id="draft-download">下载原始草案</button>
+        </div>
+      </div>
+      <form id="review" hidden>
+        <div class="panel" id="settings">
+          <div class="row">
+            <h2>核对模型参数</h2>
+            <button id="reset" type="button" class="text">恢复草案值</button>
+          </div>
+          <div class="params">
+            <div>
+              <label for="baseline_tax">基准缴费率</label>
+              <input id="baseline_tax" type="text" spellcheck="false" required aria-describedby="guide base-note">
+              <span id="base-note" class="source"></span>
+            </div>
+            <div>
+              <label for="payroll_tax">改革后缴费率</label>
+              <input id="payroll_tax" type="text" spellcheck="false" required aria-describedby="guide policy-note">
+              <span id="policy-note" class="source"></span>
+            </div>
+            <div>
+              <label for="alpha">资本产出弹性 <i>α</i></label>
+              <input id="alpha" type="text" spellcheck="false" required aria-describedby="guide alpha-note">
+              <span id="alpha-note" class="source"></span>
+            </div>
+            <div>
+              <label for="periods">展示的出生队列数</label>
+              <input id="periods" type="number" min="1" max="80" step="1" required aria-describedby="period-note">
+              <span id="period-note" class="source"></span>
+            </div>
+          </div>
+          <p class="fine" id="guide">比例可填 10%、0.1 或 1/10。缴费率从 0 到 1，不含 1。弹性严格介于 0 和 1 之间。</p>
+          <details id="editor">
+            <summary>编辑完整模型 JSON</summary>
+            <p class="fine" id="syntax">上面的修改会同步到这里。请用小数或带引号的分数表示比例，精确小数也请加引号。</p>
+            <textarea id="model" rows="14" aria-label="完整模型 JSON" aria-describedby="syntax" spellcheck="false" maxlength="20000"></textarea>
+          </details>
+          <p id="model-error" class="tint caution" role="alert" hidden></p>
+          <button id="download-model" class="text" type="button">下载当前模型</button>
+        </div>
+        <div class="panel" id="assumptions">
+          <h2>确认经济假设</h2>
+          <p class="fine">请逐项确认。若假设与研究问题不符，请调整问题并重新起草。</p>
+          <fieldset>
+            <legend>四项假设</legend>
+            <label>
+              <input type="checkbox" id="financing" required>
+              <span><b>现收现付</b>当期缴费全部发给当期退休者，政府不发债。</span>
+            </label>
+            <label>
+              <input type="checkbox" id="start" required>
+              <span><b>第 0 期生效</b>两条路径从相同的初始资本出发，家庭完全预见未来价格。</span>
+            </label>
+            <label>
+              <input type="checkbox" id="permanent" required>
+              <span><b>永久实行</b>基准和改革各自保持同一个缴费率。</span>
+            </label>
+            <label>
+              <input type="checkbox" id="welfare" required>
+              <span><b>按消费等价变化衡量受益</b>各出生队列看一生消费，初代退休者仅看剩余消费。</span>
+            </label>
+          </fieldset>
+          <div class="row">
+            <span class="fine" id="count" role="status"></span>
+            <button id="run" type="submit" class="primary" disabled>求解并核验两条路径</button>
+          </div>
+        </div>
+      </form>
+    </article>
+    <p id="computing" role="status"></p>
+    <p id="run-error" role="alert" class="tint caution" hidden></p>
+    <article id="outcome" class="panel" hidden>
+      <div class="row">
+        <h2 tabindex="-1" id="headline">养老金改革，哪一代受益？</h2>
+        <span class="badge">两条路径已核验</span>
+      </div>
+      <p class="fine" id="basis"></p>
+      <div id="highlights"></div>
+      <p id="interpretation" class="tint"></p>
+      <div class="scroll" tabindex="0" role="region" aria-label="各代人的消费等价和效用变化">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">人群</th>
+              <th scope="col" class="bar">损失 ← 0 → 收益</th>
+              <th scope="col">消费等价变化</th>
+              <th scope="col">效用变化</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="fine">正值表示在改革下受益。稳态代表代比较两个长期均衡，各行不可加总为社会福利。</p>
+      <details>
+        <summary>核对默认值与人工修改</summary>
+        <pre id="edits" tabindex="0"></pre>
+      </details>
+      <details>
+        <summary>查看方程与来源</summary>
+        <div class="scroll" tabindex="0" role="region" aria-label="均衡方程与来源">
+          <table class="rules">
+            <thead><tr><th scope="col">条件</th><th scope="col">方程</th><th scope="col">来源</th></tr></thead>
+            <tbody id="equations"></tbody>
+          </table>
+        </div>
+      </details>
+      <div class="actions">
+        <button id="download" type="button" class="primary">导出复算记录</button>
+        <button id="replay" type="button">重新计算并核对</button>
+        <span id="replay-status" role="status"></span>
+      </div>
+    </article>
+    <footer>
+      <span>EconSpec · 研究提问</span>
+      <a href="/paths#generations">逐期查看养老金模型示例 ↗</a>
+    </footer>
+  </main>
+</body>
+</html>

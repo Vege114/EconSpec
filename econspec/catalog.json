@@ -1278,6 +1278,23 @@
           "0.8"
         ]
       }
+    },
+    {
+      "id": "automation",
+      "title": "人工和 AI 的任务选择",
+      "summary": "算力扩容和数据收益权调整如何改变自动化比例、工资与劳动收入份额？",
+      "category": "model",
+      "kind": "automation.tasks",
+      "mechanisms": ["labor", "compute", "data", "ownership", "capacity", "production"],
+      "paper": "econspec",
+      "source": "EconSpec 自拟的两类任务与数据许可教学实验。",
+      "solver": "exact",
+      "numeric_scope": "枚举互补基，独立核验企业选择、算力稀缺租、数据供给、利润和两组家庭收入。",
+      "keywords": ["AI automation", "自动化", "劳动收入份额", "人工智能", "工资", "许可"],
+      "example_file": "examples/automation.json",
+      "mcp": "solve_equilibrium",
+      "web": null,
+      "docs": "docs/automation.md"
     }
   ]
 }

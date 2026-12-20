@@ -1,0 +1,1012 @@
+{
+  "format_version": "2",
+  "tool": "run_model",
+  "arguments": {
+    "model": {
+      "kind": "automation.tasks",
+      "parameters": {
+        "labor": 8,
+        "compute_labor": "1/4",
+        "privacy_cost": "1/2",
+        "worker_profit_share": "1/5",
+        "worker_rent_share": "1/4"
+      },
+      "baseline": {
+        "capacity": 2,
+        "worker_data_share": "1/4"
+      },
+      "policy": {
+        "capacity": 10,
+        "worker_data_share": "3/4"
+      },
+      "tasks": [
+        {
+          "id": "data_intensive",
+          "intercept": 8,
+          "slope": 1,
+          "human_labor": 1,
+          "ai_compute": 1,
+          "ai_licenses": 1
+        },
+        {
+          "id": "compute_intensive",
+          "intercept": 7,
+          "slope": 1,
+          "human_labor": 1,
+          "ai_compute": 2,
+          "ai_licenses": "1/4"
+        }
+      ]
+    }
+  },
+  "result": {
+    "compiled": {
+      "model": {
+        "kind": "automation.tasks",
+        "parameters": {
+          "labor": "8",
+          "compute_labor": "1/4",
+          "privacy_cost": "1/2",
+          "worker_profit_share": "1/5",
+          "worker_rent_share": "1/4"
+        },
+        "baseline": {
+          "capacity": "2",
+          "worker_data_share": "1/4"
+        },
+        "policy": {
+          "capacity": "10",
+          "worker_data_share": "3/4"
+        },
+        "tasks": [
+          {
+            "id": "data_intensive",
+            "intercept": "8",
+            "slope": "1",
+            "human_labor": "1",
+            "ai_compute": "1",
+            "ai_licenses": "1",
+            "source": "model.tasks[0]"
+          },
+          {
+            "id": "compute_intensive",
+            "intercept": "7",
+            "slope": "1",
+            "human_labor": "1",
+            "ai_compute": "2",
+            "ai_licenses": "1/4",
+            "source": "model.tasks[1]"
+          }
+        ]
+      },
+      "numeraire": "final good",
+      "assumptions": [
+        "One producer per task. Both methods deliver the same units within each task.",
+        "Each AI use buys data permission and compute. One permit is needed per unit of compute.",
+        "Workers supply data, incur the privacy loss and own all labor.",
+        "Investors collect the remaining dividends, royalties and permit rents.",
+        "Both groups consume their entire income. Idle endowments have zero prices."
+      ],
+      "equations": [
+        {
+          "id": "tasks.data_intensive.human_cost",
+          "expression": "human_cost = 1 * wage",
+          "source": "model.tasks[0]"
+        },
+        {
+          "id": "tasks.data_intensive.ai_cost",
+          "expression": "ai_cost = 1 * compute_price + 1 * license_price",
+          "source": "model.tasks[0]"
+        },
+        {
+          "id": "tasks.data_intensive.output",
+          "expression": "q = human + ai, output = 8 * q - (1/2) * q^2",
+          "source": "model.tasks[0]"
+        },
+        {
+          "id": "tasks.data_intensive.profit",
+          "expression": "profit = output - human_cost * human - ai_cost * ai",
+          "source": "model.tasks[0]"
+        },
+        {
+          "id": "tasks.data_intensive.human_choice",
+          "expression": "0 <= human _|_ human_cost - (8 - 1 * (human + ai)) >= 0",
+          "source": "model.tasks[0]"
+        },
+        {
+          "id": "tasks.data_intensive.ai_choice",
+          "expression": "0 <= ai _|_ ai_cost - (8 - 1 * (human + ai)) >= 0",
+          "source": "model.tasks[0]"
+        },
+        {
+          "id": "tasks.data_intensive.optimum",
+          "expression": "profit = max(0, 8 - min(human_cost, ai_cost))^2 / (2 * 1)",
+          "source": "model.tasks[0]"
+        },
+        {
+          "id": "tasks.data_intensive.mode",
+          "expression": "Choose the cheaper input, permit mixtures at ties and report inactivity.",
+          "source": "model.tasks[0]"
+        },
+        {
+          "id": "tasks.compute_intensive.human_cost",
+          "expression": "human_cost = 1 * wage",
+          "source": "model.tasks[1]"
+        },
+        {
+          "id": "tasks.compute_intensive.ai_cost",
+          "expression": "ai_cost = 2 * compute_price + 1/4 * license_price",
+          "source": "model.tasks[1]"
+        },
+        {
+          "id": "tasks.compute_intensive.output",
+          "expression": "q = human + ai, output = 7 * q - (1/2) * q^2",
+          "source": "model.tasks[1]"
+        },
+        {
+          "id": "tasks.compute_intensive.profit",
+          "expression": "profit = output - human_cost * human - ai_cost * ai",
+          "source": "model.tasks[1]"
+        },
+        {
+          "id": "tasks.compute_intensive.human_choice",
+          "expression": "0 <= human _|_ human_cost - (7 - 1 * (human + ai)) >= 0",
+          "source": "model.tasks[1]"
+        },
+        {
+          "id": "tasks.compute_intensive.ai_choice",
+          "expression": "0 <= ai _|_ ai_cost - (7 - 1 * (human + ai)) >= 0",
+          "source": "model.tasks[1]"
+        },
+        {
+          "id": "tasks.compute_intensive.optimum",
+          "expression": "profit = max(0, 7 - min(human_cost, ai_cost))^2 / (2 * 1)",
+          "source": "model.tasks[1]"
+        },
+        {
+          "id": "tasks.compute_intensive.mode",
+          "expression": "Choose the cheaper input, permit mixtures at ties and report inactivity.",
+          "source": "model.tasks[1]"
+        },
+        {
+          "id": "compute_price",
+          "expression": "compute_price = compute_labor * wage + permit_price",
+          "source": "model.parameters"
+        },
+        {
+          "id": "compute",
+          "expression": "compute = sum(ai_compute * ai)",
+          "source": "model.parameters"
+        },
+        {
+          "id": "operations",
+          "expression": "operations_labor = compute_labor * compute",
+          "source": "model.parameters"
+        },
+        {
+          "id": "labor",
+          "expression": "direct_labor = sum(human_labor * human)",
+          "source": "model.parameters"
+        },
+        {
+          "id": "employment",
+          "expression": "unused_labor + direct_labor + operations_labor = labor",
+          "source": "model.parameters"
+        },
+        {
+          "id": "labor_clearing",
+          "expression": "0 <= wage _|_ unused_labor >= 0",
+          "source": "model.parameters"
+        },
+        {
+          "id": "capacity",
+          "expression": "unused_capacity + compute = capacity",
+          "source": "model.policy"
+        },
+        {
+          "id": "permit_clearing",
+          "expression": "0 <= permit_price _|_ unused_capacity >= 0",
+          "source": "model.policy"
+        },
+        {
+          "id": "data",
+          "expression": "licenses = sum(ai_licenses * ai)",
+          "source": "model.parameters"
+        },
+        {
+          "id": "supply",
+          "expression": "privacy_cost * licenses = worker_data_share * license_price",
+          "source": "model.policy"
+        },
+        {
+          "id": "output",
+          "expression": "output = sum(task.output)",
+          "source": "model.parameters"
+        },
+        {
+          "id": "profit",
+          "expression": "profit = sum(task.profit)",
+          "source": "model.parameters"
+        },
+        {
+          "id": "wages",
+          "expression": "wage_bill = wage * (direct_labor + operations_labor)",
+          "source": "model.parameters"
+        },
+        {
+          "id": "fees",
+          "expression": "license_fees = license_price * licenses",
+          "source": "model.parameters"
+        },
+        {
+          "id": "rent",
+          "expression": "capacity_rent = permit_price * capacity",
+          "source": "model.parameters"
+        },
+        {
+          "id": "compute_budget",
+          "expression": "compute_price * compute = wage * operations_labor + capacity_rent",
+          "source": "model.parameters"
+        },
+        {
+          "id": "value_added",
+          "expression": "output = wage_bill + profit + license_fees + capacity_rent",
+          "source": "model.parameters"
+        },
+        {
+          "id": "goods",
+          "expression": "output = workers.consumption + investors.consumption",
+          "source": "model.parameters"
+        },
+        {
+          "id": "automation",
+          "expression": "automation_share * sum(human + ai) = sum(ai)",
+          "source": "model.parameters"
+        },
+        {
+          "id": "labor_share",
+          "expression": "labor_share * output = wage_bill",
+          "source": "model.parameters"
+        },
+        {
+          "id": "workers.wages",
+          "expression": "wages = 1 * wage_bill",
+          "source": "model.parameters"
+        },
+        {
+          "id": "workers.dividends",
+          "expression": "dividends = worker_profit_share * profit",
+          "source": "model.parameters"
+        },
+        {
+          "id": "workers.licenses",
+          "expression": "licenses = worker_data_share * license_fees",
+          "source": "model.policy"
+        },
+        {
+          "id": "workers.rent",
+          "expression": "rent = worker_rent_share * capacity_rent",
+          "source": "model.parameters"
+        },
+        {
+          "id": "workers.budget",
+          "expression": "consumption = wages + dividends + licenses + rent",
+          "source": "EconSpec household accounts in docs/automation.md"
+        },
+        {
+          "id": "workers.utility",
+          "expression": "utility = consumption - privacy_cost * sum(ai_licenses * ai)^2 / 2",
+          "source": "EconSpec household accounts in docs/automation.md"
+        },
+        {
+          "id": "investors.wages",
+          "expression": "wages = (1 - 1) * wage_bill",
+          "source": "model.parameters"
+        },
+        {
+          "id": "investors.dividends",
+          "expression": "dividends = (1 - worker_profit_share) * profit",
+          "source": "model.parameters"
+        },
+        {
+          "id": "investors.licenses",
+          "expression": "licenses = (1 - worker_data_share) * license_fees",
+          "source": "model.policy"
+        },
+        {
+          "id": "investors.rent",
+          "expression": "rent = (1 - worker_rent_share) * capacity_rent",
+          "source": "model.parameters"
+        },
+        {
+          "id": "investors.budget",
+          "expression": "consumption = wages + dividends + licenses + rent",
+          "source": "EconSpec household accounts in docs/automation.md"
+        },
+        {
+          "id": "investors.utility",
+          "expression": "utility = consumption",
+          "source": "EconSpec household accounts in docs/automation.md"
+        }
+      ],
+      "references": {
+        "baseline": {
+          "kind": "automation.tasks",
+          "parameters": {
+            "labor": "8",
+            "compute_labor": "1/4",
+            "privacy_cost": "1/2",
+            "worker_profit_share": "1/5",
+            "worker_rent_share": "1/4"
+          },
+          "baseline": {
+            "capacity": "2",
+            "worker_data_share": "1/4"
+          },
+          "policy": {
+            "capacity": "2",
+            "worker_data_share": "1/4"
+          },
+          "tasks": [
+            {
+              "id": "data_intensive",
+              "intercept": "8",
+              "slope": "1",
+              "human_labor": "1",
+              "ai_compute": "1",
+              "ai_licenses": "1",
+              "source": "model.tasks[0]"
+            },
+            {
+              "id": "compute_intensive",
+              "intercept": "7",
+              "slope": "1",
+              "human_labor": "1",
+              "ai_compute": "2",
+              "ai_licenses": "1/4",
+              "source": "model.tasks[1]"
+            }
+          ]
+        },
+        "capacity_only": {
+          "kind": "automation.tasks",
+          "parameters": {
+            "labor": "8",
+            "compute_labor": "1/4",
+            "privacy_cost": "1/2",
+            "worker_profit_share": "1/5",
+            "worker_rent_share": "1/4"
+          },
+          "baseline": {
+            "capacity": "2",
+            "worker_data_share": "1/4"
+          },
+          "policy": {
+            "capacity": "10",
+            "worker_data_share": "1/4"
+          },
+          "tasks": [
+            {
+              "id": "data_intensive",
+              "intercept": "8",
+              "slope": "1",
+              "human_labor": "1",
+              "ai_compute": "1",
+              "ai_licenses": "1",
+              "source": "model.tasks[0]"
+            },
+            {
+              "id": "compute_intensive",
+              "intercept": "7",
+              "slope": "1",
+              "human_labor": "1",
+              "ai_compute": "2",
+              "ai_licenses": "1/4",
+              "source": "model.tasks[1]"
+            }
+          ]
+        },
+        "rights_only": {
+          "kind": "automation.tasks",
+          "parameters": {
+            "labor": "8",
+            "compute_labor": "1/4",
+            "privacy_cost": "1/2",
+            "worker_profit_share": "1/5",
+            "worker_rent_share": "1/4"
+          },
+          "baseline": {
+            "capacity": "2",
+            "worker_data_share": "1/4"
+          },
+          "policy": {
+            "capacity": "2",
+            "worker_data_share": "3/4"
+          },
+          "tasks": [
+            {
+              "id": "data_intensive",
+              "intercept": "8",
+              "slope": "1",
+              "human_labor": "1",
+              "ai_compute": "1",
+              "ai_licenses": "1",
+              "source": "model.tasks[0]"
+            },
+            {
+              "id": "compute_intensive",
+              "intercept": "7",
+              "slope": "1",
+              "human_labor": "1",
+              "ai_compute": "2",
+              "ai_licenses": "1/4",
+              "source": "model.tasks[1]"
+            }
+          ]
+        }
+      },
+      "solver": "Enumerate rational complementary bases. Report one equilibrium without claiming uniqueness."
+    },
+    "solution": {
+      "status": "verified",
+      "converged": true,
+      "candidate": {
+        "wage": "511/244",
+        "permit_price": "365/976",
+        "license_price": "73/61",
+        "compute_price": "219/244",
+        "compute": "10",
+        "unused_capacity": "0",
+        "licenses": "219/122",
+        "direct_labor": "11/2",
+        "operations_labor": "5/2",
+        "unused_labor": "0",
+        "output": "3102663/59536",
+        "wage_bill": "1022/61",
+        "profit": "1754645/59536",
+        "license_fees": "15987/7442",
+        "capacity_rent": "1825/488",
+        "automation_share": "648/1319",
+        "labor_share": "997472/3102663",
+        "tasks": {
+          "data_intensive": {
+            "human": "1289/244",
+            "ai": "38/61",
+            "human_cost": "511/244",
+            "ai_cost": "511/244",
+            "output": "3549183/119072",
+            "profit": "2076481/119072",
+            "mode": "mixed"
+          },
+          "compute_intensive": {
+            "human": "53/244",
+            "ai": "286/61",
+            "human_cost": "511/244",
+            "ai_cost": "511/244",
+            "output": "2656143/119072",
+            "profit": "1432809/119072",
+            "mode": "mixed"
+          }
+        },
+        "workers": {
+          "wages": "1022/61",
+          "dividends": "350929/59536",
+          "licenses": "47961/29768",
+          "rent": "1825/1952",
+          "consumption": "2999971/119072",
+          "utility": "2904049/119072"
+        },
+        "investors": {
+          "wages": "0",
+          "dividends": "350929/14884",
+          "licenses": "15987/29768",
+          "rent": "5475/1952",
+          "consumption": "3205355/119072",
+          "utility": "3205355/119072"
+        }
+      },
+      "baseline": {
+        "wage": "651/212",
+        "permit_price": "465/848",
+        "license_price": "93/53",
+        "compute_price": "279/212",
+        "compute": "2",
+        "unused_capacity": "0",
+        "licenses": "93/106",
+        "direct_labor": "15/2",
+        "operations_labor": "1/2",
+        "unused_labor": "0",
+        "output": "2115535/44944",
+        "wage_bill": "1302/53",
+        "profit": "892957/44944",
+        "license_fees": "8649/5618",
+        "capacity_rent": "465/424",
+        "automation_share": "48/313",
+        "labor_share": "1104096/2115535",
+        "tasks": {
+          "data_intensive": {
+            "human": "893/212",
+            "ai": "38/53",
+            "human_cost": "651/212",
+            "ai_cost": "651/212",
+            "output": "2452615/89888",
+            "profit": "1092025/89888",
+            "mode": "mixed"
+          },
+          "compute_intensive": {
+            "human": "697/212",
+            "ai": "34/53",
+            "human_cost": "651/212",
+            "ai_cost": "651/212",
+            "output": "1778455/89888",
+            "profit": "693889/89888",
+            "mode": "mixed"
+          }
+        },
+        "workers": {
+          "wages": "1302/53",
+          "dividends": "892957/224720",
+          "licenses": "8649/22472",
+          "rent": "465/1696",
+          "consumption": "13123079/449440",
+          "utility": "13036589/449440"
+        },
+        "investors": {
+          "wages": "0",
+          "dividends": "892957/56180",
+          "licenses": "25947/22472",
+          "rent": "1395/1696",
+          "consumption": "8032271/449440",
+          "utility": "8032271/449440"
+        }
+      },
+      "capacity_only": {
+        "wage": "5/2",
+        "permit_price": "1/16",
+        "license_price": "5/2",
+        "compute_price": "11/16",
+        "compute": "10",
+        "unused_capacity": "0",
+        "licenses": "5/4",
+        "direct_labor": "11/2",
+        "operations_labor": "5/2",
+        "unused_labor": "0",
+        "output": "411/8",
+        "wage_bill": "20",
+        "profit": "221/8",
+        "license_fees": "25/8",
+        "capacity_rent": "5/8",
+        "automation_share": "10/21",
+        "labor_share": "160/411",
+        "tasks": {
+          "data_intensive": {
+            "human": "11/2",
+            "ai": "0",
+            "human_cost": "5/2",
+            "ai_cost": "51/16",
+            "output": "231/8",
+            "profit": "121/8",
+            "mode": "human"
+          },
+          "compute_intensive": {
+            "human": "0",
+            "ai": "5",
+            "human_cost": "5/2",
+            "ai_cost": "2",
+            "output": "45/2",
+            "profit": "25/2",
+            "mode": "ai"
+          }
+        },
+        "workers": {
+          "wages": "20",
+          "dividends": "221/40",
+          "licenses": "25/32",
+          "rent": "5/32",
+          "consumption": "2117/80",
+          "utility": "8343/320"
+        },
+        "investors": {
+          "wages": "0",
+          "dividends": "221/10",
+          "licenses": "75/32",
+          "rent": "15/32",
+          "consumption": "1993/80",
+          "utility": "1993/80"
+        }
+      },
+      "rights_only": {
+        "wage": "11/4",
+        "permit_price": "35/48",
+        "license_price": "4/3",
+        "compute_price": "17/12",
+        "compute": "2",
+        "unused_capacity": "0",
+        "licenses": "2",
+        "direct_labor": "15/2",
+        "operations_labor": "1/2",
+        "unused_labor": "0",
+        "output": "783/16",
+        "wage_bill": "22",
+        "profit": "365/16",
+        "license_fees": "8/3",
+        "capacity_rent": "35/24",
+        "automation_share": "4/19",
+        "labor_share": "352/783",
+        "tasks": {
+          "data_intensive": {
+            "human": "13/4",
+            "ai": "2",
+            "human_cost": "11/4",
+            "ai_cost": "11/4",
+            "output": "903/32",
+            "profit": "441/32",
+            "mode": "mixed"
+          },
+          "compute_intensive": {
+            "human": "17/4",
+            "ai": "0",
+            "human_cost": "11/4",
+            "ai_cost": "19/6",
+            "output": "663/32",
+            "profit": "289/32",
+            "mode": "human"
+          }
+        },
+        "workers": {
+          "wages": "22",
+          "dividends": "73/16",
+          "licenses": "2",
+          "rent": "35/96",
+          "consumption": "2777/96",
+          "utility": "2681/96"
+        },
+        "investors": {
+          "wages": "0",
+          "dividends": "73/4",
+          "licenses": "2/3",
+          "rent": "35/32",
+          "consumption": "1921/96",
+          "utility": "1921/96"
+        }
+      },
+      "checks": {
+        "valid": true,
+        "exact": true,
+        "violations": [],
+        "residuals": {
+          "tasks.data_intensive.human_cost": "0",
+          "tasks.data_intensive.ai_cost": "0",
+          "tasks.data_intensive.output": "0",
+          "tasks.data_intensive.profit": "0",
+          "tasks.data_intensive.human_choice": "0",
+          "tasks.data_intensive.ai_choice": "0",
+          "tasks.data_intensive.optimum": "0",
+          "tasks.data_intensive.mode": "0",
+          "tasks.compute_intensive.human_cost": "0",
+          "tasks.compute_intensive.ai_cost": "0",
+          "tasks.compute_intensive.output": "0",
+          "tasks.compute_intensive.profit": "0",
+          "tasks.compute_intensive.human_choice": "0",
+          "tasks.compute_intensive.ai_choice": "0",
+          "tasks.compute_intensive.optimum": "0",
+          "tasks.compute_intensive.mode": "0",
+          "compute_price": "0",
+          "compute": "0",
+          "operations": "0",
+          "labor": "0",
+          "employment": "0",
+          "labor_clearing": "0",
+          "capacity": "0",
+          "permit_clearing": "0",
+          "data": "0",
+          "supply": "0",
+          "output": "0",
+          "profit": "0",
+          "wages": "0",
+          "fees": "0",
+          "rent": "0",
+          "compute_budget": "0",
+          "automation": "0",
+          "labor_share": "0",
+          "value_added": "0",
+          "workers.wages": "0",
+          "workers.dividends": "0",
+          "workers.licenses": "0",
+          "workers.rent": "0",
+          "workers.budget": "0",
+          "workers.utility": "0",
+          "investors.wages": "0",
+          "investors.dividends": "0",
+          "investors.licenses": "0",
+          "investors.rent": "0",
+          "investors.budget": "0",
+          "investors.utility": "0",
+          "goods": "0"
+        }
+      },
+      "reference_checks": {
+        "baseline": {
+          "valid": true,
+          "exact": true,
+          "violations": [],
+          "residuals": {
+            "tasks.data_intensive.human_cost": "0",
+            "tasks.data_intensive.ai_cost": "0",
+            "tasks.data_intensive.output": "0",
+            "tasks.data_intensive.profit": "0",
+            "tasks.data_intensive.human_choice": "0",
+            "tasks.data_intensive.ai_choice": "0",
+            "tasks.data_intensive.optimum": "0",
+            "tasks.data_intensive.mode": "0",
+            "tasks.compute_intensive.human_cost": "0",
+            "tasks.compute_intensive.ai_cost": "0",
+            "tasks.compute_intensive.output": "0",
+            "tasks.compute_intensive.profit": "0",
+            "tasks.compute_intensive.human_choice": "0",
+            "tasks.compute_intensive.ai_choice": "0",
+            "tasks.compute_intensive.optimum": "0",
+            "tasks.compute_intensive.mode": "0",
+            "compute_price": "0",
+            "compute": "0",
+            "operations": "0",
+            "labor": "0",
+            "employment": "0",
+            "labor_clearing": "0",
+            "capacity": "0",
+            "permit_clearing": "0",
+            "data": "0",
+            "supply": "0",
+            "output": "0",
+            "profit": "0",
+            "wages": "0",
+            "fees": "0",
+            "rent": "0",
+            "compute_budget": "0",
+            "automation": "0",
+            "labor_share": "0",
+            "value_added": "0",
+            "workers.wages": "0",
+            "workers.dividends": "0",
+            "workers.licenses": "0",
+            "workers.rent": "0",
+            "workers.budget": "0",
+            "workers.utility": "0",
+            "investors.wages": "0",
+            "investors.dividends": "0",
+            "investors.licenses": "0",
+            "investors.rent": "0",
+            "investors.budget": "0",
+            "investors.utility": "0",
+            "goods": "0"
+          }
+        },
+        "capacity_only": {
+          "valid": true,
+          "exact": true,
+          "violations": [],
+          "residuals": {
+            "tasks.data_intensive.human_cost": "0",
+            "tasks.data_intensive.ai_cost": "0",
+            "tasks.data_intensive.output": "0",
+            "tasks.data_intensive.profit": "0",
+            "tasks.data_intensive.human_choice": "0",
+            "tasks.data_intensive.ai_choice": "0",
+            "tasks.data_intensive.optimum": "0",
+            "tasks.data_intensive.mode": "0",
+            "tasks.compute_intensive.human_cost": "0",
+            "tasks.compute_intensive.ai_cost": "0",
+            "tasks.compute_intensive.output": "0",
+            "tasks.compute_intensive.profit": "0",
+            "tasks.compute_intensive.human_choice": "0",
+            "tasks.compute_intensive.ai_choice": "0",
+            "tasks.compute_intensive.optimum": "0",
+            "tasks.compute_intensive.mode": "0",
+            "compute_price": "0",
+            "compute": "0",
+            "operations": "0",
+            "labor": "0",
+            "employment": "0",
+            "labor_clearing": "0",
+            "capacity": "0",
+            "permit_clearing": "0",
+            "data": "0",
+            "supply": "0",
+            "output": "0",
+            "profit": "0",
+            "wages": "0",
+            "fees": "0",
+            "rent": "0",
+            "compute_budget": "0",
+            "automation": "0",
+            "labor_share": "0",
+            "value_added": "0",
+            "workers.wages": "0",
+            "workers.dividends": "0",
+            "workers.licenses": "0",
+            "workers.rent": "0",
+            "workers.budget": "0",
+            "workers.utility": "0",
+            "investors.wages": "0",
+            "investors.dividends": "0",
+            "investors.licenses": "0",
+            "investors.rent": "0",
+            "investors.budget": "0",
+            "investors.utility": "0",
+            "goods": "0"
+          }
+        },
+        "rights_only": {
+          "valid": true,
+          "exact": true,
+          "violations": [],
+          "residuals": {
+            "tasks.data_intensive.human_cost": "0",
+            "tasks.data_intensive.ai_cost": "0",
+            "tasks.data_intensive.output": "0",
+            "tasks.data_intensive.profit": "0",
+            "tasks.data_intensive.human_choice": "0",
+            "tasks.data_intensive.ai_choice": "0",
+            "tasks.data_intensive.optimum": "0",
+            "tasks.data_intensive.mode": "0",
+            "tasks.compute_intensive.human_cost": "0",
+            "tasks.compute_intensive.ai_cost": "0",
+            "tasks.compute_intensive.output": "0",
+            "tasks.compute_intensive.profit": "0",
+            "tasks.compute_intensive.human_choice": "0",
+            "tasks.compute_intensive.ai_choice": "0",
+            "tasks.compute_intensive.optimum": "0",
+            "tasks.compute_intensive.mode": "0",
+            "compute_price": "0",
+            "compute": "0",
+            "operations": "0",
+            "labor": "0",
+            "employment": "0",
+            "labor_clearing": "0",
+            "capacity": "0",
+            "permit_clearing": "0",
+            "data": "0",
+            "supply": "0",
+            "output": "0",
+            "profit": "0",
+            "wages": "0",
+            "fees": "0",
+            "rent": "0",
+            "compute_budget": "0",
+            "automation": "0",
+            "labor_share": "0",
+            "value_added": "0",
+            "workers.wages": "0",
+            "workers.dividends": "0",
+            "workers.licenses": "0",
+            "workers.rent": "0",
+            "workers.budget": "0",
+            "workers.utility": "0",
+            "investors.wages": "0",
+            "investors.dividends": "0",
+            "investors.licenses": "0",
+            "investors.rent": "0",
+            "investors.budget": "0",
+            "investors.utility": "0",
+            "goods": "0"
+          }
+        }
+      },
+      "selection": {
+        "candidate": {
+          "distinct_basic_points": 1,
+          "price_indeterminacy_at_zero_supply": false
+        },
+        "baseline": {
+          "distinct_basic_points": 1,
+          "price_indeterminacy_at_zero_supply": false
+        },
+        "capacity_only": {
+          "distinct_basic_points": 1,
+          "price_indeterminacy_at_zero_supply": false
+        },
+        "rights_only": {
+          "distinct_basic_points": 1,
+          "price_indeterminacy_at_zero_supply": false
+        }
+      },
+      "comparison": {
+        "vs_baseline": {
+          "delta_wage": "-3157/3233",
+          "delta_permit_price": "-2255/12932",
+          "delta_license_price": "-1804/3233",
+          "delta_compute_price": "-1353/3233",
+          "delta_compute": "8",
+          "delta_unused_capacity": "0",
+          "delta_licenses": "2967/3233",
+          "delta_direct_labor": "-2",
+          "delta_operations_labor": "2",
+          "delta_unused_labor": "0",
+          "delta_output": "105434329/20904578",
+          "delta_wage_bill": "-25256/3233",
+          "delta_profit": "200763101/20904578",
+          "delta_license_fees": "6362277/10452289",
+          "delta_capacity_rent": "8545/3233",
+          "delta_automation_share": "139512/412847",
+          "delta_labor_share": "-1315450880128/6563792169705"
+        },
+        "capacity_only_vs_baseline": {
+          "delta_wage": "-121/212",
+          "delta_permit_price": "-103/212",
+          "delta_license_price": "79/106",
+          "delta_compute_price": "-533/848",
+          "delta_compute": "8",
+          "delta_unused_capacity": "0",
+          "delta_licenses": "79/212",
+          "delta_direct_labor": "-2",
+          "delta_operations_labor": "2",
+          "delta_unused_labor": "0",
+          "delta_output": "193463/44944",
+          "delta_wage_bill": "-242/53",
+          "delta_profit": "348621/44944",
+          "delta_license_fees": "35629/22472",
+          "delta_capacity_rent": "-25/53",
+          "delta_automation_share": "2122/6573",
+          "delta_labor_share": "-115297856/869484885"
+        },
+        "rights_only_vs_baseline": {
+          "delta_wage": "-17/53",
+          "delta_permit_price": "115/636",
+          "delta_license_price": "-67/159",
+          "delta_compute_price": "16/159",
+          "delta_compute": "0",
+          "delta_unused_capacity": "0",
+          "delta_licenses": "119/106",
+          "delta_direct_labor": "0",
+          "delta_operations_labor": "0",
+          "delta_unused_labor": "0",
+          "delta_output": "10489/5618",
+          "delta_wage_bill": "-136/53",
+          "delta_profit": "16541/5618",
+          "delta_license_fees": "18997/16854",
+          "delta_capacity_rent": "115/318",
+          "delta_automation_share": "340/5947",
+          "delta_labor_share": "-119838848/1656463905"
+        },
+        "vs_capacity_only": {
+          "delta_wage": "-99/244",
+          "delta_permit_price": "19/61",
+          "delta_license_price": "-159/122",
+          "delta_compute_price": "205/976",
+          "delta_compute": "0",
+          "delta_unused_capacity": "0",
+          "delta_licenses": "133/244",
+          "delta_direct_labor": "0",
+          "delta_operations_labor": "0",
+          "delta_unused_labor": "0",
+          "delta_output": "44001/59536",
+          "delta_wage_bill": "-198/61",
+          "delta_profit": "109963/59536",
+          "delta_license_fees": "-29077/29768",
+          "delta_capacity_rent": "190/61",
+          "delta_automation_share": "418/27699",
+          "delta_labor_share": "-9607232/141688277"
+        },
+        "vs_rights_only": {
+          "delta_wage": "-40/61",
+          "delta_permit_price": "-65/183",
+          "delta_license_price": "-25/183",
+          "delta_compute_price": "-95/183",
+          "delta_compute": "8",
+          "delta_unused_capacity": "0",
+          "delta_licenses": "-25/122",
+          "delta_direct_labor": "-2",
+          "delta_operations_labor": "2",
+          "delta_unused_labor": "0",
+          "delta_output": "11820/3721",
+          "delta_wage_bill": "-320/61",
+          "delta_profit": "24780/3721",
+          "delta_license_fees": "-11575/22326",
+          "delta_capacity_rent": "835/366",
+          "delta_automation_share": "7036/25061",
+          "delta_labor_share": "-103705600/809795043"
+        }
+      }
+    }
+  }
+}

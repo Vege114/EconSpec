@@ -673,7 +673,14 @@ def _paths(result):
     return render(result)
 
 
+def _ask(result):
+    from .ask import render
+
+    return render(result)
+
+
 _RENDERERS = {
+    "ask": _ask,
     "run_model": _paths,
     "certify_box": _boxes,
     "scan_regions": _regions,

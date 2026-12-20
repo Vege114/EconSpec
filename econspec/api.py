@@ -6,6 +6,7 @@ import json
 from copy import deepcopy
 
 from . import (
+    ask,
     branches,
     capacity,
     catalog,
@@ -420,6 +421,14 @@ _TOOLS = {
         {},
     ),
     **{name: (info[0], info[1]) for name, info in CHECKERS.items()},
+    "ask": (
+        "Draft a local research question. Review the editable model and four assumptions before providing a confirmed review. Never confirm on the researcher's behalf.",
+        {"question": ask.QUESTION, "review": ask.REVIEW},
+    ),
+    "export_ask": (
+        "Compile, solve, audit and archive an explicitly confirmed pension comparison and its edit history.",
+        {"question": ask.QUESTION, "review": ask.REVIEW},
+    ),
     "plan_growth": (
         "Draft an innovation compute subsidy schedule for knowledge accumulation. Specify a rate, start period, and duration or permanence. Review issues and assumptions before solving.",
         {"question": _QUESTION},
@@ -432,6 +441,7 @@ _TOOLS = {
 
 
 _OPTIONAL = {
+    "ask": ("review",),
     "search_library": tuple(catalog.SCHEMA["properties"]),
     "check_certificate": ("transfer",),
     "export_certificate": ("transfer",),
@@ -483,6 +493,11 @@ def call_tool(name: str, arguments: dict) -> dict:
         raise SpecError("unknown_tool", "name", "Select a tool from tool_definitions().")
     optional = _OPTIONAL.get(name, ())
     fields(arguments, "arguments", tuple(k for k in _TOOLS[name][1] if k not in optional), optional)
+    if name in ("ask", "export_ask"):
+        if "review" not in arguments:
+            return ask.draft(arguments["question"])
+        result = ask.run(arguments["question"], arguments["review"])
+        return make_record("ask", arguments, result) if name == "export_ask" else result
     if name == "search_library":
         return catalog.search(arguments)
     if name == "export_library":

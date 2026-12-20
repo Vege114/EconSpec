@@ -1,0 +1,30 @@
+{
+  "kind": "automation.tasks",
+  "parameters": {
+    "labor": 8,
+    "compute_labor": "1/4",
+    "privacy_cost": "1/2",
+    "worker_profit_share": "1/5",
+    "worker_rent_share": "1/4"
+  },
+  "baseline": {"capacity": 2, "worker_data_share": "1/4"},
+  "policy": {"capacity": 10, "worker_data_share": "3/4"},
+  "tasks": [
+    {
+      "id": "data_intensive",
+      "intercept": 8,
+      "slope": 1,
+      "human_labor": 1,
+      "ai_compute": 1,
+      "ai_licenses": 1
+    },
+    {
+      "id": "compute_intensive",
+      "intercept": 7,
+      "slope": 1,
+      "human_labor": 1,
+      "ai_compute": 2,
+      "ai_licenses": "1/4"
+    }
+  ]
+}

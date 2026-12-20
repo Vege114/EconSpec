@@ -16,6 +16,9 @@ from .resources import bundled_dir
 
 _STATIC = Path(__file__).resolve().parent / "static"
 _ASSETS = {
+    "/ask": (_STATIC / "ask.html", "text/html"),
+    "/ask.js": (_STATIC / "ask.js", "text/javascript"),
+    "/ask.css": (_STATIC / "ask.css", "text/css"),
     "/paths": (_STATIC / "paths.html", "text/html"),
     "/paths.js": (_STATIC / "paths.js", "text/javascript"),
     "/paths.css": (_STATIC / "paths.css", "text/css"),

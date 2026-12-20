@@ -1,12 +1,16 @@
 # EconSpec
 
-[中文](README.md) · [Download v2.0.2](https://github.com/Vege114/EconSpec/archive/refs/tags/v2.0.2.zip) · [Model library](docs/catalog.md) · [Research pilot in English](docs/trials-en.md)
+[中文](README.md) · [Download v2.1.0](https://github.com/Vege114/EconSpec/archive/refs/tags/v2.1.0.zip) · [Model library](docs/catalog.md) · [Research pilot in English](docs/trials-en.md)
 
 **I started EconSpec so researchers could ask an economic question and have AI build a general equilibrium model to explore it.** Given the objectives and constraints of households and firms, EconSpec can already derive equilibrium conditions, solve the model and save the assumptions and results so others can reproduce the analysis.
 
+## Start with a question
+
+Run `python3 -m econspec ask "Who gains if the pension contribution rate rises from 10% to 15%?" > draft.json`. Review the rates, timing, financing and welfare measure. Use `python3 -m econspec ask --draft draft.json --confirm --output output/pension` to save a [cohort report](docs/ask.md). The local parser handles a limited set of questions. See also the [task automation experiment](docs/automation.md).
+
 ## Try an experiment
 
-**To read a finished report**, unzip the [source archive](https://github.com/Vege114/EconSpec/archive/refs/tags/v2.0.2.zip) and open `docs/evidence/v2.0/knowledge_growth/index.html` in your browser. The two CSV files next to it contain the time series and comparisons. This works offline without Python.
+**To read a finished report**, unzip the [source archive](https://github.com/Vege114/EconSpec/archive/refs/tags/v2.1.0.zip) and open `docs/evidence/v2.0/knowledge_growth/index.html` in your browser. The two CSV files next to it contain the time series and comparisons. This works offline without Python.
 
 **To change the assumptions**, use Python 3.11 or later. Open a terminal in the folder that contains `pyproject.toml`. On Windows, replace `python3` with `py -3`. The core lab runs from source using the Python standard library.
 
@@ -65,7 +69,7 @@ print(path["path"][5]["knowledge"])  # about 1.14474
 | How do I write my own objectives and constraints? | `compile examples/economic_system.json` | [Model language](docs/system.md). A first-order candidate needs a separate sufficiency argument. |
 | Which replication results differ from the paper? | `reproduce` | [Tables, figures and discrepancies](docs/replication.md) and [independent controls](docs/benchmarks.md). |
 
-Search the 58 library entries by mechanism, paper, solution method or proof coverage. The following commands also work from an installed package without an `examples` folder.
+Search the 59 library entries by mechanism, paper, solution method or proof coverage. The following commands also work from an installed package without an `examples` folder.
 
 ```sh
 python3 -m econspec library 'international trade' --category model

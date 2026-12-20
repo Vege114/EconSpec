@@ -17,3 +17,8 @@ dist/
 *.ilean
 /tmp/
 /output/
+
+# Local experiment credentials
+.env
+.env.local
+.env.*.local

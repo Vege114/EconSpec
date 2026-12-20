@@ -26,6 +26,7 @@ from .records import validate_record
 
 _SUPPORTED = (
     *(entry.tool for entry in ANALYSES),
+    "ask",
     "run_model",
     "run_research",
     "check_fiscal_lean",
@@ -305,7 +306,8 @@ def _recompute(record: dict) -> tuple[dict, dict]:
             raise SpecError("missing_field", "record.result.lean", "Missing Lean version.")
         report.update(recorded_lean=saved["lean"], current_lean=computed["lean"])
         saved = {**saved, "lean": computed["lean"]}
-    _compare(saved, computed, "record.result", model=args.get("model"))
+    model = args["review"]["model"] if name == "ask" and "review" in args else args.get("model")
+    _compare(saved, computed, "record.result", model=model)
     if name in ("run_model", "solve_equilibrium"):
         audit = {ramsey.KIND: _audit_ramsey, system.KIND: _audit_system}.get(
             args["model"].get("kind")

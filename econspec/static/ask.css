@@ -1,0 +1,87 @@
+h1 {text-wrap:balance}
+p, h2, span, b, summary, label, code {overflow-wrap:anywhere}
+button:disabled {cursor:default}
+button[aria-busy=true] {cursor:progress}
+#title, #headline {scroll-margin-top:22px}
+#question {height:auto;min-height:54px;max-height:220px;field-sizing:content}
+#prepare {padding-inline:21px;color:white;background:var(--deep);border-color:var(--deep);font-size:15px}
+#prepare:hover {background:#083f36}
+#prepare span {font-size:20px;line-height:1}
+#draft, #review, #outcome, #run-error, #computing:not(:empty) {margin-top:18px}
+#reason, #followup, #limitations, #assumptions p, #basis, #model-error {margin-top:9px}
+#limitations {padding-left:32px}
+#limitations li::marker {color:var(--warm)}
+#recommendation .actions {gap:4px 22px;margin-top:10px;font-size:13px}
+#review {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#settings, #assumptions {display:flex;flex-direction:column}
+#settings #download-model {align-self:flex-start}
+#settings input[type=text] {width:100%;padding:9px 12px;border:1px solid #c9d6d0;border-radius:8px}
+#settings input[aria-invalid=true], #model[aria-invalid=true] {border-color:var(--warm)}
+#settings input:disabled {background:var(--canvas)}
+#download-model {margin-top:11px}
+#model, pre {margin:10px 0 0;padding:12px 14px;background:#f8fbf9;border:1px solid var(--line);color:#28493e;
+  white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.65 Menlo,Consolas,monospace;border-radius:8px}
+pre {overflow:auto;max-height:320px}
+fieldset {margin:8px 0 16px;padding:0;border:0;min-width:0}
+legend {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+fieldset label {display:flex;gap:11px;align-items:flex-start;padding:10px 0;cursor:pointer;color:var(--muted);font-size:13px}
+fieldset label+label {border-top:1px solid #e7ede9}
+fieldset b {display:block;color:var(--ink);font-size:14px}
+fieldset input {flex:none;margin:3px 0 0;width:17px;height:17px;cursor:pointer}
+fieldset label:has(:checked) b {color:var(--green)}
+#assumptions .row {margin-top:auto}
+#assumptions #run {width:auto;font-size:14px}
+#computing {font-size:13px;color:var(--muted)}
+#highlights {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0;gap:12px}
+#highlights>div {padding-inline:20px;border-left:1px solid var(--line)}
+#highlights>div:first-child {padding-left:0;border-left:0}
+#highlights b {display:block;font-size:clamp(19px,2.4vw,29px);letter-spacing:-.025em;font-weight:570;line-height:1.5}
+.bar {text-align:center;width:36%}
+.bar svg {width:100%;height:17px;display:block}
+.bar line {stroke:#92aaa1}
+.bar rect {fill:currentColor}
+#rows th {background:transparent;color:var(--ink);font-size:inherit}
+#rows tr:last-child {background:#f3f7f5}
+#rows tr:last-child th {border:0}
+#outcome .actions {margin-top:19px;padding-top:17px;border-top:1px solid var(--line)}
+.rules {font-size:12px;white-space:normal;text-align:left;overflow-wrap:anywhere}
+.rules td {vertical-align:top}
+.rules td:first-child {width:20%}
+.rules td:nth-child(2) {width:44%}
+.rules code {padding:0;background:none}
+@media(max-width:850px) {
+  #review {grid-template-columns:minmax(0,1fr)}
+  #review, #draft, #outcome {margin-top:14px;gap:14px}
+  #highlights>div {padding-inline:12px}
+  .bar {width:30%}
+}
+@media(max-width:640px) {
+  #question {min-height:76px}
+  #prepare {height:42px}
+  #highlights {margin:15px 0;gap:6px}
+  #highlights>div {padding-inline:8px 0}
+  #highlights b {font-size:clamp(15px,4vw,20px)}
+  .bar {display:none}
+  .rules {min-width:510px}
+  #assumptions #run {height:42px}
+  #model {padding:8px}
+  .params {gap:11px}
+  #outcome th, #outcome td {padding:8px 5px;font-size:12px}
+}
+@media(max-width:460px) {
+  #highlights {grid-template-columns:minmax(0,1fr);gap:0}
+  #highlights>div {border-left:0;display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 0}
+  #highlights b {font-size:19px}
+  #assumptions #run {width:100%}
+  #outcome .actions {align-items:stretch;flex-direction:column;text-align:center}
+}
+@media(max-width:370px) {
+  #question {min-height:97px}
+  #outcome table:not(.rules) :is(td,th) {padding-inline:3px;font-size:11.5px}
+}
+@media print {
+  #intake, #review, #progress, footer {display:none}
+  #highlights b {font-size:17px}
+  #rows {font-size:10px}
+  .bar svg {height:10px}
+}

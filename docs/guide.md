@@ -1,5 +1,7 @@
 # EconSpec 使用手册
 
+[提问建模](ask.md)从原问题生成草案。调用 `ask` 只传 `question`，先核对假设和示例值。研究者确认后，用 `export_ask` 保存原问题和包含 `model`、`assumptions`、`confirmed` 的 `review`。
+
 [回到入门页](../README.md) · [命令行](#常用命令) · [Python 与 MCP](#给-ai-调用) · [证据强度](#支持范围与证据) · [复核旧结果](records.md)
 
 所有命令都在含有 `pyproject.toml` 的项目根目录运行。Windows 上可将 `python3` 换成 `py -3`。本文的网页链接使用默认端口。在一个终端启动服务，再打开网页链接。想同时使用命令行，在项目根目录另开一个终端。

@@ -1,5 +1,7 @@
 # 让 AI 调用 EconSpec
 
+[提问建模](ask.md)从原问题生成草案。调用 `ask` 只传 `question`，先核对假设和示例值。研究者确认后，用 `export_ask` 保存原问题和包含 `model`、`assumptions`、`confirmed` 的 `review`。
+
 EconSpec 提供本地 [MCP stdio 服务](https://modelcontextprotocol.io/specification/latest/basic/transports)。AI 客户端把研究问题转换成模型和实验参数，EconSpec 在本机求解。服务无需 API 密钥，不监听端口，也不接受模型文件路径、编译器路径或可执行代码。
 
 ## 安装与接入

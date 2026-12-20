@@ -62,6 +62,20 @@ def _parser() -> argparse.ArgumentParser:
     mode.add_argument(
         "--record", action="store_true", help="Run one --id and export a replayable record."
     )
+    ask = commands.add_parser(
+        "ask", help="Draft or confirm a question and audit a PAYG comparison."
+    )
+    source = ask.add_mutually_exclusive_group(required=True)
+    source.add_argument("question", nargs="?", help="A Chinese or English research question.")
+    source.add_argument("--draft", help="Reviewed draft JSON file or - for stdin.")
+    ask.add_argument(
+        "--confirm", action="store_true", help="Confirm all reviewed assumptions and edits."
+    )
+    dest = ask.add_mutually_exclusive_group()
+    dest.add_argument(
+        "--record", action="store_true", help="Export a replayable confirmed comparison."
+    )
+    dest.add_argument("--output", type=Path, help="Save the offline report in a new directory.")
     for analysis in ANALYSES:
         experiment = commands.add_parser(analysis.name, help=analysis.description)
         experiment.add_argument("input", help="Experiment JSON file or - for stdin.")
@@ -262,6 +276,30 @@ def _execute(args: argparse.Namespace) -> dict | list | str | None:
         return None
     if cmd == "tools":
         return tool_definitions()
+    if cmd == "ask":
+        if args.draft is None:
+            if args.confirm or args.output or args.record:
+                raise SpecError(
+                    "review_required", "--draft", "Draft the question first and review the model."
+                )
+            return call_tool("ask", {"question": args.question})
+        if not args.confirm:
+            raise SpecError(
+                "confirmation_required",
+                "--confirm",
+                "Review the model and confirm its assumptions.",
+            )
+        raw = _read(args.draft)
+        for key in ("question", "model", "assumptions"):
+            if key not in raw:
+                raise SpecError("missing_field", key, "Expected an editable question draft.")
+        review = {"confirmed": True, "model": raw["model"], "assumptions": raw["assumptions"]}
+        record = call_tool("export_ask", {"question": raw["question"], "review": review})
+        if args.output:
+            from .analysis_report import save_report
+
+            return save_report(args.output, record)
+        return record if args.record else record["result"]
     if cmd == "library":
         spec = {
             k: getattr(args, k)

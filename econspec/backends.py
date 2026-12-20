@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from types import ModuleType
 
 from . import (
+    automation,
     heckscher,
     incidence,
     instruments,
@@ -41,6 +42,11 @@ class Family:
 
 
 FAMILIES = (
+    Family(
+        automation,
+        "verify_automation",
+        "Check task-level labor and AI costs, licenses, permits, income and household budgets over exact fractions.",
+    ),
     Family(
         knowledge_growth,
         "verify_knowledge_growth",
