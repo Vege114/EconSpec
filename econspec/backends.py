@@ -20,6 +20,8 @@ from . import (
     new_keynesian,
     olg,
     ramsey,
+    romer,
+    solow,
     system,
     trade,
     varieties,
@@ -46,6 +48,16 @@ class Family:
 
 
 FAMILIES = (
+    Family(
+        romer,
+        "verify_romer",
+        "Check growth, production, patent prices, human capital assignment and research-subsidy finance at balanced growth.",
+    ),
+    Family(
+        solow,
+        "verify_solow",
+        "Check production, replacement, consumption, capital transitions, both positive steady states, and golden-rule capital.",
+    ),
     Family(
         aiyagari,
         "verify_aiyagari",

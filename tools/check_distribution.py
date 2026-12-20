@@ -180,6 +180,8 @@ def check_install(work, version, wheel, evidence, check_lean):
         "v2.4/aiyagari.json",
         "v2.4/orchard/baseline-record.json",
         "v2.4/orchard/policy-record.json",
+        "v2.5/solow.json",
+        "v2.5/romer.json",
     ):
         replay = json.loads(run(cli, "replay", evidence / rel))
         if replay["status"] != "reproduced":

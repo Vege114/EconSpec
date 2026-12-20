@@ -1,6 +1,6 @@
 # EconSpec
 
-[下载 v2.4.0](https://github.com/Vege114/EconSpec/archive/refs/tags/v2.4.0.zip) · [English](README.en.md) · [使用手册](docs/guide.md) · [更新记录](CHANGELOG.md)
+[下载 v2.5.0](https://github.com/Vege114/EconSpec/archive/refs/tags/v2.5.0.zip) · [English](README.en.md) · [使用手册](docs/guide.md) · [更新记录](CHANGELOG.md)
 
 **EconSpec 的初衷，是让研究者只需提出一个经济学问题，就能借助 AI 自动建立一般均衡模型。** 目前，EconSpec 已能从家庭和企业的目标与约束出发，自动推导均衡条件、求解模型，并保存模型设定和结果，供他人独立复算。
 
@@ -14,11 +14,13 @@
 
 用[跨期建模语言](docs/dynamic.md)编写有限期家庭和企业决策，比较[总量生产率冲击](docs/rbc.md)、[借贷限制与财富分布](docs/aiyagari.md)或[公共研发、投资和发债](docs/fiscal-growth.md)。
 
+[从增长论文复现储蓄实验](docs/shaaf.md)，追溯每个参数和图表坐标。另可比较 [Romer 模型中的市场增长率、规划者与研发补贴](docs/romer.md)。
+
 ## 先看一个结果
 
 如果政府今天宣布三期后开始补贴研发，今天的研发投入就会改变吗？补贴退出后，影响能持续多久？
 
-[下载并解压项目](https://github.com/Vege114/EconSpec/archive/refs/tags/v2.4.0.zip)，打开 `docs → evidence → v2.0 → knowledge_growth` 文件夹，双击 **`index.html`**。这份报告可以离线阅读，无需安装任何软件包。旁边的 `paths.csv` 是逐期数据，`comparison.csv` 汇总了六种情景。
+[下载并解压项目](https://github.com/Vege114/EconSpec/archive/refs/tags/v2.5.0.zip)，打开 `docs → evidence → v2.0 → knowledge_growth` 文件夹，双击 **`index.html`**。这份报告可以离线阅读，无需安装任何软件包。旁边的 `paths.csv` 是逐期数据，`comparison.csv` 汇总了六种情景。
 
 这个例子里，政府从第 3 期到第 6 期补贴研发算力支出的 25%，每期向家庭征收定额税来支付补贴。所有人从第 0 期就知道这项安排。
 
@@ -52,7 +54,7 @@ py -3 -m econspec serve --open --page paths
 
 ## 换一个经济问题
 
-点击页面上方的「模型库」，从 **32 个模型、24 个实验和 9 个论文拓展**中挑选。可以搜中文或英文，看清来源和假设后再点「运行示例」。[第一次使用模型库](docs/library-web.md)
+点击页面上方的「模型库」，从 **34 个模型、24 个实验和 9 个论文拓展**中挑选。可以搜中文或英文，看清来源和假设后再点「运行示例」。[第一次使用模型库](docs/library-web.md)
 
 | 如果你想知道 | 从这里开始 |
 | --- | --- |

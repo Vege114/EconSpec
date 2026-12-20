@@ -17,6 +17,8 @@ from . import (
     network,
     olg,
     ramsey,
+    romer,
+    solow,
     system,
     trade,
     varieties,
@@ -191,7 +193,7 @@ def _compare(saved, computed, path: str, *, model=None) -> None:
         # Decimal backends publish deterministic levels.
         # Near the income, investment and discount boundaries, accepting a
         # small relative change in a gross factor can erase the net margin.
-        if kind in (knowledge_growth.KIND, olg.KIND, melitz.KIND):
+        if kind in (knowledge_growth.KIND, olg.KIND, melitz.KIND, romer.KIND, solow.KIND):
             if Decimal(str(saved)) == Decimal(str(computed)):
                 return
             raise SpecError("replay_mismatch", path, "The published dynamic path changed.")

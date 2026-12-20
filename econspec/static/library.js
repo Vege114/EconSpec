@@ -372,6 +372,16 @@ function solution(id, r) {
         {"原负债家庭":percent(c.baseline.debt_share),"新负债家庭":percent(c.policy.debt_share),
          "原利率":percent(c.baseline.interest),"新利率":percent(c.policy.interest),
          "原资产中位数":fmt(c.baseline.p50),"新资产中位数":fmt(c.policy.p50)});
+    case "solow": {
+      const a = c.steady.baseline, b = c.steady.policy;
+      return view("两组稳态已核验", "给定储蓄率比较正稳态。更高的资本存量未必提高消费。",
+        {"基准资本":fmt(a.k_star),"反事实资本":fmt(b.k_star),
+         "基准消费":fmt(a.c_star),"反事实消费":fmt(b.c_star),"黄金律资本":fmt(a.k_golden)});
+    }
+    case "romer":
+      return view("三组平衡增长率已核验","无补贴市场和规划者按原文条件核对。研发工资补贴是项目新增实验。",
+        {"市场增长率":percent(c.baseline.growth),"规划者增长率":percent(c.planner.growth),
+         "补贴后增长率":percent(c.policy.growth)});
     case "melitz": {
       const a = c.baseline, b = c.policy;
       return view("两个稳态已核验", "每家企业的生产率不变。贸易成本改变了存活与出口的门槛。",

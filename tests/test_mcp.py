@@ -146,6 +146,8 @@ class StdioTests(unittest.IsolatedAsyncioTestCase):
                 ("rbc", "verify_dynamic"),
                 ("fiscal_growth", "verify_dynamic"),
                 ("aiyagari", "verify_aiyagari"),
+                ("solow", "verify_solow"),
+                ("romer", "verify_romer"),
                 ("ramsey", "verify_ramsey"),
                 ("economic_system", "verify_system"),
                 ("cournot", "verify_system"),

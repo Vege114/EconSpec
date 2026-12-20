@@ -36,6 +36,8 @@
       "optimization": "主体最优化"
     },
     "paper": {
+      "romer_1990": "Romer（1990）内生技术变迁",
+      "shaaf_2008": "Shaaf（2008）经济增长教学模型",
       "aiyagari_1994": "Aiyagari（1994）个体风险与总储蓄",
       "melitz_2003": "Melitz（2003）异质性企业与国际贸易",
       "xie_wei_li_2026": "谢丹夏、魏文石、李尧（2026）《数据与算力经济》",
@@ -1402,6 +1404,40 @@
       "mcp": "solve_equilibrium",
       "web": null,
       "docs": "docs/aiyagari.md"
+    },
+    {
+      "id": "solow",
+      "title": "Solow 储蓄、稳态与消费",
+      "summary": "改变储蓄率，比较产出与消费、重置投资、黄金律资本和两条增长曲线。",
+      "category": "model",
+      "kind": "growth.solow",
+      "mechanisms": ["growth", "saving", "production"],
+      "paper": "shaaf_2008",
+      "source": "Shaaf（2008）第 58–63 页，归一化、相图分母和未标情景的解释单列。",
+      "solver": "closed_form",
+      "numeric_scope": "按给定储蓄率核对资本变化，选择正稳态并单列原点，比较反事实和黄金律。",
+      "keywords": ["Solow", "储蓄率", "黄金律", "资本积累", "Shaaf", "增长模型", "论文复现"],
+      "example_file": "examples/solow.json",
+      "mcp": "solve_equilibrium",
+      "web": null,
+      "docs": "docs/shaaf.md"
+    },
+    {
+      "id": "romer",
+      "title": "Romer 创新与平衡增长",
+      "summary": "让生产与研发争用人力资本，比较市场、规划者和研发工资补贴下的增长率与专利价格。",
+      "category": "model",
+      "kind": "growth.romer",
+      "mechanisms": ["growth", "innovation", "entry", "subsidy", "labor"],
+      "paper": "romer_1990",
+      "source": "Romer（1990）内生技术变迁。参数为教学假设，补贴由项目新增。",
+      "solver": "closed_form",
+      "numeric_scope": "按原文分开核对市场和规划者增长率，检查研发停用、专利价值、工资和财政收支。",
+      "keywords": ["Romer", "endogenous growth", "平衡增长", "专利", "研发工资", "人力资本"],
+      "example_file": "examples/romer.json",
+      "mcp": "solve_equilibrium",
+      "web": null,
+      "docs": "docs/romer.md"
     }
   ]
 }

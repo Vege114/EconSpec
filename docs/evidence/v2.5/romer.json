@@ -1,0 +1,899 @@
+{
+  "format_version": "2",
+  "tool": "run_model",
+  "arguments": {
+    "model": {
+      "kind": "growth.romer",
+      "parameters": {
+        "alpha": "1/4",
+        "beta": "1/4",
+        "human_capital": 10,
+        "labor": 8,
+        "research_productivity": "1/100",
+        "discount_rate": "1/25",
+        "risk_aversion": 2,
+        "durable_cost": "5/2",
+        "designs": 4,
+        "subsidy": "1/4"
+      }
+    }
+  },
+  "result": {
+    "compiled": {
+      "model": {
+        "kind": "growth.romer",
+        "parameters": {
+          "alpha": "1/4",
+          "beta": "1/4",
+          "human_capital": "10",
+          "labor": "8",
+          "research_productivity": "1/100",
+          "discount_rate": "1/25",
+          "risk_aversion": "2",
+          "durable_cost": "5/2",
+          "designs": "4",
+          "subsidy": "1/4"
+        }
+      },
+      "reference": {
+        "article": "Romer (1990), Endogenous Technological Change, JPE 98(5), S71–S102",
+        "url": "https://doi.org/10.1086/261725",
+        "text": "https://paulromer.net/posts/2015/pdf/Endogenous.pdf"
+      },
+      "parameters": {
+        "alpha": "1/4",
+        "beta": "1/4",
+        "human_capital": "10",
+        "labor": "8",
+        "research_productivity": "1/100",
+        "discount_rate": "1/25",
+        "risk_aversion": "2",
+        "durable_cost": "5/2",
+        "designs": "4",
+        "subsidy": "1/4"
+      },
+      "numeraire": "current final good",
+      "assumptions": [
+        "Continuous time, no physical depreciation, fixed labor and human capital.",
+        "Perpetual exclusive production rights. Each design enters the public knowledge stock.",
+        "The household owns physical capital and patents. Research wages receive a lump-sum-financed rebate.",
+        "Common design stock at the reporting date. Capital differs across balanced paths."
+      ],
+      "definitions": [
+        "H = human_capital, L = labor, A = designs, HA = research_human, HY = production_human",
+        "delta = research_productivity, eta = durable_cost, rho = discount_rate, sigma = risk_aversion",
+        "gamma = 1-alpha-beta, Theta = alpha/(alpha+beta), Lambda = Theta/gamma",
+        "g = growth, r = return_rate, x = quantity_per_design, Y = output",
+        "p = durable_price, wH = human_marginal_product, s = subsidy in policy and 0 in baseline"
+      ],
+      "cases": {
+        "baseline": "Unsubsidized decentralized equilibrium, equation (13).",
+        "planner": "Balanced solution of planner conditions (14), (A1)–(A4), with a zero-research corner.",
+        "policy": "EconSpec reimbursement of a fraction of research wages, financed by a lump-sum tax."
+      },
+      "variables": {
+        "growth": "nonnegative",
+        "return_rate": "positive",
+        "discount_gap": "positive",
+        "research_human": "nonnegative",
+        "production_human": "positive",
+        "new_designs": "nonnegative",
+        "quantity_per_design": "positive",
+        "capital": "positive",
+        "output": "positive",
+        "investment": "nonnegative",
+        "consumption": "positive",
+        "human_marginal_product": "positive",
+        "research_slack": "nonnegative",
+        "labor_wage": "positive",
+        "durable_price": "positive",
+        "markup": "positive",
+        "profit_per_design": "positive",
+        "patent_value": "positive",
+        "patent_purchases": "nonnegative",
+        "wealth": "positive",
+        "subsidy_bill": "nonnegative",
+        "lump_sum_tax": "nonnegative",
+        "government_balance": "zero",
+        "knowledge_shadow": "positive"
+      },
+      "equations": [
+        {
+          "id": "human_capital",
+          "condition": "human_capital",
+          "expression": "HY+HA = H",
+          "variables": [
+            "production_human",
+            "research_human"
+          ],
+          "source": "Romer (1990), pp. S82–S83 and S89, (1'), (2), (3), (7)",
+          "cases": [
+            "baseline",
+            "planner",
+            "policy"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "research",
+          "condition": "research",
+          "expression": "g = delta*HA",
+          "variables": [
+            "growth",
+            "research_human"
+          ],
+          "source": "Romer (1990), pp. S82–S83 and S89, (1'), (2), (3), (7)",
+          "cases": [
+            "baseline",
+            "planner",
+            "policy"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "designs",
+          "condition": "designs",
+          "expression": "new_designs = g*A",
+          "variables": [
+            "new_designs",
+            "growth"
+          ],
+          "source": "Romer (1990), pp. S82–S83 and S89, (1'), (2), (3), (7)",
+          "cases": [
+            "baseline",
+            "planner",
+            "policy"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "capital",
+          "condition": "capital",
+          "expression": "capital = eta*A*x",
+          "variables": [
+            "capital",
+            "quantity_per_design"
+          ],
+          "source": "Romer (1990), pp. S82–S83 and S89, (1'), (2), (3), (7)",
+          "cases": [
+            "baseline",
+            "planner",
+            "policy"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "output",
+          "condition": "output",
+          "expression": "Y = HY^alpha * L^beta * A * x^gamma",
+          "variables": [
+            "output",
+            "production_human",
+            "quantity_per_design"
+          ],
+          "source": "Romer (1990), pp. S82–S83 and S89, (1'), (2), (3), (7)",
+          "cases": [
+            "baseline",
+            "planner",
+            "policy"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "investment",
+          "condition": "investment",
+          "expression": "investment = g*capital",
+          "variables": [
+            "investment",
+            "growth",
+            "capital"
+          ],
+          "source": "Romer (1990), pp. S82–S83 and S89, (1'), (2), (3), (7)",
+          "cases": [
+            "baseline",
+            "planner",
+            "policy"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "resources",
+          "condition": "resources",
+          "expression": "consumption+investment = Y",
+          "variables": [
+            "consumption",
+            "investment",
+            "output"
+          ],
+          "source": "Romer (1990), pp. S82–S83 and S89, (1'), (2), (3), (7)",
+          "cases": [
+            "baseline",
+            "planner",
+            "policy"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "euler",
+          "condition": "euler",
+          "expression": "r = rho+sigma*g",
+          "variables": [
+            "return_rate",
+            "growth"
+          ],
+          "source": "Romer (1990), pp. S88, S92–S93, CRRA Euler equation and finite utility",
+          "cases": [
+            "baseline",
+            "planner",
+            "policy"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "transversality",
+          "condition": "transversality",
+          "expression": "discount_gap = r-g > 0",
+          "variables": [
+            "discount_gap",
+            "return_rate",
+            "growth"
+          ],
+          "source": "Romer (1990), pp. S88, S92–S93, CRRA Euler equation and finite utility",
+          "cases": [
+            "baseline",
+            "planner",
+            "policy"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "human_product",
+          "condition": "human_product",
+          "expression": "wH*HY = alpha*Y",
+          "variables": [
+            "human_marginal_product",
+            "production_human",
+            "output"
+          ],
+          "source": "Romer (1990), pp. S82–S83 and S89, (1'), (2), (3), (7)",
+          "cases": [
+            "baseline",
+            "planner",
+            "policy"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "labor",
+          "condition": "labor",
+          "expression": "labor_wage*L = beta*Y",
+          "variables": [
+            "labor_wage",
+            "output"
+          ],
+          "source": "Romer (1990), pp. S82–S83 and S89, (1'), (2), (3), (7)",
+          "cases": [
+            "baseline",
+            "policy"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "demand",
+          "condition": "demand",
+          "expression": "p*A*x = gamma*Y",
+          "variables": [
+            "durable_price",
+            "quantity_per_design",
+            "output"
+          ],
+          "source": "Romer (1990), pp. S86–S87, (4)–(6')",
+          "cases": [
+            "baseline",
+            "policy"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "markup",
+          "condition": "markup",
+          "expression": "gamma*markup = 1",
+          "variables": [
+            "markup"
+          ],
+          "source": "Romer (1990), pp. S86–S87, (4)–(6')",
+          "cases": [
+            "baseline",
+            "policy"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "monopoly",
+          "condition": "monopoly",
+          "expression": "p = markup*r*eta",
+          "variables": [
+            "durable_price",
+            "markup",
+            "return_rate"
+          ],
+          "source": "Romer (1990), pp. S86–S87, (4)–(6')",
+          "cases": [
+            "baseline",
+            "policy"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "profit",
+          "condition": "profit",
+          "expression": "profit_per_design = (p-r*eta)*x",
+          "variables": [
+            "profit_per_design",
+            "durable_price",
+            "return_rate",
+            "quantity_per_design"
+          ],
+          "source": "Romer (1990), pp. S86–S87, (4)–(6')",
+          "cases": [
+            "baseline",
+            "policy"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "valuation",
+          "condition": "valuation",
+          "expression": "r*patent_value = profit_per_design",
+          "variables": [
+            "return_rate",
+            "patent_value",
+            "profit_per_design"
+          ],
+          "source": "Romer (1990), p. S91, (8)–(10)",
+          "cases": [
+            "baseline",
+            "policy"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "baseline.research_payment",
+          "condition": "research_payment",
+          "expression": "research_slack = wH-delta*A*patent_value",
+          "variables": [
+            "research_slack",
+            "human_marginal_product",
+            "patent_value"
+          ],
+          "source": "Romer (1990), p. S91, (8)–(10)",
+          "cases": [
+            "baseline"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "policy.research_payment",
+          "condition": "research_payment",
+          "expression": "research_slack = (1-s)*wH-delta*A*patent_value",
+          "variables": [
+            "research_slack",
+            "human_marginal_product",
+            "patent_value"
+          ],
+          "source": "EconSpec wage reimbursement and lump-sum tax, motivated by Romer (1990), p. S96",
+          "cases": [
+            "policy"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "research_choice",
+          "condition": "research_choice",
+          "expression": "0 <= HA ⟂ research_slack >= 0",
+          "variables": [
+            "research_human",
+            "research_slack"
+          ],
+          "source": "Romer (1990), p. S91, (8)–(10)",
+          "cases": [
+            "baseline",
+            "policy"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "purchases",
+          "condition": "purchases",
+          "expression": "patent_purchases = patent_value*new_designs",
+          "variables": [
+            "patent_purchases",
+            "patent_value",
+            "new_designs"
+          ],
+          "source": "EconSpec asset accounting using Romer (1990), pp. S87–S88",
+          "cases": [
+            "baseline",
+            "policy"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "wealth",
+          "condition": "wealth",
+          "expression": "wealth = capital+A*patent_value",
+          "variables": [
+            "wealth",
+            "capital",
+            "patent_value"
+          ],
+          "source": "EconSpec asset accounting using Romer (1990), pp. S87–S88",
+          "cases": [
+            "baseline",
+            "policy"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "bill",
+          "condition": "bill",
+          "expression": "subsidy_bill = s*wH*HA",
+          "variables": [
+            "subsidy_bill",
+            "human_marginal_product",
+            "research_human"
+          ],
+          "source": "EconSpec wage reimbursement and lump-sum tax, motivated by Romer (1990), p. S96",
+          "cases": [
+            "baseline",
+            "policy"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "tax",
+          "condition": "tax",
+          "expression": "lump_sum_tax = subsidy_bill",
+          "variables": [
+            "lump_sum_tax",
+            "subsidy_bill"
+          ],
+          "source": "EconSpec wage reimbursement and lump-sum tax, motivated by Romer (1990), p. S96",
+          "cases": [
+            "baseline",
+            "policy"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "government",
+          "condition": "government",
+          "expression": "government_balance = lump_sum_tax-subsidy_bill = 0",
+          "variables": [
+            "government_balance",
+            "lump_sum_tax",
+            "subsidy_bill"
+          ],
+          "source": "EconSpec wage reimbursement and lump-sum tax, motivated by Romer (1990), p. S96",
+          "cases": [
+            "baseline",
+            "policy"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "final_firm",
+          "condition": "final_firm",
+          "expression": "Y = wH*HY + labor_wage*L + p*A*x",
+          "variables": [
+            "output",
+            "human_marginal_product",
+            "production_human",
+            "labor_wage",
+            "durable_price",
+            "quantity_per_design"
+          ],
+          "source": "Romer (1990), pp. S82–S83 and S89, (1'), (2), (3), (7)",
+          "cases": [
+            "baseline",
+            "policy"
+          ],
+          "used_for_closure": false
+        },
+        {
+          "id": "research_firm",
+          "condition": "research_firm",
+          "expression": "wH*HA = patent_purchases+subsidy_bill",
+          "variables": [
+            "human_marginal_product",
+            "research_human",
+            "patent_purchases",
+            "subsidy_bill"
+          ],
+          "source": "EconSpec wage reimbursement and lump-sum tax, motivated by Romer (1990), p. S96",
+          "cases": [
+            "baseline",
+            "policy"
+          ],
+          "used_for_closure": false
+        },
+        {
+          "id": "household",
+          "condition": "household",
+          "expression": "consumption+g*wealth+lump_sum_tax = labor_wage*L+wH*H+r*wealth",
+          "variables": [
+            "consumption",
+            "growth",
+            "wealth",
+            "lump_sum_tax",
+            "labor_wage",
+            "human_marginal_product",
+            "return_rate"
+          ],
+          "source": "EconSpec asset accounting using Romer (1990), pp. S87–S88",
+          "cases": [
+            "baseline",
+            "policy"
+          ],
+          "used_for_closure": false
+        },
+        {
+          "id": "saving",
+          "condition": "saving",
+          "expression": "g*wealth = investment+patent_purchases",
+          "variables": [
+            "growth",
+            "wealth",
+            "investment",
+            "patent_purchases"
+          ],
+          "source": "EconSpec asset accounting using Romer (1990), pp. S87–S88",
+          "cases": [
+            "baseline",
+            "policy"
+          ],
+          "used_for_closure": false
+        },
+        {
+          "id": "present_value",
+          "condition": "present_value",
+          "expression": "wealth = (consumption-labor_wage*L-wH*H+lump_sum_tax)/discount_gap",
+          "variables": [
+            "wealth",
+            "consumption",
+            "labor_wage",
+            "human_marginal_product",
+            "lump_sum_tax",
+            "discount_gap"
+          ],
+          "source": "EconSpec asset accounting using Romer (1990), pp. S87–S88",
+          "cases": [
+            "baseline",
+            "policy"
+          ],
+          "used_for_closure": false
+        },
+        {
+          "id": "private_return",
+          "condition": "private_return",
+          "expression": "r*capital = gamma^2*Y",
+          "variables": [
+            "return_rate",
+            "capital",
+            "output"
+          ],
+          "source": "Romer (1990), pp. S86–S87, (4)–(6')",
+          "cases": [
+            "baseline",
+            "policy"
+          ],
+          "used_for_closure": false
+        },
+        {
+          "id": "planner.social_return",
+          "condition": "social_return",
+          "expression": "r*capital = gamma*Y",
+          "variables": [
+            "return_rate",
+            "capital",
+            "output"
+          ],
+          "source": "Romer (1990), pp. S97 and S100, (14) and (A1)–(A4)",
+          "cases": [
+            "planner"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "planner.knowledge_value",
+          "condition": "knowledge_value",
+          "expression": "knowledge_shadow*(r-g)*A = (alpha+beta)*Y",
+          "variables": [
+            "knowledge_shadow",
+            "return_rate",
+            "growth",
+            "output"
+          ],
+          "source": "Romer (1990), pp. S97 and S100, (14) and (A1)–(A4)",
+          "cases": [
+            "planner"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "planner.research_payment",
+          "condition": "research_payment",
+          "expression": "research_slack = wH-delta*A*knowledge_shadow",
+          "variables": [
+            "research_slack",
+            "human_marginal_product",
+            "knowledge_shadow"
+          ],
+          "source": "Romer (1990), pp. S97 and S100, (14) and (A1)–(A4)",
+          "cases": [
+            "planner"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "planner.research_choice",
+          "condition": "research_choice",
+          "expression": "0 <= HA ⟂ research_slack >= 0",
+          "variables": [
+            "research_human",
+            "research_slack"
+          ],
+          "source": "Romer (1990), pp. S97 and S100, (14) and (A1)–(A4)",
+          "cases": [
+            "planner"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "id": "baseline.reference_growth",
+          "condition": "reference_growth",
+          "expression": "g = max(0,(delta*H-Lambda*rho)/(1+sigma*Lambda))",
+          "variables": [
+            "growth"
+          ],
+          "source": "Romer (1990), p. S92, (11)–(13), with the nonnegative research constraint",
+          "cases": [
+            "baseline"
+          ],
+          "used_for_closure": false
+        },
+        {
+          "id": "planner.reference_growth",
+          "condition": "reference_growth",
+          "expression": "g = max(0,(delta*H-Theta*rho)/(1-Theta+sigma*Theta))",
+          "variables": [
+            "growth"
+          ],
+          "source": "Romer (1990), pp. S97 and S100, (14) and (A1)–(A4)",
+          "cases": [
+            "planner"
+          ],
+          "used_for_closure": false
+        },
+        {
+          "id": "policy.reference_growth",
+          "condition": "reference_growth",
+          "expression": "g = max(0,(delta*H-(1-s)*Lambda*rho)/(1+sigma*(1-s)*Lambda))",
+          "variables": [
+            "growth"
+          ],
+          "source": "EconSpec wage reimbursement and lump-sum tax, motivated by Romer (1990), p. S96",
+          "cases": [
+            "policy"
+          ],
+          "used_for_closure": false
+        }
+      ],
+      "scope": "Balanced-growth comparisons only. No transition, common initial-capital or welfare ranking."
+    },
+    "solution": {
+      "status": "verified",
+      "converged": true,
+      "candidate": {
+        "baseline": {
+          "growth": 0.02,
+          "return_rate": 0.08,
+          "discount_gap": 0.06,
+          "research_human": 2.0,
+          "production_human": 8.0,
+          "new_designs": 0.08,
+          "quantity_per_design": 12.5,
+          "capital": 125.0,
+          "output": 40.0,
+          "investment": 2.5,
+          "consumption": 37.5,
+          "human_marginal_product": 1.25,
+          "research_slack": 0.0,
+          "labor_wage": 1.25,
+          "durable_price": 0.4,
+          "markup": 2.0,
+          "profit_per_design": 2.5,
+          "patent_value": 31.25,
+          "patent_purchases": 2.5,
+          "wealth": 250.0,
+          "subsidy_bill": 0.0,
+          "lump_sum_tax": 0.0,
+          "government_balance": 0.0,
+          "subsidy": "0",
+          "research_status": "active"
+        },
+        "planner": {
+          "growth": 0.05333333333333334,
+          "return_rate": 0.14666666666666667,
+          "discount_gap": 0.09333333333333334,
+          "research_human": 5.333333333333333,
+          "production_human": 4.666666666666667,
+          "new_designs": 0.21333333333333335,
+          "quantity_per_design": 11.361757921378116,
+          "capital": 113.61757921378116,
+          "output": 33.32782323604247,
+          "investment": 6.059604224734995,
+          "consumption": 27.268219011307476,
+          "human_marginal_product": 1.7854191019308467,
+          "research_slack": 0.0,
+          "knowledge_shadow": 44.63547754827117,
+          "research_status": "active"
+        },
+        "policy": {
+          "growth": 0.028,
+          "return_rate": 0.096,
+          "discount_gap": 0.068,
+          "research_human": 2.8,
+          "production_human": 7.2,
+          "new_designs": 0.112,
+          "quantity_per_design": 8.235098073355154,
+          "capital": 82.35098073355155,
+          "output": 31.622776601683793,
+          "investment": 2.3058274605394433,
+          "consumption": 29.31694914114435,
+          "human_marginal_product": 1.098013076447354,
+          "research_slack": 0.0,
+          "labor_wage": 0.9882117688026185,
+          "durable_price": 0.48,
+          "markup": 2.0,
+          "profit_per_design": 1.976423537605237,
+          "patent_value": 20.587745183387888,
+          "patent_purchases": 2.3058274605394433,
+          "wealth": 164.7019614671031,
+          "subsidy_bill": 0.7686091535131477,
+          "lump_sum_tax": 0.7686091535131477,
+          "government_balance": 0.0,
+          "subsidy": "1/4",
+          "research_status": "active"
+        },
+        "comparison": {
+          "delta_growth": 0.008,
+          "delta_research_human": 0.8,
+          "delta_patent_value": -10.662254816612114,
+          "delta_quantity_per_design": -4.264901926644845,
+          "planner_minus_baseline": 0.03333333333333333,
+          "planner_minus_policy": 0.025333333333333333
+        }
+      },
+      "checks": {
+        "valid": true,
+        "residual": 1.8749999999999997e-16,
+        "tolerance": 1e-10,
+        "residuals": {
+          "baseline.research_status": 0.0,
+          "baseline.reference_growth": 0.0,
+          "baseline.research": 0.0,
+          "baseline.human_capital": 0.0,
+          "baseline.production_allocation": 0.0,
+          "baseline.designs": 0.0,
+          "baseline.capital": 0.0,
+          "baseline.output": 0.0,
+          "baseline.investment": 0.0,
+          "baseline.resources": 0.0,
+          "baseline.human_product": 0.0,
+          "baseline.euler": 0.0,
+          "baseline.transversality": 0.0,
+          "baseline.discount_identity": 0.0,
+          "baseline.research_choice": 0.0,
+          "baseline.subsidy": 0.0,
+          "baseline.labor": 0.0,
+          "baseline.demand": 0.0,
+          "baseline.markup": 0.0,
+          "baseline.monopoly": 0.0,
+          "baseline.private_return": 0.0,
+          "baseline.profit": 0.0,
+          "baseline.valuation": 0.0,
+          "baseline.research_payment": 0.0,
+          "baseline.purchases": 0.0,
+          "baseline.wealth": 0.0,
+          "baseline.bill": 0.0,
+          "baseline.tax": 0.0,
+          "baseline.government": 0.0,
+          "baseline.final_firm": 0.0,
+          "baseline.research_firm": 0.0,
+          "baseline.household": 0.0,
+          "baseline.saving": 0.0,
+          "baseline.present_value": 0.0,
+          "baseline.corner_gap": 0.0,
+          "planner.research_status": 0.0,
+          "planner.reference_growth": 1.2499999999999999e-16,
+          "planner.research": 1.8749999999999997e-16,
+          "planner.human_capital": 0.0,
+          "planner.production_allocation": 7.142857142857142e-17,
+          "planner.designs": 1.40625e-16,
+          "planner.capital": 0.0,
+          "planner.output": -1.1350073998949477e-16,
+          "planner.investment": -1.5800545589819383e-16,
+          "planner.resources": 3.0004959907448954e-17,
+          "planner.human_product": 1.2343716860148294e-16,
+          "planner.euler": -6.818181818181817e-17,
+          "planner.transversality": 7.142857142857142e-17,
+          "planner.discount_identity": 6.818181818181817e-17,
+          "planner.research_choice": 0.0,
+          "planner.social_return": 1.3074512839408895e-16,
+          "planner.knowledge_value": 1.7944642709538764e-16,
+          "planner.research_payment": -5.600925849390471e-17,
+          "planner.corner_gap": 0.0,
+          "policy.research_status": 0.0,
+          "policy.reference_growth": 0.0,
+          "policy.research": 0.0,
+          "policy.human_capital": 0.0,
+          "policy.production_allocation": 0.0,
+          "policy.designs": 0.0,
+          "policy.capital": 1.2143146215046576e-16,
+          "policy.output": -3.984452357213546e-17,
+          "policy.investment": -4.336837933945206e-17,
+          "policy.resources": 9.486832980505138e-18,
+          "policy.human_product": 6.957010852370434e-17,
+          "policy.euler": 0.0,
+          "policy.transversality": 0.0,
+          "policy.discount_identity": 0.0,
+          "policy.research_choice": 0.0,
+          "policy.subsidy": 0.0,
+          "policy.labor": -3.1622776601683796e-17,
+          "policy.demand": -5.186135362676142e-17,
+          "policy.markup": 0.0,
+          "policy.monopoly": 0.0,
+          "policy.private_return": 6.957010852370434e-17,
+          "policy.profit": 2.023857702507763e-17,
+          "policy.valuation": 1.2547917755548127e-16,
+          "policy.research_payment": -2.428629243009315e-17,
+          "policy.purchases": -6.765467176954521e-17,
+          "policy.wealth": -1.2143146215046575e-17,
+          "policy.bill": -1.3010513801835618e-16,
+          "policy.tax": 0.0,
+          "policy.government": 0.0,
+          "policy.final_firm": 1.6443843832875573e-17,
+          "policy.research_firm": 6.505256900917809e-17,
+          "policy.household": -3.170283426396654e-17,
+          "policy.saving": 4.336837933945206e-17,
+          "policy.present_value": -8.928783981651894e-17,
+          "policy.corner_gap": 0.0,
+          "comparison.delta_growth": 0.0,
+          "comparison.delta_research_human": 0.0,
+          "comparison.planner_minus_baseline": -1e-16,
+          "comparison.planner_minus_policy": -1.3157894736842106e-17,
+          "comparison.delta_patent_value": -2.588893887152561e-17,
+          "comparison.delta_quantity_per_design": 1.1479424923451693e-16
+        },
+        "reference_rates": {
+          "baseline": {
+            "source": "Romer (1990), p. S92, (11)–(13), with the nonnegative research constraint",
+            "unconstrained": "1/50",
+            "growth": "1/50"
+          },
+          "planner": {
+            "source": "Romer (1990), pp. S97 and S100, (14) and (A1)–(A4)",
+            "unconstrained": "4/75",
+            "growth": "4/75"
+          },
+          "policy": {
+            "source": "EconSpec wage reimbursement and lump-sum tax, motivated by Romer (1990), p. S96",
+            "unconstrained": "7/250",
+            "growth": "7/250"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "control": {
+    "matched": 2328,
+    "max_absolute_error": 7.105427357601002e-15,
+    "worst": "alternatives[73].delta_k2",
+    "undefined": [
+      "rows[0].Gk1",
+      "rows[0].Gk2",
+      "figures.6[0].Gk1",
+      "figures.6[0].Gk2",
+      "figures.7[0].Gk1",
+      "figures.7[0].Gk2",
+      "alternatives[0].gross_Gk1",
+      "alternatives[0].gross_Gk2"
+    ],
+    "residuals": {
+      "max_residual": 1.7763568394002505e-15,
+      "residuals": {
+        "production": 0.0,
+        "replacement": 1.7763568394002505e-15,
+        "sustainable": 1.3322676295501878e-15,
+        "golden_rule": 0.0,
+        "saving_s1": 0.0,
+        "balance_s1": 0.0,
+        "growth_s1": 1.7763568394002505e-15,
+        "steady_s1": 0.0,
+        "saving_s2": 8.881784197001252e-16,
+        "balance_s2": 8.881784197001252e-16,
+        "growth_s2": 1.7763568394002505e-15,
+        "steady_s2": 8.881784197001252e-16
+      }
+    },
+    "scope": "Includes reused cells, axes and derived alternatives."
+  },
+  "equilibrium": {
+    "valid": true,
+    "residual": 2.2074496198199972e-16,
+    "tolerance": 1e-09,
+    "conditions": 1113,
+    "worst": "candidate.rows[59].policy.transition"
+  },
+  "choices": {
+    "direct": [
+      "y",
+      "s1_y",
+      "s2_y",
+      "I"
+    ],
+    "supplemented": {
+      "c": "(1-s1)y",
+      "c_prime": "y-I",
+      "Gki": "(si y-I)/k for k>0; undefined at zero"
+    },
+    "steady": "s1 primary, s2 separate. k_star and k_golden are public references.",
+    "calibrated_to_targets": [],
+    "graph": "Read both growth series on the originally labelled k grid, with no shifts or scaling."
+  }
+}

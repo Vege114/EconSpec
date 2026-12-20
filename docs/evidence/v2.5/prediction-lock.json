@@ -1,0 +1,28 @@
+{
+  "frozen_utc": "2026-12-20T07:17:54.742119+00:00",
+  "procedure": "Freeze the input mapping, independent control, economic model, worksheet predictions and scoring rule before comparing targets. AI roles shared a machine. There was no external escrow.",
+  "registered_source": "77dcf62",
+  "target_sha256": "64c7645eee0842e4c3ab34e0beea4be92ae2877777ede62b5ac50a2638f47e2c",
+  "planned_comparisons": {
+    "table": "Direct y, s1*y, s2*y and I=d*k. Supplemented c=(1-s1)y, c_prime=y-I and Gki=(si*y-I)/k. Do not impute k=0.",
+    "steady": "Report two assignments of the unlabeled summary with s1 as primary. k_star and k_golden are referenced in the text. Do not count either as independent evidence.",
+    "alternative_definitions": "List possible alternate headings and net changes in separate tables. Do not use them to replace the registered primary comparison.",
+    "charts": "Preserve Figure 6 as unavailable. Compare Figure 7 by labelled columns under its calibrated axis; do not move an observation or adjust the scale to match a prediction.",
+    "parameter_fits": 0
+  },
+  "files": {
+    "docs/evidence/v2.5/freeze.json": "231ceec12f9eb5944eb0942e375f48b44ddcd11f177bf3ee84df0d1b44e0e526",
+    "docs/evidence/v2.5/input-map.json": "1189305b7972416cc9cf7cd69f69d508c8b4dab19d462215d95f7a4d292e2831",
+    "docs/evidence/v2.5/prepared/cross-check.json": "8baa2f8d6c45b5254482e91f938876056bb3a1c3d27a16259249350cfa80f262",
+    "docs/evidence/v2.5/prepared/independent.json": "1363ccf99038847c10af557747e50fc177954630be11e633c3a1f461d30d61d2",
+    "docs/evidence/v2.5/prepared/model.json": "45381347e50a5645dcd7a23cf359e83de768163bfdb76dce94c15cabb05e3f5e",
+    "docs/evidence/v2.5/prepared/prediction.json": "1976937d29dba962a2316258526e7c907af3aae6486c8a9150664e610cfd476e",
+    "docs/evidence/v2.5/solow.json": "c9ef0b4e052009d5b56d433feb5af6bc5807f37aeba3510d87b13881dc57d2e9",
+    "econspec/controls/shaaf.py": "6d2fedd7a7a40bfe7e22d65d2ea5270409e1e92da3cc8abffa7bf9229e93c03c",
+    "econspec/solow.py": "3fa71ac69020c5ff862b70c8a49c4e500f8dd97389b04b86851c746c0dff2865",
+    "examples/solow.json": "45381347e50a5645dcd7a23cf359e83de768163bfdb76dce94c15cabb05e3f5e",
+    "tools/compare_shaaf.py": "fa847cf057cc61145588e8c350aae469902293bb905b8a184cb5a3ee1ae47be0",
+    "tools/extract_shaaf.py": "db03dcbaa57b3effced8a9f766540fc11c8f0c6a3a226e7b49f95007d634f9ef",
+    "tools/translate_shaaf.py": "5398f80df37d367839647cd91b1b88a7f9d1b05260d3b3018d0c1008f024e05f"
+  }
+}

@@ -1,0 +1,640 @@
+{
+  "source": {
+    "author": "Mohamad Shaaf",
+    "title": "Designing An Interactive Program To Simulate Economic Growth Models For College Education",
+    "journal": "American Journal of Business Education 1(2), 2008",
+    "pages": [
+      57,
+      64
+    ],
+    "url": "https://files.eric.ed.gov/fulltext/EJ1052557.pdf",
+    "sha256": "21411ad032319a28278857481debe0f50c574ff6e1cf677f55152f167f015dd0"
+  },
+  "coordinates": "One-based PDF page and printed page. Boxes are left, top, right, bottom in points. Pixels use the embedded image origin at top left.",
+  "equations": [
+    {
+      "number": 4,
+      "printed": "y=Ak^a",
+      "page": 58,
+      "pdf_page": 2,
+      "bbox_pt": [
+        72.024,
+        371.65,
+        540.177,
+        383.441
+      ]
+    },
+    {
+      "number": 5,
+      "printed": "y=c+sy",
+      "page": 58,
+      "pdf_page": 2,
+      "bbox_pt": [
+        72.024,
+        476.941,
+        540.153,
+        486.901
+      ]
+    },
+    {
+      "number": 6,
+      "printed": "y=c+i",
+      "page": 58,
+      "pdf_page": 2,
+      "bbox_pt": [
+        72.024,
+        534.541,
+        540.177,
+        544.501
+      ]
+    },
+    {
+      "number": 7,
+      "printed": "i*=sy*=sf(k*)",
+      "page": 58,
+      "pdf_page": 2,
+      "bbox_pt": [
+        72.024,
+        592.051,
+        540.153,
+        602.011
+      ]
+    },
+    {
+      "number": 8,
+      "printed": "Γk=k",
+      "page": 59,
+      "pdf_page": 3,
+      "bbox_pt": [
+        74.855,
+        244.773,
+        540.153,
+        257.07
+      ]
+    }
+  ],
+  "parameters": {
+    "productivity": {
+      "symbol": "A",
+      "value": "1",
+      "status": "normalization",
+      "basis": "The worksheet header and Figure 2 legend use y = k^a without a multiplier. No separate A cell is printed.",
+      "page": 60,
+      "pdf_page": 4,
+      "bbox_pt": [
+        282.752,
+        668.886,
+        398.605,
+        677.137
+      ]
+    },
+    "alpha": {
+      "value": "0.5",
+      "symbol": "a1",
+      "page": 63,
+      "pdf_page": 7,
+      "bbox_pt": [
+        351.91,
+        158.237,
+        395.4,
+        166.397
+      ]
+    },
+    "depreciation": {
+      "value": "0.1",
+      "symbol": "d",
+      "page": 63,
+      "pdf_page": 7,
+      "bbox_pt": [
+        351.91,
+        142.517,
+        395.4,
+        150.677
+      ]
+    },
+    "population_growth": {
+      "symbol": "n",
+      "value": "0",
+      "page": 60,
+      "pdf_page": 4,
+      "bbox_pt": [
+        72.024,
+        94.811,
+        540.062,
+        104.771
+      ]
+    },
+    "efficiency_growth": {
+      "symbol": "g",
+      "value": "0",
+      "page": 60,
+      "pdf_page": 4,
+      "bbox_pt": [
+        72.024,
+        94.811,
+        540.062,
+        104.771
+      ]
+    }
+  },
+  "scenarios": [
+    {
+      "id": "s1",
+      "saving_rate": "0.5",
+      "symbol": "s1",
+      "page": 63,
+      "pdf_page": 7,
+      "bbox_pt": [
+        351.91,
+        123.077,
+        395.4,
+        131.237
+      ]
+    },
+    {
+      "id": "s2",
+      "saving_rate": "0.70",
+      "symbol": "s2",
+      "page": 63,
+      "pdf_page": 7,
+      "bbox_pt": [
+        411.55,
+        123.197,
+        451.188,
+        131.237
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "value": "1",
+      "symbol": "a2",
+      "page": 63,
+      "pdf_page": 7,
+      "bbox_pt": [
+        411.55,
+        158.357,
+        441.13,
+        166.397
+      ],
+      "reason": "The linear technology is outside the frozen Solow exercise."
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "golden_rule",
+      "printed": "MPK = d + n +g",
+      "page": 59,
+      "pdf_page": 3,
+      "bbox_pt": [
+        72.024,
+        106.331,
+        210.906,
+        116.291
+      ]
+    },
+    {
+      "id": "replacement",
+      "printed": "y= k^ a s*y I=d* k",
+      "page": 60,
+      "pdf_page": 4,
+      "bbox_pt": [
+        282.752,
+        668.886,
+        398.605,
+        677.137
+      ]
+    },
+    {
+      "id": "phase",
+      "note": "Equation (8) prints a symbol relation, not an explicit accumulation law. The worksheet labels Gk1 and Gk2 do not state a denominator.",
+      "page": 59,
+      "pdf_page": 3,
+      "bbox_pt": [
+        74.855,
+        244.773,
+        540.153,
+        257.07
+      ]
+    },
+    {
+      "id": "consumption",
+      "note": "The worksheet distinguishes c and c followed by a grave accent. It does not define the second heading or attach a saving-rate subscript.",
+      "page": 63,
+      "pdf_page": 7
+    },
+    {
+      "id": "figure_assignment",
+      "note": "The text refers to Figures 6 and 7 together. Assignment by worksheet order is inferred because the embedded images carry no readable figure numbers.",
+      "page": 60,
+      "pdf_page": 4,
+      "bbox_pt": [
+        72.024,
+        209.771,
+        542.436,
+        219.731
+      ]
+    }
+  ],
+  "table": {
+    "page": 63,
+    "pdf_page": 7,
+    "columns": [
+      {
+        "id": "k",
+        "label": "k",
+        "x_bounds_pt": [
+          63.0,
+          87.144
+        ],
+        "header_bbox_pt": [
+          68.4,
+          123.077,
+          72.42,
+          131.117
+        ]
+      },
+      {
+        "id": "y",
+        "label": "y= k^ a",
+        "x_bounds_pt": [
+          87.144,
+          121.34
+        ],
+        "header_bbox_pt": [
+          92.544,
+          113.957,
+          115.973,
+          131.117
+        ]
+      },
+      {
+        "id": "s1_y",
+        "label": "s1*y",
+        "x_bounds_pt": [
+          121.34,
+          147.74
+        ],
+        "header_bbox_pt": [
+          126.74,
+          123.077,
+          141.92,
+          131.117
+        ]
+      },
+      {
+        "id": "s2_y",
+        "label": "s2*y",
+        "x_bounds_pt": [
+          147.74,
+          175.1
+        ],
+        "header_bbox_pt": [
+          153.14,
+          123.197,
+          168.32,
+          131.237
+        ]
+      },
+      {
+        "id": "c",
+        "label": "c",
+        "x_bounds_pt": [
+          175.1,
+          197.06
+        ],
+        "header_bbox_pt": [
+          180.5,
+          123.077,
+          184.07,
+          131.117
+        ]
+      },
+      {
+        "id": "I",
+        "label": "I",
+        "x_bounds_pt": [
+          197.06,
+          225.17
+        ],
+        "header_bbox_pt": [
+          202.46,
+          123.077,
+          205.137,
+          131.117
+        ]
+      },
+      {
+        "id": "c_prime",
+        "label": "c`",
+        "x_bounds_pt": [
+          225.17,
+          247.13
+        ],
+        "header_bbox_pt": [
+          230.57,
+          123.197,
+          236.847,
+          131.237
+        ]
+      },
+      {
+        "id": "Gk1",
+        "label": "Gk1",
+        "x_bounds_pt": [
+          247.13,
+          273.53
+        ],
+        "header_bbox_pt": [
+          252.53,
+          123.077,
+          266.254,
+          131.117
+        ]
+      },
+      {
+        "id": "Gk2",
+        "label": "Gk2",
+        "x_bounds_pt": [
+          273.53,
+          304.37
+        ],
+        "header_bbox_pt": [
+          278.93,
+          123.197,
+          293.498,
+          131.237
+        ]
+      }
+    ],
+    "steady_headers": [
+      {
+        "id": "k_star",
+        "label": "k*",
+        "x_pt": 464.47,
+        "header_bbox_pt": [
+          464.47,
+          142.517,
+          472.57,
+          150.557
+        ]
+      },
+      {
+        "id": "y_star",
+        "label": "y*",
+        "x_pt": 485.86,
+        "header_bbox_pt": [
+          485.86,
+          142.517,
+          493.84,
+          150.557
+        ]
+      },
+      {
+        "id": "c_star",
+        "label": "c*",
+        "x_pt": 505.66,
+        "header_bbox_pt": [
+          505.66,
+          142.517,
+          513.28,
+          150.557
+        ]
+      },
+      {
+        "id": "k_golden",
+        "label": "k**",
+        "x_pt": 532.3,
+        "header_bbox_pt": [
+          532.3,
+          133.277,
+          540.4,
+          150.557
+        ]
+      }
+    ],
+    "k": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "k_row_top_pt": [
+      142.517,
+      158.237,
+      182.357,
+      195.077,
+      207.917,
+      220.637,
+      233.387,
+      246.107,
+      258.947,
+      271.667,
+      284.387,
+      297.107,
+      309.947,
+      322.667,
+      335.387,
+      348.107,
+      360.947,
+      373.667,
+      386.407,
+      399.127,
+      411.967,
+      424.687,
+      437.407,
+      450.127,
+      462.967,
+      475.687,
+      488.407,
+      501.127,
+      513.967,
+      526.687,
+      539.407,
+      552.157,
+      565.717
+    ]
+  },
+  "figures": {
+    "6": {
+      "page": 63,
+      "pdf_page": 7,
+      "bbox_pt": [
+        324.75,
+        174.7,
+        549.15,
+        347.95
+      ],
+      "image": "Image59",
+      "size_px": [
+        321,
+        232
+      ],
+      "capital_labels": [
+        9,
+        19,
+        29,
+        39,
+        49,
+        59,
+        69,
+        79,
+        89,
+        99
+      ],
+      "label_x_px": [
+        58,
+        86,
+        113,
+        140,
+        168,
+        195,
+        222,
+        250,
+        277,
+        304
+      ],
+      "tick_x_px": [
+        31,
+        58,
+        86,
+        113,
+        140,
+        168,
+        195,
+        222,
+        250,
+        277,
+        304
+      ],
+      "axis_source": "Printed category labels transcribed by inspection. Tick columns measured from the embedded image.",
+      "categories": "The first labelled tick is the literal k. Numeric ticks then run in tens."
+    },
+    "7": {
+      "page": 63,
+      "pdf_page": 7,
+      "bbox_pt": [
+        309.45,
+        356.9,
+        549.45,
+        578.15
+      ],
+      "image": "Image61",
+      "size_px": [
+        321,
+        296
+      ],
+      "capital_labels": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31,
+        33,
+        35
+      ],
+      "label_x_px": [
+        57.0,
+        72.0,
+        87.0,
+        102.0,
+        117.0,
+        132.0,
+        147.0,
+        162.0,
+        177.0,
+        192.0,
+        207.0,
+        222.0,
+        237.0,
+        252.0,
+        267.0,
+        282.0,
+        297.0,
+        312.0
+      ],
+      "tick_x_px": [
+        38,
+        46,
+        53,
+        61,
+        68,
+        76,
+        83,
+        91,
+        98,
+        106,
+        113,
+        121,
+        128,
+        136,
+        143,
+        151,
+        158,
+        166,
+        173,
+        181,
+        188,
+        196,
+        203,
+        211,
+        218,
+        226,
+        233,
+        241,
+        248,
+        256,
+        263,
+        271,
+        278,
+        286,
+        293,
+        301,
+        308,
+        316
+      ],
+      "axis_source": "Printed category labels transcribed by inspection. Tick columns measured from the embedded image.",
+      "categories": "Ticks separate category bins. The first bin is k, the second has no numeric label. Odd capital labels follow in alternate bins."
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "growth.romer",
+  "parameters": {
+    "alpha": "1/4",
+    "beta": "1/4",
+    "human_capital": 10,
+    "labor": 8,
+    "research_productivity": "1/100",
+    "discount_rate": "1/25",
+    "risk_aversion": 2,
+    "durable_cost": "5/2",
+    "designs": 4,
+    "subsidy": "1/4"
+  }
+}
