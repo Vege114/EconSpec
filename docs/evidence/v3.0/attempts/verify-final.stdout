@@ -1,0 +1,11 @@
+{
+  "status": "reproduced",
+  "records_replayed": 20,
+  "econspec_version": "2.6.0",
+  "manifest_sha256": "d73a30cd0ce97d30d81ac4ed235e8bea2935d7182e8703ce115cff7b93914d39",
+  "scenarios": 20,
+  "records": 20,
+  "failed_scenarios": [],
+  "claims": 10,
+  "undetermined": []
+}

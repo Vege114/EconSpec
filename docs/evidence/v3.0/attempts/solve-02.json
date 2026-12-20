@@ -1,0 +1,18 @@
+{
+  "status": "not_converged",
+  "converged": false,
+  "candidate": null,
+  "solver": {
+    "method": "semismooth Newton on history-specific KKT",
+    "optimality_proved": false,
+    "histories": 31,
+    "unknowns": 713,
+    "tolerance": 1e-08,
+    "iterations": 1,
+    "residual": 1.0600000000000005
+  },
+  "checks": {
+    "valid": false,
+    "reason": "Singular Jacobian."
+  }
+}

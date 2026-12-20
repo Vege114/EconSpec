@@ -1,0 +1,11 @@
+{"scenarios": 20, "pairs": 10, "histories": 620, "engine_max": "9.992007221626409E-16", "audit_max": "1.440E-15", "binding": 1487, "weak": 80, "operational_weak": 0, "potential_dependent_active": 0, "preflight_equality": true}
+G0 0 negative cs_out=+0.01344429 cs_in=-0.04432226 recorded_cs=-0.03087797 empty_in_peak=+0.09032319 loaded_out=+0.01794017 loaded_in=-0.07537924 loaded_out_peak=+0.00791318 loaded_in_peak=-0.06365789
+G0 3/4 negative cs_out=+0.00177543 cs_in=-0.04424135 recorded_cs=-0.04246593 empty_in_peak=+0.07553192 loaded_out=+0.00240904 loaded_in=-0.07376510 loaded_out_peak=+0.00091172 loaded_in_peak=-0.07315983
+G1 0 negative cs_out=+0.01657383 cs_in=-0.03663900 recorded_cs=-0.02006517 empty_in_peak=+0.08016989 loaded_out=+0.01983751 loaded_in=-0.05869853 loaded_out_peak=+0.01164613 loaded_in_peak=-0.04910939
+G1 3/4 negative cs_out=+0.00137694 cs_in=-0.04059416 recorded_cs=-0.03921722 empty_in_peak=+0.06356126 loaded_out=+0.00194285 loaded_in=-0.06214294 loaded_out_peak=+0.00073420 loaded_in_peak=-0.06164773
+G2 0 positive cs_out=+0.00803061 cs_in=-0.00470901 recorded_cs=+0.00332160 empty_in_peak=+0.02265264 loaded_out=+0.00947577 loaded_in=-0.00876515 loaded_out_peak=+0.00970111 loaded_in_peak=-0.00903556
+G2 3/4 positive cs_out=+0.03059051 cs_in=-0.01727116 recorded_cs=+0.01331934 empty_in_peak=+0.06604611 loaded_out=+0.03519583 loaded_in=-0.03167189 loaded_out_peak=+0.03524320 loaded_in_peak=-0.03173092
+G3 0 negative cs_out=+0.00537665 cs_in=-0.01910629 recorded_cs=-0.01372964 empty_in_peak=+0.02680069 loaded_out=+0.00407786 loaded_in=-0.01988774 loaded_out_peak=+0.00400870 loaded_in_peak=-0.01977882
+G3 3/4 negative cs_out=+0.00125486 cs_in=-0.03481587 recorded_cs=-0.03356101 empty_in_peak=+0.03710801 loaded_out=+0.00088252 loaded_in=-0.03626480 loaded_out_peak=+0.00086928 loaded_in_peak=-0.03623682
+G4 0 negative cs_out=+0.00550461 cs_in=-0.03430516 recorded_cs=-0.02880055 empty_in_peak=+0.11260845 loaded_out=+0.01653095 loaded_in=-0.09608839 loaded_out_peak=+0.00168828 loaded_in_peak=-0.07827718
+G4 3/4 negative cs_out=+0.00153836 cs_in=-0.03041841 recorded_cs=-0.02888004 empty_in_peak=+0.08294583 loaded_out=+0.00477342 loaded_in=-0.08514457 loaded_out_peak=-0.00002244 loaded_in_peak=-0.07938953

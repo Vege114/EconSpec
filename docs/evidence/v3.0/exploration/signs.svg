@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 846" width="940" height="846" role="img" lang="zh-CN" aria-labelledby="title desc">
+  <title id="title">补充探索｜21 个截距取值中有 4 个出现反转</title>
+  <desc id="desc">每行是同一高峰去程需求截距的两个全节双向预期消费者剩余差额，单位为元。圆点表示独立高峰，菱形表示高峰易连续。反转观测点为3.19375、3.20、3.25、3.275。仅比较已核验取值，不推断两点之间的结果。</desc>
+  <rect width="940" height="846" fill="#faf9f4" />
+  <g fill="#172e36" style="font-variant-numeric:tabular-nums" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
+    <text x="28" y="42" fill="#172e36" font-size="27" font-weight="700" text-anchor="start">补充探索｜21 个截距取值中有 4 个出现反转</text>
+    <text x="28" y="73" fill="#50646a" font-size="17" font-weight="400" text-anchor="start">全节双向预期消费者剩余之差（元）　有补贴 − 无补贴</text>
+    <text x="28" y="111" fill="#172e36" font-size="16" font-weight="600" text-anchor="start">高峰去程截距</text>
+    <text x="28" y="134" fill="#50646a" font-size="14" font-weight="400" text-anchor="start">百元 / 车次</text>
+    <text x="420" y="108" fill="#172e36" font-size="16" font-weight="600" text-anchor="middle">同一截距下的两项差额（元）</text>
+    <circle cx="703" cy="105" r="5.4" fill="#172e36" />
+    <text x="782" y="111" fill="#172e36" font-size="16" font-weight="600" text-anchor="end">独立高峰</text>
+    <text x="782" y="134" fill="#50646a" font-size="15" font-weight="400" text-anchor="end">ρ = 0</text>
+    <path d="M815 98l7 7-7 7-7-7Z" fill="#172e36" />
+    <text x="910" y="111" fill="#172e36" font-size="16" font-weight="600" text-anchor="end">高峰易连续</text>
+    <text x="910" y="134" fill="#50646a" font-size="15" font-weight="400" text-anchor="end">ρ = 3/4</text>
+    <rect x="16" y="179" width="908" height="26" fill="#f2f3ee" />
+    <rect x="16" y="237" width="908" height="26" fill="#f2f3ee" />
+    <rect x="16" y="295" width="908" height="26" fill="#f2f3ee" />
+    <rect x="16" y="353" width="908" height="26" fill="#f2f3ee" />
+    <rect x="16" y="411" width="908" height="26" fill="#f2f3ee" />
+    <rect x="16" y="469" width="908" height="26" fill="#fae9bd" />
+    <rect x="16" y="498" width="908" height="26" fill="#f9f1d9" />
+    <rect x="16" y="527" width="908" height="26" fill="#f9f1d9" />
+    <rect x="16" y="556" width="908" height="26" fill="#f9f1d9" />
+    <rect x="16" y="585" width="908" height="26" fill="#f2f3ee" />
+    <rect x="16" y="643" width="908" height="26" fill="#f2f3ee" />
+    <rect x="16" y="701" width="908" height="26" fill="#f2f3ee" />
+    <text x="220.000" y="134" fill="#50646a" font-size="14" font-weight="400" text-anchor="middle">−400</text>
+    <path id="grid--400" d="M220.000 148V758" stroke="#dbe1dd" stroke-width="1" />
+    <text x="320.000" y="134" fill="#50646a" font-size="14" font-weight="400" text-anchor="middle">−200</text>
+    <path id="grid--200" d="M320.000 148V758" stroke="#dbe1dd" stroke-width="1" />
+    <text x="420.000" y="134" fill="#50646a" font-size="14" font-weight="600" text-anchor="middle">0</text>
+    <path id="zero" d="M420.000 148V758" stroke="#607773" stroke-width="1.6" />
+    <text x="520.000" y="134" fill="#50646a" font-size="14" font-weight="400" text-anchor="middle">+200</text>
+    <path id="grid-200" d="M520.000 148V758" stroke="#dbe1dd" stroke-width="1" />
+    <text x="620.000" y="134" fill="#50646a" font-size="14" font-weight="400" text-anchor="middle">+400</text>
+    <path id="grid-400" d="M620.000 148V758" stroke="#dbe1dd" stroke-width="1" />
+    <path d="M22 148H918" stroke="#c9d2cd" />
+    <path d="M22 758H918" stroke="#c9d2cd" />
+    <g data-intercept="2.40" data-reversal="false">
+      <text x="28" y="168" fill="#172e36" font-size="16" font-weight="400" text-anchor="start">2.40</text>
+      <path d="M436.608 163H486.597" stroke="#9eaaa7" stroke-width="1.8" />
+      <circle cx="436.608" cy="163" r="5.4" fill="#007c6d" />
+      <text x="782" y="169" fill="#007c6d" font-size="17" font-weight="600" text-anchor="end">+33.22</text>
+      <path d="M486.597 156l7 7-7 7-7-7Z" fill="#007c6d" />
+      <text x="910" y="169" fill="#007c6d" font-size="17" font-weight="600" text-anchor="end">+133.19</text>
+    </g>
+    <g data-intercept="2.50" data-reversal="false">
+      <text x="28" y="197" fill="#172e36" font-size="16" font-weight="400" text-anchor="start">2.50</text>
+      <path d="M458.495 192H523.956" stroke="#9eaaa7" stroke-width="1.8" />
+      <circle cx="458.495" cy="192" r="5.4" fill="#007c6d" />
+      <text x="782" y="198" fill="#007c6d" font-size="17" font-weight="600" text-anchor="end">+76.99</text>
+      <path d="M523.956 185l7 7-7 7-7-7Z" fill="#007c6d" />
+      <text x="910" y="198" fill="#007c6d" font-size="17" font-weight="600" text-anchor="end">+207.91</text>
+    </g>
+    <g data-intercept="2.60" data-reversal="false">
+      <text x="28" y="226" fill="#172e36" font-size="16" font-weight="400" text-anchor="start">2.60</text>
+      <path d="M486.732 221H549.855" stroke="#9eaaa7" stroke-width="1.8" />
+      <circle cx="486.732" cy="221" r="5.4" fill="#007c6d" />
+      <text x="782" y="227" fill="#007c6d" font-size="17" font-weight="600" text-anchor="end">+133.46</text>
+      <path d="M549.855 214l7 7-7 7-7-7Z" fill="#007c6d" />
+      <text x="910" y="227" fill="#007c6d" font-size="17" font-weight="600" text-anchor="end">+259.71</text>
+    </g>
+    <g data-intercept="2.70" data-reversal="false">
+      <text x="28" y="255" fill="#172e36" font-size="16" font-weight="400" text-anchor="start">2.70</text>
+      <path d="M515.244 250H581.143" stroke="#9eaaa7" stroke-width="1.8" />
+      <circle cx="515.244" cy="250" r="5.4" fill="#007c6d" />
+      <text x="782" y="256" fill="#007c6d" font-size="17" font-weight="600" text-anchor="end">+190.49</text>
+      <path d="M581.143 243l7 7-7 7-7-7Z" fill="#007c6d" />
+      <text x="910" y="256" fill="#007c6d" font-size="17" font-weight="600" text-anchor="end">+322.29</text>
+    </g>
+    <g data-intercept="2.80" data-reversal="false">
+      <text x="28" y="284" fill="#172e36" font-size="16" font-weight="400" text-anchor="start">2.80</text>
+      <path d="M536.159 279H603.470" stroke="#9eaaa7" stroke-width="1.8" />
+      <circle cx="536.159" cy="279" r="5.4" fill="#007c6d" />
+      <text x="782" y="285" fill="#007c6d" font-size="17" font-weight="600" text-anchor="end">+232.32</text>
+      <path d="M603.470 272l7 7-7 7-7-7Z" fill="#007c6d" />
+      <text x="910" y="285" fill="#007c6d" font-size="17" font-weight="600" text-anchor="end">+366.94</text>
+    </g>
+    <g data-intercept="2.90" data-reversal="false">
+      <text x="28" y="313" fill="#172e36" font-size="16" font-weight="400" text-anchor="start">2.90</text>
+      <path d="M574.757 308H623.893" stroke="#9eaaa7" stroke-width="1.8" />
+      <circle cx="574.757" cy="308" r="5.4" fill="#007c6d" />
+      <text x="782" y="314" fill="#007c6d" font-size="17" font-weight="600" text-anchor="end">+309.51</text>
+      <path d="M623.893 301l7 7-7 7-7-7Z" fill="#007c6d" />
+      <text x="910" y="314" fill="#007c6d" font-size="17" font-weight="600" text-anchor="end">+407.79</text>
+    </g>
+    <g data-intercept="3.00" data-reversal="false">
+      <text x="28" y="342" fill="#172e36" font-size="16" font-weight="400" text-anchor="start">3.00</text>
+      <path d="M600.323 337H644.502" stroke="#9eaaa7" stroke-width="1.8" />
+      <circle cx="600.323" cy="337" r="5.4" fill="#007c6d" />
+      <text x="782" y="343" fill="#007c6d" font-size="17" font-weight="600" text-anchor="end">+360.65</text>
+      <path d="M644.502 330l7 7-7 7-7-7Z" fill="#007c6d" />
+      <text x="910" y="343" fill="#007c6d" font-size="17" font-weight="600" text-anchor="end">+449.00</text>
+    </g>
+    <g data-intercept="3.10" data-reversal="false">
+      <text x="28" y="371" fill="#172e36" font-size="16" font-weight="400" text-anchor="start">3.10</text>
+      <path d="M617.905 366H601.648" stroke="#9eaaa7" stroke-width="1.8" />
+      <circle cx="617.905" cy="366" r="5.4" fill="#007c6d" />
+      <text x="782" y="372" fill="#007c6d" font-size="17" font-weight="600" text-anchor="end">+395.81</text>
+      <path d="M601.648 359l7 7-7 7-7-7Z" fill="#007c6d" />
+      <text x="910" y="372" fill="#007c6d" font-size="17" font-weight="600" text-anchor="end">+363.30</text>
+    </g>
+    <g data-intercept="3.15" data-reversal="false">
+      <text x="28" y="400" fill="#172e36" font-size="16" font-weight="400" text-anchor="start">3.15</text>
+      <path d="M566.873 395H502.947" stroke="#9eaaa7" stroke-width="1.8" />
+      <circle cx="566.873" cy="395" r="5.4" fill="#007c6d" />
+      <text x="782" y="401" fill="#007c6d" font-size="17" font-weight="600" text-anchor="end">+293.75</text>
+      <path d="M502.947 388l7 7-7 7-7-7Z" fill="#007c6d" />
+      <text x="910" y="401" fill="#007c6d" font-size="17" font-weight="600" text-anchor="end">+165.89</text>
+    </g>
+    <g data-intercept="3.175" data-reversal="false">
+      <text x="28" y="429" fill="#172e36" font-size="16" font-weight="400" text-anchor="start">3.175</text>
+      <path d="M539.927 424H452.671" stroke="#9eaaa7" stroke-width="1.8" />
+      <circle cx="539.927" cy="424" r="5.4" fill="#007c6d" />
+      <text x="782" y="430" fill="#007c6d" font-size="17" font-weight="600" text-anchor="end">+239.85</text>
+      <path d="M452.671 417l7 7-7 7-7-7Z" fill="#007c6d" />
+      <text x="910" y="430" fill="#007c6d" font-size="17" font-weight="600" text-anchor="end">+65.34</text>
+    </g>
+    <g data-intercept="3.1875" data-reversal="false">
+      <text x="28" y="458" fill="#172e36" font-size="16" font-weight="400" text-anchor="start">3.1875</text>
+      <path d="M525.810 453H427.357" stroke="#9eaaa7" stroke-width="1.8" />
+      <circle cx="525.810" cy="453" r="5.4" fill="#007c6d" />
+      <text x="782" y="459" fill="#007c6d" font-size="17" font-weight="600" text-anchor="end">+211.62</text>
+      <path d="M427.357 446l7 7-7 7-7-7Z" fill="#007c6d" />
+      <text x="910" y="459" fill="#007c6d" font-size="17" font-weight="600" text-anchor="end">+14.71</text>
+    </g>
+    <g data-intercept="3.19375" data-reversal="true">
+      <text x="28" y="487" fill="#172e36" font-size="16" font-weight="700" text-anchor="start">3.19375</text>
+      <text x="103" y="487" fill="#7e500d" font-size="14" font-weight="600" text-anchor="start">最小反转点</text>
+      <path d="M518.729 482H414.656" stroke="#9eaaa7" stroke-width="1.8" />
+      <circle cx="518.729" cy="482" r="5.4" fill="#007c6d" />
+      <text x="782" y="488" fill="#007c6d" font-size="17" font-weight="600" text-anchor="end">+197.46</text>
+      <path d="M414.656 475l7 7-7 7-7-7Z" fill="#b14128" />
+      <text x="910" y="488" fill="#b14128" font-size="17" font-weight="600" text-anchor="end">−10.69</text>
+    </g>
+    <g data-intercept="3.20" data-reversal="true">
+      <text x="28" y="516" fill="#172e36" font-size="16" font-weight="700" text-anchor="start">3.20</text>
+      <text x="103" y="516" fill="#7e500d" font-size="14" font-weight="600" text-anchor="start">反转</text>
+      <path d="M511.632 511H401.925" stroke="#9eaaa7" stroke-width="1.8" />
+      <circle cx="511.632" cy="511" r="5.4" fill="#007c6d" />
+      <text x="782" y="517" fill="#007c6d" font-size="17" font-weight="600" text-anchor="end">+183.26</text>
+      <path d="M401.925 504l7 7-7 7-7-7Z" fill="#b14128" />
+      <text x="910" y="517" fill="#b14128" font-size="17" font-weight="600" text-anchor="end">−36.15</text>
+    </g>
+    <g data-intercept="3.25" data-reversal="true">
+      <text x="28" y="545" fill="#172e36" font-size="16" font-weight="700" text-anchor="start">3.25</text>
+      <text x="103" y="545" fill="#7e500d" font-size="14" font-weight="600" text-anchor="start">反转</text>
+      <path d="M454.294 540H300.313" stroke="#9eaaa7" stroke-width="1.8" />
+      <circle cx="454.294" cy="540" r="5.4" fill="#007c6d" />
+      <text x="782" y="546" fill="#007c6d" font-size="17" font-weight="600" text-anchor="end">+68.59</text>
+      <path d="M300.313 533l7 7-7 7-7-7Z" fill="#b14128" />
+      <text x="910" y="546" fill="#b14128" font-size="17" font-weight="600" text-anchor="end">−239.37</text>
+    </g>
+    <g data-intercept="3.275" data-reversal="true">
+      <text x="28" y="574" fill="#172e36" font-size="16" font-weight="700" text-anchor="start">3.275</text>
+      <text x="103" y="574" fill="#7e500d" font-size="14" font-weight="600" text-anchor="start">反转</text>
+      <path d="M421.806 569H252.614" stroke="#9eaaa7" stroke-width="1.8" />
+      <circle cx="421.806" cy="569" r="5.4" fill="#007c6d" />
+      <text x="782" y="575" fill="#007c6d" font-size="17" font-weight="600" text-anchor="end">+3.61</text>
+      <path d="M252.614 562l7 7-7 7-7-7Z" fill="#b14128" />
+      <text x="910" y="575" fill="#b14128" font-size="17" font-weight="600" text-anchor="end">−334.77</text>
+    </g>
+    <g data-intercept="3.28125" data-reversal="false">
+      <text x="28" y="603" fill="#172e36" font-size="16" font-weight="400" text-anchor="start">3.28125</text>
+      <path d="M413.172 598H247.039" stroke="#9eaaa7" stroke-width="1.8" />
+      <circle cx="413.172" cy="598" r="5.4" fill="#b14128" />
+      <text x="782" y="604" fill="#b14128" font-size="17" font-weight="600" text-anchor="end">−13.66</text>
+      <path d="M247.039 591l7 7-7 7-7-7Z" fill="#b14128" />
+      <text x="910" y="604" fill="#b14128" font-size="17" font-weight="600" text-anchor="end">−345.92</text>
+    </g>
+    <g data-intercept="3.2875" data-reversal="false">
+      <text x="28" y="632" fill="#172e36" font-size="16" font-weight="400" text-anchor="start">3.2875</text>
+      <path d="M404.519 627H241.450" stroke="#9eaaa7" stroke-width="1.8" />
+      <circle cx="404.519" cy="627" r="5.4" fill="#b14128" />
+      <text x="782" y="633" fill="#b14128" font-size="17" font-weight="600" text-anchor="end">−30.96</text>
+      <path d="M241.450 620l7 7-7 7-7-7Z" fill="#b14128" />
+      <text x="910" y="633" fill="#b14128" font-size="17" font-weight="600" text-anchor="end">−357.10</text>
+    </g>
+    <g data-intercept="3.30" data-reversal="false">
+      <text x="28" y="661" fill="#172e36" font-size="16" font-weight="400" text-anchor="start">3.30</text>
+      <path d="M387.159 656H230.234" stroke="#9eaaa7" stroke-width="1.8" />
+      <circle cx="387.159" cy="656" r="5.4" fill="#b14128" />
+      <text x="782" y="662" fill="#b14128" font-size="17" font-weight="600" text-anchor="end">−65.68</text>
+      <path d="M230.234 649l7 7-7 7-7-7Z" fill="#b14128" />
+      <text x="910" y="662" fill="#b14128" font-size="17" font-weight="600" text-anchor="end">−379.53</text>
+    </g>
+    <g data-intercept="3.40" data-reversal="false">
+      <text x="28" y="690" fill="#172e36" font-size="16" font-weight="400" text-anchor="start">3.40</text>
+      <path d="M308.942 685H207.270" stroke="#9eaaa7" stroke-width="1.8" />
+      <circle cx="308.942" cy="685" r="5.4" fill="#b14128" />
+      <text x="782" y="691" fill="#b14128" font-size="17" font-weight="600" text-anchor="end">−222.12</text>
+      <path d="M207.270 678l7 7-7 7-7-7Z" fill="#b14128" />
+      <text x="910" y="691" fill="#b14128" font-size="17" font-weight="600" text-anchor="end">−425.46</text>
+    </g>
+    <g data-intercept="3.50" data-reversal="false">
+      <text x="28" y="719" fill="#172e36" font-size="16" font-weight="400" text-anchor="start">3.50</text>
+      <path d="M288.419 714H207.470" stroke="#9eaaa7" stroke-width="1.8" />
+      <circle cx="288.419" cy="714" r="5.4" fill="#b14128" />
+      <text x="782" y="720" fill="#b14128" font-size="17" font-weight="600" text-anchor="end">−263.16</text>
+      <path d="M207.470 707l7 7-7 7-7-7Z" fill="#b14128" />
+      <text x="910" y="720" fill="#b14128" font-size="17" font-weight="600" text-anchor="end">−425.06</text>
+    </g>
+    <g data-intercept="3.60" data-reversal="false">
+      <text x="28" y="748" fill="#172e36" font-size="16" font-weight="400" text-anchor="start">3.60</text>
+      <path d="M265.610 743H207.670" stroke="#9eaaa7" stroke-width="1.8" />
+      <circle cx="265.610" cy="743" r="5.4" fill="#b14128" />
+      <text x="782" y="749" fill="#b14128" font-size="17" font-weight="600" text-anchor="end">−308.78</text>
+      <path d="M207.670 736l7 7-7 7-7-7Z" fill="#b14128" />
+      <text x="910" y="749" fill="#b14128" font-size="17" font-weight="600" text-anchor="end">−424.66</text>
+    </g>
+    <text x="28" y="790" fill="#172e36" font-size="16" font-weight="600" text-anchor="start">四个反转观测中，最小截距为 3.19375。每期高峰概率均为 50%，每行只连接同一截距的两个结果。</text>
+    <text x="28" y="819" fill="#50646a" font-size="15" font-weight="400" text-anchor="start">仅列已核验的一阶候选。按未舍入差额和 0.10 元容差判定，未取样处的符号未知。</text>
+  </g>
+</svg>

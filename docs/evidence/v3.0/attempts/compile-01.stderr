@@ -1,0 +1,1 @@
+{"error": {"code": "invalid_expression", "path": "model.agents[0].objective", "message": "Expression has too many terms."}}

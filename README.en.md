@@ -1,6 +1,6 @@
 # EconSpec
 
-[中文](README.md) · [Download v2.6.0](https://github.com/Vege114/EconSpec/archive/refs/tags/v2.6.0.zip) · [Model library](docs/catalog.md) · [Research pilot in English](docs/trials-en.md)
+[中文](README.md) · [Download v3.0.0](https://github.com/Vege114/EconSpec/archive/refs/tags/v3.0.0.zip) · [Model library](docs/catalog.md) · [Research pilot in English](docs/trials-en.md)
 
 **I started EconSpec so researchers could ask an economic question and have AI build a general equilibrium model to explore it.** Given the objectives and constraints of households and firms, EconSpec can already derive equilibrium conditions, solve the model and save the assumptions and results so others can reproduce the analysis.
 
@@ -18,9 +18,13 @@ The [finite-horizon language](docs/dynamic.md) expands decisions on observed his
 
 [Fit annual US accounts](docs/estimation.md) and see how two equally good fits can reverse the pension welfare ranking. [Trace carbon revenues](docs/climate.md) from producers to households or [package several experiments](docs/research-package.md) for offline review.
 
+**Who gains when empty return trips are subsidized?** The [festival shuttle study](docs/shuttle.md) uses an engine frozen before the question was written. None of the five planned comparisons reversed sign when demand became more persistent. A separate search found [four reversals among 21 tested values](docs/evidence/v3.0/exploration/signs.svg). The [offline archive](docs/evidence/v3.0/portable.zip) includes the exact v2.6.0 wheel. To start a new study with v3.0, run `econspec study build docs/evidence/v3.0/study.json --output new-study`, then `econspec study verify new-study`. See [portable ZIP delivery](docs/portable-study.md).
+
+The [methods working paper](docs/methods-paper.md) reports the pilot separately from the second-round design. Its [technical appendix](docs/methods-appendix.md) traces each table to its inputs.
+
 ## Try an experiment
 
-**To read a finished report**, unzip the [source archive](https://github.com/Vege114/EconSpec/archive/refs/tags/v2.6.0.zip) and open `docs/evidence/v2.0/knowledge_growth/index.html` in your browser. The two CSV files next to it contain the time series and comparisons. This works offline without Python.
+**To read a finished report**, unzip the [source archive](https://github.com/Vege114/EconSpec/archive/refs/tags/v3.0.0.zip) and open `docs/evidence/v2.0/knowledge_growth/index.html` in your browser. The two CSV files next to it contain the time series and comparisons. This works offline without Python.
 
 **To change the assumptions**, use Python 3.11 or later. Open a terminal in the folder that contains `pyproject.toml`. On Windows, replace `python3` with `py -3`. The core lab runs from source using the Python standard library.
 

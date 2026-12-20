@@ -1,6 +1,7 @@
 """Run source acceptance tests and check a wheel built from a fresh sdist."""
 
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -84,6 +85,10 @@ def distributions(work, version):
         "docs/guide.md",
         "docs/paths-preview.png",
         "docs/testing.md",
+        "docs/evidence/v3.0/portable.zip",
+        "docs/evidence/v3.0/exploration/evidence.zip",
+        "docs/evidence/v3.0/replication/SHA256SUMS",
+        "docs/evidence/v3.0/attempts/all-03/events.ndjson",
     ):
         if (
             not (unpacked / rel).is_file()
@@ -143,6 +148,42 @@ def check_install(work, version, wheel, evidence, check_lean):
     if json.loads(run(cli, "verify-report", example))["verified_files"] != 4:
         raise SystemExit("The quickstart report was not reproducible after installation.")
     print("Verified the quickstart demo and four-file research report")
+    # Recompute the editable shuttle study with the newly installed release.
+    # The separately frozen ZIP remains pinned to its original v2.6.0 engine.
+    source = evidence / "v3.0/study.json"
+    bundle, archive = work / "shuttle", work / "handoff.zip"
+    built = json.loads(run(cli, "study", "build", source, "--output", bundle))
+    pin = ("--manifest-sha256", built["manifest_sha256"])
+    verified = json.loads(run(cli, "study", "verify", bundle, *pin))
+    if (
+        built["records"] != 20
+        or built["claims"] != 10
+        or built["undetermined"]
+        or verified["records_replayed"] != 20
+        or verified["econspec_version"] != version
+    ):
+        raise SystemExit("The installed CLI could not reproduce the shuttle scenarios.")
+    packed = json.loads(
+        run(
+            cli,
+            "study",
+            "pack",
+            bundle,
+            *pin,
+            "--wheel",
+            wheel,
+            "--wheel-sha256",
+            hashlib.sha256(wheel.read_bytes()).hexdigest(),
+            "--output",
+            archive,
+        )
+    )
+    if packed["archive_sha256"] != hashlib.sha256(archive.read_bytes()).hexdigest():
+        raise SystemExit("Portable study checksum mismatch.")
+    with ZipFile(archive) as delivery:
+        if delivery.read(wheel.name) != wheel.read_bytes():
+            raise SystemExit("Portable study contains a different wheel.")
+    print("Built, replayed and packaged 20 shuttle scenarios with the installed CLI")
     library = json.loads(run(cli, "library"))
     for item in library["items"]:
         result = json.loads(run(cli, "library", "--id", item["id"], "--arguments"))

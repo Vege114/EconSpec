@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "check_study.py", line 255, in <module>
+    main()
+    ~~~~^^
+  File "check_study.py", line 205, in main
+    full, dates, hist, detail = audit(args.bundle, sid, scenarios[sid], g, regime=="high",
+                                ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                      policy, args.preflight)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "check_study.py", line 48, in audit
+    require(len(compiled["equations"]) == 713 and compiled["unknowns_per_history"] == 23, sid + " dimensions")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "check_study.py", line 22, in require
+    raise ValueError(explanation)
+ValueError: g0_low_base dimensions

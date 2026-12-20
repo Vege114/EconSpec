@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<meta name="description" content="旅游节接驳车的五组事前对照。比较高峰当期空车返站补贴对两个方向乘客剩余与载客量的影响。">
+<title>补贴空车返站，谁得谁失？ · EconSpec v3.0</title>
+<style>
+:root{--paper:#f8f7f1;--ink:#172e36;--muted:#51646a;--line:#d5dcd8;--gain:#007363;--loss:#ac3c24;
+  --selected:#e1eee8;--field:#fdfdf9;--serif:"Songti SC",STSong,"Noto Serif CJK SC",SimSun,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:1160px;margin:auto;padding:0 36px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-family:var(--serif);line-height:1.32}
+h1{font-size:clamp(32px,3.75vw,52px);letter-spacing:-.045em}
+h2{font-size:clamp(22px,2vw,28px)}
+h3{font-size:17px;line-height:1.5}
+a{color:inherit;text-decoration-color:#93a79e;text-underline-offset:5px}
+a:hover{color:var(--gain);text-decoration-color:currentColor}
+button,summary{cursor:pointer}
+button{font:inherit;color:inherit;appearance:none;background:none;border:0;padding:0;text-align:left}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #aa7322;outline-offset:3px}
+small,.muted{color:var(--muted);font-size:14px}
+.gain{color:var(--gain)}
+.loss{color:var(--loss)}
+.mast,.brand,nav,.subhead,.detail-top,.choices,.summary-line{display:flex;align-items:center}
+.mast{min-height:65px;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{gap:10px;font:bold 22px Georgia,serif}
+.brand span{font:500 13px/1.1 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.06em;border-left:1px solid #b0bdb8;padding-left:12px;margin-left:3px}
+nav{gap:22px;font-size:14px}
+.intro{display:grid;grid-template-columns:1.56fr 1fr;gap:24px;align-items:center;padding:32px 0 28px}
+.intro p{max-width:39em;line-height:1.85;margin-top:12px;text-wrap:pretty}
+.intro b{white-space:nowrap}
+.landscape{width:100%;display:block}
+.coverage{display:flex;gap:18px;flex-wrap:wrap;align-items:center;padding:12px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.coverage b{font-size:16px}
+.coverage span{font-size:14px;color:var(--muted)}
+.explorer{display:grid;grid-template-columns:minmax(360px,40%) minmax(0,1fr);gap:clamp(24px,3.6vw,48px);padding:24px 0 27px}
+.subhead,.detail-top,.summary-line{justify-content:space-between}
+.subhead{margin-bottom:12px}
+.subhead a{font-size:14px;color:var(--muted)}
+.group-row{display:grid;grid-template-columns:38px 1fr 77px 79px;align-items:center;gap:2px;text-align:right;width:100%;padding:0 12px}
+.group-row span:first-child,.group-row span:nth-child(2){text-align:left}
+.group-label{font-size:13px;color:var(--muted);height:30px}
+#groups button{height:47px;border-top:1px solid var(--line);font-size:15px}
+#groups button span:nth-child(2){font-size:14px}
+#groups button:last-child{border-bottom:1px solid var(--line)}
+#groups button:hover,.contrast:hover,.choices button:hover{background:#edf1ea}
+#groups button[aria-pressed=true]{background:var(--selected);box-shadow:inset 4px 0 var(--gain);font-weight:650}
+.group-note{font-size:14px;color:var(--muted);margin-top:14px}
+.mobile-guide{display:none}
+#assumption{margin:7px 0 16px;line-height:1.55}
+.contrast{border:1px solid #c9d2ce;background:var(--field);width:100%;border-radius:7px;padding:11px 17px;display:block}
+.contrast+.contrast{margin-top:10px}
+.contrast[aria-pressed=true]{border-color:#435f58;box-shadow:0 0 0 .5px #435f58}
+.contrast .status{display:inline-block;width:14px;height:14px;border:1px solid #82958c;border-radius:100%;vertical-align:-1px;margin-right:9px}
+.contrast[aria-pressed=true] .status{background:var(--gain);box-shadow:inset 0 0 0 3px var(--field);border-color:var(--gain)}
+.summary-line{gap:8px}
+.summary-line small{margin-left:7px;font-size:13px}
+.summary-line strong{font-size:26px;line-height:1.25;font-family:Arial,sans-serif;letter-spacing:-.025em;white-space:nowrap}
+.breakdown{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin-top:10px;font-size:15px}
+.breakdown>span:first-child{text-align:right}
+.breakdown>span:first-child,.breakdown>span:last-child{width:105px;white-space:nowrap}
+.track{position:relative;display:block;height:12px;background:#eff0ea}
+.track:before{position:absolute;content:"";left:50%;width:1px;top:-4px;bottom:-4px;background:#748b83;z-index:1}
+.track i{position:absolute;top:0;bottom:0}
+.track .gain{left:50%;background:var(--gain)}
+.track .loss{right:50%;background:var(--loss)}
+#mechanism{margin-top:13px;font-size:15px}
+#mechanism b{white-space:nowrap}
+#persistence{margin-top:4px}
+.detail{border-top:2px solid var(--ink);padding:24px 0 0}
+.detail-top{gap:12px;flex-wrap:wrap}
+.choices{gap:3px;border:1px solid #becbc5;border-radius:6px;background:var(--field);padding:3px}
+.choices button{font-size:14px;padding:7px 14px;border-radius:4px;text-align:center}
+.choices button[aria-pressed=true]{background:var(--ink);color:white}
+.detail>.muted{margin:8px 0 18px}
+.tables{display:grid;gap:clamp(22px,3.5vw,44px);grid-template-columns:repeat(2,minmax(0,1fr))}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;font-size:15px}
+caption{text-align:left;font-size:17px;font-weight:650;margin-bottom:8px}
+caption small{font-weight:400}
+th,td{text-align:right;white-space:nowrap;padding:9px 8px;font-weight:400;border-bottom:1px solid var(--line)}
+thead th{font-size:14px;color:var(--muted);padding:7px 8px;border-bottom:1px solid #9facaa}
+th:first-child{text-align:left}
+.tables table{table-layout:fixed}
+.tables th:first-child{width:16%}
+.tables td{position:relative}
+.tables .track{height:3px;margin-top:4px;background:#e9ebe5}
+.tables .track:before{top:-1px;bottom:-1px;background:#abb8b0}
+#trips .track i{background:#54717c}
+tfoot th,tfoot td{font-weight:650;background:#ebece5;border:none}
+details{border-block:1px solid var(--line);margin:22px 0}
+summary{padding:13px 0;font-weight:550}
+details[open]{padding-bottom:18px}
+#levels{max-width:790px}
+#levels tbody tr:nth-child(3) th,#levels tbody tr:nth-child(3) td{font-weight:600}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:28px 44px;margin:28px 0}
+.notes p{color:var(--muted);font-size:14px;line-height:1.85;margin-top:7px}
+footer>div{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;padding:18px 0 32px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media(max-width:1020px){
+ main,header,footer{padding-inline:24px}
+ .intro{grid-template-columns:1.7fr 1fr}
+ .group-row{grid-template-columns:29px 1fr 65px 67px;padding:0 8px}
+ .coverage{gap:6px 18px}
+ .summary-line strong{font-size:23px}
+ .summary-line small{display:block;margin-left:23px}
+ .breakdown{gap:7px;font-size:14px}
+ .breakdown>span:first-child,.breakdown>span:last-child{width:95px}
+}
+@media(max-width:880px){
+ .intro{grid-template-columns:1fr 260px;gap:10px;padding:22px 0}
+ .intro p{font-size:15px}
+ .explorer{display:block;padding:14px 0 20px}
+ .explorer aside .subhead,.group-label,.group-note,#groups span:not(:first-child){display:none}
+ #groups{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:15px}
+ #groups button{display:block;border:1px solid #c2cdc7;border-radius:5px;height:44px;background:var(--field)}
+ #groups button span:first-child{display:block;text-align:center}
+ #groups button[aria-pressed=true]{box-shadow:none;border-color:var(--gain)}
+ .summary-line small{display:inline;margin-left:6px}
+ .mobile-guide{display:block;margin:14px 0 0;font-size:14px}
+ .tables{grid-template-columns:1fr;gap:22px}
+ .notes{grid-template-columns:1fr;gap:18px}
+}
+@media(max-width:680px){
+ main,header,footer{padding-inline:18px}
+ .brand{font-size:20px;gap:7px}
+ .brand span,.landscape{display:none}
+ .mast{min-height:56px}
+ nav{font-size:13px;gap:14px}
+ .intro{display:block}
+ h1{font-size:clamp(24px,7.6vw,32px)}
+ .intro p{margin-top:9px}
+ .coverage{display:block;padding:10px 0}
+ .coverage b,.coverage span{display:block}
+ .coverage span{margin-top:4px}
+ .contrast{padding:12px}
+ .contrast .summary-line b{font-size:15px}
+ .summary-line small{display:block;margin-left:23px}
+ .summary-line strong{font-size:23px}
+ .breakdown>span:first-child,.breakdown>span:last-child{width:auto}
+ .breakdown{font-size:13px;gap:6px;grid-template-columns:86px 1fr 86px}
+ .track{height:10px}
+ .detail{padding-top:17px}
+ .choices{width:100%}
+ .choices button{width:50%;padding:10px 3px}
+ th,td,thead th{font-size:14px;padding:9px 5px}
+ .tables th:first-child{width:17%}
+ #levels th,#levels td{font-size:13px;padding-inline:3px}
+ #levels th:first-child{white-space:normal}
+}
+@media(max-width:390px){
+ main,header,footer{padding-inline:13px}
+ h2{font-size:20px}
+ .brand{font-size:18px}
+ .brand svg{display:none}
+ nav{gap:10px}
+ .summary-line small{font-size:12px;margin:3px 0 0 20px}
+ .summary-line small span{display:none}
+ .summary-line strong{font-size:21px}
+ .contrast{padding:10px 8px}
+ .contrast .status{margin-right:6px}
+ .breakdown{font-size:12px;grid-template-columns:80px 1fr 80px}
+ .tables th,.tables td{padding-inline:3px;font-size:13px}
+ #levels th,#levels td{font-size:12px}
+}
+@media print{
+ body{background:white;font-size:12px}
+ nav,.choices{display:none}
+ main,header,footer{padding:0}
+ .coverage,.intro,.explorer,.detail{break-inside:avoid}
+ *{print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="mast">
+    <div class="brand">
+      <svg aria-hidden="true" width="27" height="24" viewBox="0 0 27 24">
+        <path stroke="currentColor" stroke-width="3" fill="none" d="M1 3H21A4.5 4.5 0 0 1 21 12H6A4.5 4.5 0 0 0 6 21H26"/>
+        <circle cx="5" cy="3" r="3" fill="#007363"/><circle cx="22" cy="21" r="3" fill="#ac3c24"/>
+      </svg>
+      EconSpec <span>v3.0　动态经济学</span>
+    </div>
+    <nav aria-label="研究材料"><a href="design/approval.md">事前登记</a><a href="study-report.md">主报告</a><a href="portable.zip" download>研究包 ↓</a></nav>
+  </div>
+</header>
+<main>
+  <div class="intro">
+    <div>
+      <h1>补贴空车返站，谁得谁失？</h1>
+      <p>旅游节期间，主办方只对到站高峰当期从景区空驶返站的车，每趟补贴 <b>22 元</b>。同一支车队跑两个方向，空车返站能为下期去程备车，也占用了当期的返程运力。</p>
+    </div>
+    <svg class="landscape" aria-hidden="true" viewBox="0 0 430 154" fill="none" stroke="#21434a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="389" cy="42" r="23" fill="#ead5ab" stroke="none"/>
+      <path fill="#d9e9de" stroke="none" d="M268 119Q306 91 323 63T361 44Q372 59 386 69T427 119Z"/>
+      <path d="M264 119Q298 95 326 58T361 44Q372 59 386 69M325 119Q373 47 390 75T428 119"/>
+      <path stroke="#71988d" d="M294 117L324 91M366 91L382 72M395 101L403 95M388 95L397 88M319 105L329 96"/>
+      <path d="M4 119H132M274 119H429M15 119V64H110V119M11 64L25 49H100L114 64Z" fill="#f8f7f1"/>
+      <path d="M41 119V44L62 26L83 44V119" fill="#f8f7f1"/>
+      <path stroke-width="3" d="M35 47L62 23L89 47M10 65H40M84 65H116"/>
+      <circle cx="62" cy="54" r="11"/><path d="M62 46V54L68 57"/>
+      <path d="M50 119V87A12 12 0 0 1 74 87V119ZM62 76V119M51 91H73M20 75H35V91H20ZM89 75H104V91H89Z" fill="#d9e9de"/>
+      <path d="M25 119V103H33V119M91 119V103H99V119M31 49V34M33 35H42L40 39L42 42H31"/>
+      <path fill="#f8f7f1" d="M299 119V99L314 83L332 99V119M337 119V94H373V119M331 94Q345 91 355 79Q365 91 379 94Z"/>
+      <path d="M355 73V79M344 96V119M366 96V119M310 119V106H317V119M404 119V97M394 110L404 92L414 110ZM284 119V103M276 111L284 96L292 111Z"/>
+      <path stroke="#007363" stroke-width="2.2" d="M134 42H281M273 36L281 42L273 48"/>
+      <path stroke="#ac3c24" stroke-width="2.2" d="M282 104H135M143 98L135 104L143 110"/>
+      <g fill="#21434a" stroke="none" text-anchor="middle" font-size="14" font-weight="500">
+        <text x="62" y="143">火车站</text><text x="354" y="143">景区</text>
+        <text x="208" y="30" fill="#007363">去程载客</text><text x="208" y="131" fill="#ac3c24">返程载客或空驶</text>
+      </g>
+      <path fill="#f8f7f1" d="M175 100V86L181 69Q182 66 187 66H235Q241 66 241 73V100H175Z"/>
+      <path fill="#d9e9de" d="M176 85L182 71H191V85ZM196 71H208V85H196ZM213 71H223V85H213ZM228 71H236V85H228Z"/>
+      <path stroke="#ac3c24" stroke-width="3" d="M178 91H238"/>
+      <g fill="#21434a"><circle cx="188" cy="99" r="5"/><circle cx="228" cy="99" r="5"/></g>
+    </svg>
+  </div>
+  <div class="coverage">
+    <b>全节预期消费者剩余变化（元）</b>
+    <span>有补贴减无补贴。每期高峰概率均为 50%，高峰后再遇高峰的概率分别为 50% 和 87.5%。</span>
+  </div>
+  <noscript><p>启用 JavaScript 可切换分组，或直接阅读<a href="effects.svg">五组静态图</a>。</p></noscript>
+  <section class="explorer" aria-label="五组预先登记的对照">
+    <aside>
+      <div class="subhead"><h3>五组双向合计</h3><a href="effects.svg">静态图 ↗</a></div>
+      <div class="group-row group-label" aria-hidden="true"><span>组</span><span>设定</span><span>独立</span><span>易连续</span></div>
+      <div id="groups" role="group" aria-label="选择经济设定"></div>
+      <p class="group-note">20 个假设情景的一阶候选均通过数值核验。五组都未见组内反转。仅 G2 两项都为正，它与 G0 的需求设定不同。</p>
+    </aside>
+    <div>
+      <div aria-live="polite" aria-atomic="true"><h2 id="finding"></h2><p id="assumption" class="muted"></p></div>
+      <div id="contrasts" role="group" aria-label="选择高峰持续性，查看各期变化">
+        <button class="contrast" data-mode="low" aria-controls="detail"></button>
+        <button class="contrast" data-mode="high" aria-controls="detail"></button>
+      </div>
+      <p id="mechanism" aria-live="polite"></p>
+      <p id="persistence" class="muted"></p>
+      <p class="mobile-guide">20 个假设情景的一阶候选中，五组均未见组内反转。仅 G2 两项都为正。<a href="effects.svg">查看五组静态图</a></p>
+    </div>
+  </section>
+  <section class="detail" id="detail" aria-labelledby="detail-title">
+    <div class="detail-top">
+      <h2 id="detail-title"></h2>
+      <div class="choices" role="group" aria-label="分期数据的高峰持续性">
+        <button data-mode="low">独立 · ρ = 0</button>
+        <button data-mode="high">易连续 · ρ = 3/4</button>
+      </div>
+    </div>
+    <p class="muted">每行均为有补贴与无补贴的期望差额。短线从零向左表示减少，向右表示增加，同表各期使用相同比例。</p>
+    <div class="tables">
+      <table id="surplus">
+        <caption>消费者剩余 <small>· 元</small></caption>
+        <thead><tr><th scope="col">时段</th><th scope="col">去程</th><th scope="col">返程</th><th scope="col">双向合计</th></tr></thead>
+        <tbody></tbody><tfoot></tfoot>
+      </table>
+      <table id="trips">
+        <caption>高峰空驶与全时段载客 <small>· 趟</small></caption>
+        <thead><tr><th scope="col">时段</th><th scope="col">高峰空返</th><th scope="col">去程载客</th><th scope="col">返程载客</th></tr></thead>
+        <tbody></tbody><tfoot></tfoot>
+      </table>
+    </div>
+    <details>
+      <summary id="levels-title">对照有补贴与无补贴的全节数值</summary>
+      <table id="levels" aria-labelledby="levels-title">
+        <thead><tr><th scope="col">期望值</th><th scope="col">无补贴</th><th scope="col">有补贴</th><th scope="col">差额</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </details>
+  </section>
+  <section class="notes" aria-label="方法和边界">
+    <div><h3>载客量怎样变成乘客剩余？</h3>
+      <p>一家以利润为目标的接驳公司按时段和方向定价。乘客剩余等于成交乘客的支付意愿之和减去票款。在线性逆需求下，每个方向、每段客流历史的剩余为 bq²/2，b 为逆需求斜率，q 为载客量。先算各条历史的剩余，再按发生概率加权。公司利润和补贴支出均未计入。</p>
+    </div>
+    <div><h3>为什么同一支车队会出现小数？</h3>
+      <p>车队按连续数量建模，规模为 100 辆，初始车站 55 辆、景区 45 辆。每团包一辆，车辆到达后下期才能再派。表内还取了期望值。原表以万元和百车次计，这里分别乘以 10,000 和 100，换成元和趟。各项独立舍入，合计可能相差末位。</p>
+    </div>
+    <div><h3>如何判断反转？</h3>
+      <p>只在同一组内改变持续性。若两个全节净差额一个大于 0.10 元，另一个小于 −0.10 元，才判定反转。落入容差带（含边界）时方向未定。判定使用未舍入数值。</p>
+    </div>
+    <div><h3>结论适用于哪些情景？</h3>
+      <p>本图限于事前登记的 5 组、20 个假设情景及通过数值核验的一阶候选。每组有两种持续性，各含有补贴和无补贴两个情景。组内未见反转仍允许其他参数下出现反转。这项比较不能证明全局最优，也不能推断现实政策效果或社会总福利。</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div><span>EconSpec v3.0 · 旅游节接驳主检验 · <a href="replication/review.md">复核记录</a></span>
+    <nav aria-label="原始审计数据"><a href="audit/effects.csv">差额 CSV</a><a href="audit/summary.csv">全节 CSV</a><a href="audit/periods.csv">分期 CSV</a></nav>
+  </div>
+</footer>
+<script type="application/json" id="audit-data">{"G0":{"label":"基准","detail":"高峰去程最高支付意愿为 360 元，返程为 140 元。","low":{"base":[{"cs_out":1824.863457657,"cs_in":870.8471125929,"cs_total":2695.7105702498,"empty_in_peak":6.3636363636,"loaded_out":32.9589896613,"loaded_in":29.3666820336,"loaded_out_peak":26.900921659,"loaded_in_peak":16.1363636364},{"cs_out":1631.0416572662,"cs_in":813.6414644512,"cs_total":2444.6831217174,"empty_in_peak":4.3925233645,"loaded_out":31.8332970948,"loaded_in":28.2479117475,"loaded_out_peak":25.0789509352,"loaded_in_peak":15.853127139},{"cs_out":1730.4676561314,"cs_in":745.2485907667,"cs_total":2475.7162468981,"empty_in_peak":4.8623575067,"loaded_out":33.0039963551,"loaded_in":26.9380559259,"loaded_out_peak":25.7761819681,"loaded_in_peak":15.1114331902},{"cs_out":1985.8871233339,"cs_in":515.5599546296,"cs_total":2501.4470779634,"empty_in_peak":0,"loaded_out":34.9639405688,"loaded_in":22.6912461551,"loaded_out_peak":27.4639405688,"loaded_in_peak":11.3456230776},{"cs_out":7172.2598943884,"cs_in":2945.2971224404,"cs_total":10117.5570168288,"empty_in_peak":15.6185172348,"loaded_out":132.76022368,"loaded_in":107.243895862,"loaded_out_peak":105.2199951312,"loaded_in_peak":58.4465470431}],"policy":[{"cs_out":1888.1255698237,"cs_in":677.8781650792,"cs_total":2566.0037349029,"empty_in_peak":8.8636363636,"loaded_out":33.9936928916,"loaded_in":26.005222489,"loaded_out_peak":27.2177419355,"loaded_in_peak":13.6363636364},{"cs_out":1630.5943156972,"cs_in":659.3502840686,"cs_total":2289.9445997658,"empty_in_peak":8.0622445084,"loaded_out":32.0293981913,"loaded_in":25.6191890876,"loaded_out_peak":24.9985353887,"loaded_in_peak":13.5562244508},{"cs_out":1762.1316818152,"cs_in":646.7010046446,"cs_total":2408.8326864599,"empty_in_peak":7.7249558199,"loaded_out":33.2648715033,"loaded_in":25.3281076239,"loaded_out_peak":26.0287582755,"loaded_in_peak":13.5114434973},{"cs_out":2025.8512045495,"cs_in":518.1450879681,"cs_total":2543.9962925176,"empty_in_peak":0,"loaded_out":35.2662775945,"loaded_in":22.7534522054,"loaded_out_peak":27.7662775945,"loaded_in_peak":11.3767261027},{"cs_out":7306.7027718857,"cs_in":2502.0745417606,"cs_total":9808.7773136462,"empty_in_peak":24.6508366919,"loaded_out":134.5542401808,"loaded_in":99.7059714059,"loaded_out_peak":106.0113131942,"loaded_in_peak":52.0807576872}],"delta":[{"cs_out":63.2621121668,"cs_in":-192.9689475137,"cs_total":-129.7068353469,"empty_in_peak":2.5,"loaded_out":1.0347032303,"loaded_in":-3.3614595446,"loaded_out_peak":0.3168202765,"loaded_in_peak":-2.5},{"cs_out":-0.4473415689,"cs_in":-154.2911803827,"cs_total":-154.7385219516,"empty_in_peak":3.6697211439,"loaded_out":0.1961010965,"loaded_in":-2.6287226599,"loaded_out_peak":-0.0804155465,"loaded_in_peak":-2.2969026882},{"cs_out":31.6640256838,"cs_in":-98.5475861221,"cs_total":-66.8835604383,"empty_in_peak":2.8625983132,"loaded_out":0.2608751483,"loaded_in":-1.6099483019,"loaded_out_peak":0.2525763074,"loaded_in_peak":-1.5999896929},{"cs_out":39.9640812156,"cs_in":2.5851333386,"cs_total":42.5492145542,"empty_in_peak":0,"loaded_out":0.3023370257,"loaded_in":0.0622060503,"loaded_out_peak":0.3023370257,"loaded_in_peak":0.0311030251},{"cs_out":134.4428774972,"cs_in":-443.2225806798,"cs_total":-308.7797031826,"empty_in_peak":9.0323194571,"loaded_out":1.7940165007,"loaded_in":-7.5379244561,"loaded_out_peak":0.791318063,"loaded_in_peak":-6.365789356}]},"high":{"base":[{"cs_out":1680.0262945914,"cs_in":804.0844712514,"cs_total":2484.1107658428,"empty_in_peak":6.3636363636,"loaded_out":32.6340136246,"loaded_in":28.0384644686,"loaded_out_peak":25.4690976514,"loaded_in_peak":16.1363636364},{"cs_out":1605.358236044,"cs_in":793.4217549002,"cs_total":2398.7799909441,"empty_in_peak":7.9719794923,"loaded_out":32.2766737068,"loaded_in":27.7431152573,"loaded_out_peak":24.7316047969,"loaded_in_peak":16.2971979492},{"cs_out":1657.1569659512,"cs_in":768.3224105262,"cs_total":2425.4793764774,"empty_in_peak":7.6018571442,"loaded_out":32.8806509612,"loaded_in":27.2500762631,"loaded_out_peak":25.0902902687,"loaded_in_peak":16.0985090942},{"cs_out":1748.9718002021,"cs_in":511.0427097399,"cs_total":2260.014509942,"empty_in_peak":0,"loaded_out":33.3159930775,"loaded_in":22.6005636441,"loaded_out_peak":25.8159930775,"loaded_in_peak":11.4500704555},{"cs_out":6691.5132967887,"cs_in":2876.8713464176,"cs_total":9568.3846432063,"empty_in_peak":21.9374730002,"loaded_out":131.10733137,"loaded_in":105.6322196332,"loaded_out_peak":101.1069857945,"loaded_in_peak":59.9821411353}],"policy":[{"cs_out":1690.6066135326,"cs_in":641.5037012163,"cs_total":2332.1103147489,"empty_in_peak":8.8636363636,"loaded_out":32.8940921766,"loaded_in":25.2467657562,"loaded_out_peak":25.4860939431,"loaded_in_peak":13.6363636364},{"cs_out":1614.9032199526,"cs_in":642.7611901434,"cs_total":2257.6644100959,"empty_in_peak":10.6481585452,"loaded_out":32.3651991893,"loaded_in":25.2372157374,"loaded_out_peak":24.800532425,"loaded_in_peak":13.8148158545},{"cs_out":1658.0877562532,"cs_in":633.1220289773,"cs_total":2291.2097852305,"empty_in_peak":9.9788697047,"loaded_out":32.8054590389,"loaded_in":25.0349918971,"loaded_out_peak":25.1280464778,"loaded_in_peak":13.7478869705},{"cs_out":1745.6699616327,"cs_in":517.0709035058,"cs_total":2262.7408651385,"empty_in_peak":0,"loaded_out":33.283485193,"loaded_in":22.7367359599,"loaded_out_peak":25.783485193,"loaded_in_peak":11.467091995},{"cs_out":6709.2675513711,"cs_in":2434.4578238428,"cs_total":9143.7253752139,"empty_in_peak":29.4906646136,"loaded_out":131.3482355978,"loaded_in":98.2557093506,"loaded_out_peak":101.1981580389,"loaded_in_peak":52.6661584563}],"delta":[{"cs_out":10.5803189412,"cs_in":-162.5807700351,"cs_total":-152.0004510939,"empty_in_peak":2.5,"loaded_out":0.260078552,"loaded_in":-2.7916987124,"loaded_out_peak":0.0169962917,"loaded_in_peak":-2.5},{"cs_out":9.5449839086,"cs_in":-150.6605647568,"cs_total":-141.1155808482,"empty_in_peak":2.6761790529,"loaded_out":0.0885254825,"loaded_in":-2.50589952,"loaded_out_peak":0.0689276281,"loaded_in_peak":-2.4823820947},{"cs_out":0.930790302,"cs_in":-135.2003815489,"cs_total":-134.2695912469,"empty_in_peak":2.3770125605,"loaded_out":-0.0751919223,"loaded_in":-2.215084366,"loaded_out_peak":0.0377562091,"loaded_in_peak":-2.3506221237},{"cs_out":-3.3018385694,"cs_in":6.0281937659,"cs_total":2.7263551965,"empty_in_peak":0,"loaded_out":-0.0325078845,"loaded_in":0.1361723158,"loaded_out_peak":-0.0325078845,"loaded_in_peak":0.0170215395},{"cs_out":17.7542545824,"cs_in":-442.4135225749,"cs_total":-424.6592679924,"empty_in_peak":7.5531916134,"loaded_out":0.2409042277,"loaded_in":-7.3765102825,"loaded_out_peak":0.0911722444,"loaded_in_peak":-7.3159826789}]}},"G1":{"label":"空驶调度更贵","detail":"集中空驶时，边际调度成本的增幅为基准的 3 倍。","low":{"base":[{"cs_out":1817.9180178786,"cs_in":935.955430848,"cs_total":2753.8734487266,"empty_in_peak":5.3846153846,"loaded_out":32.9051470401,"loaded_in":30.3457030126,"loaded_out_peak":26.8470790378,"loaded_in_peak":17.1153846154},{"cs_out":1631.8505883567,"cs_in":853.8157457704,"cs_total":2485.6663341271,"empty_in_peak":3.1828442438,"loaded_out":31.7794544736,"loaded_in":28.8604294023,"loaded_out_peak":25.1058722458,"loaded_in_peak":16.3687280757},{"cs_out":1687.1127016012,"cs_in":786.8718230972,"cs_total":2473.9845246984,"empty_in_peak":3.4545628102,"loaded_out":32.5743289078,"loaded_in":27.5873430445,"loaded_out_peak":25.4291428761,"loaded_in_peak":15.6615662826},{"cs_out":1930.7601941206,"cs_in":515.5599546296,"cs_total":2446.3201487502,"empty_in_peak":0,"loaded_out":34.5036319017,"loaded_in":22.6912461551,"loaded_out_peak":27.0036319017,"loaded_in_peak":11.3456230776},{"cs_out":7067.6415019571,"cs_in":3092.2029543453,"cs_total":10159.8444563023,"empty_in_peak":12.0220224386,"loaded_out":131.7625623233,"loaded_in":109.4847216146,"loaded_out_peak":104.3857260614,"loaded_in_peak":60.4913020512}],"policy":[{"cs_out":1865.3787186391,"cs_in":765.7172631247,"cs_total":2631.0959817638,"empty_in_peak":7.5,"loaded_out":33.6965162525,"loaded_in":27.564180497,"loaded_out_peak":27.0833333333,"loaded_in_peak":15.0},{"cs_out":1623.1742306954,"cs_in":733.3124704858,"cs_total":2356.4867011812,"empty_in_peak":6.3697173386,"loaded_out":31.8620500449,"loaded_in":26.9117492653,"loaded_out_peak":24.987745098,"loaded_in_peak":14.6609152016},{"cs_out":1740.1169675221,"cs_in":709.2296642727,"cs_total":2449.3466317948,"empty_in_peak":6.1692942181,"loaded_out":33.071845907,"loaded_in":26.3995909628,"loaded_out_peak":25.8633597822,"loaded_in_peak":14.5497743125},{"cs_out":2004.7098801328,"cs_in":517.5535244162,"cs_total":2522.263404549,"empty_in_peak":0,"loaded_out":35.1159007137,"loaded_in":22.7393480166,"loaded_out_peak":27.6159007137,"loaded_in_peak":11.3696740083},{"cs_out":7233.3797969894,"cs_in":2725.8129222994,"cs_total":9959.1927192888,"empty_in_peak":20.0390115567,"loaded_out":133.7463129181,"loaded_in":103.6148687418,"loaded_out_peak":105.5503389273,"loaded_in_peak":55.5803635224}],"delta":[{"cs_out":47.4607007605,"cs_in":-170.2381677233,"cs_total":-122.7774669628,"empty_in_peak":2.1153846154,"loaded_out":0.7913692123,"loaded_in":-2.7815225155,"loaded_out_peak":0.2362542955,"loaded_in_peak":-2.1153846154},{"cs_out":-8.6763576613,"cs_in":-120.5032752846,"cs_total":-129.1796329459,"empty_in_peak":3.1868730948,"loaded_out":0.0825955713,"loaded_in":-1.948680137,"loaded_out_peak":-0.1181271478,"loaded_in_peak":-1.7078128741},{"cs_out":53.0042659209,"cs_in":-77.6421588246,"cs_total":-24.6378929037,"empty_in_peak":2.7147314079,"loaded_out":0.4975169991,"loaded_in":-1.1877520817,"loaded_out_peak":0.4342169061,"loaded_in_peak":-1.11179197},{"cs_out":73.9496860122,"cs_in":1.9935697867,"cs_total":75.9432557988,"empty_in_peak":0,"loaded_out":0.612268812,"loaded_in":0.0481018615,"loaded_out_peak":0.612268812,"loaded_in_peak":0.0240509307},{"cs_out":165.7382950323,"cs_in":-366.3900320458,"cs_total":-200.6517370136,"empty_in_peak":8.0169891181,"loaded_out":1.9837505948,"loaded_in":-5.8698528728,"loaded_out_peak":1.1646128659,"loaded_in_peak":-4.9109385288}]},"high":{"base":[{"cs_out":1678.6832409306,"cs_in":870.5017313358,"cs_total":2549.1849722664,"empty_in_peak":5.3846153846,"loaded_out":32.6065697788,"loaded_in":29.0449476893,"loaded_out_peak":25.4645390071,"loaded_in_peak":17.1153846154},{"cs_out":1599.8799342343,"cs_in":875.5525577283,"cs_total":2475.4324919627,"empty_in_peak":6.6799007993,"loaded_out":32.2329237265,"loaded_in":28.9494993642,"loaded_out_peak":24.6875313302,"loaded_in_peak":17.5039702398},{"cs_out":1653.8928671402,"cs_in":847.8516053481,"cs_total":2501.7444724883,"empty_in_peak":6.4513099493,"loaded_out":32.859504718,"loaded_in":28.4150935573,"loaded_out_peak":25.0632084135,"loaded_in_peak":17.2706491227},{"cs_out":1751.5472087011,"cs_in":510.7100906643,"cs_total":2262.2572993654,"empty_in_peak":0,"loaded_out":33.3393104031,"loaded_in":22.5929857525,"loaded_out_peak":25.8393104031,"loaded_in_peak":11.4491232191},{"cs_out":6684.0032510062,"cs_in":3104.6159850766,"cs_total":9788.6192360828,"empty_in_peak":18.5158261331,"loaded_out":131.0383086264,"loaded_in":109.0025263632,"loaded_out_peak":101.0545891539,"loaded_in_peak":63.3391271969}],"policy":[{"cs_out":1687.2556407573,"cs_in":723.4242915685,"cs_total":2410.6799323258,"empty_in_peak":7.5,"loaded_out":32.818139343,"loaded_in":26.6923969221,"loaded_out_peak":25.4784701114,"loaded_in_peak":15.0},{"cs_out":1607.4206246298,"cs_in":737.6337605514,"cs_total":2345.0543851812,"empty_in_peak":8.9107550384,"loaded_out":32.3029367171,"loaded_in":26.8521251355,"loaded_out_peak":24.7436855704,"loaded_in_peak":15.4232265115},{"cs_out":1653.7011410184,"cs_in":722.0857944931,"cs_total":2375.7869355114,"empty_in_peak":8.4611966734,"loaded_out":32.7928612096,"loaded_in":26.5415624236,"loaded_out_peak":25.0871973942,"loaded_in_peak":15.288359002},{"cs_out":1749.3952385237,"cs_in":515.5305516802,"cs_total":2264.9257902039,"empty_in_peak":0,"loaded_out":33.3186560251,"loaded_in":22.7021479156,"loaded_out_peak":25.8186560251,"loaded_in_peak":11.4627684894},{"cs_out":6697.7726449292,"cs_in":2698.6743982932,"cs_total":9396.4470432224,"empty_in_peak":24.8719517119,"loaded_out":131.2325932947,"loaded_in":102.7882323968,"loaded_out_peak":101.1280091011,"loaded_in_peak":57.174354003}],"delta":[{"cs_out":8.5723998267,"cs_in":-147.0774397673,"cs_total":-138.5050399406,"empty_in_peak":2.1153846154,"loaded_out":0.2115695642,"loaded_in":-2.3525507672,"loaded_out_peak":0.0139311044,"loaded_in_peak":-2.1153846154},{"cs_out":7.5406903955,"cs_in":-137.918797177,"cs_total":-130.3781067815,"empty_in_peak":2.2308542392,"loaded_out":0.0700129905,"loaded_in":-2.0973742287,"loaded_out_peak":0.0561542402,"loaded_in_peak":-2.0807437283},{"cs_out":-0.1917261219,"cs_in":-125.765810855,"cs_total":-125.9575369768,"empty_in_peak":2.0098867242,"loaded_out":-0.0666435084,"loaded_in":-1.8735311337,"loaded_out_peak":0.0239889807,"loaded_in_peak":-1.9822901206},{"cs_out":-2.1519701774,"cs_in":4.8204610159,"cs_total":2.6684908385,"empty_in_peak":0,"loaded_out":-0.020654378,"loaded_in":0.1091621631,"loaded_out_peak":-0.020654378,"loaded_in_peak":0.0136452704},{"cs_out":13.7693939229,"cs_in":-405.9415867834,"cs_total":-392.1721928604,"empty_in_peak":6.3561255787,"loaded_out":0.1942846683,"loaded_in":-6.2142939665,"loaded_out_peak":0.0734199472,"loaded_in_peak":-6.1647731939}]}},"G2":{"label":"高峰去程需求较弱","detail":"高峰去程最高支付意愿从 360 元降至 240 元，其余设定同 G0。","low":{"base":[{"cs_out":993.83049407,"cs_in":597.4430307125,"cs_total":1591.2735247826,"empty_in_peak":0,"loaded_out":26.3156117251,"loaded_in":24.4212659299,"loaded_out_peak":18.9819078947,"loaded_in_peak":12.7217105263},{"cs_out":989.9812786562,"cs_in":599.188334301,"cs_total":1589.1696129572,"empty_in_peak":0,"loaded_out":26.3156117251,"loaded_in":24.4212659299,"loaded_out_peak":18.8935139769,"loaded_in_peak":12.8277832277},{"cs_out":984.7627229111,"cs_in":589.4191051926,"cs_total":1574.1818281036,"empty_in_peak":0,"loaded_out":26.3156117251,"loaded_in":24.1809698772,"loaded_out_peak":18.7397310822,"loaded_in_peak":12.7720266488},{"cs_out":1003.2848016876,"cs_in":524.877719194,"cs_total":1528.1625208816,"empty_in_peak":0,"loaded_out":26.4399777927,"loaded_in":22.9089432285,"loaded_out_peak":18.9399777927,"loaded_in_peak":11.4544716142},{"cs_out":3971.8592973249,"cs_in":2310.9281894002,"cs_total":6282.7874867251,"empty_in_peak":0,"loaded_out":105.386812968,"loaded_in":95.9324449654,"loaded_out_peak":75.5551307465,"loaded_in_peak":49.7759920171}],"policy":[{"cs_out":1013.7286808109,"cs_in":584.3188745777,"cs_total":1598.0475553887,"empty_in_peak":0,"loaded_out":26.5327594964,"loaded_in":24.1606886044,"loaded_out_peak":19.199055666,"loaded_in_peak":12.4611332008},{"cs_out":1010.5022399629,"cs_in":585.1890450523,"cs_total":1595.6912850152,"empty_in_peak":1.245526839,"loaded_out":26.5327594964,"loaded_in":24.1606886044,"loaded_out_peak":19.1331959508,"loaded_in_peak":12.540164859},{"cs_out":1002.2543551614,"cs_in":569.4524539906,"cs_total":1571.706809152,"empty_in_peak":1.0197368421,"loaded_out":26.5327594964,"loaded_in":23.8256096047,"loaded_out_peak":18.9568788534,"loaded_in_peak":12.4166663762},{"cs_out":1025.6801590544,"cs_in":524.877719194,"cs_total":1550.5578782485,"empty_in_peak":0,"loaded_out":26.7361113532,"loaded_in":22.9089432285,"loaded_out_peak":19.2361113532,"loaded_in_peak":11.4544716142},{"cs_out":4052.1654349897,"cs_in":2263.8380928147,"cs_total":6316.0035278044,"empty_in_peak":2.2652636811,"loaded_out":106.3343898423,"loaded_in":95.0559300418,"loaded_out_peak":76.5252418234,"loaded_in_peak":48.8724360502}],"delta":[{"cs_out":19.8981867409,"cs_in":-13.1241561348,"cs_total":6.7740306061,"empty_in_peak":0,"loaded_out":0.2171477713,"loaded_in":-0.2605773255,"loaded_out_peak":0.2171477713,"loaded_in_peak":-0.2605773255},{"cs_out":20.5209613067,"cs_in":-13.9992892487,"cs_total":6.521672058,"empty_in_peak":1.245526839,"loaded_out":0.2171477713,"loaded_in":-0.2605773255,"loaded_out_peak":0.2396819739,"loaded_in_peak":-0.2876183687},{"cs_out":17.4916322503,"cs_in":-19.966651202,"cs_total":-2.4750189516,"empty_in_peak":1.0197368421,"loaded_out":0.2171477713,"loaded_in":-0.3553602726,"loaded_out_peak":0.2171477713,"loaded_in_peak":-0.3553602726},{"cs_out":22.3953573668,"cs_in":0,"cs_total":22.3953573668,"empty_in_peak":0,"loaded_out":0.2961335605,"loaded_in":0,"loaded_out_peak":0.2961335605,"loaded_in_peak":0},{"cs_out":80.3061376648,"cs_in":-47.0900965855,"cs_total":33.2160410793,"empty_in_peak":2.2652636811,"loaded_out":0.9475768743,"loaded_in":-0.8765149236,"loaded_out_peak":0.970111077,"loaded_in_peak":-0.9035559668}]},"high":{"base":[{"cs_out":914.5951016521,"cs_in":648.7873349147,"cs_total":1563.3824365668,"empty_in_peak":0,"loaded_out":25.5357437215,"loaded_in":25.3571075342,"loaded_out_peak":18.0140222899,"loaded_in_peak":13.8831732522},{"cs_out":909.5815205456,"cs_in":650.712863176,"cs_total":1560.2943837216,"empty_in_peak":0,"loaded_out":25.5357437215,"loaded_in":25.3571075342,"loaded_out_peak":17.9037191567,"loaded_in_peak":14.015537012},{"cs_out":910.8732793537,"cs_in":652.6146197939,"cs_total":1563.4878991476,"empty_in_peak":0,"loaded_out":25.5357437215,"loaded_in":25.3571075342,"loaded_out_peak":17.8988351838,"loaded_in_peak":14.0213977795},{"cs_out":907.6854780014,"cs_in":521.5131565619,"cs_total":1429.1986345633,"empty_in_peak":0,"loaded_out":25.3988351838,"loaded_in":22.8357097547,"loaded_out_peak":17.8988351838,"loaded_in_peak":11.4794637193},{"cs_out":3642.7353795527,"cs_in":2473.6279744466,"cs_total":6116.3633539993,"empty_in_peak":0,"loaded_out":102.0060663484,"loaded_in":98.9070323572,"loaded_out_peak":71.7154118141,"loaded_in_peak":53.399571763}],"policy":[{"cs_out":992.4949441153,"cs_in":592.3889623085,"cs_total":1584.8839064238,"empty_in_peak":0.7814733734,"loaded_out":26.4155875088,"loaded_in":24.3012949894,"loaded_out_peak":18.8932105522,"loaded_in_peak":12.8281473373},{"cs_out":986.8904871916,"cs_in":593.1848589851,"cs_total":1580.0753461767,"empty_in_peak":2.2256234556,"loaded_out":26.4155875088,"loaded_in":24.3012949894,"loaded_out_peak":18.7887488163,"loaded_in_peak":12.9535014204},{"cs_out":986.8264591448,"cs_in":593.8181248355,"cs_total":1580.6445839803,"empty_in_peak":3.5975142042,"loaded_out":26.4155875088,"loaded_in":24.3012949894,"loaded_out_peak":18.7788863232,"loaded_in_peak":12.9653364122},{"cs_out":982.4285735849,"cs_in":521.524388986,"cs_total":1503.952962571,"empty_in_peak":0,"loaded_out":26.2788863232,"loaded_in":22.8359585772,"loaded_out_peak":18.7788863232,"loaded_in_peak":11.4794948221},{"cs_out":3948.6404640366,"cs_in":2300.9163351151,"cs_total":6249.5567991517,"empty_in_peak":6.6046110332,"loaded_out":105.5256488497,"loaded_in":95.7398435454,"loaded_out_peak":75.2397320149,"loaded_in_peak":50.2264799921}],"delta":[{"cs_out":77.8998424632,"cs_in":-56.3983726062,"cs_total":21.501469857,"empty_in_peak":0.7814733734,"loaded_out":0.8798437873,"loaded_in":-1.0558125448,"loaded_out_peak":0.8791882624,"loaded_in_peak":-1.0550259148},{"cs_out":77.308966646,"cs_in":-57.5280041909,"cs_total":19.7809624551,"empty_in_peak":2.2256234556,"loaded_out":0.8798437873,"loaded_in":-1.0558125448,"loaded_out_peak":0.8850296596,"loaded_in_peak":-1.0620355916},{"cs_out":75.9531797911,"cs_in":-58.7964949585,"cs_total":17.1566848327,"empty_in_peak":3.5975142042,"loaded_out":0.8798437873,"loaded_in":-1.0558125448,"loaded_out_peak":0.8800511394,"loaded_in_peak":-1.0560613673},{"cs_out":74.7430955836,"cs_in":0.0112324241,"cs_total":74.7543280076,"empty_in_peak":0,"loaded_out":0.8800511394,"loaded_in":0.0002488225,"loaded_out_peak":0.8800511394,"loaded_in_peak":3.11028e-05},{"cs_out":305.9050844839,"cs_in":-172.7116393315,"cs_total":133.1934451524,"empty_in_peak":6.6046110332,"loaded_out":3.5195825013,"loaded_in":-3.1671888118,"loaded_out_peak":3.5243202008,"loaded_in_peak":-3.1730917709}]}},"G3":{"label":"返程需求更强","detail":"返程最高支付意愿从 140 元升至 220 元。","low":{"base":[{"cs_out":2103.5203078001,"cs_in":1614.0447044073,"cs_total":3717.5650122074,"empty_in_peak":0,"loaded_out":38.4643419737,"loaded_in":39.8427896315,"loaded_out_peak":27.5,"loaded_in_peak":22.5},{"cs_out":1835.7155921658,"cs_in":1535.2865734902,"cs_total":3371.002165656,"empty_in_peak":0,"loaded_out":36.052898117,"loaded_in":38.722584928,"loaded_out_peak":25.3299492386,"loaded_in_peak":21.090123582},{"cs_out":1823.0213783331,"cs_in":1620.6222330611,"cs_total":3443.6436113942,"empty_in_peak":0.0688369425,"loaded_out":35.905289942,"loaded_in":39.6823932442,"loaded_out_peak":25.331673165,"loaded_in_peak":21.8707333766},{"cs_out":2074.9300717932,"cs_in":1545.357874401,"cs_total":3620.2879461942,"empty_in_peak":0,"loaded_out":35.6181577546,"loaded_in":39.1080167911,"loaded_out_peak":28.1181577546,"loaded_in_peak":19.5540083955},{"cs_out":7837.1873500922,"cs_in":6315.3113853595,"cs_total":14152.4987354517,"empty_in_peak":0.0688369425,"loaded_out":146.0406877873,"loaded_in":157.3557845948,"loaded_out_peak":106.2797801582,"loaded_in_peak":85.0148653542}],"policy":[{"cs_out":2103.5203078001,"cs_in":1614.0447044073,"cs_total":3717.5650122074,"empty_in_peak":0,"loaded_out":38.4643419737,"loaded_in":39.8427896315,"loaded_out_peak":27.5,"loaded_in_peak":22.5},{"cs_out":1848.1608918058,"cs_in":1461.5689678893,"cs_total":3309.7298596951,"empty_in_peak":0.9098818159,"loaded_out":36.1446721794,"loaded_in":37.9452775409,"loaded_out_peak":25.421723301,"loaded_in_peak":20.312816195},{"cs_out":1826.4830276869,"cs_in":1503.6123551758,"cs_total":3330.0953828627,"empty_in_peak":1.8390242288,"loaded_out":35.9326054416,"loaded_in":38.4761135932,"loaded_out_peak":25.3520733483,"loaded_in_peak":20.6727521053},{"cs_out":2112.7895952027,"cs_in":1545.0224757055,"cs_total":3657.8120709082,"empty_in_peak":0,"loaded_out":35.9068540057,"loaded_in":39.1028303038,"loaded_out_peak":28.4068540057,"loaded_in_peak":19.5514151519},{"cs_out":7890.9538224954,"cs_in":6124.2485031779,"cs_total":14015.2023256733,"empty_in_peak":2.7489060448,"loaded_out":146.4484736004,"loaded_in":155.3670110696,"loaded_out_peak":106.680650655,"loaded_in_peak":83.0369834522}],"delta":[{"cs_out":0,"cs_in":0,"cs_total":0,"empty_in_peak":0,"loaded_out":0,"loaded_in":0,"loaded_out_peak":0,"loaded_in_peak":0},{"cs_out":12.44529964,"cs_in":-73.7176056009,"cs_total":-61.2723059609,"empty_in_peak":0.9098818159,"loaded_out":0.0917740624,"loaded_in":-0.777307387,"loaded_out_peak":0.0917740624,"loaded_in_peak":-0.777307387},{"cs_out":3.4616493537,"cs_in":-117.0098778853,"cs_total":-113.5482285315,"empty_in_peak":1.7701872864,"loaded_out":0.0273154996,"loaded_in":-1.206279651,"loaded_out_peak":0.0204001833,"loaded_in_peak":-1.1979812714},{"cs_out":37.8595234095,"cs_in":-0.3353986954,"cs_total":37.524124714,"empty_in_peak":0,"loaded_out":0.2886962511,"loaded_in":-0.0051864873,"loaded_out_peak":0.2886962511,"loaded_in_peak":-0.0025932436},{"cs_out":53.7664724032,"cs_in":-191.0628821816,"cs_total":-137.2964097784,"empty_in_peak":2.6800691023,"loaded_out":0.4077858131,"loaded_in":-1.9887735253,"loaded_out_peak":0.4008704968,"loaded_in_peak":-1.977881902}]},"high":{"base":[{"cs_out":1880.6440515406,"cs_in":1607.9362207257,"cs_total":3488.5802722663,"empty_in_peak":0,"loaded_out":36.7627265309,"loaded_in":39.7545098558,"loaded_out_peak":25.7248180774,"loaded_in_peak":22.5},{"cs_out":1748.1054663156,"cs_in":1767.8915660492,"cs_total":3515.9970323648,"empty_in_peak":0,"loaded_out":35.7278968011,"loaded_in":41.3303818306,"loaded_out_peak":24.5561315316,"loaded_in_peak":24.2365001539},{"cs_out":1789.2305512024,"cs_in":1763.1436513447,"cs_total":3552.3742025471,"empty_in_peak":0.1016967552,"loaded_out":36.0719240083,"loaded_in":41.2508810648,"loaded_out_peak":24.9127571371,"loaded_in_peak":24.1418813103},{"cs_out":1773.3517558131,"cs_in":1509.6813651897,"cs_total":3283.0331210028,"empty_in_peak":0,"loaded_out":33.5087882354,"loaded_in":38.602940631,"loaded_out_peak":26.0087882354,"loaded_in_peak":20.9503675789},{"cs_out":7191.3318248718,"cs_in":6648.6528033093,"cs_total":13839.9846281811,"empty_in_peak":0.1016967552,"loaded_out":142.0713355757,"loaded_in":160.9387133822,"loaded_out_peak":101.2024949815,"loaded_in_peak":91.8287490431}],"policy":[{"cs_out":1880.6440515406,"cs_in":1607.9362207257,"cs_total":3488.5802722663,"empty_in_peak":0,"loaded_out":36.7627265309,"loaded_in":39.7545098558,"loaded_out_peak":25.7248180774,"loaded_in_peak":22.5},{"cs_out":1758.8040341082,"cs_in":1595.45426716,"cs_total":3354.2583012682,"empty_in_peak":1.9139238039,"loaded_out":35.8108939192,"loaded_in":39.5338115621,"loaded_out_peak":24.6391286497,"loaded_in_peak":22.4399298854},{"cs_out":1793.6049929637,"cs_in":1587.5119228272,"cs_total":3381.116915791,"empty_in_peak":1.8985736343,"loaded_out":36.1033099312,"loaded_in":39.4223534513,"loaded_out_peak":24.9428190023,"loaded_in_peak":22.314942566},{"cs_out":1770.8273767366,"cs_in":1509.5916768798,"cs_total":3280.4190536164,"empty_in_peak":0,"loaded_out":33.4826568066,"loaded_in":38.6015590056,"loaded_out_peak":25.9826568066,"loaded_in_peak":20.9501948757},{"cs_out":7203.8804553491,"cs_in":6300.4940875928,"cs_total":13504.3745429419,"empty_in_peak":3.8124974382,"loaded_out":142.1595871878,"loaded_in":157.3122338748,"loaded_out_peak":101.289422536,"loaded_in_peak":88.2050673271}],"delta":[{"cs_out":0,"cs_in":0,"cs_total":0,"empty_in_peak":0,"loaded_out":0,"loaded_in":0,"loaded_out_peak":0,"loaded_in_peak":0},{"cs_out":10.6985677926,"cs_in":-172.4372988892,"cs_total":-161.7387310966,"empty_in_peak":1.9139238039,"loaded_out":0.0829971181,"loaded_in":-1.7965702685,"loaded_out_peak":0.0829971181,"loaded_in_peak":-1.7965702685},{"cs_out":4.3744417613,"cs_in":-175.6317285175,"cs_total":-171.2572867561,"empty_in_peak":1.7968768791,"loaded_out":0.0313859228,"loaded_in":-1.8285276135,"loaded_out_peak":0.0300618652,"loaded_in_peak":-1.8269387443},{"cs_out":-2.5243790765,"cs_in":-0.0896883099,"cs_total":-2.6140673864,"empty_in_peak":0,"loaded_out":-0.0261314289,"loaded_in":-0.0013816254,"loaded_out_peak":-0.0261314289,"loaded_in_peak":-0.0001727032},{"cs_out":12.5486304774,"cs_in":-348.1587157166,"cs_total":-335.6100852392,"empty_in_peak":3.7108006831,"loaded_out":0.088251612,"loaded_in":-3.6264795073,"loaded_out_peak":0.0869275544,"loaded_in_peak":-3.623681716}]}},"G4":{"label":"返程弱、调度便宜","detail":"返程最高支付意愿降至 95 元，空驶边际成本增幅降至基准的 3/8。两项同时改变。","low":{"base":[{"cs_out":1756.6133953831,"cs_in":378.6461773116,"cs_total":2135.2595726947,"empty_in_peak":12.1686746988,"loaded_out":31.4434618863,"loaded_in":19.4190536299,"loaded_out_peak":26.6207354935,"loaded_in_peak":10.3313253012},{"cs_out":1575.6462484411,"cs_in":358.7678238124,"cs_total":1934.4140722535,"empty_in_peak":11.8804558171,"loaded_out":30.3086424324,"loaded_in":18.8398372311,"loaded_out_peak":25.0122425473,"loaded_in_peak":10.3205170931},{"cs_out":1733.7567200242,"cs_in":333.1760104592,"cs_total":2066.9327304834,"empty_in_peak":11.4866397936,"loaded_out":32.1192314419,"loaded_in":17.9941894125,"loaded_out_peak":26.1304317921,"loaded_in_peak":10.3057489923},{"cs_out":1842.4418364484,"cs_in":138.0625,"cs_total":1980.5043364484,"empty_in_peak":0,"loaded_out":33.9587574113,"loaded_in":11.75,"loaded_out_peak":26.4587574113,"loaded_in_peak":5.875},{"cs_out":6908.4582002968,"cs_in":1208.6525115832,"cs_total":8117.1107118801,"empty_in_peak":35.5357703096,"loaded_out":127.8300931718,"loaded_in":68.0030802735,"loaded_out_peak":104.2221672443,"loaded_in_peak":36.8325913866}],"policy":[{"cs_out":1824.660024155,"cs_in":230.0743420782,"cs_total":2054.7343662333,"empty_in_peak":14.8192771084,"loaded_out":33.0341106211,"loaded_in":15.1669547142,"loaded_out_peak":26.8768038066,"loaded_in_peak":7.6807228916},{"cs_out":1595.19869586,"cs_in":248.6618780309,"cs_total":1843.8605738909,"empty_in_peak":16.2881343607,"loaded_out":30.7835667652,"loaded_in":15.7382135712,"loaded_out_peak":25.0564072091,"loaded_in_peak":7.7358050385},{"cs_out":1708.8104370655,"cs_in":248.8022389304,"cs_total":1957.6126759959,"empty_in_peak":15.689203678,"loaded_out":31.7078415684,"loaded_in":15.739073371,"loaded_out_peak":26.000115096,"loaded_in_peak":7.7133451379},{"cs_out":1834.8351030859,"cs_in":138.0625,"cs_total":1972.8976030859,"empty_in_peak":0,"loaded_out":33.9576689244,"loaded_in":11.75,"loaded_out_peak":26.4576689244,"loaded_in_peak":5.875},{"cs_out":6963.5042601664,"cs_in":865.6009590396,"cs_total":7829.105219206,"empty_in_peak":46.7966151471,"loaded_out":129.4831878791,"loaded_in":58.3942416564,"loaded_out_peak":104.3909950361,"loaded_in_peak":29.004873068}],"delta":[{"cs_out":68.0466287719,"cs_in":-148.5718352334,"cs_total":-80.5252064614,"empty_in_peak":2.6506024096,"loaded_out":1.5906487348,"loaded_in":-4.2520989157,"loaded_out_peak":0.256068313,"loaded_in_peak":-2.6506024096},{"cs_out":19.5524474189,"cs_in":-110.1059457815,"cs_total":-90.5534983626,"empty_in_peak":4.4076785436,"loaded_out":0.4749243328,"loaded_in":-3.10162366,"loaded_out_peak":0.0441646617,"loaded_in_peak":-2.5847120546},{"cs_out":-24.9462829587,"cs_in":-84.3737715288,"cs_total":-109.3200544875,"empty_in_peak":4.2025638843,"loaded_out":-0.4113898734,"loaded_in":-2.2551160415,"loaded_out_peak":-0.130316696,"loaded_in_peak":-2.5924038543},{"cs_out":-7.6067333625,"cs_in":0,"cs_total":-7.6067333625,"empty_in_peak":0,"loaded_out":-0.0010884869,"loaded_in":0,"loaded_out_peak":-0.0010884869,"loaded_in_peak":0},{"cs_out":55.0460598696,"cs_in":-343.0515525437,"cs_total":-288.0054926741,"empty_in_peak":11.2608448375,"loaded_out":1.6530947073,"loaded_in":-9.6088386171,"loaded_out_peak":0.1688277918,"loaded_in_peak":-7.8277183186}]},"high":{"base":[{"cs_out":1644.6185409518,"cs_in":322.1756891562,"cs_total":1966.794230108,"empty_in_peak":12.1686746988,"loaded_out":31.6720348133,"loaded_in":17.7036764932,"loaded_out_peak":25.4198274733,"loaded_in_peak":10.3313253012},{"cs_out":1578.3036717663,"cs_in":314.9494218487,"cs_total":1893.2530936151,"empty_in_peak":14.3683816365,"loaded_out":31.3462669028,"loaded_in":17.4145739166,"loaded_out_peak":24.7843999072,"loaded_in_peak":10.4138143114},{"cs_out":1631.4998694034,"cs_in":303.1479595428,"cs_total":1934.6478289462,"empty_in_peak":14.0801451895,"loaded_out":32.046384131,"loaded_in":16.9844577195,"loaded_out_peak":25.1350943601,"loaded_in_peak":10.4030054446},{"cs_out":1665.9753663627,"cs_in":138.0625,"cs_total":1804.0378663627,"empty_in_peak":0,"loaded_out":32.7305822058,"loaded_in":11.75,"loaded_out_peak":25.2305822058,"loaded_in_peak":5.875},{"cs_out":6520.3974484843,"cs_in":1078.3355705477,"cs_total":7598.733019032,"empty_in_peak":40.6172015248,"loaded_out":127.795268053,"loaded_in":63.8527081294,"loaded_out_peak":100.5699039465,"loaded_in_peak":37.0231450572}],"policy":[{"cs_out":1658.8850854536,"cs_in":212.5081038727,"cs_total":1871.3931893264,"empty_in_peak":14.8192771084,"loaded_out":32.0983245547,"loaded_in":14.5553536307,"loaded_out_peak":25.4313501706,"loaded_in_peak":7.6807228916},{"cs_out":1593.8353995062,"cs_in":213.4487997981,"cs_total":1807.2841993043,"empty_in_peak":17.2651485583,"loaded_out":31.5900595573,"loaded_in":14.5767587711,"loaded_out_peak":24.8644893074,"loaded_in_peak":7.7724430709},{"cs_out":1633.83758231,"cs_in":210.1320877811,"cs_total":1843.9696700911,"empty_in_peak":16.8273588244,"loaded_out":31.9877223264,"loaded_in":14.4561390457,"loaded_out_peak":25.1753165678,"loaded_in_peak":7.7560259559},{"cs_out":1649.2230206759,"cs_in":138.0625,"cs_total":1787.2855206759,"empty_in_peak":0,"loaded_out":32.5965037616,"loaded_in":11.75,"loaded_out_peak":25.0965037616,"loaded_in_peak":5.875},{"cs_out":6535.7810879458,"cs_in":774.1514914519,"cs_total":7309.9325793977,"empty_in_peak":48.9117844911,"loaded_out":128.2726102,"loaded_in":55.3382514475,"loaded_out_peak":100.5676598075,"loaded_in_peak":29.0841919184}],"delta":[{"cs_out":14.2665445018,"cs_in":-109.6675852834,"cs_total":-95.4010407816,"empty_in_peak":2.6506024096,"loaded_out":0.4262897414,"loaded_in":-3.1483228626,"loaded_out_peak":0.0115226973,"loaded_in_peak":-2.6506024096},{"cs_out":15.5317277399,"cs_in":-101.5006220507,"cs_total":-85.9688943107,"empty_in_peak":2.8967669217,"loaded_out":0.2437926544,"loaded_in":-2.8378151455,"loaded_out_peak":0.0800894002,"loaded_in_peak":-2.6413712404},{"cs_out":2.3377129066,"cs_in":-93.0158717617,"cs_total":-90.6781588551,"empty_in_peak":2.7472136349,"loaded_out":-0.0586618047,"loaded_in":-2.5283186738,"loaded_out_peak":0.0402222077,"loaded_in_peak":-2.6469794887},{"cs_out":-16.7523456868,"cs_in":0,"cs_total":-16.7523456868,"empty_in_peak":0,"loaded_out":-0.1340784441,"loaded_in":0,"loaded_out_peak":-0.1340784441,"loaded_in_peak":0},{"cs_out":15.3836394615,"cs_in":-304.1840790958,"cs_total":-288.8004396343,"empty_in_peak":8.2945829662,"loaded_out":0.477342147,"loaded_in":-8.5144566819,"loaded_out_peak":-0.0022441389,"loaded_in_peak":-7.9389531388}]}}}</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const data = JSON.parse(byId("audit-data").textContent);
+const modeNames = {low:"独立高峰", high:"高峰易连续"};
+const modes = Object.keys(modeNames);
+const money = {cs_out:"去程剩余",cs_in:"返程剩余",cs_total:"双向剩余"};
+const fleet = {empty_in_peak:"高峰空驶返站",loaded_out:"去程载客",loaded_in:"返程载客"};
+const all = {...money,...fleet,loaded_out_peak:"高峰去程载客",loaded_in_peak:"高峰返程载客"};
+const fmt = n => Math.abs(n).toFixed(2);
+const signed = n => (fmt(n)==="0.00" ? "" : n>0 ? "+" : "−") + fmt(n);
+const tone = n => fmt(n)==="0.00" ? "" : n>0 ? "gain" : "loss";
+const last = values => values[values.length-1];
+const scale = keys => Math.max(...Object.values(data).flatMap(item =>
+  modes.flatMap(mode => item[mode].delta.slice(0,4).flatMap(step =>
+    Object.keys(keys).map(key => Math.abs(step[key]))))));
+const csScale = scale(money), tripScale = scale(fleet);
+const mainScale = Math.max(...Object.values(data).flatMap(item => modes.map(mode => {
+  const row = last(item[mode].delta);
+  return Math.max(row.cs_out,-row.cs_in);
+})));
+const track = (loss,gain,max) => `<span class="track" aria-hidden="true"><i class="loss" style="width:${50*Math.abs(loss)/max}%"></i><i class="gain" style="width:${50*gain/max}%"></i></span>`;
+function table(id,rows,keys,max){
+  const cells = (row,i) => Object.keys(keys).map(key => {
+    const v = row[key];
+    const bar = i===4 ? "" : track(Math.min(v,0),Math.max(v,0),max);
+    return `<td class="${id==="surplus"?tone(v):""}">${signed(v)}${bar}</td>`;
+  }).join("");
+  const tr = (row,i) => `<tr><th scope="row">${i===4?"全节":"第 "+(i+1)+" 期"}</th>${cells(row,i)}</tr>`;
+  byId(id).tBodies[0].innerHTML = rows.slice(0,4).map(tr).join("");
+  byId(id).tFoot.innerHTML = tr(last(rows),4);
+}
+let selected = "G0", mode = "low";
+function render(){
+  const item = data[selected], pair = item[mode], delta = last(pair.delta);
+  const low = last(item.low.delta), high = last(item.high.delta);
+  const change = v => (v>0?"增加":"减少")+" "+fmt(v)+" 元";
+  byId("persistence").textContent = "高峰更易连续时，去程收益"+change(high.cs_out-low.cs_out)
+    +"，返程损失"+change(low.cs_in-high.cs_in)+"。";
+  document.querySelectorAll("[data-group]").forEach(b => b.setAttribute("aria-pressed",b.dataset.group===selected));
+  document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed",b.dataset.mode===mode));
+  byId("finding").textContent = selected+" · "+(delta.cs_total>0?"去程收益超过返程损失":"返程损失超过去程收益");
+  byId("assumption").textContent = item.label+"。"+item.detail;
+  document.querySelectorAll(".contrast").forEach(button => {
+    const key = button.dataset.mode, d = last(item[key].delta);
+    button.innerHTML = `<span class="summary-line">
+      <span><i class="status" aria-hidden="true"></i><b>${modeNames[key]}</b><small>ρ = ${key==="low"?"0":"3/4"}　<span>高峰</span>延续率 ${key==="low"?"50%":"87.5%"}</small></span>
+      <strong class="${tone(d.cs_total)}">${signed(d.cs_total)} 元</strong></span>
+      <span class="breakdown"><span class="loss">返程 ${signed(d.cs_in)}</span>
+      ${track(d.cs_in,d.cs_out,mainScale)}<span class="gain">去程 ${signed(d.cs_out)}</span></span>`;
+  });
+  byId("mechanism").innerHTML = `${modeNames[mode]}时，高峰空驶返站增加 <b>${fmt(delta.empty_in_peak)} 趟</b>。全节去程多载 <b>${fmt(delta.loaded_out)} 团</b>，返程少载 <b>${fmt(delta.loaded_in)} 团</b>。`;
+  byId("detail-title").textContent = selected+" · "+modeNames[mode]+"下的四期变化";
+  table("surplus",pair.delta,money,csScale);
+  table("trips",pair.delta,fleet,tripScale);
+  byId("levels").tBodies[0].innerHTML = Object.entries(all).map(([key,name]) =>
+    `<tr><th scope="row">${name}（${key in money?"元":"趟"}）</th><td>${fmt(last(pair.base)[key])}</td>
+    <td>${fmt(last(pair.policy)[key])}</td><td>${signed(delta[key])}</td></tr>`).join("");
+}
+function readHash(){
+  const match = /^#(G[0-4])-(low|high)$/.exec(location.hash);
+  selected = match ? match[1] : "G0";
+  mode = match ? match[2] : "low";
+  render();
+}
+byId("groups").innerHTML = Object.entries(data).map(([key,item]) =>
+  `<button data-group="${key}" class="group-row" aria-label="${key} ${item.label}">
+   <span>${key}</span><span>${item.label}</span>${modes.map(m => {
+     const n = last(item[m].delta).cs_total;
+     return `<span class="${tone(n)}">${signed(n)}</span>`;
+   }).join("")}</button>`).join("");
+document.querySelectorAll("[data-mode],[data-group]").forEach(button => {
+  button.addEventListener("click",() => {
+    const hash = "#"+(button.dataset.group||selected)+"-"+(button.dataset.mode||mode);
+    if(location.hash!==hash) location.hash=hash;
+  });
+});
+window.addEventListener("hashchange",readHash);
+readHash();
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+{
+  "engine": "2.6.0",
+  "threshold": 1e-05,
+  "verification_tolerance": 1e-08,
+  "resolution": "0.00625",
+  "points": 21,
+  "new_points": 19,
+  "scenarios": 84,
+  "new_scenarios": 76,
+  "approved_scenarios": 84,
+  "retries": 0,
+  "stop": "four_bisections",
+  "skipped": [],
+  "failed_points": [],
+  "blocked": [],
+  "bands": {
+    "low": {
+      "strict_adjacent": [
+        {
+          "left": "3.275",
+          "right": "3.28125",
+          "signs": [
+            "+",
+            "-"
+          ],
+          "width": "0.00625"
+        }
+      ],
+      "indeterminate": []
+    },
+    "high": {
+      "strict_adjacent": [
+        {
+          "left": "3.1875",
+          "right": "3.19375",
+          "signs": [
+            "+",
+            "-"
+          ],
+          "width": "0.00625"
+        }
+      ],
+      "indeterminate": []
+    }
+  },
+  "reversals": [
+    "3.19375",
+    "3.20",
+    "3.25",
+    "3.275"
+  ],
+  "example": "3.19375",
+  "maxima": {
+    "residual": 1.0219344376947834e-15,
+    "area_gap": 6.661338147750939e-16,
+    "utility_gap": 7.771561172376096e-16,
+    "stationarity": 1.2212453270876722e-15,
+    "feasibility": 8.881784197001252e-16,
+    "complementarity": 1.1102230246251565e-16,
+    "direction_sum_gap": 4.996003610813204e-16,
+    "wtp_delta_gap": 4.440892098500626e-16
+  }
+}

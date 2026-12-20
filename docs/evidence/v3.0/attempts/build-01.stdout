@@ -1,0 +1,10 @@
+{
+  "status": "built",
+  "econspec_version": "2.6.0",
+  "manifest_sha256": "47061f227404f6f0a126dafe1e7f068b6d5a8e61e16b18d3ee8e8b520f2c7d04",
+  "scenarios": 20,
+  "records": 20,
+  "failed_scenarios": [],
+  "claims": 10,
+  "undetermined": []
+}

@@ -1,0 +1,1176 @@
+{
+  "summary": {
+    "scenarios": 20,
+    "pairs": 10,
+    "histories": 620,
+    "engine_max": "9.992007221626409E-16",
+    "audit_max": "1.440E-15",
+    "binding": 1487,
+    "weak": 80,
+    "operational_weak": 0,
+    "potential_dependent_active": 0,
+    "preflight_equality": true
+  },
+  "diagnostics": {
+    "g0_low_base": {
+      "engine": "2.220446049250313E-16",
+      "iterations": 10,
+      "max_abs": "1.020E-15",
+      "residuals": {
+        "initial": "0",
+        "preparation": "0",
+        "primal": "4E-17",
+        "dual": "7.703719777548943E-34",
+        "complementarity": "2.19968409676614935E-17",
+        "fleet_bounds": "0",
+        "station_stock": "1.3E-16",
+        "attraction_stock": "1.3E-16",
+        "fare": "9.800E-16",
+        "subsidy": "0",
+        "receipts": "4.446673924478159800E-16",
+        "cost": "9.245429362880880320E-18",
+        "cs_out": "5.195294117647059840E-16",
+        "cs_in": "3.9850467289719619200E-17",
+        "cs_account": "5.05484764542936398400E-16",
+        "receipt_dual": "0",
+        "cost_dual": "0",
+        "account_dual": "0",
+        "stationarity": "1.020E-15",
+        "euler": "9.9999999999999999614814011122E-17",
+        "end_empty": "0",
+        "euler_terminal": "0",
+        "riders_utility": "3.911585797734489742925000E-16",
+        "operator_utility": "2.561385928090371660650000E-16",
+        "fiscal": "0"
+      },
+      "binding": 74,
+      "weak": [
+        [
+          0,
+          "qo_nonnegative"
+        ],
+        [
+          0,
+          "qi_nonnegative"
+        ],
+        [
+          0,
+          "eo_nonnegative"
+        ],
+        [
+          0,
+          "ei_nonnegative"
+        ]
+      ],
+      "potential_dependent_active": 0,
+      "peak_probability": [
+        "0.5",
+        "0.50",
+        "0.500",
+        "0.5000"
+      ]
+    },
+    "g0_low_policy": {
+      "engine": "3.282236525821351E-16",
+      "iterations": 9,
+      "max_abs": "1.200E-15",
+      "residuals": {
+        "initial": "0",
+        "preparation": "0",
+        "primal": "1.6E-16",
+        "dual": "0",
+        "complementarity": "2.26286749471389150E-17",
+        "fleet_bounds": "0",
+        "station_stock": "1.5E-16",
+        "attraction_stock": "1.5E-16",
+        "fare": "1.200E-15",
+        "subsidy": "6E-18",
+        "receipts": "4.92879693302990633800E-16",
+        "cost": "1.74774674743853620E-17",
+        "cs_out": "5.680837004405286000E-16",
+        "cs_in": "4.64392009652768400E-17",
+        "cs_account": "5.69515612567680300400E-16",
+        "receipt_dual": "0",
+        "cost_dual": "0",
+        "account_dual": "0",
+        "stationarity": "1.100E-15",
+        "euler": "5E-17",
+        "end_empty": "0",
+        "euler_terminal": "0",
+        "riders_utility": "4.324839347711292034250000E-16",
+        "operator_utility": "6.82853778348277228975000E-17",
+        "fiscal": "0"
+      },
+      "binding": 75,
+      "weak": [
+        [
+          0,
+          "qo_nonnegative"
+        ],
+        [
+          0,
+          "qi_nonnegative"
+        ],
+        [
+          0,
+          "eo_nonnegative"
+        ],
+        [
+          0,
+          "ei_nonnegative"
+        ]
+      ],
+      "potential_dependent_active": 0,
+      "peak_probability": [
+        "0.5",
+        "0.50",
+        "0.500",
+        "0.5000"
+      ]
+    },
+    "g0_high_base": {
+      "engine": "5.543758918856738E-16",
+      "iterations": 10,
+      "max_abs": "9.400E-16",
+      "residuals": {
+        "initial": "0",
+        "preparation": "0",
+        "primal": "1E-16",
+        "dual": "0",
+        "complementarity": "4.702548993871352E-17",
+        "fleet_bounds": "0",
+        "station_stock": "1.2E-16",
+        "attraction_stock": "1.2E-16",
+        "fare": "9.400E-16",
+        "subsidy": "0",
+        "receipts": "3.60459250966841184800E-16",
+        "cost": "1.049827804139020E-17",
+        "cs_out": "4.61180964153275659000E-16",
+        "cs_in": "4.81818926753321200E-17",
+        "cs_account": "4.29570905853142745600E-16",
+        "receipt_dual": "0",
+        "cost_dual": "0",
+        "account_dual": "0",
+        "stationarity": "9.300E-16",
+        "euler": "1.1625E-16",
+        "end_empty": "0",
+        "euler_terminal": "0",
+        "riders_utility": "6.30460086902559865118281250000E-16",
+        "operator_utility": "8.8901173715371460370406250000E-16",
+        "fiscal": "0"
+      },
+      "binding": 75,
+      "weak": [
+        [
+          0,
+          "qo_nonnegative"
+        ],
+        [
+          0,
+          "qi_nonnegative"
+        ],
+        [
+          0,
+          "eo_nonnegative"
+        ],
+        [
+          0,
+          "ei_nonnegative"
+        ]
+      ],
+      "potential_dependent_active": 0,
+      "peak_probability": [
+        "0.5",
+        "0.5000",
+        "0.5000000",
+        "0.5000000000"
+      ]
+    },
+    "g0_high_policy": {
+      "engine": "3.3306690738754696E-16",
+      "iterations": 10,
+      "max_abs": "9.20E-16",
+      "residuals": {
+        "initial": "0",
+        "preparation": "0",
+        "primal": "1.2E-16",
+        "dual": "0",
+        "complementarity": "4.87427777091797700E-17",
+        "fleet_bounds": "0",
+        "station_stock": "1.3E-16",
+        "attraction_stock": "1.3E-16",
+        "fare": "9.20E-16",
+        "subsidy": "5.0E-18",
+        "receipts": "4.61714515864846401800E-16",
+        "cost": "1.2057526428464921280E-17",
+        "cs_out": "5.214139036556761360E-16",
+        "cs_in": "5.3549495650509127200E-17",
+        "cs_account": "4.16430894943974968400E-16",
+        "receipt_dual": "0",
+        "cost_dual": "0",
+        "account_dual": "0",
+        "stationarity": "9.00E-16",
+        "euler": "4.250E-17",
+        "end_empty": "0",
+        "euler_terminal": "0",
+        "riders_utility": "3.43209802207668094902890625000E-16",
+        "operator_utility": "4.6178868667338494906718750000E-16",
+        "fiscal": "0"
+      },
+      "binding": 74,
+      "weak": [
+        [
+          0,
+          "qo_nonnegative"
+        ],
+        [
+          0,
+          "qi_nonnegative"
+        ],
+        [
+          0,
+          "eo_nonnegative"
+        ],
+        [
+          0,
+          "ei_nonnegative"
+        ]
+      ],
+      "potential_dependent_active": 0,
+      "peak_probability": [
+        "0.5",
+        "0.5000",
+        "0.5000000",
+        "0.5000000000"
+      ]
+    },
+    "g1_low_base": {
+      "engine": "4.970779429868856E-16",
+      "iterations": 7,
+      "max_abs": "1.020E-15",
+      "residuals": {
+        "initial": "0",
+        "preparation": "0",
+        "primal": "1.0E-16",
+        "dual": "3.697785493223493E-32",
+        "complementarity": "2.19968409676614972886800191012361062331642794E-17",
+        "fleet_bounds": "0",
+        "station_stock": "1.39999999999999998459256044490E-16",
+        "attraction_stock": "1.39999999999999998459256044490E-16",
+        "fare": "9.60E-16",
+        "subsidy": "0",
+        "receipts": "5.543120311808556360E-16",
+        "cost": "3.9983539094650171121522630525E-18",
+        "cs_out": "5.195294117647059840E-16",
+        "cs_in": "4.1333333333333332800E-17",
+        "cs_account": "4.329053113987342680E-16",
+        "receipt_dual": "0",
+        "cost_dual": "0",
+        "account_dual": "0",
+        "stationarity": "1.020E-15",
+        "euler": "3.5E-17",
+        "end_empty": "3.0814879110195774E-32",
+        "euler_terminal": "0",
+        "riders_utility": "4.636379354869167505900000E-16",
+        "operator_utility": "4.9184520353974351366025691248E-16",
+        "fiscal": "0"
+      },
+      "binding": 74,
+      "weak": [
+        [
+          0,
+          "qo_nonnegative"
+        ],
+        [
+          0,
+          "qi_nonnegative"
+        ],
+        [
+          0,
+          "eo_nonnegative"
+        ],
+        [
+          0,
+          "ei_nonnegative"
+        ]
+      ],
+      "potential_dependent_active": 0,
+      "peak_probability": [
+        "0.5",
+        "0.50",
+        "0.500",
+        "0.5000"
+      ]
+    },
+    "g1_low_policy": {
+      "engine": "2.48145874709265E-16",
+      "iterations": 7,
+      "max_abs": "1.080E-15",
+      "residuals": {
+        "initial": "0",
+        "preparation": "0",
+        "primal": "1.2E-16",
+        "dual": "7.395570986446986E-32",
+        "complementarity": "2.88000000000000156E-17",
+        "fleet_bounds": "0",
+        "station_stock": "1.6E-16",
+        "attraction_stock": "1.6E-16",
+        "fare": "1.080E-15",
+        "subsidy": "6.4E-18",
+        "receipts": "5.493333333333333360E-16",
+        "cost": "1.14660153224193292772181044202E-17",
+        "cs_out": "4.955294117647058760E-16",
+        "cs_in": "3.7668330087633880800E-17",
+        "cs_account": "4.558333333333333580E-16",
+        "receipt_dual": "0",
+        "cost_dual": "0",
+        "account_dual": "0",
+        "stationarity": "1.020E-15",
+        "euler": "5.9999999999999963022145067765E-17",
+        "end_empty": "2.465190328815662E-32",
+        "euler_terminal": "0",
+        "riders_utility": "5.348902561567606371475000E-16",
+        "operator_utility": "8.1132583436665430941304603182E-16",
+        "fiscal": "1E-46"
+      },
+      "binding": 74,
+      "weak": [
+        [
+          0,
+          "qo_nonnegative"
+        ],
+        [
+          0,
+          "qi_nonnegative"
+        ],
+        [
+          0,
+          "eo_nonnegative"
+        ],
+        [
+          0,
+          "ei_nonnegative"
+        ]
+      ],
+      "potential_dependent_active": 0,
+      "peak_probability": [
+        "0.5",
+        "0.50",
+        "0.500",
+        "0.5000"
+      ]
+    },
+    "g1_high_base": {
+      "engine": "3.885780586188048E-16",
+      "iterations": 10,
+      "max_abs": "1.10E-15",
+      "residuals": {
+        "initial": "0",
+        "preparation": "0",
+        "primal": "1E-16",
+        "dual": "0",
+        "complementarity": "2.63489361702128E-17",
+        "fleet_bounds": "0",
+        "station_stock": "1.20000000000000003081487911020E-16",
+        "attraction_stock": "1.20000000000000003081487911020E-16",
+        "fare": "9.0E-16",
+        "subsidy": "0",
+        "receipts": "4.21609559758550400800E-16",
+        "cost": "7.2260355029585762678477369475E-18",
+        "cs_out": "4.6353642644122740E-16",
+        "cs_in": "4.80009523252608400E-17",
+        "cs_account": "4.92731646561952200400E-16",
+        "receipt_dual": "0",
+        "cost_dual": "0",
+        "account_dual": "0",
+        "stationarity": "1.10E-15",
+        "euler": "1.250E-16",
+        "end_empty": "1.910522504832138E-31",
+        "euler_terminal": "0",
+        "riders_utility": "4.14301195548521612353125000000E-16",
+        "operator_utility": "3.1184873703656071096371513918E-16",
+        "fiscal": "0"
+      },
+      "binding": 75,
+      "weak": [
+        [
+          0,
+          "qo_nonnegative"
+        ],
+        [
+          0,
+          "qi_nonnegative"
+        ],
+        [
+          0,
+          "eo_nonnegative"
+        ],
+        [
+          0,
+          "ei_nonnegative"
+        ]
+      ],
+      "potential_dependent_active": 0,
+      "peak_probability": [
+        "0.5",
+        "0.5000",
+        "0.5000000",
+        "0.5000000000"
+      ]
+    },
+    "g1_high_policy": {
+      "engine": "2.5673907444456745E-16",
+      "iterations": 9,
+      "max_abs": "7.30E-16",
+      "residuals": {
+        "initial": "0",
+        "preparation": "0",
+        "primal": "8E-17",
+        "dual": "0",
+        "complementarity": "3.16540493384899736E-17",
+        "fleet_bounds": "0",
+        "station_stock": "1.2E-16",
+        "attraction_stock": "1.2E-16",
+        "fare": "6.40E-16",
+        "subsidy": "2.4E-18",
+        "receipts": "4.28568969269080329800E-16",
+        "cost": "9.844604820883701760E-18",
+        "cs_out": "3.227878035933751040E-16",
+        "cs_in": "3.17532809275982200E-17",
+        "cs_account": "3.59708639541827890900E-16",
+        "receipt_dual": "0",
+        "cost_dual": "0",
+        "account_dual": "0",
+        "stationarity": "7.30E-16",
+        "euler": "6.2499999999999999747221694799E-17",
+        "end_empty": "3.697785493223493E-32",
+        "euler_terminal": "0",
+        "riders_utility": "2.90885479072736634210937500000E-16",
+        "operator_utility": "8.230149563431087921627928176E-17",
+        "fiscal": "0"
+      },
+      "binding": 74,
+      "weak": [
+        [
+          0,
+          "qo_nonnegative"
+        ],
+        [
+          0,
+          "qi_nonnegative"
+        ],
+        [
+          0,
+          "eo_nonnegative"
+        ],
+        [
+          0,
+          "ei_nonnegative"
+        ]
+      ],
+      "potential_dependent_active": 0,
+      "peak_probability": [
+        "0.5",
+        "0.5000",
+        "0.5000000",
+        "0.5000000000"
+      ]
+    },
+    "g2_low_base": {
+      "engine": "4.163336342344337E-16",
+      "iterations": 6,
+      "max_abs": "2.90E-16",
+      "residuals": {
+        "initial": "0",
+        "preparation": "0",
+        "primal": "0",
+        "dual": "0",
+        "complementarity": "0",
+        "fleet_bounds": "0",
+        "station_stock": "1.5E-16",
+        "attraction_stock": "1.5E-16",
+        "fare": "2.560E-16",
+        "subsidy": "0",
+        "receipts": "8.43650969529085840E-17",
+        "cost": "0",
+        "cs_out": "9.2480437756497935360E-17",
+        "cs_in": "5.3157387140902866800E-17",
+        "cs_account": "9.8749999999999999600E-17",
+        "receipt_dual": "0",
+        "cost_dual": "0",
+        "account_dual": "0",
+        "stationarity": "2.90E-16",
+        "euler": "5E-18",
+        "end_empty": "0",
+        "euler_terminal": "0",
+        "riders_utility": "1.827355659154726645200000E-16",
+        "operator_utility": "8.64702136582907245400000E-17",
+        "fiscal": "0"
+      },
+      "binding": 70,
+      "weak": [
+        [
+          0,
+          "qo_nonnegative"
+        ],
+        [
+          0,
+          "qi_nonnegative"
+        ],
+        [
+          0,
+          "eo_nonnegative"
+        ],
+        [
+          0,
+          "ei_nonnegative"
+        ]
+      ],
+      "potential_dependent_active": 0,
+      "peak_probability": [
+        "0.5",
+        "0.50",
+        "0.500",
+        "0.5000"
+      ]
+    },
+    "g2_low_policy": {
+      "engine": "5.273559366969494E-16",
+      "iterations": 6,
+      "max_abs": "3.000E-16",
+      "residuals": {
+        "initial": "0",
+        "preparation": "0",
+        "primal": "0",
+        "dual": "1.5407439555097887E-33",
+        "complementarity": "4.23635667806943384416287329321513E-34",
+        "fleet_bounds": "0",
+        "station_stock": "8E-17",
+        "attraction_stock": "8E-17",
+        "fare": "2.560E-16",
+        "subsidy": "2.6E-18",
+        "receipts": "6.0624001564485430640E-17",
+        "cost": "1.427586528542462720E-18",
+        "cs_out": "9.2480437756497935360E-17",
+        "cs_in": "5.3157387140902866800E-17",
+        "cs_account": "8.7663485883901359100E-17",
+        "receipt_dual": "0",
+        "cost_dual": "0",
+        "account_dual": "0",
+        "stationarity": "3.000E-16",
+        "euler": "1.0E-17",
+        "end_empty": "0",
+        "euler_terminal": "0",
+        "riders_utility": "1.453515868360794443650000E-16",
+        "operator_utility": "3.41625274073751663625000E-17",
+        "fiscal": "0"
+      },
+      "binding": 68,
+      "weak": [
+        [
+          0,
+          "qo_nonnegative"
+        ],
+        [
+          0,
+          "qi_nonnegative"
+        ],
+        [
+          0,
+          "eo_nonnegative"
+        ],
+        [
+          0,
+          "ei_nonnegative"
+        ]
+      ],
+      "potential_dependent_active": 0,
+      "peak_probability": [
+        "0.5",
+        "0.50",
+        "0.500",
+        "0.5000"
+      ]
+    },
+    "g2_high_base": {
+      "engine": "2.8102520310824275E-16",
+      "iterations": 8,
+      "max_abs": "3.37E-16",
+      "residuals": {
+        "initial": "0",
+        "preparation": "0",
+        "primal": "3E-17",
+        "dual": "9.244463733058732E-33",
+        "complementarity": "5.1499962608435688E-19",
+        "fleet_bounds": "0",
+        "station_stock": "1.5E-16",
+        "attraction_stock": "1.5E-16",
+        "fare": "2.0E-16",
+        "subsidy": "0",
+        "receipts": "1.15722708773933731440E-16",
+        "cost": "0",
+        "cs_out": "7.874970293958900E-17",
+        "cs_in": "3.5738547898594076200E-17",
+        "cs_account": "5.8210150992029330780E-17",
+        "receipt_dual": "0",
+        "cost_dual": "0",
+        "account_dual": "0",
+        "stationarity": "3.37E-16",
+        "euler": "3.75E-17",
+        "end_empty": "0",
+        "euler_terminal": "0",
+        "riders_utility": "2.0085829651448952389296875000E-17",
+        "operator_utility": "1.0594033780774026952414062500E-16",
+        "fiscal": "0"
+      },
+      "binding": 69,
+      "weak": [
+        [
+          0,
+          "qo_nonnegative"
+        ],
+        [
+          0,
+          "qi_nonnegative"
+        ],
+        [
+          0,
+          "eo_nonnegative"
+        ],
+        [
+          0,
+          "ei_nonnegative"
+        ]
+      ],
+      "potential_dependent_active": 0,
+      "peak_probability": [
+        "0.5",
+        "0.5000",
+        "0.5000000",
+        "0.5000000000"
+      ]
+    },
+    "g2_high_policy": {
+      "engine": "4.718447854656915E-16",
+      "iterations": 7,
+      "max_abs": "2.200E-16",
+      "residuals": {
+        "initial": "0",
+        "preparation": "0",
+        "primal": "1E-16",
+        "dual": "1.232595164407831E-32",
+        "complementarity": "1.714065479092879E-18",
+        "fleet_bounds": "0",
+        "station_stock": "1.6E-16",
+        "attraction_stock": "1.6E-16",
+        "fare": "2.200E-16",
+        "subsidy": "1.0E-19",
+        "receipts": "9.9999999999999997040E-17",
+        "cost": "6.1925312652100926720E-19",
+        "cs_out": "4.5133028313152754000E-17",
+        "cs_in": "5.3932733683827512800E-17",
+        "cs_account": "1.162033993886574100E-16",
+        "receipt_dual": "0",
+        "cost_dual": "0",
+        "account_dual": "0",
+        "stationarity": "1.90E-16",
+        "euler": "1.125E-17",
+        "end_empty": "0",
+        "euler_terminal": "0",
+        "riders_utility": "1.52167508924350613497109375000E-16",
+        "operator_utility": "1.2445870340407121197253164062E-16",
+        "fiscal": "0"
+      },
+      "binding": 65,
+      "weak": [
+        [
+          0,
+          "qo_nonnegative"
+        ],
+        [
+          0,
+          "qi_nonnegative"
+        ],
+        [
+          0,
+          "eo_nonnegative"
+        ],
+        [
+          0,
+          "ei_nonnegative"
+        ]
+      ],
+      "potential_dependent_active": 0,
+      "peak_probability": [
+        "0.5",
+        "0.5000",
+        "0.5000000",
+        "0.5000000000"
+      ]
+    },
+    "g3_low_base": {
+      "engine": "2.886367929366029E-16",
+      "iterations": 9,
+      "max_abs": "1.2325304795119929263664560000E-15",
+      "residuals": {
+        "initial": "0",
+        "preparation": "0",
+        "primal": "5E-17",
+        "dual": "1.4059288594026822E-32",
+        "complementarity": "4.1843075740765090E-17",
+        "fleet_bounds": "0",
+        "station_stock": "1.6E-16",
+        "attraction_stock": "1.6E-16",
+        "fare": "8.80E-16",
+        "subsidy": "0",
+        "receipts": "5.76300631296864131200E-16",
+        "cost": "6.748765969730248620E-18",
+        "cs_out": "5.541319796954314560E-16",
+        "cs_in": "1.22725225871217567800E-16",
+        "cs_account": "7.78879125975933393600E-16",
+        "receipt_dual": "0",
+        "cost_dual": "0",
+        "account_dual": "0",
+        "stationarity": "9.60E-16",
+        "euler": "5.0E-17",
+        "end_empty": "0",
+        "euler_terminal": "0",
+        "riders_utility": "7.078738777037025506175000E-16",
+        "operator_utility": "1.2325304795119929263664560000E-15",
+        "fiscal": "0"
+      },
+      "binding": 81,
+      "weak": [
+        [
+          0,
+          "qo_nonnegative"
+        ],
+        [
+          0,
+          "qi_nonnegative"
+        ],
+        [
+          0,
+          "eo_nonnegative"
+        ],
+        [
+          0,
+          "ei_nonnegative"
+        ]
+      ],
+      "potential_dependent_active": 0,
+      "peak_probability": [
+        "0.5",
+        "0.50",
+        "0.500",
+        "0.5000"
+      ]
+    },
+    "g3_low_policy": {
+      "engine": "2.255140518769849E-16",
+      "iterations": 9,
+      "max_abs": "9.3742361171588634236040000E-16",
+      "residuals": {
+        "initial": "0",
+        "preparation": "0",
+        "primal": "6.6E-17",
+        "dual": "7.703719777548943E-34",
+        "complementarity": "6.467065868263476E-17",
+        "fleet_bounds": "0",
+        "station_stock": "2E-16",
+        "attraction_stock": "2E-16",
+        "fare": "5.040E-16",
+        "subsidy": "1.0E-18",
+        "receipts": "5.01479875577340005000E-16",
+        "cost": "7.424601730705000880E-18",
+        "cs_out": "2.8343446601941750E-16",
+        "cs_in": "1.066498881431767200E-16",
+        "cs_account": "5.134099996051784600E-16",
+        "receipt_dual": "0",
+        "cost_dual": "0",
+        "account_dual": "0",
+        "stationarity": "6.0E-16",
+        "euler": "5.20E-17",
+        "end_empty": "0",
+        "euler_terminal": "0",
+        "riders_utility": "5.335839030248847523900000E-16",
+        "operator_utility": "9.3742361171588634236040000E-16",
+        "fiscal": "0"
+      },
+      "binding": 81,
+      "weak": [
+        [
+          0,
+          "qo_nonnegative"
+        ],
+        [
+          0,
+          "qi_nonnegative"
+        ],
+        [
+          0,
+          "eo_nonnegative"
+        ],
+        [
+          0,
+          "ei_nonnegative"
+        ]
+      ],
+      "potential_dependent_active": 0,
+      "peak_probability": [
+        "0.5",
+        "0.50",
+        "0.500",
+        "0.5000"
+      ]
+    },
+    "g3_high_base": {
+      "engine": "3.413878270793621E-16",
+      "iterations": 8,
+      "max_abs": "9.040E-16",
+      "residuals": {
+        "initial": "0",
+        "preparation": "0",
+        "primal": "7.4E-17",
+        "dual": "5.3926038442842604E-33",
+        "complementarity": "9.932070353361154E-17",
+        "fleet_bounds": "0",
+        "station_stock": "1.26E-16",
+        "attraction_stock": "1.26E-16",
+        "fare": "7.60E-16",
+        "subsidy": "0",
+        "receipts": "5.80315527291240323200E-16",
+        "cost": "1.201811658492895820E-18",
+        "cs_out": "4.031462376797496240E-16",
+        "cs_in": "1.371601466323795200E-16",
+        "cs_account": "4.493033011711427980E-16",
+        "receipt_dual": "0",
+        "cost_dual": "0",
+        "account_dual": "0",
+        "stationarity": "9.040E-16",
+        "euler": "1.000E-16",
+        "end_empty": "0",
+        "euler_terminal": "0",
+        "riders_utility": "8.9114969185660864513261718750E-16",
+        "operator_utility": "7.8508878101900089613749687500E-16",
+        "fiscal": "0"
+      },
+      "binding": 81,
+      "weak": [
+        [
+          0,
+          "qo_nonnegative"
+        ],
+        [
+          0,
+          "qi_nonnegative"
+        ],
+        [
+          0,
+          "eo_nonnegative"
+        ],
+        [
+          0,
+          "ei_nonnegative"
+        ]
+      ],
+      "potential_dependent_active": 0,
+      "peak_probability": [
+        "0.5",
+        "0.5000",
+        "0.5000000",
+        "0.5000000000"
+      ]
+    },
+    "g3_high_policy": {
+      "engine": "3.413878270793621E-16",
+      "iterations": 8,
+      "max_abs": "9.80E-16",
+      "residuals": {
+        "initial": "0",
+        "preparation": "0",
+        "primal": "1E-16",
+        "dual": "1.0785207688568521E-32",
+        "complementarity": "8.231145155112988E-17",
+        "fleet_bounds": "0",
+        "station_stock": "1.5E-16",
+        "attraction_stock": "1.5E-16",
+        "fare": "9.80E-16",
+        "subsidy": "2E-18",
+        "receipts": "5.98492937499157251200E-16",
+        "cost": "3.9497295089383180E-18",
+        "cs_out": "6.179564356591290560E-16",
+        "cs_in": "1.835228540805506400E-16",
+        "cs_account": "5.70498611079772285600E-16",
+        "receipt_dual": "0",
+        "cost_dual": "0",
+        "account_dual": "0",
+        "stationarity": "9.60E-16",
+        "euler": "7.50E-17",
+        "end_empty": "0",
+        "euler_terminal": "0",
+        "riders_utility": "5.2721963336416658509500000000E-16",
+        "operator_utility": "6.9817419261309047050185625000E-16",
+        "fiscal": "0"
+      },
+      "binding": 79,
+      "weak": [
+        [
+          0,
+          "qo_nonnegative"
+        ],
+        [
+          0,
+          "qi_nonnegative"
+        ],
+        [
+          0,
+          "eo_nonnegative"
+        ],
+        [
+          0,
+          "ei_nonnegative"
+        ]
+      ],
+      "potential_dependent_active": 0,
+      "peak_probability": [
+        "0.5",
+        "0.5000",
+        "0.5000000",
+        "0.5000000000"
+      ]
+    },
+    "g4_low_base": {
+      "engine": "2.220446049250313E-16",
+      "iterations": 9,
+      "max_abs": "1.080E-15",
+      "residuals": {
+        "initial": "0",
+        "preparation": "0",
+        "primal": "1.0E-16",
+        "dual": "0",
+        "complementarity": "1.11293983298836863E-17",
+        "fleet_bounds": "0",
+        "station_stock": "1.3E-16",
+        "attraction_stock": "1.3E-16",
+        "fare": "1.080E-15",
+        "subsidy": "0",
+        "receipts": "5.398942894335651840E-16",
+        "cost": "1.3810799825809261230E-17",
+        "cs_out": "5.049921133395189360E-16",
+        "cs_in": "2.9298823628369768200E-17",
+        "cs_account": "5.159079912070083420E-16",
+        "receipt_dual": "0",
+        "cost_dual": "0",
+        "account_dual": "0",
+        "stationarity": "9.60E-16",
+        "euler": "6.5E-17",
+        "end_empty": "0",
+        "euler_terminal": "0",
+        "riders_utility": "6.525744330329170874000000E-16",
+        "operator_utility": "5.790666558360820633103125E-16",
+        "fiscal": "0"
+      },
+      "binding": 73,
+      "weak": [
+        [
+          0,
+          "qo_nonnegative"
+        ],
+        [
+          0,
+          "qi_nonnegative"
+        ],
+        [
+          0,
+          "eo_nonnegative"
+        ],
+        [
+          0,
+          "ei_nonnegative"
+        ]
+      ],
+      "potential_dependent_active": 0,
+      "peak_probability": [
+        "0.5",
+        "0.50",
+        "0.500",
+        "0.5000"
+      ]
+    },
+    "g4_low_policy": {
+      "engine": "8.394934249435765E-16",
+      "iterations": 9,
+      "max_abs": "1.40E-15",
+      "residuals": {
+        "initial": "0",
+        "preparation": "0",
+        "primal": "4E-17",
+        "dual": "0",
+        "complementarity": "1.21530695320291016E-17",
+        "fleet_bounds": "0",
+        "station_stock": "1.3E-16",
+        "attraction_stock": "1.3E-16",
+        "fare": "8.920E-16",
+        "subsidy": "1E-17",
+        "receipts": "4.29604582820566930360E-16",
+        "cost": "2.950986891703997925E-17",
+        "cs_out": "5.112532128550802560E-16",
+        "cs_in": "3.17836527924890800E-17",
+        "cs_account": "4.30487687441441706180E-16",
+        "receipt_dual": "0",
+        "cost_dual": "0",
+        "account_dual": "0",
+        "stationarity": "1.40E-15",
+        "euler": "6.0E-17",
+        "end_empty": "0",
+        "euler_terminal": "0",
+        "riders_utility": "6.298875009433722363475000E-16",
+        "operator_utility": "7.864869927141172168084375E-16",
+        "fiscal": "0"
+      },
+      "binding": 76,
+      "weak": [
+        [
+          0,
+          "qo_nonnegative"
+        ],
+        [
+          0,
+          "qi_nonnegative"
+        ],
+        [
+          0,
+          "eo_nonnegative"
+        ],
+        [
+          0,
+          "ei_nonnegative"
+        ]
+      ],
+      "potential_dependent_active": 0,
+      "peak_probability": [
+        "0.5",
+        "0.50",
+        "0.500",
+        "0.5000"
+      ]
+    },
+    "g4_high_base": {
+      "engine": "9.992007221626409E-16",
+      "iterations": 10,
+      "max_abs": "1.440E-15",
+      "residuals": {
+        "initial": "0",
+        "preparation": "0",
+        "primal": "1E-16",
+        "dual": "0",
+        "complementarity": "2.895732441843999E-17",
+        "fleet_bounds": "0",
+        "station_stock": "1.6E-16",
+        "attraction_stock": "1.6E-16",
+        "fare": "1.440E-15",
+        "subsidy": "0",
+        "receipts": "5.01054575315410203200E-16",
+        "cost": "1.94951440650935170E-17",
+        "cs_out": "8.196914160791792640E-16",
+        "cs_in": "3.7552976391567754800E-17",
+        "cs_account": "7.124817719797304320E-16",
+        "receipt_dual": "0",
+        "cost_dual": "0",
+        "account_dual": "0",
+        "stationarity": "1.420E-15",
+        "euler": "9.1249999999999999662962259733E-17",
+        "end_empty": "0",
+        "euler_terminal": "0",
+        "riders_utility": "5.96404301353225692117578125000E-16",
+        "operator_utility": "7.1214725985272104015640625000E-16",
+        "fiscal": "0"
+      },
+      "binding": 74,
+      "weak": [
+        [
+          0,
+          "qo_nonnegative"
+        ],
+        [
+          0,
+          "qi_nonnegative"
+        ],
+        [
+          0,
+          "eo_nonnegative"
+        ],
+        [
+          0,
+          "ei_nonnegative"
+        ]
+      ],
+      "potential_dependent_active": 0,
+      "peak_probability": [
+        "0.5",
+        "0.5000",
+        "0.5000000",
+        "0.5000000000"
+      ]
+    },
+    "g4_high_policy": {
+      "engine": "3.3076055028238023E-16",
+      "iterations": 10,
+      "max_abs": "1.040E-15",
+      "residuals": {
+        "initial": "0",
+        "preparation": "0",
+        "primal": "8E-17",
+        "dual": "6.162975822039155E-33",
+        "complementarity": "3.12278014422797808E-17",
+        "fleet_bounds": "0",
+        "station_stock": "1.1E-16",
+        "attraction_stock": "1.1E-16",
+        "fare": "8.00E-16",
+        "subsidy": "2E-17",
+        "receipts": "4.268720096962086000E-16",
+        "cost": "1.27593255062457120E-17",
+        "cs_out": "4.068763186024164000E-16",
+        "cs_in": "2.4578313253012043200E-17",
+        "cs_account": "4.31339167730768492500E-16",
+        "receipt_dual": "0",
+        "cost_dual": "0",
+        "account_dual": "0",
+        "stationarity": "1.040E-15",
+        "euler": "9.6249999999999994607396155716E-17",
+        "end_empty": "0",
+        "euler_terminal": "0",
+        "riders_utility": "6.0801318521878123133000000000E-16",
+        "operator_utility": "9.5703234096652240595078125000E-16",
+        "fiscal": "0"
+      },
+      "binding": 75,
+      "weak": [
+        [
+          0,
+          "qo_nonnegative"
+        ],
+        [
+          0,
+          "qi_nonnegative"
+        ],
+        [
+          0,
+          "eo_nonnegative"
+        ],
+        [
+          0,
+          "ei_nonnegative"
+        ]
+      ],
+      "potential_dependent_active": 0,
+      "peak_probability": [
+        "0.5",
+        "0.5000",
+        "0.5000000",
+        "0.5000000000"
+      ]
+    }
+  }
+}

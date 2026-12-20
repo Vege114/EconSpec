@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 342" width="1020" height="342" role="img" aria-labelledby="t d">
+<title id="t">先导试验，整套六题复算时间</title>
+<desc id="d">每种方法两份程序，每份各复算三次。三组中位数分别为 0.0176、0.1254、4.2473 秒。C 组含三次 Lean 检查。</desc>
+<rect width="1020" height="342" fill="#faf9f5" rx="12"/>
+<g font-family="system-ui,sans-serif" font-size="15" fill="#193e42">
+<text x="24" y="34" font-size="21" font-weight="650">六道题一起复算需要多久？</text>
+<text x="24" y="63">每个圆点是一次计时，短线表示该组中位数。横轴为秒，采用对数刻度。</text>
+<text x="980" y="87" text-anchor="end" font-weight="600">中位数</text>
+<path d="M168.00 91v163" stroke="#dde3df"/><text x="168.00" y="276" text-anchor="middle">0.01</text>
+<path d="M238.74 91v163" stroke="#dde3df"/><text x="238.74" y="276" text-anchor="middle">0.02</text>
+<path d="M332.26 91v163" stroke="#dde3df"/><text x="332.26" y="276" text-anchor="middle">0.05</text>
+<path d="M403.00 91v163" stroke="#dde3df"/><text x="403.00" y="276" text-anchor="middle">0.1</text>
+<path d="M473.74 91v163" stroke="#dde3df"/><text x="473.74" y="276" text-anchor="middle">0.2</text>
+<path d="M567.26 91v163" stroke="#dde3df"/><text x="567.26" y="276" text-anchor="middle">0.5</text>
+<path d="M638.00 91v163" stroke="#dde3df"/><text x="638.00" y="276" text-anchor="middle">1</text>
+<path d="M708.74 91v163" stroke="#dde3df"/><text x="708.74" y="276" text-anchor="middle">2</text>
+<path d="M802.26 91v163" stroke="#dde3df"/><text x="802.26" y="276" text-anchor="middle">5</text>
+<path d="M873.00 91v163" stroke="#dde3df"/><text x="873.00" y="276" text-anchor="middle">10</text>
+<text x="24" y="120">A　直接编程</text><path d="M168 115h705" stroke="#c3d1cf"/>
+<circle cx="211.52" cy="97.5" r="3.5" fill="#365494"><title>A1 第 1 次，0.015318 秒</title></circle>
+<circle cx="231.06" cy="104.5" r="3.5" fill="#365494"><title>A1 第 2 次，0.018549 秒</title></circle>
+<circle cx="230.65" cy="111.5" r="3.5" fill="#365494"><title>A1 第 3 次，0.018476 秒</title></circle>
+<circle cx="216.53" cy="118.5" r="3.5" fill="#365494"><title>A2 第 1 次，0.016089 秒</title></circle>
+<circle cx="231.63" cy="125.5" r="3.5" fill="#365494"><title>A2 第 2 次，0.018654 秒</title></circle>
+<circle cx="219.95" cy="132.5" r="3.5" fill="#365494"><title>A2 第 3 次，0.016636 秒</title></circle>
+<path d="M225.44 92v46" stroke="#365494" stroke-width="1.8"/><text x="980" y="120" text-anchor="end" font-weight="600">0.0176 秒</text>
+<text x="24" y="178">B　声明建模</text><path d="M168 173h705" stroke="#c3d1cf"/>
+<circle cx="422.04" cy="155.5" r="3.5" fill="#006e62"><title>B1 第 1 次，0.120508 秒</title></circle>
+<circle cx="420.47" cy="162.5" r="3.5" fill="#006e62"><title>B1 第 2 次，0.118669 秒</title></circle>
+<circle cx="441.52" cy="169.5" r="3.5" fill="#006e62"><title>B1 第 3 次，0.145848 秒</title></circle>
+<circle cx="425.00" cy="176.5" r="3.5" fill="#006e62"><title>B2 第 1 次，0.124060 秒</title></circle>
+<circle cx="439.51" cy="183.5" r="3.5" fill="#006e62"><title>B2 第 2 次，0.143012 秒</title></circle>
+<circle cx="427.26" cy="190.5" r="3.5" fill="#006e62"><title>B2 第 3 次，0.126836 秒</title></circle>
+<path d="M426.14 150v46" stroke="#006e62" stroke-width="1.8"/><text x="980" y="178" text-anchor="end" font-weight="600">0.1254 秒</text>
+<text x="24" y="236">C　另加核验</text><path d="M168 231h705" stroke="#c3d1cf"/>
+<circle cx="773.01" cy="213.5" r="3.5" fill="#ad4a24"><title>C1 第 1 次，3.754280 秒</title></circle>
+<circle cx="783.88" cy="220.5" r="3.5" fill="#ad4a24"><title>C1 第 2 次，4.176160 秒</title></circle>
+<circle cx="787.30" cy="227.5" r="3.5" fill="#ad4a24"><title>C1 第 3 次，4.318396 秒</title></circle>
+<circle cx="772.39" cy="234.5" r="3.5" fill="#ad4a24"><title>C2 第 1 次，3.731512 秒</title></circle>
+<circle cx="789.26" cy="241.5" r="3.5" fill="#ad4a24"><title>C2 第 2 次，4.401978 秒</title></circle>
+<circle cx="788.24" cy="248.5" r="3.5" fill="#ad4a24"><title>C2 第 3 次，4.358396 秒</title></circle>
+<path d="M785.61 208v46" stroke="#ad4a24" stroke-width="1.8"/><text x="980" y="236" text-anchor="end" font-weight="600">4.2473 秒</text>
+<text x="24" y="317" fill="#425e61">每组两份程序，每份运行三次。C 组每次含三项 Lean 检查。计时不含模型生成、开发与审阅。</text></g></svg>

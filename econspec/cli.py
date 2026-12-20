@@ -5,7 +5,7 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
-from . import __version__, catalog
+from . import __version__, catalog, study_cli
 from .analyses import ANALYSES, BY_COMMAND
 from .api import call_tool, example_model, tool_definitions
 from .experiments import CONDITIONS, EFFECTS
@@ -35,6 +35,7 @@ def _parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--version", action="version", version=__version__)
     commands = parser.add_subparsers(dest="command", required=True)
+    study_cli.register(commands)
     commands.add_parser("demo", help="Run the two-household redistribution experiment.")
     lab = commands.add_parser("serve", help="Start the local interactive lab on 127.0.0.1.")
     from .server import PAGES
@@ -267,6 +268,8 @@ def _demo() -> str:
 
 def _execute(args: argparse.Namespace) -> dict | list | str | None:
     cmd = args.command
+    if cmd == "study":
+        return study_cli.run(args)
     if cmd == "demo":
         return _demo()
     if cmd == "serve":

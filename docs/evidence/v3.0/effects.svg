@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 490" width="940" height="490" role="img" aria-labelledby="title desc" lang="zh-CN">
+<title id="title">空车返站补贴对全节双向预期消费者剩余的影响</title>
+<desc id="desc">单位为元。每期高峰概率为 50%。五组内均未见符号反转。仅 G2 的两项合计差额为正。各组依次列出独立和持续高峰的政策差额。</desc>
+<rect width="940" height="490" fill="#faf9f4"/>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#172e36" style="font-variant-numeric:tabular-nums">
+<text x="28" y="42" font-size="27" font-weight="700" fill="#172e36" text-anchor="start">空车返站补贴改变了多少乘客剩余？</text>
+<text x="28" y="73" font-size="17" font-weight="400" fill="#50646a" text-anchor="start">全节双向预期消费者剩余之差（元）　有补贴 − 无补贴</text>
+<text x="28" y="117" font-size="16" font-weight="400" fill="#50646a" text-anchor="start">事前登记组</text>
+<text x="237" y="117" font-size="17" font-weight="600" fill="#172e36" text-anchor="start">独立高峰　ρ = 0</text>
+<text x="587" y="117" font-size="17" font-weight="600" fill="#172e36" text-anchor="start">高峰易连续　ρ = 3/4</text>
+<path d="M22 135H918" stroke="#dbe1dd"/>
+<text x="28" y="169" font-size="17" font-weight="700" fill="#172e36" text-anchor="start">G0</text>
+<text x="70" y="169" font-size="17" font-weight="400" fill="#172e36" text-anchor="start">基准</text>
+<rect x="287.400" y="154" width="126.600" height="18" fill="#b14128"/>
+<text x="560" y="169" font-size="19" font-weight="600" fill="#b14128" text-anchor="end">−308.78</text>
+<rect x="589.890" y="154" width="174.110" height="18" fill="#b14128"/>
+<text x="910" y="169" font-size="19" font-weight="600" fill="#b14128" text-anchor="end">−424.66</text>
+<path d="M22 191H918" stroke="#dbe1dd"/>
+<text x="28" y="225" font-size="17" font-weight="700" fill="#172e36" text-anchor="start">G1</text>
+<text x="70" y="225" font-size="17" font-weight="400" fill="#172e36" text-anchor="start">空驶调度更贵</text>
+<rect x="331.733" y="210" width="82.267" height="18" fill="#b14128"/>
+<text x="560" y="225" font-size="19" font-weight="600" fill="#b14128" text-anchor="end">−200.65</text>
+<rect x="603.209" y="210" width="160.791" height="18" fill="#b14128"/>
+<text x="910" y="225" font-size="19" font-weight="600" fill="#b14128" text-anchor="end">−392.17</text>
+<rect x="16" y="247" width="908" height="56" fill="#e5f2ed"/>
+<path d="M22 247H918" stroke="#dbe1dd"/>
+<text x="28" y="281" font-size="17" font-weight="700" fill="#172e36" text-anchor="start">G2</text>
+<text x="70" y="281" font-size="17" font-weight="400" fill="#172e36" text-anchor="start">高峰去程需求较弱</text>
+<rect x="414.000" y="266" width="13.619" height="18" fill="#007c6d"/>
+<text x="560" y="281" font-size="19" font-weight="600" fill="#007c6d" text-anchor="end">+33.22</text>
+<rect x="764.000" y="266" width="54.609" height="18" fill="#007c6d"/>
+<text x="910" y="281" font-size="19" font-weight="600" fill="#007c6d" text-anchor="end">+133.19</text>
+<path d="M22 303H918" stroke="#dbe1dd"/>
+<text x="28" y="337" font-size="17" font-weight="700" fill="#172e36" text-anchor="start">G3</text>
+<text x="70" y="337" font-size="17" font-weight="400" fill="#172e36" text-anchor="start">返程需求更强</text>
+<rect x="357.708" y="322" width="56.292" height="18" fill="#b14128"/>
+<text x="560" y="337" font-size="19" font-weight="600" fill="#b14128" text-anchor="end">−137.30</text>
+<rect x="626.400" y="322" width="137.600" height="18" fill="#b14128"/>
+<text x="910" y="337" font-size="19" font-weight="600" fill="#b14128" text-anchor="end">−335.61</text>
+<path d="M22 359H918" stroke="#dbe1dd"/>
+<text x="28" y="393" font-size="17" font-weight="700" fill="#172e36" text-anchor="start">G4</text>
+<text x="70" y="393" font-size="17" font-weight="400" fill="#172e36" text-anchor="start">返程弱、调度便宜</text>
+<rect x="295.918" y="378" width="118.082" height="18" fill="#b14128"/>
+<text x="560" y="393" font-size="19" font-weight="600" fill="#b14128" text-anchor="end">−288.01</text>
+<rect x="645.592" y="378" width="118.408" height="18" fill="#b14128"/>
+<text x="910" y="393" font-size="19" font-weight="600" fill="#b14128" text-anchor="end">−288.80</text>
+<path d="M22 415H918" stroke="#dbe1dd"/>
+<path d="M414 135V415" stroke="#81908d"/>
+<text x="414" y="131" font-size="13" font-weight="400" fill="#50646a" text-anchor="middle">0</text>
+<path d="M764 135V415" stroke="#81908d"/>
+<text x="764" y="131" font-size="13" font-weight="400" fill="#50646a" text-anchor="middle">0</text>
+<text x="28" y="444" font-size="17" font-weight="600" fill="#172e36" text-anchor="start">每期高峰概率均为 50%。仅 G2 两项为正，五组均未见组内反转。</text>
+<text x="28" y="472" font-size="15" font-weight="400" fill="#50646a" text-anchor="start">EconSpec v3.0　｜　20 个假设情景的一阶候选。按未舍入值和 0.10 元容差判定。</text>
+</g>
+</svg>

@@ -1,0 +1,277 @@
+{
+  "kind": "dynamic.system",
+  "source": "研究者事前确认 A1–A10。状态顺序为准备、高峰、平峰。各方向载客和空驶变量在准备期仅占位，实际活动乘以营业指示量 run。价格与支出只记账。公司收入直接代入逆需求。",
+  "periods": 5,
+  "parameters": {
+    "fleet": {
+      "value": "1",
+      "domain": "positive",
+      "source": "总车队，百辆"
+    },
+    "low": {
+      "value": "1.20",
+      "domain": "positive",
+      "source": "平峰去程最高支付意愿，百元每车次"
+    },
+    "high": {
+      "value": "2.40",
+      "domain": "positive",
+      "source": "高峰去程最高支付意愿，百元每车次"
+    },
+    "back": {
+      "value": "1.40",
+      "domain": "positive",
+      "source": "返程最高支付意愿，百元每车次"
+    },
+    "slopeout": {
+      "value": "2.40",
+      "domain": "positive",
+      "source": "去程逆需求斜率的绝对值"
+    },
+    "slopein": {
+      "value": "2.00",
+      "domain": "positive",
+      "source": "返程逆需求斜率的绝对值"
+    },
+    "loaded": {
+      "value": "0.48",
+      "domain": "positive",
+      "source": "载客单位成本，百元每车次"
+    },
+    "empty": {
+      "value": "0.32",
+      "domain": "positive",
+      "source": "空驶初始边际成本，百元每车次"
+    },
+    "kappa": {
+      "value": "0.40",
+      "domain": "positive",
+      "source": "各方向空驶边际成本随百车次的增幅"
+    },
+    "subsidy": {
+      "value": "0.22",
+      "domain": "nonnegative",
+      "source": "高峰当期从景区出发的返站空车补贴，百元每车次"
+    },
+    "beta": {
+      "value": "1",
+      "domain": "positive",
+      "source": "节内不贴现"
+    }
+  },
+  "series": {
+    "run": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "process": {
+    "initial": 0,
+    "values": {
+      "peak": [
+        0,
+        1,
+        0
+      ]
+    },
+    "transition": [
+      [
+        "0",
+        "1/2",
+        "1/2"
+      ],
+      [
+        "0",
+        "7/8",
+        "1/8"
+      ],
+      [
+        "0",
+        "1/8",
+        "7/8"
+      ]
+    ]
+  },
+  "states": {
+    "x": {
+      "initial": "0.55",
+      "domain": "real",
+      "guess": "0.55",
+      "source": "继承的车站车辆存量，百辆。景区存量等于总车队减去车站存量。"
+    }
+  },
+  "variables": [
+    {
+      "id": "qo",
+      "initial": "0",
+      "domain": "real",
+      "source": "车站去景区载客量，百车次"
+    },
+    {
+      "id": "qi",
+      "initial": "0",
+      "domain": "real",
+      "source": "景区回车站载客量，百车次"
+    },
+    {
+      "id": "eo",
+      "initial": "0",
+      "domain": "real",
+      "source": "车站去景区空车，百车次"
+    },
+    {
+      "id": "ei",
+      "initial": "0",
+      "domain": "real",
+      "source": "景区回车站空车，百车次"
+    },
+    {
+      "id": "receipts",
+      "initial": "0.2",
+      "domain": "real",
+      "source": "载客净收入，万元"
+    },
+    {
+      "id": "cost",
+      "initial": "0",
+      "domain": "real",
+      "source": "扣除补贴的空驶成本，万元"
+    },
+    {
+      "id": "cs",
+      "initial": "0.1",
+      "domain": "real",
+      "source": "当期双向乘客剩余，万元"
+    },
+    {
+      "id": "po",
+      "initial": "1",
+      "domain": "real",
+      "source": "营业期去程票价，百元每车次"
+    },
+    {
+      "id": "pi",
+      "initial": "1",
+      "domain": "real",
+      "source": "营业期返程票价，百元每车次"
+    },
+    {
+      "id": "paid",
+      "initial": "0",
+      "domain": "real",
+      "source": "主办方当期支出，万元"
+    }
+  ],
+  "agents": [
+    {
+      "id": "operator",
+      "controls": [
+        "qo",
+        "qi",
+        "eo",
+        "ei",
+        "next_x",
+        "receipts",
+        "cost"
+      ],
+      "discount": "beta",
+      "objective": "run*(receipts-cost)-(1-run)*(qo**2+qi**2+eo**2+ei**2)",
+      "terminal": "0",
+      "constraints": [
+        {
+          "id": "qo_nonnegative",
+          "expression": "qo>=0",
+          "source": "车站去景区载客非负"
+        },
+        {
+          "id": "qi_nonnegative",
+          "expression": "qi>=0",
+          "source": "景区回车站载客非负"
+        },
+        {
+          "id": "eo_nonnegative",
+          "expression": "eo>=0",
+          "source": "车站去景区空驶非负"
+        },
+        {
+          "id": "ei_nonnegative",
+          "expression": "ei>=0",
+          "source": "景区回车站空驶非负"
+        },
+        {
+          "id": "station",
+          "expression": "qo+eo<=x",
+          "source": "车站可用车仅为继承量，余车原地等待"
+        },
+        {
+          "id": "attraction",
+          "expression": "qi+ei<=fleet-x",
+          "source": "景区可用车仅为继承量，余车原地等待"
+        },
+        {
+          "id": "outfare",
+          "expression": "slopeout*qo<=(low+(high-low)*peak)",
+          "source": "去程统一票价非负"
+        },
+        {
+          "id": "infare",
+          "expression": "slopein*qi<=back",
+          "source": "返程统一票价非负"
+        },
+        {
+          "id": "balance",
+          "expression": "next_x=x+run*(qi+ei-qo-eo)",
+          "source": "派出后下期才到站，准备期冻结库存"
+        },
+        {
+          "id": "netreceipts",
+          "expression": "receipts=((low+(high-low)*peak)-slopeout*qo-loaded)*qo+(back-slopein*qi-loaded)*qi",
+          "source": "公司扣除载客成本后的收入，代入两方向逆需求"
+        },
+        {
+          "id": "netcost",
+          "expression": "cost=empty*(eo+ei)+kappa*(eo**2+ei**2)/2-subsidy*peak*ei",
+          "source": "公司扣除合格补贴后的空驶成本"
+        }
+      ],
+      "source": "风险中性独家经营者，最大化全节期望利润。准备期无经济活动，负平方项只使四个占位量取零。"
+    },
+    {
+      "id": "riders",
+      "controls": [
+        "cs"
+      ],
+      "discount": "beta",
+      "terminal": "0",
+      "objective": "cs",
+      "constraints": [
+        {
+          "id": "surplus",
+          "expression": "cs=run*(slopeout*qo**2+slopein*qi**2)/2",
+          "source": "各方向逆需求下的面积减票款后相加，准备期为零。"
+        }
+      ],
+      "source": "独立核算主体只记录消费者剩余，不参与派车和定价。"
+    }
+  ],
+  "equations": [
+    {
+      "id": "fareout",
+      "expression": "po=run*((low+(high-low)*peak)-slopeout*qo)",
+      "source": "去程逆需求，准备期无报价记零"
+    },
+    {
+      "id": "farein",
+      "expression": "pi=run*(back-slopein*qi)",
+      "source": "返程逆需求，准备期无报价记零"
+    },
+    {
+      "id": "payment",
+      "expression": "paid=run*subsidy*peak*ei",
+      "source": "当期高峰返站空车补贴总额，万元"
+    }
+  ]
+}

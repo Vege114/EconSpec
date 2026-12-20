@@ -1,15 +1,17 @@
 # 离线研究包
 
-[单文件工具](../tools/research_package.py)把题设、允许材料、假设与确认过程、完整模型、命题和计算证据放在一起。研究者可以从一句结论查到左右两项的原值、方程位置、假设来源与求解记录。复算者只需已安装的同版 EconSpec wheel、同一份可信工具和研究包，无需仓库、网络、浏览器服务或额外 Python 依赖。
+[单文件工具](../econspec/research_package.py)把题设、允许材料、假设与确认过程、完整模型、命题和计算证据放在一起。研究者可以从一句结论查到左右两项的原值、方程位置、假设来源与求解记录。复算者只需已安装的同版 EconSpec wheel、同一份可信工具和研究包，无需仓库、网络、浏览器服务或额外 Python 依赖。
 
 ## 生成、交付和复算
 
 生成方在装好冻结版本的环境里，准备下文所述的 `study.json`。`--output` 必须指向新目录，父目录须已存在。
 
 ```bash
-python -I tools/research_package.py build study.json --output bundle
-python -I tools/research_package.py verify bundle
+python -m econspec study build study.json --output bundle
+python -m econspec study verify bundle
 ```
+
+v3.0 起上述命令随安装包提供。[打包命令](portable-study.md)把已复算的目录、当前版本的独立检验工具和确认过摘要的 wheel 合并为一个离线 ZIP。已有 v2.6.0 实验仍用原冻结版本，参见[接驳车实验](shuttle.md)。
 
 保留终端输出的 `manifest_sha256`，通过独立可信渠道交给复算者。交付目录 `bundle/`，另行提供可信的工具文件和冻结 wheel。工具文件在包外，复算时不会执行研究包中的代码。
 
@@ -122,4 +124,4 @@ with Path("study.json").open("x", encoding="utf-8") as out:
 
 工具拒绝路径中的 `..`、目录或包内成员的符号链接、意外文件及既有输出目录。不要把 wheel、工具、缓存或额外材料塞进研究包。调整输入时从原件另建一个包。清单提供改动检测，若整份原件和结果被一致替换，须凭包外留存的摘要识别。重放成功也不能替代对题设完整性、假设合理性和数据真实性的审查。
 
-[生成与核验实现](../tools/research_package.py) · [跨场景、候选、失败和篡改测试](../tests/test_research_package.py)
+[生成与核验实现](../econspec/research_package.py) · [跨场景、候选、失败和篡改测试](../tests/test_research_package.py)

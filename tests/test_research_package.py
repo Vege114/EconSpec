@@ -12,8 +12,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 import econspec
+from econspec import research_package as package
 from econspec.model import SpecError
-from tools import research_package as package
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
 

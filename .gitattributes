@@ -1,2 +1,4 @@
 # Reports and frozen trial inputs are checked byte for byte, including line endings.
 docs/evidence/** text=auto eol=lf
+docs/evidence/v3.0/audit/*.csv -text whitespace=cr-at-eol
+docs/evidence/v3.0/**/*.zip binary
