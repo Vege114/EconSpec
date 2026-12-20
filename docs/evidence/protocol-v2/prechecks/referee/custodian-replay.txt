@@ -1,0 +1,3 @@
+Recomputed 360 prompts and keys, 2200 numerical fields, 480 votes.
+Rejected 9 in-memory negative controls.
+Opening unchanged.

@@ -1,5 +1,11 @@
 # 版本记录
 
+## v3.0.1
+
+- 公布[第二轮配对试验](docs/evidence/protocol-v2/README.md)的 360 道题、2,160 个会话、匿名首次提交、经济评审、裁决、复算证据及计量记录。两套系统使用冻结的 v2.6.0 引擎，未按试验结果调整引擎或评分。
+- [工作论文](docs/methods-paper.md)和[技术附录](docs/methods-appendix.md)报告负结果、证书覆盖、成本与失败个案。[离线查看页](docs/evidence/protocol-v2/reader.html)可按题族、系统和方法追溯配对差异。
+- [独立复核](docs/evidence/protocol-v2/replication/review.md)重建主表和图形，保留初算差异。补充披露[漏附说明及复核](docs/evidence/protocol-v2/clarification/README.md)和[交付格式问题](docs/evidence/protocol-v2/diagnostics/diagnostic.md)。各角色由同机不同 AI 会话承担，尚未经外部人类同行复核。
+
 ## v3.0.0
 
 - [旅游节接驳车实验](docs/shuttle.md)在冻结引擎上从新问题建立有限期随机模型，保存事前设计、首次失败、20 个场景、独立复算和单列的探索性检验。

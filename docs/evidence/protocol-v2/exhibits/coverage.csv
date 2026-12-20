@@ -1,0 +1,10 @@
+system,eligibility,n,independent,eligible,proved,B_passed,C_passed,C_minus_B_rate
+S1,all,240,27,20,0,0,0,0.0
+S1,eligible,20,0,20,0,0,0,0.0
+S1,ineligible,220,27,0,0,0,0,0.0
+S2,all,240,83,20,1,1,1,0.0
+S2,eligible,20,4,20,1,0,0,0.0
+S2,ineligible,220,79,0,0,1,1,0.0
+pooled,all,480,110,40,1,1,1,0.0
+pooled,eligible,40,4,40,1,0,0,0.0
+pooled,ineligible,440,106,0,0,1,1,0.0

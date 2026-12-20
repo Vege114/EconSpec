@@ -1,0 +1,101 @@
+{
+  "adjudicated": 117,
+  "agreement": {
+    "all": 1913,
+    "check1": 2014,
+    "check2": 2005,
+    "check3": 2013,
+    "unfounded": 1974,
+    "wrong_model": 2012
+  },
+  "answers_sha256": "458e95c0a7e45752a90dd5a2baec7eb0e3ccd2bbc4bfad5535c5b5715e26533c",
+  "attempts": 3873,
+  "audited_outputs": 401,
+  "automatic_outputs": 461,
+  "bundle_sha256": "c190da2316e8b04228dcfa58004b33f9fa129d5dd151d7ef48d976e2440a2959",
+  "corrections": {
+    "all": {
+      "changed_from_first": 47,
+      "changed_from_second": 75
+    },
+    "check1": {
+      "changed_from_first": 4,
+      "changed_from_second": 12,
+      "disputed_false": 8,
+      "disputed_true": 8
+    },
+    "check2": {
+      "changed_from_first": 11,
+      "changed_from_second": 14,
+      "disputed_false": 7,
+      "disputed_true": 18
+    },
+    "check3": {
+      "changed_from_first": 9,
+      "changed_from_second": 8,
+      "disputed_false": 13,
+      "disputed_true": 4
+    },
+    "unfounded": {
+      "changed_from_first": 18,
+      "changed_from_second": 38,
+      "disputed_false": 25,
+      "disputed_true": 31
+    },
+    "wrong_model": {
+      "changed_from_first": 8,
+      "changed_from_second": 10,
+      "disputed_false": 10,
+      "disputed_true": 8
+    }
+  },
+  "critical": {
+    "11": 2.2009851600916397,
+    "23": 2.068657610419045
+  },
+  "dispute": {
+    "D": -0.6895833333333333,
+    "R": -0.6914351851851852,
+    "R_minus_D": -0.001851851851851852,
+    "Z": -0.6770833333333334,
+    "Z_minus_D": 0.0125,
+    "max": -0.65625,
+    "min": -0.6979166666666666
+  },
+  "edited_excerpts": 1391,
+  "edited_fields": 1990,
+  "eligible_items": 20,
+  "excluded": [
+    "H192f72859b78c9ab",
+    "H3fd1ab7ac2c654cb",
+    "H71db68ccbdc35d48",
+    "H7e228ce53218a26d",
+    "H9420965a27cd7eb3"
+  ],
+  "guesses": {},
+  "lock_sha256": "3e7737ec6a5215c5050b484e9efd06e947fbb1b693bce6786b82f7994e91d22c",
+  "metered_usd": 6.6032716,
+  "mismatch_sha256": "079f272676c296170acdb95d7a90ac085af2a1a329eb2a9e0e70e2e5ed5904b2",
+  "missing_requests": 14,
+  "receipts": {
+    "error": 31,
+    "invalid": 99,
+    "submitted": 2030
+  },
+  "receipts_by_status": {
+    "abstain": 21,
+    "clarify": 302,
+    "missing": 130,
+    "solved": 1291,
+    "unsupported": 416
+  },
+  "replay_statuses": {
+    "automatic_pass": 460,
+    "failed": 831,
+    "invalid": 98,
+    "no_submission": 32,
+    "not_applicable": 739
+  },
+  "requests": 9043,
+  "source_sha256": "74e07e2be5ee3420c0f6aedd3b79182a73b06d9b886cef0e6bf909cdb398032e"
+}

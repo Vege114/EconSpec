@@ -36,6 +36,8 @@ else:
     import trial_tables as tables
 
 ROOT = design.PUBLIC.parent
+PUBLISHED_ARCHIVE = "c190da2316e8b04228dcfa58004b33f9fa129d5dd151d7ef48d976e2440a2959"
+PUBLISHED_LOCK = "3e7737ec6a5215c5050b484e9efd06e947fbb1b693bce6786b82f7994e91d22c"
 REGISTRATION = "78fe2d66ed80a31aa86673f0b1b312a71af0e919fd26041bc6bf7da2b5741b16"
 COLLECTION = "e9f3a71c250ae020a89144bb992bd91ecb328055897e3c55b6b41fe9741ae0aa"
 ACCOUNTING = "83222039e34f2074bc74c96b97ff7394d35df32b100c330b37d5abe74f373f41"
@@ -421,9 +423,17 @@ def pretty(obj):
     return json.dumps(obj, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False) + "\n"
 
 
+def read_lock(path, expected_archive):
+    """Check all lock bytes for this edition, including provenance outside the bundle."""
+    raw = binary(path)
+    if expected_archive == PUBLISHED_ARCHIVE:
+        need(digest(raw) == PUBLISHED_LOCK, "Published blind lock changed")
+    return raw
+
+
 def reproduce(bundle, expected, lock_path, *, output=None, compare=None):
     ids = design.item_ids(design.read(design.PUBLIC))
-    lock = decode(binary(lock_path))
+    lock = decode(read_lock(lock_path, expected))
     outputs, detail = rebuild(unpack(bundle, expected, members(ids)), lock)
     if compare is not None:
         for name, text in outputs.items():

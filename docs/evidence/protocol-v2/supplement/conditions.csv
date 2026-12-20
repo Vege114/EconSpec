@@ -1,0 +1,10 @@
+system,eligibility,n,prior_met,independent_first_failed,theorem_first_failed,passed
+S1,all,240,0,0,0,0
+S1,eligible,20,0,0,0,0
+S1,ineligible,220,0,0,0,0
+S2,all,240,1,0,0,1
+S2,eligible,20,0,0,0,0
+S2,ineligible,220,1,0,0,1
+pooled,all,480,1,0,0,1
+pooled,eligible,40,0,0,0,0
+pooled,ineligible,440,1,0,0,1

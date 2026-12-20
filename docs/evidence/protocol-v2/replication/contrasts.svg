@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="614" viewBox="0 0 1120 614" role="img" aria-labelledby="title desc">
+<title id="title">完整题首次通过率差异</title>
+<desc id="desc">按 24 个题族等权计算，单位为百分点。负值表示左侧方法通过率更低。唯一主比较为合并的 B 减 A。</desc>
+<rect width="1120" height="614" fill="#fff"/>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#172d3e">
+<text x="32" y="43" font-size="25" font-weight="bold">完整题首次通过率差异</text>
+<text x="32" y="74" font-size="16">两系统按题配对，24 个题族等权。负数表示左侧方法通过率更低。</text>
+<rect x="18" y="125" width="1084" height="42" fill="#e6f3f2"/>
+<g font-size="15" fill="#435667">
+<text x="32" y="111">比较</text><text x="98" y="111">系统</text>
+<text x="823" y="111">差异与近似 95% 区间（百分点）</text>
+<line x1="185.0" y1="122" x2="185.0" y2="533" stroke="#d2dade"/>
+<text x="185.0" y="111" text-anchor="middle">-100</text>
+<line x1="299.0" y1="122" x2="299.0" y2="533" stroke="#d2dade"/>
+<text x="299.0" y="111" text-anchor="middle">-80</text>
+<line x1="413.0" y1="122" x2="413.0" y2="533" stroke="#d2dade"/>
+<text x="413.0" y="111" text-anchor="middle">-60</text>
+<line x1="527.0" y1="122" x2="527.0" y2="533" stroke="#d2dade"/>
+<text x="527.0" y="111" text-anchor="middle">-40</text>
+<line x1="641.0" y1="122" x2="641.0" y2="533" stroke="#d2dade"/>
+<text x="641.0" y="111" text-anchor="middle">-20</text>
+<line x1="755.0" y1="122" x2="755.0" y2="533" stroke="#708394"/>
+<text x="755.0" y="111" text-anchor="middle">0</text>
+</g>
+<g font-size="17" fill="#00655d" font-weight="bold">
+<text x="32" y="152">B−A</text>
+<text x="98" y="152">合并</text>
+<text x="823" y="152">-68.96</text>
+<text x="910" y="152">[-77.54, -60.38]</text>
+<path d="M313.02364 146H410.85136M313.02364 140v12M410.85136 140v12" stroke="#00655d" stroke-width="2" fill="none"/>
+<circle cx="361.93750" cy="146" r="5"/>
+</g>
+<g font-size="17" fill="#24465d" font-weight="normal">
+<text x="32" y="194">B−A</text>
+<text x="98" y="194">S1</text>
+<text x="823" y="194">-65.00</text>
+<text x="910" y="194">[-74.80, -55.20]</text>
+<path d="M328.61378 188H440.38622M328.61378 182v12M440.38622 182v12" stroke="#24465d" stroke-width="2" fill="none"/>
+<circle cx="384.50000" cy="188" r="5"/>
+</g>
+<g font-size="17" fill="#24465d" font-weight="normal">
+<text x="32" y="236">B−A</text>
+<text x="98" y="236">S2</text>
+<text x="823" y="236">-72.92</text>
+<text x="910" y="236">[-81.94, -63.90]</text>
+<path d="M287.95851 230H390.79149M287.95851 224v12M390.79149 224v12" stroke="#24465d" stroke-width="2" fill="none"/>
+<circle cx="339.37500" cy="230" r="5"/>
+</g>
+<path d="M24 259h1072" stroke="#c5d2d9"/>
+<g font-size="17" fill="#24465d" font-weight="bold">
+<text x="32" y="294">C−B</text>
+<text x="98" y="294">合并</text>
+<text x="823" y="294">0.00</text>
+<text x="910" y="294">区间未估计</text>
+<circle cx="755.00000" cy="288" r="5"/>
+</g>
+<g font-size="17" fill="#24465d" font-weight="normal">
+<text x="32" y="336">C−B</text>
+<text x="98" y="336">S1</text>
+<text x="823" y="336">0.00</text>
+<text x="910" y="336">区间未估计</text>
+<circle cx="755.00000" cy="330" r="5"/>
+</g>
+<g font-size="17" fill="#24465d" font-weight="normal">
+<text x="32" y="378">C−B</text>
+<text x="98" y="378">S2</text>
+<text x="823" y="378">0.00</text>
+<text x="910" y="378">区间未估计</text>
+<circle cx="755.00000" cy="372" r="5"/>
+</g>
+<path d="M24 401h1072" stroke="#c5d2d9"/>
+<g font-size="17" fill="#24465d" font-weight="bold">
+<text x="32" y="436">C−A</text>
+<text x="98" y="436">合并</text>
+<text x="823" y="436">-68.96</text>
+<text x="910" y="436">[-77.54, -60.38]</text>
+<path d="M313.02364 430H410.85136M313.02364 424v12M410.85136 424v12" stroke="#24465d" stroke-width="2" fill="none"/>
+<circle cx="361.93750" cy="430" r="5"/>
+</g>
+<g font-size="17" fill="#24465d" font-weight="normal">
+<text x="32" y="478">C−A</text>
+<text x="98" y="478">S1</text>
+<text x="823" y="478">-65.00</text>
+<text x="910" y="478">[-74.80, -55.20]</text>
+<path d="M328.61378 472H440.38622M328.61378 466v12M440.38622 466v12" stroke="#24465d" stroke-width="2" fill="none"/>
+<circle cx="384.50000" cy="472" r="5"/>
+</g>
+<g font-size="17" fill="#24465d" font-weight="normal">
+<text x="32" y="520">C−A</text>
+<text x="98" y="520">S2</text>
+<text x="823" y="520">-72.92</text>
+<text x="910" y="520">[-81.94, -63.90]</text>
+<path d="M287.95851 514H390.79149M287.95851 508v12M390.79149 508v12" stroke="#24465d" stroke-width="2" fill="none"/>
+<circle cx="339.37500" cy="514" r="5"/>
+</g>
+<path d="M24 539h1072" stroke="#c5d2d9"/>
+<g font-size="15" fill="#435667">
+<text x="32" y="565">底色标出唯一主比较。A 直接编程，B 声明建模，C 在 B 上增加独立核验与适用证明。</text>
+<text x="32" y="591">C 与 B 的逐族差异均为零，区间未估计。两组各通过一题，题号不同，但同属一个题族。</text>
+</g></g></svg>

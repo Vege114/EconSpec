@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="566" viewBox="0 0 920 566" font-family="sans-serif" fill="#1b3343">
+<title>完整题首次通过率的配对差异及题族置信区间</title>
+<rect width="920" height="566" fill="white"/>
+<text x="32" y="39" font-size="23" font-weight="bold">完整题首次通过率之差</text>
+<text x="32" y="68" font-size="14">单位为百分点，正值表示左侧方法通过率较高。</text>
+<text x="32" y="103">比较</text><text x="112" y="103">系统</text>
+<text x="680" y="103">差异与近似 95% 区间</text>
+<rect x="24" y="118" width="868" height="36" fill="#edf6f3"/>
+<path d="M197 115V489" stroke="#d8e0e4"/>
+<text x="197" y="103" text-anchor="middle">-100</text>
+<path d="M309 115V489" stroke="#d8e0e4"/>
+<text x="309" y="103" text-anchor="middle">-50</text>
+<path d="M421 115V489" stroke="#637887"/>
+<text x="421" y="103" text-anchor="middle">0</text>
+<path d="M533 115V489" stroke="#d8e0e4"/>
+<text x="533" y="103" text-anchor="middle">50</text>
+<path d="M645 115V489" stroke="#d8e0e4"/>
+<text x="645" y="103" text-anchor="middle">100</text>
+<path d="M247.31 136H285.76" stroke="#006c59" stroke-width="3"/>
+<circle cx="266.53" cy="136" r="5" fill="#006c59"/>
+<text x="32" y="141" font-size="15">B-A</text>
+<text x="112" y="141" font-size="15">合并</text>
+<text x="680" y="141" font-size="15">-68.96   [-77.54, -60.38]</text>
+<path d="M253.44 176H297.36" stroke="#335b7b" stroke-width="3"/>
+<circle cx="275.40" cy="176" r="5" fill="#335b7b"/>
+<text x="32" y="181" font-size="15">B-A</text>
+<text x="112" y="181" font-size="15">S1</text>
+<text x="680" y="181" font-size="15">-65.00   [-74.80, -55.20]</text>
+<path d="M237.46 216H277.87" stroke="#335b7b" stroke-width="3"/>
+<circle cx="257.67" cy="216" r="5" fill="#335b7b"/>
+<text x="32" y="221" font-size="15">B-A</text>
+<text x="112" y="221" font-size="15">S2</text>
+<text x="680" y="221" font-size="15">-72.92   [-81.94, -63.90]</text>
+<circle cx="421.00" cy="270" r="5" fill="#335b7b"/>
+<text x="32" y="275" font-size="15">C-B</text>
+<text x="112" y="275" font-size="15">合并</text>
+<text x="680" y="275" font-size="15">+0.00   区间未估计</text>
+<circle cx="421.00" cy="310" r="5" fill="#335b7b"/>
+<text x="32" y="315" font-size="15">C-B</text>
+<text x="112" y="315" font-size="15">S1</text>
+<text x="680" y="315" font-size="15">+0.00   区间未估计</text>
+<circle cx="421.00" cy="350" r="5" fill="#335b7b"/>
+<text x="32" y="355" font-size="15">C-B</text>
+<text x="112" y="355" font-size="15">S2</text>
+<text x="680" y="355" font-size="15">+0.00   区间未估计</text>
+<path d="M247.31 404H285.76" stroke="#335b7b" stroke-width="3"/>
+<circle cx="266.53" cy="404" r="5" fill="#335b7b"/>
+<text x="32" y="409" font-size="15">C-A</text>
+<text x="112" y="409" font-size="15">合并</text>
+<text x="680" y="409" font-size="15">-68.96   [-77.54, -60.38]</text>
+<path d="M253.44 444H297.36" stroke="#335b7b" stroke-width="3"/>
+<circle cx="275.40" cy="444" r="5" fill="#335b7b"/>
+<text x="32" y="449" font-size="15">C-A</text>
+<text x="112" y="449" font-size="15">S1</text>
+<text x="680" y="449" font-size="15">-65.00   [-74.80, -55.20]</text>
+<path d="M237.46 484H277.87" stroke="#335b7b" stroke-width="3"/>
+<circle cx="257.67" cy="484" r="5" fill="#335b7b"/>
+<text x="32" y="489" font-size="15">C-A</text>
+<text x="112" y="489" font-size="15">S2</text>
+<text x="680" y="489" font-size="15">-72.92   [-81.94, -63.90]</text>
+<path d="M32 500H888" stroke="#d8e0e4"/>
+<text x="32" y="524" font-size="14">预定主比较为合并 B−A。24 个题族等权，系统固定。</text>
+<text x="32" y="546" font-size="14">A 直接编程　B 声明建模　C 声明加独立核验及适用的 Lean 检查</text>
+</svg>

@@ -1,0 +1,66 @@
+% !TEX program = xelatex
+\documentclass[UTF8,fontset=fandol,zihao=-4,a4paper,scheme=plain]{ctexart}
+\XeTeXgenerateactualtext=1
+\usepackage[top=25mm,bottom=25.5mm,left=26.5mm,right=26.5mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{amsmath,amssymb,unicode-math,graphicx,booktabs,array,ragged2e}
+\usepackage{needspace,fancyhdr,enumitem,microtype}
+\usepackage{titlesec}
+\usepackage[unicode,breaklinks,bookmarksopen=true,bookmarksnumbered=false,bookmarksdepth=2]{hyperref}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Numbers=Lining]
+\setsansfont{texgyreheros}[Scale=.96,Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{lmmonolt10-regular.otf}[Scale=.89]
+\setmathfont{STIXTwoMath-Regular.otf}
+\definecolor{Ink}{HTML}{172C34}
+\definecolor{Emphasis}{HTML}{075D5A}
+\definecolor{Mark}{HTML}{A04425}
+\definecolor{Aside}{HTML}{466064}
+\definecolor{Hairline}{HTML}{A8BEC1}
+\definecolor{Mist}{HTML}{F0F5F4}
+\hypersetup{pdftitle={@@TITLE@@},pdfauthor={EconSpec},pdfsubject={AI 经济建模的配对试验与复算},colorlinks=true,urlcolor=Emphasis,linkcolor=Emphasis}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrule}{\color{Hairline}\hrule width\headwidth height.5pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\minor}[1]{{\sffamily\fontsize{9.1pt}{12pt}\selectfont\color{Aside}#1}}
+\fancyhead[L]{\minor{\textbf{\color{Emphasis}EconSpec}\enspace / \enspace 研究方法}}
+\fancyhead[R]{\minor{经济建模 \enspace · \enspace 配对试验}}
+\fancyfoot[L]{\minor{\href{@@ROOT@@/}{EconSpec}\enspace / \enspace 工作论文 \quad @@DATE@@}}
+\fancyfoot[R]{\minor{\textbf{\thepage} \hspace{.3em}/\hspace{.3em} \pageref*{LastPage}}}
+\renewcommand{\baselinestretch}{1.14}
+\setlength{\parskip}{.34em plus .06em minus .04em}
+\setlength{\parindent}{1.96em}
+\setlength{\abovedisplayskip}{.6em}
+\setlength{\belowdisplayskip}{.6em}
+\setcounter{secnumdepth}{-1}
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\fontsize{16.2pt}{23pt}\selectfont}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{Emphasis}\fontsize{12.3pt}{18pt}\selectfont}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.45em plus .2em minus .1em}{.42em}
+\titlespacing*{\subsection}{0pt}{.98em plus .15em minus .08em}{.21em}
+\newcommand{\tightlist}{\setlength{\itemsep}{.15em}\setlength{\parskip}{0pt}}
+\newcommand{\tablehead}[1]{\leavevmode\textcolor{Emphasis}{\textbf{#1}}}
+\newcommand{\paperFigCaption}[1]{\raggedright\noindent\minor{#1}\par}
+\newcommand{\fig}[3]{\par\smallskip\noindent\begin{minipage}{\linewidth}
+  \centering\ifnum#2=3 \def\figwidth{.89\linewidth}\else\def\figwidth{\linewidth}\fi
+  \includegraphics[width=\figwidth]{#1}\par\vspace{4pt}
+  \paperFigCaption{\textbf{\color{Emphasis}图 #2}\quad #3}
+  \end{minipage}\par\smallskip}
+\newcommand{\paperstart}{\pdfbookmark[1]{@@TITLE@@}{title}
+{\noindent\color{Emphasis}\rule{2.7em}{2.25pt}}\par
+{\noindent\bfseries\sffamily\fontsize{21.8pt}{31pt}\selectfont @@DISPLAY@@\par}
+\vspace{.54em}
+\noindent\minor{@@TAG@@}\par
+\medskip\hrule height .6pt\medskip}
+\newcommand{\abstractstart}{\pdfbookmark[1]{摘要}{abstract}\begingroup\fontsize{10.8pt}{16.7pt}\selectfont
+\setlength{\parindent}{0pt}\noindent\textbf{\color{Emphasis}摘要}\quad}
+\newcommand{\abstractend}{\par\endgroup\medskip{\color{Hairline}\hrule height .7pt}}
+\setlist{leftmargin=2em}
+\setlength\emergencystretch{1.8em}
+\widowpenalty=9000
+\clubpenalty=9000
+\raggedbottom
+\begin{document}
+\color{Ink}
+\paperstart

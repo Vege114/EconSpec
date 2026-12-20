@@ -1,0 +1,11 @@
+{
+  "attempts": 3873,
+  "runs": 2160,
+  "statuses": {
+    "automatic_pass": 460,
+    "failed": 831,
+    "invalid": 98,
+    "no_submission": 32,
+    "not_applicable": 739
+  }
+}

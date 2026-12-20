@@ -1,6 +1,6 @@
 # EconSpec
 
-[下载 v3.0.0](https://github.com/Vege114/EconSpec/archive/refs/tags/v3.0.0.zip) · [English](README.en.md) · [使用手册](docs/guide.md) · [更新记录](CHANGELOG.md)
+[下载 v3.0.1](https://github.com/Vege114/EconSpec/archive/refs/tags/v3.0.1.zip) · [English](README.en.md) · [使用手册](docs/guide.md) · [更新记录](CHANGELOG.md)
 
 **EconSpec 的初衷，是让研究者只需提出一个经济学问题，就能借助 AI 自动建立一般均衡模型。** 目前，EconSpec 已能从家庭和企业的目标与约束出发，自动推导均衡条件、求解模型，并保存模型设定和结果，供他人独立复算。
 
@@ -22,11 +22,11 @@
 
 **旅游节的空车返站补贴会让乘客受益吗？** [冻结引擎后的新题](docs/shuttle.md)从假设确认一直走到独立求解。先看[五组对照](docs/evidence/v3.0/effects.svg)，再看[补充探索中出现反转的四个点](docs/evidence/v3.0/exploration/signs.svg)。下载源码后打开 `docs/evidence/v3.0/index.html`，可离线切换对照，或用[研究包](docs/portable-study.md)复算。
 
-[方法论文工作稿](docs/methods-paper.md)报告先导试验和第二轮配对设计，附[技术附录](docs/methods-appendix.md)。正式试验进度见[路线图](ROADMAP.md#econspec-方法论文)。
+**给 AI 一套建模工具，能提高首次交付的通过率吗？** 两套 AI 系统作答 360 道新题，共 2,160 个会话。在条件完整题上，每种方法各有 480 次交付机会。直接编程通过 332 次，使用冻结版 EconSpec 和增加独立核验的两组各通过 1 次。多数失败涉及工具使用和交付要求。详见[工作论文](docs/methods-paper.md)、[PDF](docs/evidence/protocol-v2/working-paper.pdf)、[逐题查看页](docs/evidence/protocol-v2/reader.html)和[匿名复算资料](docs/evidence/protocol-v2/README.md)。盲评与独立复算由同机不同 AI 会话承担。
 
 如果政府今天宣布三期后开始补贴研发，今天的研发投入就会改变吗？补贴退出后，影响能持续多久？
 
-[下载并解压项目](https://github.com/Vege114/EconSpec/archive/refs/tags/v3.0.0.zip)，打开 `docs → evidence → v2.0 → knowledge_growth` 文件夹，双击 **`index.html`**。这份报告可以离线阅读，无需安装任何软件包。旁边的 `paths.csv` 是逐期数据，`comparison.csv` 汇总了六种情景。
+[下载并解压项目](https://github.com/Vege114/EconSpec/archive/refs/tags/v3.0.1.zip)，打开 `docs → evidence → v2.0 → knowledge_growth` 文件夹，双击 **`index.html`**。这份报告可以离线阅读，无需安装任何软件包。旁边的 `paths.csv` 是逐期数据，`comparison.csv` 汇总了六种情景。
 
 这个例子里，政府从第 3 期到第 6 期补贴研发算力支出的 25%，每期向家庭征收定额税来支付补贴。所有人从第 0 期就知道这项安排。
 

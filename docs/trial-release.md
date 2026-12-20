@@ -6,9 +6,14 @@
 
 ## 读者怎样复核
 
-正式材料揭盲后，从独立发布记录取得复算包 `BUNDLE` 的 SHA-256、揭盲前已经公开的 `LOCK` 文件和论文图表目录 `EXHIBITS`。在该版本的仓库根目录运行以下命令，输出目录必须是新路径。
+[本轮已公开的复算资料](evidence/protocol-v2/README.md)给出文件位置、盲锁和复算包的 SHA-256、读取单题的完整示例。本轮发布入口还会在读取锁时核对锁文件的原始字节。以下示例使用 POSIX shell，在仓库根目录执行，输出目录必须是新路径。
 
 ```sh
+E=docs/evidence/protocol-v2
+BUNDLE="$E/replication.zip"
+BUNDLE_SHA=c190da2316e8b04228dcfa58004b33f9fa129d5dd151d7ef48d976e2440a2959
+LOCK="$E/blind-lock.json"
+EXHIBITS="$E/exhibits"
 python3 -I -S -B tools/trial_release.py "$BUNDLE" --sha256 "$BUNDLE_SHA" \
   --lock "$LOCK" --compare "$EXHIBITS" --output rebuilt
 ```

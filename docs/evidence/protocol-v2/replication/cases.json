@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "claims": 60,
+    "counterexample_items": 10,
+    "disputed_claims": 10,
+    "disputed_values": 44,
+    "values": 320
+  },
+  "families": {
+    "c06": 10,
+    "c07": 10,
+    "c14": 10,
+    "i11": 5,
+    "u05": 5
+  },
+  "max_absolute_error": "5.00000000E-15"
+}

@@ -2,3 +2,11 @@
 docs/evidence/** text=auto eol=lf
 docs/evidence/v3.0/audit/*.csv -text whitespace=cr-at-eol
 docs/evidence/v3.0/**/*.zip binary
+docs/evidence/protocol-v2/*.zip binary
+docs/evidence/protocol-v2/*.pdf binary
+tools/protocol_v2.py text eol=lf
+tools/trial_*.py text eol=lf
+docs/trial-ballots.md text eol=lf
+docs/protocol-v2.md text eol=lf
+# Retain the independent reviewers' scripts, including the original file endings.
+docs/evidence/protocol-v2/replication/**/*.py whitespace=-blank-at-eof

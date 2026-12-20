@@ -1,0 +1,96 @@
+{
+  "actions": {
+    "cells": 594,
+    "max_absolute_difference": {},
+    "rows": 27
+  },
+  "coverage": {
+    "cells": 81,
+    "max_absolute_difference": {},
+    "rows": 9
+  },
+  "discordance": {
+    "cells": 351,
+    "max_absolute_difference": {},
+    "rows": 27
+  },
+  "examples": {
+    "labels": 10,
+    "populated": 6
+  },
+  "failures": {
+    "cells": 459,
+    "max_absolute_difference": {},
+    "rows": 27
+  },
+  "families": {
+    "cells": 864,
+    "max_absolute_difference": {},
+    "rows": 144
+  },
+  "independent_svg": {
+    "max_pixel_error": 4.967399604538514e-06,
+    "rows": 9,
+    "x_coordinates": 21
+  },
+  "main": {
+    "cells": 1053,
+    "max_absolute_difference": {},
+    "rows": 27
+  },
+  "paired": {
+    "cells": 243,
+    "max_absolute_difference": {
+      "ci95_high": 8.410494523047873e-13,
+      "ci95_low": 8.410494523047873e-13,
+      "difference": 1.3877787807814457e-17,
+      "loo_max": 1.1102230246251565e-16,
+      "loo_min": 1.1102230246251565e-16
+    },
+    "rows": 27
+  },
+  "registered_svg": {
+    "max_pixel_error": 0.0043783905551606495,
+    "rows": 9,
+    "x_coordinates": 21
+  },
+  "review-agreement": {
+    "cells": 60,
+    "max_absolute_difference": {},
+    "rows": 6
+  },
+  "review-coverage": {
+    "cells": 11,
+    "max_absolute_difference": {},
+    "rows": 1
+  },
+  "review-guesses": {
+    "cells": 30,
+    "max_absolute_difference": {},
+    "rows": 3
+  },
+  "revision": {
+    "by_stratum": {
+      "complete": 22,
+      "incomplete": 38,
+      "unsupported": 25
+    },
+    "first_stage_differences": 302,
+    "passed_differences": 85
+  },
+  "sensitivity": {
+    "cells": 351,
+    "max_absolute_difference": {
+      "ci95_high": 8.410494523047873e-13,
+      "ci95_low": 8.410494523047873e-13,
+      "difference": 1.3877787807814457e-17,
+      "original_difference": 1.3877787807814457e-17
+    },
+    "rows": 27
+  },
+  "sessions": {
+    "cells": 66960,
+    "max_absolute_difference": {},
+    "rows": 2160
+  }
+}

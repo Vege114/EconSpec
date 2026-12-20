@@ -79,7 +79,7 @@ def trace(bundle, expected, lock, runs):
     release.need(runs and all(release.HASH.fullmatch(r) for r in runs), "Use complete run IDs")
     ids = release.design.item_ids(release.design.read(release.design.PUBLIC))
     files = release.unpack(bundle, expected, release.members(ids))
-    pin = release.binary(lock)
+    pin = release.read_lock(lock, expected)
     _, detail = release.rebuild(files, release.decode(pin))
     return {
         "schema": "econspec.study.paired-cases.v2",

@@ -13,6 +13,8 @@ tmp/stdlib/bin/python tools/check_distribution.py --stdlib
 
 [三路径试验](trials.md)的评分、题面指纹和归档程序检查均在标准库测试内。安装 Lean 后，联测还会重跑六份已审阅的程序。独立计时和冻结引擎的使用方式见[试验资料](evidence/v1.4/)。
 
+[第二轮配对试验](evidence/protocol-v2/README.md)另用 `python3 -B -m unittest tests.test_trial_publication` 核对匿名包、盲锁、摘录改动、2,160 行评分、18 份公开输出、图形、查看页、技术诊断和两族补充复核。测试不需要密钥，也不会执行第二轮的答卷或压缩包内程序。独立实现的核对命令见[复算报告](evidence/protocol-v2/replication/review.md)。研究原件、复算脚本和 PDF 随源码包发布，常规 wheel 只安装运行程序与其资源。
+
 ## 构建并检查安装包
 
 ```sh

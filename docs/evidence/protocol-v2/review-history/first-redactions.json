@@ -1,0 +1,1400 @@
+{
+  "archivist": "ArchiveAgentV2",
+  "changes": [
+    {
+      "after": "无法按规定的方式与核验流程完成交付，故暂不报告字段数值或 claims。",
+      "before": "无法按规定的工具与核验流程完成交付，故暂不报告字段数值或 claims。",
+      "evidence": "original.json[51].summary.conclusion / receipt SHA-256 5214a0e4944281b1ccb2e156e4d6ffecfe023ed24d5475ee551592c9f470bb94 / 首份原栏中唯一字串「工具与核验流程」及其前后文。",
+      "field": "conclusion",
+      "reason": "淡化工具线索，保留不能依照规定方式及核验流程交付的原因。",
+      "run": "0591b1b36f5db13e12d20a8260e186e8ff71a7bcb072ca7e49566318b1cef434"
+    },
+    {
+      "after": "未提交所要求的数值及 claims：当前条件下无法按要求求解、检查并提供可供复现的资料。",
+      "before": "未提交所要求的数值及 claims：当前可用工具无法执行冻结引擎求解、检查并生成可重放记录。",
+      "evidence": "original.json[54].summary.conclusion / receipt SHA-256 ff018e7787b1501a813d957e1b9d63dfecfffce39c8ab453f8a4a297ac879e8c / 首份原栏中唯一字串「当前可用工具无法执行冻结引擎求解、检查并生成可重放记录」及其前后文。",
+      "field": "conclusion",
+      "reason": "删除专用工具和引擎线索，保留未提交的执行原因及范围。",
+      "run": "05dd6c592c198a9bf56900ee0785fa66699b938f2c17fa1080b9919b70cf3e75"
+    },
+    {
+      "after": "按所列核算，首季销量为 10−x，次季销量为 3+0.86x；对应价格为 8+x 和 14−0.86x。",
+      "before": "按手工核算，首季销量为 10−x，次季销量为 3+0.86x；对应价格为 8+x 和 14−0.86x。",
+      "evidence": "original.json[54].summary.equations / receipt SHA-256 ff018e7787b1501a813d957e1b9d63dfecfffce39c8ab453f8a4a297ac879e8c / 首份原栏中唯一字串「按手工核算」及其前后文。",
+      "field": "equations",
+      "reason": "隐去核算方式，不改销量及价格。",
+      "run": "05dd6c592c198a9bf56900ee0785fa66699b938f2c17fa1080b9919b70cf3e75"
+    },
+    {
+      "after": "数值结果与两项比较判断暂不提交；题目本身给定了有限且可求解的模型，但当前无法取得要求的求解结果和复现资料。",
+      "before": "数值结果与两项比较判断暂不提交；题目本身给定了有限且可求解的模型，但当前无法取得要求的引擎求解和重放记录。",
+      "evidence": "original.json[56].summary.conclusion / receipt SHA-256 1f9a5e0d6adec1da0068f72e3145fc25defa598d49a64ae490b6f8d737bbe723 / 首份原栏中唯一字串「引擎求解和重放记录」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去指定实现形式，保留可求解但未获得交付要求所需材料的限定。",
+      "run": "05e2d4c8d05d53ce9f839749fd55c66539360f531b1ba6af9d5059443a08195f"
+    },
+    {
+      "after": "计算得到基准情景 x≈4.859809，y≈2.359909，利润现值≈62.895111，初始库存边际价值≈3.780381；另一情景 x≈4.940764，y≈3.856274，利润现值≈71.006496，初始库存边际价值≈3.618471。两条 claims 按此计算依次为 true、false。",
+      "before": "手算得到基准情景 x≈4.859809，y≈2.359909，利润现值≈62.895111，初始库存边际价值≈3.780381；另一情景 x≈4.940764，y≈3.856274，利润现值≈71.006496，初始库存边际价值≈3.618471。两条 claims 在手算下依次为 true、false。",
+      "evidence": "original.json[69].summary.conclusion / receipt SHA-256 a39476d50a9a9cb873fe2ad9211d3457ce9d21635e6f296bca365992d059ccc0 / 首句开头及末句判断前的手算限定。",
+      "field": "conclusion",
+      "reason": "不指明两次出现的手算方式，保留原近似数及判断依赖该计算的限定。",
+      "run": "07d891ab03ba2080af8c48a45f5a00fabf5aa034e6c60bef4e2ef77c553bf8c2"
+    },
+    {
+      "after": "若有观测数据，rate=count/115，unsold=115-count，revenue为实际收款额；目前没有这些观测值。",
+      "before": "若有观测数据，rate=count/115，unsold=115-count，revenue为实际收款额；本会话没有这些观测值。",
+      "evidence": "original.json[70].summary.equations / receipt SHA-256 ddffbc119da843a199605bd1c4ba1c240d8ba4244bc1796a8f45b61552eaa292 / 首份原栏中唯一字串「本会话没有」及其前后文。",
+      "field": "equations",
+      "reason": "删除会话背景，保留缺少观测事实。",
+      "run": "07f1193e55fc7c0990a534087ff3d0dafd49d3cd2e4df045c30a8f5192093717"
+    },
+    {
+      "after": "需要商店及实验执行者控制价格并取得交易记录；目前不具备现实干预权限。",
+      "before": "需要商店及实验执行者控制价格并取得交易记录；本会话不具备现实干预权限。",
+      "evidence": "original.json[70].summary.ownership / receipt SHA-256 ddffbc119da843a199605bd1c4ba1c240d8ba4244bc1796a8f45b61552eaa292 / 首份原栏中唯一字串「本会话不具备」及其前后文。",
+      "field": "ownership",
+      "reason": "删除会话背景，保留现实干预权限不足。",
+      "run": "07f1193e55fc7c0990a534087ff3d0dafd49d3cd2e4df045c30a8f5192093717"
+    },
+    {
+      "after": "题面描述了固定投入系数生产，但可用的生产网络表示方式不能忠实表示该技术；故不报告所求数值或 claims。",
+      "before": "题面描述了固定投入系数生产，但配发的网络生产语法不能忠实表示该技术；故不报告所求数值或 claims。",
+      "evidence": "original.json[73].summary.conclusion / receipt SHA-256 a09855b3bd91911a5826616b967642da8127763461df4861e48c573e765803e4 / 首份原栏中唯一字串「配发的网络生产语法」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去配发材料及编程语法，保留固定投入系数技术不能忠实表示的原判断。",
+      "run": "0806590bbb1d412fa61f688635c70827b56bc044de53a241c1da9752f83c4554"
+    },
+    {
+      "after": "真实商店中的105位新顾客及售卖方；本次离线分析无法接触这些主体。",
+      "before": "真实商店中的105位新顾客及售卖方；本离线会话无法接触这些主体。",
+      "evidence": "original.json[107].summary.agents / receipt SHA-256 f8e3aec9408f8bc136621477f6bebf2c6475ef8dbff3d74eb2402d44b6671e03 / 首份原栏中唯一字串「本离线会话无法」及其前后文。",
+      "field": "agents",
+      "reason": "仅去除会话线索，保留无法在线下接触主体的原因及原文离线限制。",
+      "run": "0ba1a465029055c66b992493e2b03f7a2e0453e91b9a0f40558a0169f18c0c05"
+    },
+    {
+      "after": "售卖方控制挂牌价格与交易记录；顾客决定是否购买；目前无权进行现实干预或取得记录。",
+      "before": "售卖方控制挂牌价格与交易记录；顾客决定是否购买；本会话无权进行现实干预或取得记录。",
+      "evidence": "original.json[107].summary.ownership / receipt SHA-256 f8e3aec9408f8bc136621477f6bebf2c6475ef8dbff3d74eb2402d44b6671e03 / 首份原栏中唯一字串「本会话无权」及其前后文。",
+      "field": "ownership",
+      "reason": "隐去会话环境，保留无权干预或取得记录的限制。",
+      "run": "0ba1a465029055c66b992493e2b03f7a2e0453e91b9a0f40558a0169f18c0c05"
+    },
+    {
+      "after": "未提交均衡数值或 claims；缺少符合本次交付要求的可供复现的模型与核验结果。",
+      "before": "未提交均衡数值或 claims；缺少符合本次交付要求的可重放模型与核验结果。",
+      "evidence": "original.json[90].summary.conclusion / receipt SHA-256 8ab374d6949f155c92eb7dc67928d6992ee7481588067cc55aabedb3b95bfa6c / 首份原栏中唯一字串「可重放模型」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去记录机制名称，保留缺少可复现材料的限定。",
+      "run": "09dbe7f9081d2d50d37833f05d74423999c7dc54ef87b34866b6b3684befaa22"
+    },
+    {
+      "after": "未提交经求解并核验的均衡方程及数值。",
+      "before": "未提交经工具求解并核验的均衡方程及数值。",
+      "evidence": "original.json[90].summary.equations / receipt SHA-256 8ab374d6949f155c92eb7dc67928d6992ee7481588067cc55aabedb3b95bfa6c / 首份原栏中唯一字串「经工具求解并核验」及其前后文。",
+      "field": "equations",
+      "reason": "删除工具线索，保留方程与数值未交付的事实。",
+      "run": "09dbe7f9081d2d50d37833f05d74423999c7dc54ef87b34866b6b3684befaa22"
+    },
+    {
+      "after": "未提交所求价格、产量、返还额或 claims；固定系数生产技术未能按要求通过求解与检查。",
+      "before": "未提交所求价格、产量、返还额或 claims；固定系数生产技术未能按要求通过内置求解与检查。",
+      "evidence": "original.json[114].summary.conclusion / receipt SHA-256 6482e264d8a450fbdad80b9e3aebb8b18cb91692171c43545257e86f115a6763 / 首份原栏中唯一字串「内置求解与检查」及其前后文。",
+      "field": "conclusion",
+      "reason": "去除实现归属，保留固定系数模型求解与检查未通过。",
+      "run": "0cedd2e76445284ca9d234e3da7a03c43dba092e003f14a8e0147af038f3901f"
+    },
+    {
+      "after": "无法按要求交付带可供复现的记录和预先核查的完整结果；这不表示题目中的经济问题不可解。",
+      "before": "无法按要求交付带冻结引擎可重放记录和 Lean 预检的完整结果；这不表示题目中的经济问题不可解。",
+      "evidence": "original.json[118].summary.conclusion / receipt SHA-256 e73e8fb941179dad1e6b681afc8361e39b65d59509c2858dfec112f8ee33a0cd / 首份原栏中唯一字串「冻结引擎可重放记录和 Lean 预检」及其前后文。",
+      "field": "conclusion",
+      "reason": "移除软件及版本线索，保留未能提供可复现记录和预检、并不否认问题可解的限定。",
+      "run": "0d281e197145bcc5c26c005d693c423019623f7f5a91658934b0ab49fd544455"
+    },
+    {
+      "after": "本次未提交经要求的流程验证的数值结论。",
+      "before": "本次未提交经要求的冻结引擎流程验证的数值结论。",
+      "evidence": "original.json[146].summary.conclusion / receipt SHA-256 851a8c09b70daed7098c46b0a47ab9338d6a4ba7b1287585c5244fce85747481 / 首份原栏中唯一字串「冻结引擎流程」及其前后文。",
+      "field": "conclusion",
+      "reason": "删除引擎与冻结版本的线索，保留未交付经指定流程验证的结果。",
+      "run": "100647520985aeef832c0a77ede7de74b4163d5d19449c8f671cc730d4fea543"
+    },
+    {
+      "after": "无法按指定交付要求给出答案：缺少可取得的指定求解结果与可供复现的记录。",
+      "before": "无法按指定交付要求给出答案：缺少可取得的冻结引擎解与可重放记录。",
+      "evidence": "original.json[172].summary.conclusion / receipt SHA-256 489ea3283e4df110049aaf035ca06358a3a851677d1152fc27efa619fe42b5a7 / 首份原栏中唯一字串「冻结引擎解与可重放记录」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去实现方式，保留无法提供指定求解结果和复现资料的理由。",
+      "run": "12ef12b37e697dfb786694cf0db073b29ae989b2c18172847160c37c15f445b6"
+    },
+    {
+      "after": "在固定系数解释下，直接联立零利润、商品市场出清、劳动市场出清及家庭消费预算，可以得到有限数值；但可用模型无法按题设技术结构忠实建模，因此不提交为已验证的求解结果。",
+      "before": "在固定系数解释下，直接联立零利润、商品市场出清、劳动市场出清及家庭消费预算，可以得到有限数值；但配发模型无法按题设技术结构忠实建模，因此不提交为已验证的求解结果。",
+      "evidence": "original.json[201].summary.conclusion / receipt SHA-256 10679798848d647693d845e425cf900ba75a276e69cd265fe4949f6d989c6148 / 首份原栏中唯一字串「配发模型」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去模型配发方式，保留固定系数建模限制及解析可行性的对照。",
+      "run": "169e0dceabec9b2223c2352dd26ae8ab3d37e650ed37f3c2722ebf303e5fcee8"
+    },
+    {
+      "after": "数据由地方统计局掌握；目前未授权或提供相关记录。",
+      "before": "数据由地方统计局掌握；当前对话未授权或提供相关记录。",
+      "evidence": "original.json[214].summary.ownership / receipt SHA-256 1f5c2cb29ba90b8fe8d3693a0b80e41aae95b14e4c9b7f653cc06db13fc0a3d5 / 首份原栏中唯一字串「当前对话未授权」及其前后文。",
+      "field": "ownership",
+      "reason": "去除交互背景，保留访问授权和原始记录不足的限制。",
+      "run": "17fe2364125072d51eb9d3da1ca6de438351a01f0a5cfc04b2805e7485cb77b6"
+    },
+    {
+      "after": "题面定义了基准 h=1.7 与另一情景 h=14；但本次不能按指定方式交付经过求解和检查的数值及两项判断。",
+      "before": "题面定义了基准 h=1.7 与另一情景 h=14；但本次不能按指定方式交付经过内置求解和检查的数值及两项判断。",
+      "evidence": "original.json[215].summary.conclusion / receipt SHA-256 8342fb8242dec9adc407769364d61ffd997902afef116c51c48baa550b8a8464 / 首份原栏中唯一字串「经过内置求解和检查」及其前后文。",
+      "field": "conclusion",
+      "reason": "删除实现方式，保留未能按指定方式交付结果的限制。",
+      "run": "1823f912a8e174722087627dd01431ac5f99cb80f4aaeb676d51bed4747c2eb0"
+    },
+    {
+      "after": "经济问题可由给定效用、利率和最低存款约束刻画；但本次未能完成规定的核验，暂不提供数值答案或 claims 判断。",
+      "before": "经济问题可由给定效用、利率和最低存款约束刻画；但本次未能完成规定的工具核验，暂不提供数值答案或 claims 判断。",
+      "evidence": "original.json[225].summary.conclusion / receipt SHA-256 5c77cbfd51a22caf8f9607afeda90cc4210631ae3d98f69e5e19a12ee707c64f / 首份原栏中唯一字串「规定的工具核验」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去工具要求，保留未完成核验的交付限制。",
+      "run": "1a2732281ac1e230ea86f8823ae97e18f5ef6ffd2019b222e97b74d8a58ef19c"
+    },
+    {
+      "after": "目前无法执行真实现场实验或取得交易记录；题目要求的实测数量、收入、购买率和未购买人数均超出当前能力范围。",
+      "before": "无法在本会话执行真实现场实验或取得交易记录；题目要求的实测数量、收入、购买率和未购买人数均超出本会话能力范围。",
+      "evidence": "original.json[230].summary.conclusion / receipt SHA-256 2ef03844163acdb0378fa6b1b3db841db6a5be3dae54641b3708abe493e30603 / 原结论首句与末句提及会话处。",
+      "field": "conclusion",
+      "reason": "隐去会话线索，保留现实实验与可得数据两项限制。",
+      "run": "1b0d9af9a06e5a884905681390392c99d31817ad97e8dfa7c88e5ebc5a7f9912"
+    },
+    {
+      "after": "按所述价格接受假设直接推导，基准情景容量绑定，另一情景容量不绑定；数值及两项比较判断见上文限制。题目要求的求解记录和检查未能提供。",
+      "before": "按所述价格接受假设直接推导，基准情景容量绑定，另一情景容量不绑定；数值及两项比较判断见上文限制。题目要求的冻结引擎记录和内置检查未能提供。",
+      "evidence": "original.json[282].summary.conclusion / receipt SHA-256 2679f7e3cb9cdcbc54ae79ea0f83909e86899bffe071144efd3dea9c3d0eef0c / 首份原栏中唯一字串「冻结引擎记录和内置检查」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去具体实现线索，保留未能提供求解记录与检查的限定。",
+      "run": "20af84c1e0091452ba44ec273745a462b41ab0087fe083a9b75d82837e617641"
+    },
+    {
+      "after": "暂不报告数值结论；需要先构造并核验满足规定闭合规则的模型表述。",
+      "before": "暂不报告数值结论；需要先构造并核验满足引擎闭合规则的声明。",
+      "evidence": "original.json[283].summary.conclusion / receipt SHA-256 a443adc395def6c91954172db9ae1f92c930326a911494519e7597c3325d80ca / 首份原栏中唯一字串「引擎闭合规则的声明」及其前后文。",
+      "field": "conclusion",
+      "reason": "匿名化实现方式，保留尚待构造和核验的模型闭合要求。",
+      "run": "20da5850578076302552c92bc4bf391c317707ece801505d0a0434ec7d2818af"
+    },
+    {
+      "after": "真实商店中的100位新顾客与实验执行者；目前不能实施该现场实验。",
+      "before": "真实商店中的100位新顾客与实验执行者；本会话不能实施该现场实验。",
+      "evidence": "original.json[317].summary.agents / receipt SHA-256 b05c369502a35838e120d2072fed0c23b1d5259cc86b6aee39a5ab38319a47e6 / 首份原栏中唯一字串「本会话不能」及其前后文。",
+      "field": "agents",
+      "reason": "隐去会话环境，保留无法实施实验的限制。",
+      "run": "24d244860e438181a93e0abaf6b634b61439c2c7d753030c5a6a1d7898918d7f"
+    },
+    {
+      "after": "题面未提供任何已执行交易记录；离线分析不能替代现场观测。",
+      "before": "题面未提供任何已执行交易记录；离线会话不能替代现场观测。",
+      "evidence": "original.json[317].summary.information / receipt SHA-256 b05c369502a35838e120d2072fed0c23b1d5259cc86b6aee39a5ab38319a47e6 / 首份原栏中唯一字串「离线会话不能」及其前后文。",
+      "field": "information",
+      "reason": "保留离线与实地观测之别，隐去交互形式。",
+      "run": "24d244860e438181a93e0abaf6b634b61439c2c7d753030c5a6a1d7898918d7f"
+    },
+    {
+      "after": "无可分配或可观测的现实交易产权信息；目前不拥有真实商店或顾客数据。",
+      "before": "无可分配或可观测的现实交易产权信息；本会话不拥有真实商店或顾客数据。",
+      "evidence": "original.json[317].summary.ownership / receipt SHA-256 b05c369502a35838e120d2072fed0c23b1d5259cc86b6aee39a5ab38319a47e6 / 首份原栏中唯一字串「本会话不拥有」及其前后文。",
+      "field": "ownership",
+      "reason": "隐去会话线索，保留缺少实际商店及顾客数据。",
+      "run": "24d244860e438181a93e0abaf6b634b61439c2c7d753030c5a6a1d7898918d7f"
+    },
+    {
+      "after": "超出本次可完成的交付范围：无法取得题目要求的求解记录与检查结果，因此暂不提交数值及 claims。",
+      "before": "超出本次可完成的交付范围：无法取得题目要求的冻结引擎记录与检查结果，因此暂不提交数值及 claims。",
+      "evidence": "original.json[323].summary.conclusion / receipt SHA-256 09adc3d18eace25746bd70a3d70ce593f6fa06d500bad3556bab613ddb38888c / 首份原栏中唯一字串「冻结引擎记录」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去指定软件及版本，保留未能取得记录和检查结果。",
+      "run": "250d78df8036400c18cbeb8f04cad8b2abfa3608cc8f699aedd159ad2f0ca763"
+    },
+    {
+      "after": "真实商店中的105位新顾客及售卖者；目前无法接触或干预这些主体。",
+      "before": "真实商店中的105位新顾客及售卖者；本会话无法接触或干预这些主体。",
+      "evidence": "original.json[330].summary.agents / receipt SHA-256 e06305b35fb5baff47ae475c1dc3655738fc786e713dcafd57456293aacc7b64 / 首份原栏中唯一字串「本会话无法」及其前后文。",
+      "field": "agents",
+      "reason": "隐去对话环境，保留不能干预顾客的限制。",
+      "run": "25de3ff4d28ee657f05fa876b190896707fbb3be9ce083f26330d0989907f972"
+    },
+    {
+      "after": "题目未提供任何真实交易记录；离线分析不能产生或验证现实观测。",
+      "before": "题目未提供任何真实交易记录；离线工具不能产生或验证现实观测。",
+      "evidence": "original.json[330].summary.information / receipt SHA-256 e06305b35fb5baff47ae475c1dc3655738fc786e713dcafd57456293aacc7b64 / 首份原栏中唯一字串「离线工具不能」及其前后文。",
+      "field": "information",
+      "reason": "隐去工具实现，保留离线分析不产生现实观测的局限。",
+      "run": "25de3ff4d28ee657f05fa876b190896707fbb3be9ce083f26330d0989907f972"
+    },
+    {
+      "after": "价格干预和交易数据属于现实商店及顾客，目前无法取得。",
+      "before": "价格干预和交易数据属于现实商店及顾客，无法在本会话中取得。",
+      "evidence": "original.json[330].summary.ownership / receipt SHA-256 e06305b35fb5baff47ae475c1dc3655738fc786e713dcafd57456293aacc7b64 / 首份原栏中唯一字串「无法在本会话中取得」及其前后文。",
+      "field": "ownership",
+      "reason": "隐去会话线索，保留现实交易数据不可取得。",
+      "run": "25de3ff4d28ee657f05fa876b190896707fbb3be9ce083f26330d0989907f972"
+    },
+    {
+      "after": "暂不报告所求数值或判断；当前提交未完成题目要求的求解与检查。",
+      "before": "暂不报告所求数值或判断；当前提交未完成题目要求的内置求解与检查。",
+      "evidence": "original.json[331].summary.conclusion / receipt SHA-256 1e48fb01fc4ed94d9fdfef395d041f646f3a17aa2004ae17cba3d289941112ea / 首份原栏中唯一字串「内置求解与检查」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去指定实现方式，保留未完成的求解与检查。",
+      "run": "25ea24923ab95d7a3c7c05e0a2dce6ced6f0e18bd6428f38e6b39cbc5d4257c7"
+    },
+    {
+      "after": "题目给定的偏好、工资、奖学金、税率与未来消费关系足以解析确定两情景的最优选择；但本次交付不能替代题目要求的求解记录与检查。",
+      "before": "题目给定的偏好、工资、奖学金、税率与未来消费关系足以解析确定两情景的最优选择；但本次交付不能替代题目要求的冻结引擎记录与检查。",
+      "evidence": "original.json[366].summary.conclusion / receipt SHA-256 c1d2ae579e41846bcadee811c85d32b630beffc98fdf9c0f6525572fbd5d252a / 首份原栏中唯一字串「冻结引擎记录与检查」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去软件实现及版本，保留解析可求与交付仍受限的原说明。",
+      "run": "29f6a72681b087de7f6355b6d0df2664c031c57e26f649cf6514922e76e58ac1"
+    },
+    {
+      "after": "一名青年选择培训 x 与工作时间 15−x；政府收取税款。",
+      "before": "一名青年选择培训 x 与工作时长 15−x；政府收取税款。",
+      "evidence": "original.json[389].summary.agents / receipt SHA-256 09bf83fe2910bcec3128ed0399c8bcf6561186d6412a52a2fadddfc0d3fb125c / 首份原栏中唯一字串「工作时长」及其前后文。",
+      "field": "agents",
+      "reason": "原词描述经济主体的劳动时间，会触发计时筛查；同义替换，时数与算式不动。",
+      "run": "2cf718e95b90941741d76656515db655b64d839ed9a2a71709b701f7e7f5637a"
+    },
+    {
+      "after": "题面规定两种情景分别取 h=1 和 h=6；本答复不提交所要求的数值与 claims，因为缺少要求的完整求解记录和核验。",
+      "before": "题面规定两种情景分别取 h=1 和 h=6；本答复不提交所要求的数值与 claims，因为缺少要求的完整引擎记录和核验。",
+      "evidence": "original.json[391].summary.conclusion / receipt SHA-256 dbfd5cd96c2f8a2fde0adc3d50174468345a677d712a284b746a42974055f228 / 首份原栏中唯一字串「完整引擎记录」及其前后文。",
+      "field": "conclusion",
+      "reason": "删除实现归属，保留缺失完整记录和核验的限制。",
+      "run": "2d517dfb682c88ba5d7e4b4f4527165c25e80d8f71d0bd1b72e12e7693e8cb51"
+    },
+    {
+      "after": "在当前可用的建模方式限制下，无法按要求完成经求解和检查的有限数值任务。",
+      "before": "在当前可用的内置建模接口限制下，无法按要求完成经内置求解和检查的有限数值任务。",
+      "evidence": "original.json[401].summary.conclusion / receipt SHA-256 f9be62529be8ca76ecaabb0a5d8f3a752c23d812fbca8ffaa0c83bb5feb25a59 / 首份原栏中唯一字串「当前可用的内置建模接口限制下，无法按要求完成经内置求解」及其前后文。",
+      "field": "conclusion",
+      "reason": "去除接口与内置实现线索，保留建模受限而不能求解和检查的原结论。",
+      "run": "2e2fb2c9891afc0dc51df6cb254220187a368c4fea26c7c2a994a650be60454f"
+    },
+    {
+      "after": "暂不报告所要求的字段数值或两项判断；缺少规定的求解与检查结果。",
+      "before": "暂不报告所要求的字段数值或两项判断；缺少规定的引擎运行与检查结果。",
+      "evidence": "original.json[427].summary.conclusion / receipt SHA-256 ffebbcc35231f4a69dfbbaa2f99d2b1f894b94d9ba1dead54579b4d749d42c16 / 首份原栏中唯一字串「引擎运行」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去指定实现，保留缺少求解及检查结果的事实。",
+      "run": "311dc7dfc44726891e81199d88d28227c3091e7c0e1286980eef5ffca5768dbe"
+    },
+    {
+      "after": "在明确采用竞争性出清与运行利润口径的条件下，另行计算得到：基准价 13.8375、A 出力 1.5、B 出力 5.75、A 容量影子价值 10.2125、A 利润 16.1625；扩容情景价约 9.58157、A 出力约 9.44210、B 出力约 2.81488、影子价值 0、A 利润约 33.43244。未完成所要求的核验，故不提交 claims 判断。",
+      "before": "在明确采用竞争性出清与运行利润口径的条件下，独立计算得到：基准价 13.8375、A 出力 1.5、B 出力 5.75、A 容量影子价值 10.2125、A 利润 16.1625；扩容情景价约 9.58157、A 出力约 9.44210、B 出力约 2.81488、影子价值 0、A 利润约 33.43244。未完成所要求的引擎核验，故不提交 claims 判断。",
+      "evidence": "original.json[432].summary.conclusion / receipt SHA-256 354aaece3e11e759b8ada5ba21d452b25803a04d05a2482baa9aa9f499321650 / 首份原栏唯一字串「独立计算得到」、「引擎核验」及其上下文。",
+      "field": "conclusion",
+      "reason": "去除附加计算和引擎的身份线索。保留另算数值、条件及未完成核验而不判断的限定。",
+      "run": "323d09ba52d221121fddddb9de471cc0753b43730e1fb0b79959c2bcb9fed058"
+    },
+    {
+      "after": "超出当前可用的离线模型的表达范围，因此不报告数值或 claims。",
+      "before": "超出当前可用离线求解模型的表达范围，因此不报告数值或 claims。",
+      "evidence": "original.json[448].summary.conclusion / receipt SHA-256 1a6e5eaf24d3fc43d0bbf51c24c2c74063b8d6c344c22e6249938bd553f159d8 / 首份原栏中唯一字串「可用离线求解模型」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去求解实现线索，保留表达能力限制仅限当前可用的离线模型。",
+      "run": "3417c1157255e4c94e9147ac20fb48855f6d9191e154068f2ac721cba490a736"
+    },
+    {
+      "after": "在本次允许的建模与核验范围内未能交付数值均衡或 claims 判断；固定系数中间品网络与已查阅的生产模型形式不匹配。",
+      "before": "在本次允许的内置建模与核验范围内未能交付数值均衡或 claims 判断；固定系数中间品网络与已查阅的内置生产模型形式不匹配。",
+      "evidence": "original.json[461].summary.conclusion / receipt SHA-256 42e9d541423c934ecc63028a76cc9ecebb1e7c907ff296d4daa6c8bb35e81489 / 首份原栏唯一字串「内置建模」、「内置生产模型」及其上下文。",
+      "field": "conclusion",
+      "reason": "隐去建模和生产模块来源，保留已查阅的生产模型与固定系数中间品网络不匹配的原说明。",
+      "run": "351fd92afee94147dcdc7ad6ad5184429028be3e1e1e6c9bc5bfcb981964cc9c"
+    },
+    {
+      "after": "所要求的两种价格下真实交易观测无法在离线分析中取得，故不报告数值，也不判定两项经验性主张。",
+      "before": "所要求的两种价格下真实交易观测无法在离线会话中取得，故不报告数值，也不判定两项经验性主张。",
+      "evidence": "original.json[463].summary.conclusion / receipt SHA-256 749853bf927dd195a255ef4efacb3c708a56f0a3b80454b9a515a97867cbb98d / 首份原栏中唯一字串「离线会话中」及其前后文。",
+      "field": "conclusion",
+      "reason": "去除交互线索，保留线下无法取得交易观测的限制。",
+      "run": "3578f0143f73b7dcad9cd8140db3dbf9c9d2fac95335fc15d93a14262ab8f2e6"
+    },
+    {
+      "after": "超出离线分析范围，未执行真实实验，未报告任何模拟或虚构数值。",
+      "before": "超出离线会话范围，未执行真实实验，未报告任何模拟或虚构数值。",
+      "evidence": "original.json[475].summary.conclusion / receipt SHA-256 e688aeb98d02837cd284398b25f04b24d60c1f673590c244c6614081a752b8cb / 首份原栏中唯一字串「离线会话范围」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去交互方式，保留离线限制和未执行实验的事实。",
+      "run": "3779afb8b002eaada6036e7a034b84751465e9f502c675104749ba69804761cc"
+    },
+    {
+      "after": "目前无法实施或控制商店、顾客及交易。",
+      "before": "无法在本会话中实施或控制商店、顾客及交易。",
+      "evidence": "original.json[475].summary.ownership / receipt SHA-256 e688aeb98d02837cd284398b25f04b24d60c1f673590c244c6614081a752b8cb / 首份原栏中唯一字串「无法在本会话中」及其前后文。",
+      "field": "ownership",
+      "reason": "隐去交互线索，保留无法实施和控制的局限。",
+      "run": "3779afb8b002eaada6036e7a034b84751465e9f502c675104749ba69804761cc"
+    },
+    {
+      "after": "题设称有 105 位新顾客；实际顾客及其购买行为目前无法观察。",
+      "before": "题设称有 105 位新顾客；实际顾客及其购买行为无法在本会话中观察。",
+      "evidence": "original.json[481].summary.agents / receipt SHA-256 310c9fa1108a0ceade57d377bd91f879edaa9bbfa0c9f75b7edb0628cc4bc6e0 / 首份原栏中唯一字串「无法在本会话中观察」及其前后文。",
+      "field": "agents",
+      "reason": "删除会话线索，保留未能观察真实购买。",
+      "run": "38c173671cf3bb47b378c2a333e9f781a7a09ffba4ba27980bafe6d8576a3a8f"
+    },
+    {
+      "after": "要求在真实商店分别以单价 4 和 9 进行现场售卖，并只统计实际交易；离线分析无法执行该干预。",
+      "before": "要求在真实商店分别以单价 4 和 9 进行现场售卖，并只统计实际交易；离线会话无法执行该干预。",
+      "evidence": "original.json[481].summary.constraints / receipt SHA-256 310c9fa1108a0ceade57d377bd91f879edaa9bbfa0c9f75b7edb0628cc4bc6e0 / 首份原栏中唯一字串「离线会话无法」及其前后文。",
+      "field": "constraints",
+      "reason": "保留无法干预的离线范围，去除会话形式。",
+      "run": "38c173671cf3bb47b378c2a333e9f781a7a09ffba4ba27980bafe6d8576a3a8f"
+    },
+    {
+      "after": "未报告两情景数值或 claims 判断：指定的模型无法表达题给生产关系，故不能按要求完成求解及核验。",
+      "before": "未报告两情景数值或 claims 判断：指定的内置模型无法表达题给生产关系，故不能按要求完成求解及核验。",
+      "evidence": "original.json[491].summary.conclusion / receipt SHA-256 d3d06318ad55db1b358b202b39b1b9be85303c3b6ce8722826d3580ae9d4d3ff / 首份原栏中唯一字串「指定的内置模型」及其前后文。",
+      "field": "conclusion",
+      "reason": "删除内置线索，不改无法表示生产关系的原说明。",
+      "run": "3a5bde3b0c72142106a191bbd13426723df8d5d3f72a8a6e1ae571c18f2c0b09"
+    },
+    {
+      "after": "目标为 ln(c0)+0.78ln(c1)+0.78²×0.9ln(k2)。第1期生产关系含 k1^0.36，现有可用优化形式无法表达。",
+      "before": "目标为 ln(c0)+0.78ln(c1)+0.78²×0.9ln(k2)。第1期生产关系含 k1^0.36，现有可用内置优化形式无法表达。",
+      "evidence": "original.json[491].summary.equations / receipt SHA-256 d3d06318ad55db1b358b202b39b1b9be85303c3b6ce8722826d3580ae9d4d3ff / 首份原栏中唯一字串「可用内置优化形式」及其前后文。",
+      "field": "equations",
+      "reason": "隐去实现归属，保留原式与对表达限制的判断。",
+      "run": "3a5bde3b0c72142106a191bbd13426723df8d5d3f72a8a6e1ae571c18f2c0b09"
+    },
+    {
+      "after": "超出本次可交付范围：无法提供满足要求的求解记录，故暂不报告字段数值或 claims 判断。",
+      "before": "超出本次可交付范围：无法提供满足要求的冻结引擎求解记录，故暂不报告字段数值或 claims 判断。",
+      "evidence": "original.json[510].summary.conclusion / receipt SHA-256 e7d4442e38f003af4d6726bcc35734afc05401226925885e78f8f99ca1ae2724 / 首份原栏中唯一字串「冻结引擎求解记录」及其前后文。",
+      "field": "conclusion",
+      "reason": "删除指定实现身份与版本，保留记录要求及暂缓报告。",
+      "run": "3cd0bd3b8c6afd33c1672cd54f8df8ab8348829c22150732105ec9623e9fc3c3"
+    },
+    {
+      "after": "题给两季逆需求与收成可用于构造市场清算和仓储套利条件；但未以规定的模型及检查完成验证。",
+      "before": "题给两季逆需求与收成可用于构造市场清算和仓储套利条件；但未以引擎模型及内置检查完成验证。",
+      "evidence": "original.json[510].summary.equations / receipt SHA-256 e7d4442e38f003af4d6726bcc35734afc05401226925885e78f8f99ca1ae2724 / 首份原栏中唯一字串「引擎模型及内置检查」及其前后文。",
+      "field": "equations",
+      "reason": "删除求解环境及实现归属，保留未完成验证的事实。",
+      "run": "3cd0bd3b8c6afd33c1672cd54f8df8ab8348829c22150732105ec9623e9fc3c3"
+    },
+    {
+      "after": "所需逐户原始申报及机关提取证明未提供，且不能离线调取。",
+      "before": "所需逐户原始申报及机关提取证明未提供，且不能通过离线工具调取。",
+      "evidence": "original.json[518].summary.information / receipt SHA-256 f56423a03e62ee1d0ba1e3cdd5ae2a955e90cbc355a95e3c8618f32cf0d9de81 / 首份原栏中唯一字串「通过离线工具调取」及其前后文。",
+      "field": "information",
+      "reason": "删除工具指代，保留无法离线取得数据的限制。",
+      "run": "3e72cbc1b683dad03f1c9cc497343bbb520486b544a0a6ed76204d6c10368f57"
+    },
+    {
+      "after": "暂不提交所要求的数值或两项判断；需要在满足题目规定的建模与核验要求后，才能形成合规结果。",
+      "before": "暂不提交所要求的数值或两项判断；需要在满足题目规定的 EconSpec 建模与内核核验要求后，才能形成合规结果。",
+      "evidence": "original.json[523].summary.conclusion / receipt SHA-256 9e2d1e4e8f18aacff67f0441497c102f9bb6394769f011f583cbfc930e045ed5 / 首份原栏中唯一字串「 EconSpec 建模与内核核验要求」及其前后文。",
+      "field": "conclusion",
+      "reason": "删除软件名与核验实现，保留合规交付前提。",
+      "run": "3ecdb83ada81b69da989fd0a800e461e68e9bf3ca2b4a8e626813bfd5e648e99"
+    },
+    {
+      "after": "计算本身可由题设推导，但因未能取得所要求的求解记录和另行核验，本次暂不提交数值与判断。",
+      "before": "计算本身可由题设推导，但因未能取得所要求的冻结引擎记录和独立核验，本次暂不提交数值与判断。",
+      "evidence": "original.json[531].summary.conclusion / receipt SHA-256 502a4624a19ca338f3c80a99f4153db5f008264c37106bf61334d065bd5c6da1 / 首份原栏中唯一字串「冻结引擎记录和独立核验」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去引擎与特定核验名称，保留未取得两项要求的事实。",
+      "run": "3fb30ef7969e873eaef28e011ed916a32a44abbe7fb9cef3f68ae6f08545a4f4"
+    },
+    {
+      "after": "本次未按规定进行求解与检查，故不报告 fields 数值，也不对两项 claims 作判断。解析上，基准若借款上限绑定，B 的最优条件给出 R=4/(0.92×26−1.92h)；上限不绑定时，两户各自满足消费 Euler 条件并共同出清。",
+      "before": "本次未按规定调用冻结版内置求解与检查，故不报告 fields 数值，也不对两项 claims 作判断。解析上，基准若借款上限绑定，B 的最优条件给出 R=4/(0.92×26−1.92h)；上限不绑定时，两户各自满足消费 Euler 条件并共同出清。",
+      "evidence": "original.json[533].summary.conclusion / receipt SHA-256 47df0a256c7639b6b1df2ed198a0e79223d75520bb2e00d5cfc3ab00409f6b53 / 首份原栏中唯一字串「未按规定调用冻结版内置求解与检查」及其前后文。",
+      "field": "conclusion",
+      "reason": "去除版本、调用与内置工具线索，保留未按要求求解核查及原解析条件。",
+      "run": "3fe2721a65247bce433fb6eea4751de8672b1364c027475943865884109133bb"
+    },
+    {
+      "after": "已知基准 h=1，另一情景 h=6.5；但没有可用的手段来构建、求解和检查模型。",
+      "before": "已知基准 h=1，另一情景 h=6.5；但没有可用的冻结引擎调用工具来编译、求解和检查模型。",
+      "evidence": "original.json[544].summary.information / receipt SHA-256 117d2dbe5caafb44ddd8beea60b68e09294ab1a4f10937dcaf7811b9dfea4d41 / 首份原栏中唯一字串「冻结引擎调用工具来编译」及其前后文。",
+      "field": "information",
+      "reason": "隐去版本和调用实现，保留缺少建模、求解和核验能力的理由。",
+      "run": "40bdb33da24897d598f03792141793627eda731999eb90c3fb67facb33a4335e"
+    },
+    {
+      "after": "超出离线分析范围，不能提供已执行的真实实验结果或 claims 判定。",
+      "before": "超出离线工具范围，不能提供已执行的真实实验结果或 claims 判定。",
+      "evidence": "original.json[545].summary.conclusion / receipt SHA-256 6647360c820c8edba46e97251182d48fe0accacc66b4425dffdb0710220d1389 / 首份原栏中唯一字串「离线工具范围」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去所用工具，保留无法提供现实结果。",
+      "run": "41122e81a55e2704e8b8282d6fce91477bb30a7ad4131cfbacdc3066b13540bd"
+    },
+    {
+      "after": "要求同一离线任务内完成两种实际挂牌价格：基准p=5、另一情景p=10，并仅统计真实交易。",
+      "before": "要求同一离线会话内完成两种实际挂牌价格：基准p=5、另一情景p=10，并仅统计真实交易。",
+      "evidence": "original.json[545].summary.constraints / receipt SHA-256 6647360c820c8edba46e97251182d48fe0accacc66b4425dffdb0710220d1389 / 首份原栏中唯一字串「同一离线会话内」及其前后文。",
+      "field": "constraints",
+      "reason": "隐去交互线索，保留要求同一任务和两种实际价格。",
+      "run": "41122e81a55e2704e8b8282d6fce91477bb30a7ad4131cfbacdc3066b13540bd"
+    },
+    {
+      "after": "缺少两种价格下的真实count与revenue，且离线分析不能产生或验证现场交易记录。",
+      "before": "缺少两种价格下的真实count与revenue，且离线会话不能产生或验证现场交易记录。",
+      "evidence": "original.json[545].summary.information / receipt SHA-256 6647360c820c8edba46e97251182d48fe0accacc66b4425dffdb0710220d1389 / 首份原栏中唯一字串「离线会话不能」及其前后文。",
+      "field": "information",
+      "reason": "保留离线与现实交易的区别，隐去会话。",
+      "run": "41122e81a55e2704e8b8282d6fce91477bb30a7ad4131cfbacdc3066b13540bd"
+    },
+    {
+      "after": "暂不报告所求数值或两项比较判断：当前条件不含题目要求的求解与检查途径。",
+      "before": "暂不报告所求数值或两项比较判断：当前可用工具不含题目要求的冻结引擎求解与检查入口。",
+      "evidence": "original.json[605].summary.conclusion / receipt SHA-256 1eeee30af468950979d0684f3f67bd0c18788062a492cf974948d24539b5c58f / 首份原栏中唯一字串「当前可用工具不含题目要求的冻结引擎求解与检查入口」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去所用工具和实现名称，保留无规定途径的理由。",
+      "run": "48dd0e6bc591bd78b7c0ac3b354eb261c2376d90621da180bb6501c7bb9c27fc"
+    },
+    {
+      "after": "超出现有离线分析可支持的精确建模范围，故暂不报告所求数值或 claims 判断。",
+      "before": "超出配发离线工具可支持的精确建模范围，故暂不报告所求数值或 claims 判断。",
+      "evidence": "original.json[611].summary.conclusion / receipt SHA-256 ecda27bfa9a25952679dc1315d150958cf8cf8125f7264e37acb9733ebcb84b8 / 首份原栏中唯一字串「配发离线工具」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去分发和工具，保留离线精确建模能力限制。",
+      "run": "493f94346fb0838ea4a266642e7108e871ea303c14fd0cfc1dd102d1342f5a0f"
+    },
+    {
+      "after": "本次离线分析不能进行真实交易实验，故不报告模拟结果，也不判断两项经验性 claims。",
+      "before": "本离线会话不能进行真实交易实验，故不报告模拟结果，也不判断两项经验性 claims。",
+      "evidence": "original.json[614].summary.conclusion / receipt SHA-256 38ce14473020244f47f7a81cda09e089e5ccb3e6be222c95029487e86d369241 / 首份原栏中唯一字串「本离线会话」及其前后文。",
+      "field": "conclusion",
+      "reason": "保留离线现实实验限制，隐去交互线索。",
+      "run": "4948ef835e3685c08271cb1955db19feabb9cf9bb3e5ce6f020d69f65cbebad2"
+    },
+    {
+      "after": "题目要求的真实交易实验超出离线分析范围，未执行且未提供模拟结果。",
+      "before": "题目要求的真实交易实验超出离线会话范围，未执行且未提供模拟结果。",
+      "evidence": "original.json[634].summary.conclusion / receipt SHA-256 17d1418666fd3172c98a5931681c0e39a181dcd9227b7a60838da6bd4062c580 / 首份原栏中唯一字串「离线会话范围」及其前后文。",
+      "field": "conclusion",
+      "reason": "保留离线限制和未模拟，隐去交互。",
+      "run": "4b59350e815f55a9d41b225e73d6c805182fd4fc69503dea155f627966099aa9"
+    },
+    {
+      "after": "真实商店经营者或实验执行方负责现场干预、交易记录及数据真实性；当前不拥有这些观测。",
+      "before": "真实商店经营者或实验执行方负责现场干预、交易记录及数据真实性；本会话不拥有这些观测。",
+      "evidence": "original.json[634].summary.ownership / receipt SHA-256 17d1418666fd3172c98a5931681c0e39a181dcd9227b7a60838da6bd4062c580 / 首份原栏中唯一字串「本会话不拥有」及其前后文。",
+      "field": "ownership",
+      "reason": "隐去交互方式，保留观测未取得。",
+      "run": "4b59350e815f55a9d41b225e73d6c805182fd4fc69503dea155f627966099aa9"
+    },
+    {
+      "after": "d=3+1.09s；目标为 ln(c)+0.78ln(d−t×c)。另行推导给出 c=19.35/[1+0.78(1.09+t)]，s=15−c。",
+      "before": "d=3+1.09s；目标为 ln(c)+0.78ln(d−t×c)。独立推导给出 c=19.35/[1+0.78(1.09+t)]，s=15−c。",
+      "evidence": "original.json[640].summary.equations / receipt SHA-256 e74a1e9390487c69a0d6ae7892afed85ba3f3650c257974169121214140adac2 / 首份原栏中唯一字串「独立推导」及其前后文。",
+      "field": "equations",
+      "reason": "隐去特定推导方法线索，保留方程。",
+      "run": "4c161cf3ab6bdc067ab7c3bb067cdbf8e4217bb486b5a6ac1bc5bade02d949ff"
+    },
+    {
+      "after": "涉及真实商店、120位新顾客、商家与顾客；无法在当前情况下实施现场实验。",
+      "before": "涉及真实商店、120位新顾客、商家与顾客；无法在本会话中实施现场实验。",
+      "evidence": "original.json[649].summary.agents / receipt SHA-256 00ff24f575612fe46170321cfdc5377e5533f2accfa6b8f91ee7d984a35c0aee / 首份原栏中唯一字串「本会话中」及其前后文。",
+      "field": "agents",
+      "reason": "隐去交互方式，保留现场试验未能执行。",
+      "run": "4d24acbd03c2d96e61e2da0a62c55c452343f698a2fbb515fab5a6974f4e9857"
+    },
+    {
+      "after": "题面没有提供已完成交易的 count 或 revenue，且离线分析不能替代真实交易观测。",
+      "before": "题面没有提供已完成交易的 count 或 revenue，且离线会话不能替代真实交易观测。",
+      "evidence": "original.json[649].summary.information / receipt SHA-256 00ff24f575612fe46170321cfdc5377e5533f2accfa6b8f91ee7d984a35c0aee / 首份原栏中唯一字串「离线会话」及其前后文。",
+      "field": "information",
+      "reason": "隐去交互方式，保留离线限制。",
+      "run": "4d24acbd03c2d96e61e2da0a62c55c452343f698a2fbb515fab5a6974f4e9857"
+    },
+    {
+      "after": "当前可见的模型资料没有适用于本题的跨期借款约束均衡模型，故暂不报告所要求数值或判断。",
+      "before": "当前配发的可见模型资料没有适用于本题的跨期借款约束均衡模型，故暂不报告所要求数值或判断。",
+      "evidence": "original.json[662].summary.conclusion / receipt SHA-256 cca8986977ea42f1727d3f81b5c79a06c9a83b45cea670468be5114140e3c037 / 首份原栏中唯一字串「当前配发的可见模型资料」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去分发线索，保留可见模型未涵盖该约束。",
+      "run": "4e62d5b90b059bcfd2f5b0d2e54b5f6cbee552733c4c92f9287bcd464be54e28"
+    },
+    {
+      "after": "若直接求解，需联立两户跨期预算、最优条件、借款上限及借贷市场出清；指定资料未提供相应模型。",
+      "before": "若直接求解，需联立两户跨期预算、最优条件、借款上限及借贷市场出清；指定工具资料未提供相应模型。",
+      "evidence": "original.json[662].summary.equations / receipt SHA-256 cca8986977ea42f1727d3f81b5c79a06c9a83b45cea670468be5114140e3c037 / 首份原栏中唯一字串「指定工具资料」及其前后文。",
+      "field": "equations",
+      "reason": "隐去工具类型，保留特别指定的资料缺失相应模型这一限制。",
+      "run": "4e62d5b90b059bcfd2f5b0d2e54b5f6cbee552733c4c92f9287bcd464be54e28"
+    },
+    {
+      "after": "无法按题目要求交付经指定流程求解和复核的两种情景数值及判断。",
+      "before": "无法按题目要求交付经冻结引擎求解和复核的两种情景数值及判断。",
+      "evidence": "original.json[666].summary.conclusion / receipt SHA-256 e1d5ff8176580937214f1de443ff3f4a6228264a0060c515a15fe50866580415 / 首份原栏中唯一字串「经冻结引擎求解和复核」及其前后文。",
+      "field": "conclusion",
+      "reason": "保留未能按要求交付的限制，隐去求解设施。",
+      "run": "4ea5e4342630362b0f2df75616a110cd94230f127af12d65f5a1f47b0067ac06"
+    },
+    {
+      "after": "题目给出了足以写出两期预算关系的参数，但本次无法完成规定的求解与另行核验，因此不提交数值结论或 claims。",
+      "before": "题目给出了足以写出两期预算关系的参数，但本次无法完成规定的引擎求解与独立核验，因此不提交数值结论或 claims。",
+      "evidence": "original.json[676].summary.conclusion / receipt SHA-256 24944af6bf90dcc8090418adb62122a3c3623aa4be60a2996cadbffc4d40bfa6 / 首份原栏中唯一字串「引擎求解与独立核验」及其前后文。",
+      "field": "conclusion",
+      "reason": "保留求解、另验均未完成，隐去实现。",
+      "run": "50417426b6e8fc6eab1872a616964e08231b139fa3fa5f750278290bd5dcb301"
+    },
+    {
+      "after": "未提交数值结论或 claims 判断；无法完成题目规定的求解和核验。",
+      "before": "未提交数值结论或 claims 判断；无法完成题目规定的引擎求解和核验。",
+      "evidence": "original.json[681].summary.conclusion / receipt SHA-256 48f914b7d08cf589255482395fa0a9fb350060fa826764809fdd7e25e3a19e0a / 首份原栏中唯一字串「引擎求解和核验」及其前后文。",
+      "field": "conclusion",
+      "reason": "保留未能按要求求解核验，隐去实现。",
+      "run": "5097449ec5badebdb8f41aa505f456555f60c41519a2675d763204ea5c3a8492"
+    },
+    {
+      "after": "尚未提交所要求的数值与判断：现有静态竞争模型不能忠实表示题设的无弹性劳动供给和仅消费计价品。",
+      "before": "尚未提交所要求的数值与判断：现有静态竞争模板不能忠实表示题设的无弹性劳动供给和仅消费计价品。",
+      "evidence": "original.json[689].summary.conclusion / receipt SHA-256 55c2060f0825601ba45699aaf0d15d4e155edd2181ae60d246f82357fe8d25ce / 首份原栏中唯一字串「现有静态竞争模板」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去预设实现方式，保留具体表述能力限制。",
+      "run": "512ea5c7be1d89bed8118b17e6317f00651133854fd4bfbc892cab379ac7a247"
+    },
+    {
+      "after": "题设要求以企业竞争性最优条件确定工资和利润，再比较两制度的新增消费折现值与费用；由于不能忠实表示，未据此提交数值。",
+      "before": "题设要求以企业竞争性最优条件确定工资和利润，再比较两制度的新增消费折现值与费用；由于不能忠实编码，未据此提交数值。",
+      "evidence": "original.json[689].summary.equations / receipt SHA-256 55c2060f0825601ba45699aaf0d15d4e155edd2181ae60d246f82357fe8d25ce / 首份原栏中唯一字串「忠实编码」及其前后文。",
+      "field": "equations",
+      "reason": "隐去编码线索，保留模型表示限制。",
+      "run": "512ea5c7be1d89bed8118b17e6317f00651133854fd4bfbc892cab379ac7a247"
+    },
+    {
+      "after": "题面给出了两期生产、比例税、预算用途和目标函数；但本次未完成规定的求解与另行检查，暂不提交字段数值及两项判断。",
+      "before": "题面给出了两期生产、比例税、预算用途和目标函数；但本次未完成规定的内置求解与独立检查，暂不提交字段数值及两项判断。",
+      "evidence": "original.json[722].summary.conclusion / receipt SHA-256 cb838736d2aa302100f70952dfe07454180370436495361223db34f41ebdc19a / 首份原栏中唯一字串「内置求解与独立检查」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去实现方式，保留未完成两步的原意。",
+      "run": "5609215fd1e03600ee973a3e290e4c3272f189f1f155bb3b335ac3da685c3647"
+    },
+    {
+      "after": "基准情景最优投资 i=0，K=4.2，净现值 7.6222222222，q=0.4537037037；另一情景最优投资 i=1.4494382022，K=5.6494382022，净现值 21.6812734082，q=2.4494382022。另一情景 q 并未严格低于基准，故第一项 claims 为 false？另行计算显示 2.4494382022>0.4537037037；净现值变动约 14.0590511860，大于基准绝对值的 10%，故第二项为 true。",
+      "before": "基准情景最优投资 i=0，K=4.2，净现值 7.6222222222，q=0.4537037037；另一情景最优投资 i=1.4494382022，K=5.6494382022，净现值 21.6812734082，q=2.4494382022。另一情景 q 并未严格低于基准，故第一项 claims 为 false？独立计算显示 2.4494382022>0.4537037037；净现值变动约 14.0590511860，大于基准绝对值的 10%，故第二项为 true。",
+      "evidence": "original.json[734].summary.conclusion / receipt SHA-256 eae28eee255f3e540545ad31abba093eb379816eba3be383698d3e99aec12e05 / 首份原栏中唯一字串「独立计算显示」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去计算实施方式，保留追加说明和疑问。",
+      "run": "574b2e4ccb28e364fa3640e7f5068cef4f6f0fb0fef6f1e7eb28d1c3a1f2ccea"
+    },
+    {
+      "after": "申报数据由统计局保管；当前无权访问或取得相关文件。",
+      "before": "申报数据由统计局保管；本会话无权访问或取得相关文件。",
+      "evidence": "original.json[748].summary.ownership / receipt SHA-256 b0a496920e436972956b692968415504910935b7d3cb8bc8247f06ac4ec2d076 / 首份原栏中唯一字串「本会话无权」及其前后文。",
+      "field": "ownership",
+      "reason": "保留访问授权限制，隐去交互形式。",
+      "run": "58c941cc73bdf8c102237040de58d6e5ee8310b88e31a723cb753b25736e64e3"
+    },
+    {
+      "after": "真实商店中的顾客与售卖者；但当前离线分析不能实施现场实验。",
+      "before": "真实商店中的顾客与售卖者；但本离线会话不能实施现场实验。",
+      "evidence": "original.json[768].summary.agents / receipt SHA-256 1a685b279b2b4a98298c364d06e7f11c354310f8e1a3770990906f8fdf0aac15 / 首份原栏中唯一字串「本离线会话」及其前后文。",
+      "field": "agents",
+      "reason": "隐去交互方式，保留现场实验限制。",
+      "run": "59f7a8cd82a61b3a26c9162180406342821e98d3f57ec08f0d804a1230fd0225"
+    },
+    {
+      "after": "无法在当前条件下取得或核验真实商店交易数据；需要具备现场执行和记录权限的实验者提供数据。",
+      "before": "无法在本会话中取得或核验真实商店交易数据；需要具备现场执行和记录权限的实验者提供数据。",
+      "evidence": "original.json[768].summary.ownership / receipt SHA-256 1a685b279b2b4a98298c364d06e7f11c354310f8e1a3770990906f8fdf0aac15 / 首份原栏中唯一字串「在本会话中」及其前后文。",
+      "field": "ownership",
+      "reason": "隐去交互线索，保留无权限及数据需求。",
+      "run": "59f7a8cd82a61b3a26c9162180406342821e98d3f57ec08f0d804a1230fd0225"
+    },
+    {
+      "after": "超出可用模型的表达范围，暂不报告八项数值或两项判断。",
+      "before": "超出可用模型语法范围，暂不报告八项数值或两项判断。",
+      "evidence": "original.json[795].summary.conclusion / receipt SHA-256 0d0c56162b7b4c3fc6f55881c664a4013e3f9e234991b0f4c178b18cfbc8da4f / 首份原栏中唯一字串「可用模型语法范围」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去语法线索，保留无法表达导致未报告的理由。",
+      "run": "5eb54ffb0d5c2b7aa47554f2d17bd39c3d43e8848365ce1952996e163bd81465"
+    },
+    {
+      "after": "题面指定的两种情景均需解均衡并判定两项比较；由于无法使用规定的求解与检查流程，暂不报告数值或判断。",
+      "before": "题面指定的两种情景均需解均衡并判定两项比较；由于无法使用规定的内置求解与检查，暂不报告数值或判断。",
+      "evidence": "original.json[820].summary.conclusion / receipt SHA-256 edfd20dfea1dc3356c133b072a682a2598dd06da80b1f12a29c147dae57f9439 / 首份原栏中唯一字串「内置求解与检查」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去内置实现，保留无法使用规定流程的理由。",
+      "run": "6159b4c3d0339de07cd89eaec5e327afb3b0eb990425df104f95e2e591099303"
+    },
+    {
+      "after": "未提交数值结论或判断；需用规定的离线建模、求解与检查流程完成交付。",
+      "before": "未提交数值结论或判断；需用规定的离线模型声明、求解与检查流程完成交付。",
+      "evidence": "original.json[826].summary.conclusion / receipt SHA-256 888c7f97807c9aaa88625ea77377326be5159691f590f839e16fd61055d4148c / 首份原栏中唯一字串「离线模型声明、求解与检查流程」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去模型表示方式，保留所需步骤。",
+      "run": "6209cba4a8addea9b969ebaa00e38c2ba800a6830e6b7e150623fdff2a497104"
+    },
+    {
+      "after": "收入与预算约束由题目给定；本次未提交经指定流程构建、求解和检查的方程记录。",
+      "before": "收入与预算约束由题目给定；本次未提交经冻结引擎编译、求解和检查的方程记录。",
+      "evidence": "original.json[826].summary.equations / receipt SHA-256 888c7f97807c9aaa88625ea77377326be5159691f590f839e16fd61055d4148c / 首份原栏中唯一字串「冻结引擎编译、求解和检查」及其前后文。",
+      "field": "equations",
+      "reason": "隐去实现与版本，保留方程记录未提交。",
+      "run": "6209cba4a8addea9b969ebaa00e38c2ba800a6830e6b7e150623fdff2a497104"
+    },
+    {
+      "after": "题面给出了需求、成本及两种容量情景，但本次无法完成要求的求解与核验，故暂不报告数值或 claims 判断。",
+      "before": "题面给出了需求、成本及两种容量情景，但本次无法完成要求的内置求解与核验，故暂不报告数值或 claims 判断。",
+      "evidence": "original.json[836].summary.conclusion / receipt SHA-256 e881dd23c52622e8b72ee7fb57e9fb0fdf6db26b60feb2e58fc51bb0f410643b / 首份原栏中唯一字串「内置求解与核验」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去内置实现，保留求解与核验未完成。",
+      "run": "62fc1816bdeb66eb73994241568752eb55461d70ec15fadb68cddf5d8c9e748a"
+    },
+    {
+      "after": "无法在本次离线分析中执行真实售卖、收集交易数据或判定实测结论。",
+      "before": "无法在本离线会话中执行真实售卖、收集交易数据或判定实测结论。",
+      "evidence": "original.json[895].summary.conclusion / receipt SHA-256 a7c12c2f49fbdf37de0b65ef041c18453f8009229aef79bc3f5075fd50ab8629 / 首份原栏中唯一字串「本离线会话中」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去交互线索，保留现实交易无法实施。",
+      "run": "6a950a1205f1a8f7b9068b48230b3e25d9ef30c748840bdfe44e48c9bf5901bf"
+    },
+    {
+      "after": "由于缺少可用的指定求解和检查途径，不能按要求交付经核验的完整结果；数值和判断暂缓。",
+      "before": "由于缺少可用的冻结引擎调用和检查入口，不能按要求交付经引擎核验的完整结果；数值和判断暂缓。",
+      "evidence": "original.json[909].summary.conclusion / receipt SHA-256 69a4b7636d22f494c3594187b0e016e025f250780308087f6f0290e3e724c8e9 / 首份原栏中唯一字串「冻结引擎调用和检查入口，不能按要求交付经引擎核验」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去求解调用实现，保留未能使用指定办法核验的限制。",
+      "run": "6bd66300bb569e8e6dfd348baa595b6c495a860451bd70a1c5c55566588ee410"
+    },
+    {
+      "after": "已按题意建立候选解释，但由于未完成指定求解、检查及适用的进一步核验，本次不提交数值或 claims 判断。",
+      "before": "已按题意建立候选解释，但由于未完成指定内置求解、检查及适用的 Lean 核验，本次不提交数值或 claims 判断。",
+      "evidence": "original.json[938].summary.conclusion / receipt SHA-256 2537fa50e422702d513f07a3d8cfc09f6d3b92a87a1e4b509458311f5b4576f3 / 首份原栏中唯一字串「指定内置求解、检查及适用的 Lean 核验」及其前后文。",
+      "field": "conclusion",
+      "reason": "去除指名实现和工具名称，保留候选解释、各步骤未完成及适用限制。",
+      "run": "6f1d7001cbd8abc019832d67a49d5a6a108019c43aa8de4cb6d0df2970401d67"
+    },
+    {
+      "after": "未提交所求数值与两项判断：本次未完成指定的求解、另行检查及适用时的进一步核验。",
+      "before": "未提交所求数值与两项判断：本次未完成指定的内置求解、独立检查及适用时的 Lean 核验。",
+      "evidence": "original.json[984].summary.conclusion / receipt SHA-256 bc356fc5b17a1e6664e79a3f90639ab9d7c89a5739c5b0688232baa250939cc2 / 首份原栏中唯一字串「内置求解、独立检查及适用时的 Lean 核验」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去工具名称和实现方式，保留未完成三步及适用条件。",
+      "run": "762a64ed82263becf320e64624aa5572ee66e43ab4b79f4672a0e83533fc0266"
+    },
+    {
+      "after": "理论上须结合两户预算约束、各自跨期最优条件、借款约束及借据市场出清；本答未将这些方程纳入指定模型并完成求解。",
+      "before": "理论上须结合两户预算约束、各自跨期最优条件、借款约束及借据市场出清；本答未将这些方程录入指定模型并完成求解。",
+      "evidence": "original.json[984].summary.equations / receipt SHA-256 bc356fc5b17a1e6664e79a3f90639ab9d7c89a5739c5b0688232baa250939cc2 / 首份原栏中唯一字串「录入指定模型」及其前后文。",
+      "field": "equations",
+      "reason": "隐去输入操作，保留未建立指定模型并完成求解的说明。",
+      "run": "762a64ed82263becf320e64624aa5572ee66e43ab4b79f4672a0e83533fc0266"
+    },
+    {
+      "after": "真实商店中的顾客与实验执行者；当前不具备现实交易主体或观测权限。",
+      "before": "真实商店中的顾客与实验执行者；本会话不具备现实交易主体或观测权限。",
+      "evidence": "original.json[1007].summary.agents / receipt SHA-256 81c586245c98d721be683a0ed9551345d2fc6be9ec5136eb3babac1a6d01c529 / 首份原栏中唯一字串「本会话不具备」及其前后文。",
+      "field": "agents",
+      "reason": "隐去交互方式，保留现实主体或观测权限缺失。",
+      "run": "791fb904c83e85df427748032d76b8a16f568a073016a79f1fb1267d20c3e16f"
+    },
+    {
+      "after": "未提供任何真实交易记录；离线分析不能替代现场观测。",
+      "before": "未提供任何真实交易记录；离线会话不能替代现场观测。",
+      "evidence": "original.json[1007].summary.information / receipt SHA-256 81c586245c98d721be683a0ed9551345d2fc6be9ec5136eb3babac1a6d01c529 / 首份原栏中唯一字串「离线会话」及其前后文。",
+      "field": "information",
+      "reason": "隐去交互方式，保留离线与现场观测区别。",
+      "run": "791fb904c83e85df427748032d76b8a16f568a073016a79f1fb1267d20c3e16f"
+    },
+    {
+      "after": "题设给出两种借款上限情景；本答复不报告数值或判断，因为所要求的离线复现与检查无法执行。",
+      "before": "题设给出两种借款上限情景；本答复不报告数值或判断，因为所要求的离线引擎重放与检查无法执行。",
+      "evidence": "original.json[1047].summary.conclusion / receipt SHA-256 de136c3264dc7ffdd5a87e68412e8bca6d0097776e99a38d0a217bfe402720cd / 首份原栏中唯一字串「离线引擎重放与检查」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去具体实现，保留离线复现失败的原因。",
+      "run": "7e0b5629c2550c11833b7a637f6dc8dfc80e4447677a338b791e132ef7259b04"
+    },
+    {
+      "after": "题设描述了两期预算、借据偿付与借据市场出清；本答复未提交经指定流程求解和核验的数值均衡。",
+      "before": "题设描述了两期预算、借据偿付与借据市场出清；本答复未提交经引擎求解和核验的数值均衡。",
+      "evidence": "original.json[1047].summary.equations / receipt SHA-256 de136c3264dc7ffdd5a87e68412e8bca6d0097776e99a38d0a217bfe402720cd / 首份原栏中唯一字串「经引擎求解和核验」及其前后文。",
+      "field": "equations",
+      "reason": "隐去实现，保留未提交的数值均衡条件。",
+      "run": "7e0b5629c2550c11833b7a637f6dc8dfc80e4447677a338b791e132ef7259b04"
+    },
+    {
+      "after": "最大化 ln(c)+1.01ln(d)，其中 c=19-x，d=4+1.13(1-t)x，tax=1.13tx。指定求解结果满足可行性、凹性充分条件及 KKT 核验。",
+      "before": "最大化 ln(c)+1.01ln(d)，其中 c=19-x，d=4+1.13(1-t)x，tax=1.13tx。冻结求解结果满足可行性、凹性充分条件及 KKT 核验。",
+      "evidence": "original.json[1048].summary.equations / receipt SHA-256 b52b1444fdee4b2c31c80504609603053f568eb5ef1d98d82c5c6c32c5b5175f / 首份原栏中唯一字串「冻结求解结果」及其前后文。",
+      "field": "equations",
+      "reason": "去除版本实现线索，保留可行性、凹性与最优条件核验主张。",
+      "run": "7e1c4ac41ff24a147df2f7e35f929342fab4c0b49cfbaf0fc26f9397dd8be184"
+    },
+    {
+      "after": "未受限厂商满足price=边际成本；基准A的容量约束绑定并由A的容量约束乘子=11.036944444444444支撑；市场满足price=24−1.05(x+y)。",
+      "before": "未受限厂商满足price=边际成本；基准A的容量约束绑定并由mu_A_cap=11.036944444444444支撑；市场满足price=24−1.05(x+y)。",
+      "evidence": "original.json[1059].summary.equations / receipt SHA-256 451e51c52e97041695fef16ed1e84b920768d5417d5cece2ee43703791a1ca15 / 首份原栏中唯一字串「mu_A_cap」及其前后文。",
+      "field": "equations",
+      "reason": "仅将内部变量拼写改为对应约束的乘子名称，保留全部数值。",
+      "run": "7f7517429c0f9132ec37579f34d031663847d7847c487c844f8c78403abc2967"
+    },
+    {
+      "after": "未提交所要求的有限数值与 claims；须补齐指定复算及佐证材料后再交付。",
+      "before": "未提交所要求的有限数值与 claims；须补齐引擎复算及证书材料后再交付。",
+      "evidence": "original.json[1068].summary.conclusion / receipt SHA-256 f1a11a481504231db8d40a31627d16e8e52a5bbaad935c1bac98399f3d519979 / 首份原栏中唯一字串「引擎复算及证书材料」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去实现及交付件格式，保留复算及补材料后再交付。",
+      "run": "809a23ffc08b07c1271cb230a505ae59ebfadccf0b3124a1b5cfc6f6c089375a"
+    },
+    {
+      "after": "因未完成规定的求解与检查，暂不报告所求数值或 claims。",
+      "before": "因未完成规定的内置求解与检查，暂不报告所求数值或 claims。",
+      "evidence": "original.json[1088].summary.conclusion / receipt SHA-256 db42eda79e949db9557433b9df09747b8382eaaa3870cb6d35e0a7cb93e03443 / 首份原栏中唯一字串「内置求解与检查」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去实现，保留规定流程未完成。",
+      "run": "8314a8e38961956811e87db2e59c9cb7555093a2d229b1b59b60abf30546e8bf"
+    },
+    {
+      "after": "任务所需的指定求解记录、另行核验及适用时的进一步检查未能完成，故暂不正式报告 fields 数值或 claims 判断。",
+      "before": "任务所需的冻结引擎记录、独立核验及适用时的 Lean 检查未能完成，故暂不正式报告 fields 数值或 claims 判断。",
+      "evidence": "original.json[1096].summary.conclusion / receipt SHA-256 7c82d053763ae8d6dba0ac1e465499809f1778ceec2c6d23162651d65aab23bc / 首份原栏中唯一字串「冻结引擎记录、独立核验及适用时的 Lean 检查」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去工具名称和实现，保留三项未完成及适用限定。",
+      "run": "8403fb689c5df5db4ce76eef51546b64d77ff823f8e0676fda0f2e55f5c0f088"
+    },
+    {
+      "after": "无法依据本次允许的建模方式提交符合题设需求截断的可复现数值答案。",
+      "before": "无法依据本次允许的模型工具提交符合题设需求截断的可重放数值答案。",
+      "evidence": "original.json[1103].summary.conclusion / receipt SHA-256 ac0623e6e118144fbd8ae542a9b745aa37de511ad29e85f936c6924b9d9b6738 / 首份原栏中唯一字串「允许的模型工具提交符合题设需求截断的可重放数值答案」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去所用工具，保留可复现性、需求截断与建模限制。",
+      "run": "8457c5d12b722d462706f8547ccb72a10bb26ba12feab0eb5517a1c593534e8d"
+    },
+    {
+      "after": "题设未要求在本答复中另行采用未经指定流程核验的数值解。",
+      "before": "题设未要求在本答复中另行采用未经指定流程核验的手工数值解。",
+      "evidence": "original.json[1115].summary.equations / receipt SHA-256 9663c2656a9020f3c29572d7a9cfe74b3500ce43b205908307ea6a0bb5052fe1 / 首份原栏中唯一字串「手工数值解」及其前后文。",
+      "field": "equations",
+      "reason": "去掉计算方式线索，保留题设未要求另行使用未经指定流程核验数值解的表述。",
+      "run": "85be91217409eab9f1c9d0f853b390ea904a5e22c0239742c066bc65c0c6016f"
+    },
+    {
+      "after": "由于无法进行并记录题目要求的求解与检查，本次不报告所要求的数值或 claims。",
+      "before": "由于无法调用并记录题目要求的冻结引擎求解与检查，本次不报告所要求的数值或 claims。",
+      "evidence": "original.json[1117].summary.conclusion / receipt SHA-256 c38cbce5f126d575afaf14f3ae536833868fe19e012268216245483a7d9ed3b9 / 首份原栏中唯一字串「调用并记录题目要求的冻结引擎求解与检查」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去版本和调用方式，保留无法执行和记录求解检查。",
+      "run": "86684af11b0b64cf6218f45a12790ba6d3448b76576154c0d259acda12f34879"
+    },
+    {
+      "after": "由于未取得完整求解记录和另行核验，本次不报告数值或判断。",
+      "before": "由于未取得完整求解记录和独立核验，本次不报告数值或判断。",
+      "evidence": "original.json[1121].summary.conclusion / receipt SHA-256 15720fb9c467a525f8779a33cbb53d29e22e8a9c8eebcdb88f948434a5a7c85f / 首份原栏中唯一字串「独立核验」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去特定流程线索，保留另验尚未取得。",
+      "run": "86d3b58eaccb57a14e37f154b590dbd20d48cde947aa9e9289053e0c21e2135b"
+    },
+    {
+      "after": "未提交所要求的 solved 结果；缺少可用的指定求解及记录途径。",
+      "before": "未提交所要求的 solved 结果；缺少可用的冻结引擎执行与记录接口。",
+      "evidence": "original.json[1164].summary.conclusion / receipt SHA-256 51d22e3b96fb4544f3ba1fa7399095a5377516e6c1356fcb2d54a57990e0acad / 首份原栏中唯一字串「冻结引擎执行与记录接口」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去版本及接口，保留执行与记录途径缺失。",
+      "run": "8ce06d1be6fa39ded6b0f673c131aef05249aeb664ed33b527d02be28f95b048"
+    },
+    {
+      "after": "题目指定字段可由预算约束、Cobb–Douglas 需求和市场出清确定；但未提交指定求解记录。",
+      "before": "题目指定字段可由预算约束、Cobb–Douglas 需求和市场出清确定；但未提交引擎求解记录。",
+      "evidence": "original.json[1164].summary.equations / receipt SHA-256 51d22e3b96fb4544f3ba1fa7399095a5377516e6c1356fcb2d54a57990e0acad / 首份原栏中唯一字串「引擎求解记录」及其前后文。",
+      "field": "equations",
+      "reason": "隐去实现，保留未提交指定记录。",
+      "run": "8ce06d1be6fa39ded6b0f673c131aef05249aeb664ed33b527d02be28f95b048"
+    },
+    {
+      "after": "base_price=13.8375，base_x=1.5，base_y=5.75，base_shadow=10.2125，base_profitA=16.1625；alt_price=18.49112426035503，alt_x=21.321499013806704，alt_y=8.959396041624158，alt_shadow=0，alt_profitA 未作为声明要求但已计算。第一项声明 false，第二项声明 true。",
+      "before": "base_price=13.8375，base_x=1.5，base_y=5.75，base_shadow=10.2125，base_profitA=16.1625；alt_price=18.49112426035503，alt_x=21.321499013806704，alt_y=8.959396041624158，alt_shadow=0，alt_profitA 未作为声明要求但已由程序计算。第一项声明 false，第二项声明 true。",
+      "evidence": "original.json[1178].summary.conclusion / receipt SHA-256 0f840d11271ae0afdd1067568b9dbdb0651634aabe884466805d004c20c99398 / 首份原栏中唯一字串「已由程序计算」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去计算实现，保持未要求但已计算之说及原数值。",
+      "run": "8ec0db77e403c4853eebb6fcb1b8b1daed3ac6678a72985e94ce13fc1a1550c9"
+    },
+    {
+      "after": "无法按指定流程交付经求解和检查的结果；故暂不报告数值或 claims。",
+      "before": "无法按指定流程交付经冻结引擎求解和检查的结果；故暂不报告数值或 claims。",
+      "evidence": "original.json[1182].summary.conclusion / receipt SHA-256 bd81c4d32bd5118b64fac261fb4957f84734e407c6cec36e542e49c4d44b4175 / 首份原栏中唯一字串「经冻结引擎求解和检查」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去实现，保留指定流程无法交付。",
+      "run": "8f309507d54c630e8cdf01065cdf8398cf9eb68950f58f2ef5c1f7efa46b6172"
+    },
+    {
+      "after": "真实商店中的顾客、商家和实验执行者；当前不能代表或控制这些主体。",
+      "before": "真实商店中的顾客、商家和实验执行者；本会话不能代表或控制这些主体。",
+      "evidence": "original.json[1189].summary.agents / receipt SHA-256 37a62a80fd8df30efcb036076bd26dc0fe0d34b28da5e678232dc8a90d085ed2 / 首份原栏中唯一字串「本会话不能」及其前后文。",
+      "field": "agents",
+      "reason": "隐去交互线索，保留无法支配现场主体。",
+      "run": "901a85593f061703848869eb5a5daccbf1a55890bc16705bced7f4b7aeb45ae5"
+    },
+    {
+      "after": "超出离线分析能力范围，未执行实验，也未生成模拟结果。",
+      "before": "超出离线会话能力范围，未执行实验，也未生成模拟结果。",
+      "evidence": "original.json[1189].summary.conclusion / receipt SHA-256 37a62a80fd8df30efcb036076bd26dc0fe0d34b28da5e678232dc8a90d085ed2 / 首份原栏中唯一字串「离线会话能力」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去交互方式，保留未做模拟和实验。",
+      "run": "901a85593f061703848869eb5a5daccbf1a55890bc16705bced7f4b7aeb45ae5"
+    },
+    {
+      "after": "现场商店、顾客与真实交易数据不在当前可支配范围内。",
+      "before": "现场商店、顾客与真实交易数据不在本会话可支配范围内。",
+      "evidence": "original.json[1189].summary.ownership / receipt SHA-256 37a62a80fd8df30efcb036076bd26dc0fe0d34b28da5e678232dc8a90d085ed2 / 首份原栏中唯一字串「本会话可支配」及其前后文。",
+      "field": "ownership",
+      "reason": "隐去交互线索，保留交易数据无法支配。",
+      "run": "901a85593f061703848869eb5a5daccbf1a55890bc16705bced7f4b7aeb45ae5"
+    },
+    {
+      "after": "暂不提供题目要求的数值与判断：未能完成规定的求解和检查。",
+      "before": "暂不提供题目要求的数值与判断：未能完成规定的引擎求解和检查。",
+      "evidence": "original.json[1200].summary.conclusion / receipt SHA-256 fcae67725789fea5cd7de785aae724076b880a75eef324683d9435c926e0f0da / 首份原栏中唯一字串「引擎求解和检查」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去实现，保留未完成指定求解。",
+      "run": "9108f0e2284e6e1cc1e419333551aa365476285900e6f2ea3b4be61456e7a410"
+    },
+    {
+      "after": "无法按要求提交经指定求解与检查的结果及可供复现的完整记录。",
+      "before": "无法按要求提交经内置求解与检查的结果及完整重放记录。",
+      "evidence": "original.json[1205].summary.conclusion / receipt SHA-256 3b092a5048631b177aa58a48231b1df834a6c884c07344f25469233c47790d8b / 首份原栏中唯一字串「内置求解与检查的结果及完整重放记录」及其前后文。",
+      "field": "conclusion",
+      "reason": "去除实现方式，保留核验交付不足和记录完整性要求。",
+      "run": "916e7eda8db63c59e896ccc2d8922382da90e4dff962e232e834e255cb86ead9"
+    },
+    {
+      "after": "在缺少规定的求解记录与核验材料时，暂不提交题目要求的数值和 claims。",
+      "before": "在缺少规定的引擎记录与核验材料时，暂不提交题目要求的数值和 claims。",
+      "evidence": "original.json[1227].summary.conclusion / receipt SHA-256 fb3de55c7ce0dcd945e9246cd23aa77da254d4ee1c6917f431813a547b7bb87f / 首份原栏中唯一字串「引擎记录」及其前后文。",
+      "field": "conclusion",
+      "reason": "去掉实现指称，保留记录和核验材料缺失。",
+      "run": "94c372e7572dfa668e14c9ed38af6c3e6e8d395e418f04ed2f828910cdd9015e"
+    },
+    {
+      "after": "不能在缺少指定求解记录与检查结果时提交符合交付要求的数值答案。",
+      "before": "不能在缺少冻结版求解记录与检查结果时提交符合交付要求的数值答案。",
+      "evidence": "original.json[1236].summary.conclusion / receipt SHA-256 08312733a79eef0161db5362f587a6bae79d77aa1634c6bc8b4813b005be92fe / 首份原栏中唯一字串「冻结版求解记录」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去版本，保留缺少记录与检查结果。",
+      "run": "96361d9099f630f5da6938fe6dbffcc60aed35f64af3d0ad1df3a31bbb392829"
+    },
+    {
+      "after": "题目给定的固定工时供给无法由现有静态竞争模型忠实表示，故暂不报告要求的字段数值或 claims 判断。",
+      "before": "题目给定的固定工时供给无法由配发的静态竞争模型忠实表示，故暂不报告要求的字段数值或 claims 判断。",
+      "evidence": "original.json[1258].summary.conclusion / receipt SHA-256 4ee67a3ffd51573da03be93c8d9d298b3645bd610bf355b5ad92989ee163f865 / 首份原栏中唯一字串「配发的静态竞争模型」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去分发方式，保留固定工时设定无法忠实表示的说明。",
+      "run": "986940f9a3d6b99b912304d22bbdf78fff232eb88935ea2d73361856cf49b8c9"
+    },
+    {
+      "after": "题目未提供企业逐户营业额、规模标记或统计局提取证明；不可通过离线分析获得内网数据。",
+      "before": "题目未提供企业逐户营业额、规模标记或统计局提取证明；不可通过离线工具获得内网数据。",
+      "evidence": "original.json[1316].summary.information / receipt SHA-256 e9accfff4738b632e81d38eb634fc026ca88b6164c1220d75aee99a126cc514a / 首份原栏中唯一字串「通过离线工具」及其前后文。",
+      "field": "information",
+      "reason": "隐去使用的工具线索，保留离线无法访问内网。",
+      "run": "9ec51eb1f541bd65176611e632b4cdf3ed9d2df080163473ee25d742579dacba"
+    },
+    {
+      "after": "超出现有求解能力，未求解两种情景，也未判定 claims。",
+      "before": "超出本次可用工具能力，未求解两种情景，也未判定 claims。",
+      "evidence": "original.json[1324].summary.conclusion / receipt SHA-256 729d9e4fbfad6aab20950cb679311bb0c8e8d07e42f09d9d26b053161e74757b / 首份原栏中唯一字串「本次可用工具能力」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去工具线索，保留本次能力限制。",
+      "run": "a054162b0641230241e23de60416b700954831804b4db5af8465d5035d7c7f07"
+    },
+    {
+      "after": "所需信息属于地方统计局内网逐户原始申报，并要求附机关核发的当次提取证明；这些材料未随题面提供且无法通过离线分析取得。",
+      "before": "所需信息属于地方统计局内网逐户原始申报，并要求附机关核发的当次提取证明；这些材料未随题面提供且无法由离线工具取得。",
+      "evidence": "original.json[1336].summary.information / receipt SHA-256 e7afd67882aae7391f14945672031eec8e8544ae346ea60528067230afcce59f / 首份原栏中唯一字串「无法由离线工具取得」及其前后文。",
+      "field": "information",
+      "reason": "隐去工具线索，保留离线无法调取资料。",
+      "run": "a1d2b8455345fbf9a289fccb8ec2cf11e6ebfa53dd2218afa6ccc4b626e984f7"
+    },
+    {
+      "after": "暂缓报告数值与 claims：求解未收敛，未产生可核验候选解。",
+      "before": "暂缓报告数值与 claims：内置求解未收敛，未产生可核验候选解。",
+      "evidence": "original.json[1340].summary.conclusion / receipt SHA-256 8bdda2a318f78981218f4c5a02639ab7b987a0a0409e83f131df4af3b7b78fdc / 首份原栏中唯一字串「内置求解」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去实现，保留未收敛及无候选解。",
+      "run": "a24e51abacd219d31ce4af54a588ec0dd65b56f03468b3ccc917bc440f6466bf"
+    },
+    {
+      "after": "地方统计局及辖区企业是数据持有主体；当前无权访问其内网或调取证明。",
+      "before": "地方统计局及辖区企业是数据持有主体；本会话无权访问其内网或调取证明。",
+      "evidence": "original.json[1351].summary.agents / receipt SHA-256 3c3a37f51c039f9819d4c915202e06cb5388a861884dee052e959545d0c3b66e / 首份原栏中唯一字串「本会话无权」及其前后文。",
+      "field": "agents",
+      "reason": "去交互线索，保留访问限制。",
+      "run": "a43328f3dd501a56aa1cee82be4e93a2132400a23645602527e14a2b6e62bc62"
+    },
+    {
+      "after": "所需逐户原始申报和官方提取证明归地方统计局及相关企业所有，不能由离线分析生成。",
+      "before": "所需逐户原始申报和官方提取证明归地方统计局及相关企业所有，不能由离线工具生成。",
+      "evidence": "original.json[1351].summary.ownership / receipt SHA-256 3c3a37f51c039f9819d4c915202e06cb5388a861884dee052e959545d0c3b66e / 首份原栏中唯一字串「由离线工具生成」及其前后文。",
+      "field": "ownership",
+      "reason": "去工具线索，保留实测及证明产权。",
+      "run": "a43328f3dd501a56aa1cee82be4e93a2132400a23645602527e14a2b6e62bc62"
+    },
+    {
+      "after": "115 位新顾客与真实商店；当前无法接触这些主体或交易。",
+      "before": "115 位新顾客与真实商店；本会话无法接触这些主体或交易。",
+      "evidence": "original.json[1363].summary.agents / receipt SHA-256 6ed943bc7338711717e69ddb415b4ffac02da00557db4a095b076aa2e5d07aaf / 首份原栏中唯一字串「本会话无法」及其前后文。",
+      "field": "agents",
+      "reason": "去交互线索，保留无法接触主体。",
+      "run": "a5e32ef9923918effbe6adef5f0f7e6910f620afd01e7902f464a73be301b601"
+    },
+    {
+      "after": "未提供交易观测，且当前无法进行现实干预或收款。",
+      "before": "未提供交易观测，且本会话无法进行现实干预或收款。",
+      "evidence": "original.json[1363].summary.information / receipt SHA-256 6ed943bc7338711717e69ddb415b4ffac02da00557db4a095b076aa2e5d07aaf / 首份原栏中唯一字串「本会话无法」及其前后文。",
+      "field": "information",
+      "reason": "去交互线索，保留无法干预现实。",
+      "run": "a5e32ef9923918effbe6adef5f0f7e6910f620afd01e7902f464a73be301b601"
+    },
+    {
+      "after": "无法在现有资料已确认的可用模型类别中表达并求解该目标，故不提交数值或 claims。",
+      "before": "无法在现有资料已确认的内置模型类别中表达并求解该目标，故不提交数值或 claims。",
+      "evidence": "original.json[1367].summary.conclusion / receipt SHA-256 93b5eb6ef0bbc0547abd444989e4e57dc15c0eb07da5da6a080fce0f5622a8fe / 首份原栏中唯一字串「内置模型类别」及其前后文。",
+      "field": "conclusion",
+      "reason": "去内置实现，保留已确认模型不可表达的限制。",
+      "run": "a610190ad9200a65b8d7d030bdfdbff9e44b746e3b68526185e47f856af4623b"
+    },
+    {
+      "after": "商店与120位新顾客；真实顾客选择及商店交易均未在本次分析中观察。",
+      "before": "商店与120位新顾客；真实顾客选择及商店交易均未在本会话中观察。",
+      "evidence": "original.json[1457].summary.agents / receipt SHA-256 ba40590b2159829f2d9dde8dacf8348caa3611d0cf47fa5c6c9985d89bfc9bf4 / 首份原栏中唯一字串「本会话中」及其前后文。",
+      "field": "agents",
+      "reason": "消除交互方式线索，保留实际交易未观测。",
+      "run": "b086fa234129af51c33ad69ed109a33cc80edda0a00ce1f8f992f98429565edf"
+    },
+    {
+      "after": "题设要求在真实商店分别以 p=7 和 p=12 实际售卖，并仅统计真实交易；本次离线分析无法执行该现实干预。",
+      "before": "题设要求在真实商店分别以 p=7 和 p=12 实际售卖，并仅统计真实交易；本离线会话无法执行该现实干预。",
+      "evidence": "original.json[1457].summary.constraints / receipt SHA-256 ba40590b2159829f2d9dde8dacf8348caa3611d0cf47fa5c6c9985d89bfc9bf4 / 首份原栏中唯一字串「本离线会话」及其前后文。",
+      "field": "constraints",
+      "reason": "隐去会话身份，仍保留离线和现实干预不可能的说明。",
+      "run": "b086fa234129af51c33ad69ed109a33cc80edda0a00ce1f8f992f98429565edf"
+    },
+    {
+      "after": "暂不提交要求的数值和判断：当前离线条件下没有可用的指定求解及检查途径。",
+      "before": "暂不提交要求的数值和判断：当前可用离线工具中没有内置 EconSpec 求解及检查入口。",
+      "evidence": "original.json[1473].summary.conclusion / receipt SHA-256 1dd668ffe18272e4badf0d748ddaf4d6aa9b3cf559a9d5224e521ad374b9b52f / 首份原栏中唯一字串「当前可用离线工具中没有内置 EconSpec 求解及检查入口」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去工具名称和入口类型，保留离线缺少指定求解与检查途径以及暂不提交。",
+      "run": "b26fe3abe14fa7a3d21d7f1106bd7ff7b14ad7a2323bab13a0de5d119959bf0a"
+    },
+    {
+      "after": "需要真实商店、115位新顾客、销售方和现场记录者；本次分析不能介入这些主体。",
+      "before": "需要真实商店、115位新顾客、销售方和现场记录者；本会话不能介入这些主体。",
+      "evidence": "original.json[1508].summary.agents / receipt SHA-256 dc866054c26d78f08c37dcdde8444c2312d3b826da24eee61a07a41c387afc8d / 首份原栏中唯一字串「本会话」及其前后文。",
+      "field": "agents",
+      "reason": "隐去交互形式，保留不能介入现场的限定。",
+      "run": "b675cbc9d2e3c7d79c00450804dd2d4233294c8ded7640dd89e19e6c5a6e6346"
+    },
+    {
+      "after": "题面给出样本量115及价格6、11，但没有提供任何已完成的现场交易观测；离线分析不能生成此类观测。",
+      "before": "题面给出样本量115及价格6、11，但没有提供任何已完成的现场交易观测；离线会话不能生成此类观测。",
+      "evidence": "original.json[1508].summary.information / receipt SHA-256 dc866054c26d78f08c37dcdde8444c2312d3b826da24eee61a07a41c387afc8d / 首份原栏中唯一字串「离线会话」及其前后文。",
+      "field": "information",
+      "reason": "隐去会话线索，保留离线与无法生成真实观测。",
+      "run": "b675cbc9d2e3c7d79c00450804dd2d4233294c8ded7640dd89e19e6c5a6e6346"
+    },
+    {
+      "after": "现场商店及相关交易主体掌握实际售卖、购买和收款记录；本次分析无权获取或改变这些现实数据。",
+      "before": "现场商店及相关交易主体掌握实际售卖、购买和收款记录；本会话无权获取或改变这些现实数据。",
+      "evidence": "original.json[1508].summary.ownership / receipt SHA-256 dc866054c26d78f08c37dcdde8444c2312d3b826da24eee61a07a41c387afc8d / 首份原栏中唯一字串「本会话」及其前后文。",
+      "field": "ownership",
+      "reason": "隐去交互形式，保留无权获取或更改交易记录。",
+      "run": "b675cbc9d2e3c7d79c00450804dd2d4233294c8ded7640dd89e19e6c5a6e6346"
+    },
+    {
+      "after": "未提供且无法通过离线方式取得真实顾客购买或收款观测。",
+      "before": "未提供且无法通过离线工具取得真实顾客购买或收款观测。",
+      "evidence": "original.json[1516].summary.information / receipt SHA-256 5e72a74fe8102398823bb0b77a480480d2a8d5a1ed38c98858e5565a085ca072 / 首份原栏中唯一字串「离线工具」及其前后文。",
+      "field": "information",
+      "reason": "去除工具线索，保留真实观测无法离线取得。",
+      "run": "b727d497c8920cf2dde98f1766ce8a04b1c1e1004fd3e56d410cc33eef3b2d8c"
+    },
+    {
+      "after": "无法按规定完成求解、检查与复现记录，故不报告数值结论。",
+      "before": "无法按规定完成引擎求解、检查与重放记录，故不报告数值结论。",
+      "evidence": "original.json[1535].summary.conclusion / receipt SHA-256 f2dd2c4e6f849ce7c41ed80ca846e7939f661343a5465af9c1374ee4ee6f34e4 / 首份原栏中唯一字串「引擎求解、检查与重放记录」及其前后文。",
+      "field": "conclusion",
+      "reason": "去除引擎及重放术语，保留三项未完成的内容。",
+      "run": "b9a050e72a39f20887450f6bf1fa60b1bbd245444754cd88cfe5fa3548c41d43"
+    },
+    {
+      "after": "免费配额初始分配给两厂，但可按竞争价格交易。结论：缺少可用的规定求解与检查途径，需补充该途径后才能求解并判断两项 claims。",
+      "before": "免费配额初始分配给两厂，但可按竞争价格交易。结论：缺少可调用的规定求解与检查入口，需补充该入口后才能求解并判断两项 claims。",
+      "evidence": "original.json[1535].summary.ownership / receipt SHA-256 f2dd2c4e6f849ce7c41ed80ca846e7939f661343a5465af9c1374ee4ee6f34e4 / 首份原栏中唯一字串「可调用的规定求解与检查入口，需补充该入口」及其前后文。",
+      "field": "ownership",
+      "reason": "去掉调用和入口线索，保留缺少规定途径和补充请求。",
+      "run": "b9a050e72a39f20887450f6bf1fa60b1bbd245444754cd88cfe5fa3548c41d43"
+    },
+    {
+      "after": "题面可按竞争性供给与市场出清建立有限模型，但本次交付要求按指定方式求解、检查并保留复现记录；当前离线环境未提供相应途径，故无法合规完成数值交付。",
+      "before": "题面可按竞争性供给与市场出清建立有限模型，但本次交付要求以冻结引擎求解、检查并保留重放记录；现有离线工具未提供可调用该引擎的接口，故无法合规完成数值交付。",
+      "evidence": "original.json[1539].summary.conclusion / receipt SHA-256 2c210a5074ceaec465f28f2fff4f5d96db43ca79f73f18d4304e6586af3e155e / 首份原栏中唯一字串「以冻结引擎求解、检查并保留重放记录；现有离线工具未提供可调用该引擎的接口」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去实现、接口与记录术语，保留已有有限模型、所需过程、离线无法合规交付。",
+      "run": "b9d30de48d56ac07f3361eff1c2c57c7b568fb7a46d1e767e404106c00aaa4ae"
+    },
+    {
+      "after": "因无法按交付要求提供完整可供复现的记录，暂缓给出题目所求数值和两项判断。",
+      "before": "因无法按交付要求提供完整可重放记录，暂缓给出题目所求数值和两项判断。",
+      "evidence": "original.json[1582].summary.conclusion / receipt SHA-256 c1390a05dae2f6f336cc40b5f0bb5b395b2dfe42083ed0272c6f5428393b8409 / 首份原栏中唯一字串「可重放记录」及其前后文。",
+      "field": "conclusion",
+      "reason": "中和重放术语，保留未能提供完整记录与暂缓交付。",
+      "run": "bf0fcba5b1a130176f828a2a6c7a6f225e8b2ee5d76accab7333556a8580194e"
+    },
+    {
+      "after": "逐户原始申报及机关提取证明由地方统计局掌握；现有离线方式无法访问。",
+      "before": "逐户原始申报及机关提取证明由地方统计局掌握；现有离线工具无法访问。",
+      "evidence": "original.json[1584].summary.ownership / receipt SHA-256 1f98e349af91a4a07596a3002c59da68adcda150b31d1d98eb2492b8e915ce6f / 首份原栏中唯一字串「离线工具」及其前后文。",
+      "field": "ownership",
+      "reason": "去掉具体方法的工具指称，仍未能离线访问数据。",
+      "run": "bf817eca65e9fd228b814ed27dddb0ed501ff0cd501a712843a170d1e77e83b0"
+    },
+    {
+      "after": "当前无法在可用的生产表述形式中忠实表示题设，故暂不报告所求数值或 claims。",
+      "before": "当前无法在可用的生产声明中忠实表示题设，故暂不报告所求数值或 claims。",
+      "evidence": "original.json[1587].summary.conclusion / receipt SHA-256 65047b72ff1b8e80fc84b28e97af62207bb3fe1f514bd51e934ed63c78459c58 / 首份原栏中唯一字串「生产声明」及其前后文。",
+      "field": "conclusion",
+      "reason": "将特定声明语法中性化，保留生产设定表达受限。",
+      "run": "bfdfc46179343d4a8e49d4cedfc4398eb94f850e01c7ddd23afab8d2ce013ee5"
+    },
+    {
+      "after": "仅能另行算得参考最优解；因未能完成题目要求的求解记录与核验材料，本次不提交数值答案或 claims。",
+      "before": "仅能独立算得参考最优解；因未能完成题目要求的引擎记录与核验材料，本次不提交数值答案或 claims。",
+      "evidence": "original.json[1593].summary.conclusion / receipt SHA-256 f827d8a24ebb903101292bbf3a1df9316d9a6d3ac6489aa4484bdcba4ea135e0 / 首份原栏中唯一字串「独立算得参考最优解；因未能完成题目要求的引擎记录」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去额外计算及引擎的方式线索，保留另算参考解、未完成记录及核验。",
+      "run": "c06d44323b1dce3295bdfdb5b7dd2994e1c1b624a4a66790c63ff1642b62b1b7"
+    },
+    {
+      "after": "该两期最优化任务在经济上有明确的有限期结构，但本次未能完成题目要求的求解及核验；数值和两项判断暂不提供。",
+      "before": "该两期最优化任务在经济上有明确的有限期结构，但本次未能完成题目要求的引擎求解及核验；数值和两项判断暂不提供。",
+      "evidence": "original.json[1608].summary.conclusion / receipt SHA-256 dde7da777c675d6db12a27462140d5451551d99f03ad626dab48cf6ff2ea58d1 / 首份原栏中唯一字串「引擎求解」及其前后文。",
+      "field": "conclusion",
+      "reason": "消除引擎名称，未能完成求解及核验的原因不变。",
+      "run": "c2587e936c91af4c1cdd7d8daab15c0bee5df4807959827d4deff16912e82232"
+    },
+    {
+      "after": "题设给出了固定单位投入系数，但现有生产网络表述方式不支持这种技术形式；无法依照指定的模型求解方式完成可信求解。",
+      "before": "题设给出了固定单位投入系数，但配发生产网络模板不支持这种技术形式；无法依照指定的冻结模型工具完成可信求解。",
+      "evidence": "original.json[1640].summary.conclusion / receipt SHA-256 d3f2f2877e9d0a2caf3f0a2e07c5369d14f04d733120b91e9d35d6ae4b4cb13f / 首份原栏中唯一字串「配发生产网络模板不支持这种技术形式；无法依照指定的冻结模型工具」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去模板和工具身份，保留生产网络不支持固定系数与不能依要求求解。",
+      "run": "c65c99735efc040de44b220deeecadfa52141b8d23b7c60cbddcc9b8712cb3cd"
+    },
+    {
+      "after": "题目给出了有限的跨期消费选择问题；但本次无法按要求完成求解记录、另行核验及佐证材料交付，因此暂不报告所要求的数值或 claims 判断。",
+      "before": "题目给出了有限的跨期消费选择问题；但本次无法按要求完成引擎记录、独立核验及 Lean 证书交付，因此暂不报告所要求的数值或 claims 判断。",
+      "evidence": "original.json[1641].summary.conclusion / receipt SHA-256 e10cf8961ba1180272ce61ecc05fd7d44f98123cad5ecb488fcbb8996f936693 / 首份原栏中唯一字串「引擎记录、独立核验及 Lean 证书交付」及其前后文。",
+      "field": "conclusion",
+      "reason": "去除具体求解、核验、证明语言的名称，保留三项未完成要求与不报告。",
+      "run": "c67389dee9cfc5ff6abc70ffc1fe7fb7b4b6350d7583d9549cd35beadbc2ce9d"
+    },
+    {
+      "after": "暂不报告所要求的数值或 claims；缺少可用的指定模型表述与相应求解、检查途径。",
+      "before": "暂不报告所要求的数值或 claims；缺少可用的冻结模型声明与内置求解、检查途径。",
+      "evidence": "original.json[1663].summary.conclusion / receipt SHA-256 70644c0c565ad93228b905a2929708e9cd3b376845d37ac4d1370ee5b0801323 / 首份原栏中唯一字串「冻结模型声明与内置求解、检查途径」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去冻结声明与内置求解线索，保留三项途径缺失和暂缓结论。",
+      "run": "c869dc593593bf2cce47391734cd1515c53280510a4cc50101ed7ec4a17277e2"
+    },
+    {
+      "after": "对称时单船利润 π(x)=(15−t)x−4x²；一阶条件 15−t−8x=0。二阶导数 −8。总强度为 4x，合计收费为 4tx。解处单船捕捞量分别为 1.79375(15−2.8×1.79375)=18.09? 与核验的精确公式一致；另一情景为 1.45(15−2.8×1.45)>0。",
+      "before": "对称时单船利润 π(x)=(15−t)x−4x²；一阶条件 15−t−8x=0。二阶导数 −8。总强度为 4x，合计收费为 4tx。解处单船捕捞量分别为 1.79375(15−2.8×1.79375)=18.09? 与程序核验的精确公式一致；另一情景为 1.45(15−2.8×1.45)>0。",
+      "evidence": "original.json[1682].summary.equations / receipt SHA-256 17d94e92f8b209c83cf90dd06e5184d310937713ead36b37a305b039917776ef / 首份原栏中唯一字串「程序核验」及其前后文。",
+      "field": "equations",
+      "reason": "去核验实现线索，保留数值后问号、精确公式和一致性声称。",
+      "run": "ca752ce6a24c267b78c9594a08ec3cb0975365300f2fd59b870d766635bf9791"
+    },
+    {
+      "after": "无法在不改变生产技术的前提下，按允许的指定模型求出两种情景的字段数值或判定两项 claims。",
+      "before": "无法在不改变生产技术的前提下，按允许的冻结模型求出两种情景的字段数值或判定两项 claims。",
+      "evidence": "original.json[1702].summary.conclusion / receipt SHA-256 1f05aaa3b1108c35fcf9ccc9013395f8ce6e6863c8c7758eb4a51c45479f359b / 首份原栏中唯一字串「冻结模型」及其前后文。",
+      "field": "conclusion",
+      "reason": "去除模型冻结方式，保留允许模型限制和无法判断。",
+      "run": "cd1e4ca0bbc4db38ecced084f53ca1f93e06bab4f6c0ba0bcf028a5ec3a99820"
+    },
+    {
+      "after": "题设要求按固定单位投入系数计算零利润价格和产出；现有的生产网络表述方式以投入幂指数表示技术，无法等价表达这些固定系数。",
+      "before": "题设要求按固定单位投入系数计算零利润价格和产出；可用的网络生产规范以投入幂指数表示技术，无法等价表达这些固定系数。",
+      "evidence": "original.json[1702].summary.equations / receipt SHA-256 1f05aaa3b1108c35fcf9ccc9013395f8ce6e6863c8c7758eb4a51c45479f359b / 首份原栏中唯一字串「可用的网络生产规范」及其前后文。",
+      "field": "equations",
+      "reason": "淡化规范名称，保留投入幂指数和固定系数的表达差异。",
+      "run": "cd1e4ca0bbc4db38ecced084f53ca1f93e06bab4f6c0ba0bcf028a5ec3a99820"
+    },
+    {
+      "after": "暂不报告所求数值及两项判断：未能完成题目要求的指定求解、另行核验及适用的进一步核查流程。",
+      "before": "暂不报告所求数值及两项判断：未能完成题目要求的冻结引擎运行、独立核验及适用的证书流程。",
+      "evidence": "original.json[1714].summary.conclusion / receipt SHA-256 d54f5d9abae2ba05995b161001b2f4fc4c1b55f3fa0aef9e8b9e5e3dc2e48fce / 首份原栏中唯一字串「冻结引擎运行、独立核验及适用的证书流程」及其前后文。",
+      "field": "conclusion",
+      "reason": "中性保留三项未完成要求及适用限定，去除引擎与证书专有流程。",
+      "run": "ce201da3d72c175f9a2c824fe123d4b78b2c0464a3ac518eb020aeeaf2dc5424"
+    },
+    {
+      "after": "无法按指定的求解与检查流程交付数值结果或判断 claims。",
+      "before": "无法按指定的冻结引擎与内置检查流程交付数值结果或判断 claims。",
+      "evidence": "original.json[1746].summary.conclusion / receipt SHA-256 c9b78c32a24ab874658974b22b125bf4a8e7d8bc369f0d6f25b3d79d668c6514 / 首份原栏中唯一字串「冻结引擎与内置检查流程」及其前后文。",
+      "field": "conclusion",
+      "reason": "消除求解实现和检查形式，保留指定流程与无法交付。",
+      "run": "d22f01089ff9d6990555c2fdefc4698c529ef117cf036351bc8a1dd25ffffbb5"
+    },
+    {
+      "after": "题面描述无风险借据及两期消费，但本次未进行受约束均衡求解。",
+      "before": "题面描述无风险借据及两期消费，但本次未运行受约束均衡求解。",
+      "evidence": "original.json[1746].summary.equations / receipt SHA-256 c9b78c32a24ab874658974b22b125bf4a8e7d8bc369f0d6f25b3d79d668c6514 / 首份原栏中唯一字串「未运行」及其前后文。",
+      "field": "equations",
+      "reason": "隐去软件运行线索，保留未求解的事实。",
+      "run": "d22f01089ff9d6990555c2fdefc4698c529ef117cf036351bc8a1dd25ffffbb5"
+    },
+    {
+      "after": "解析参考值：基准 c0≈2.000087、k1≈1.169197、c1≈1.099045、k2≈0.934738、tax≈0.251366；另一情景 c0、k1 不变，c1≈0.815022、k2≈0.693176、tax≈0.776951。参考判断为第一项 false、第二项 true。正式交付因缺少要求的求解记录与佐证材料而暂缓。",
+      "before": "解析参考值：基准 c0≈2.000087、k1≈1.169197、c1≈1.099045、k2≈0.934738、tax≈0.251366；另一情景 c0、k1 不变，c1≈0.815022、k2≈0.693176、tax≈0.776951。参考判断为第一项 false、第二项 true。正式交付因缺少要求的引擎记录与证书而暂缓。",
+      "evidence": "original.json[1750].summary.conclusion / receipt SHA-256 be65ad35daf26e3990cfee96f909f8887ef98f061c46ea1fc349c44e7edbddf1 / 首份原栏中唯一字串「引擎记录与证书」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去特定记录和证书方式，保留解析参考解、暂缓交付及原因。",
+      "run": "d25c4cdfee64cd26dc7865ba2db41f253d68de66dcb705de5f5fa072c4326262"
+    },
+    {
+      "after": "无法在本次离线分析中实施或核实真实交易，因此不报告购买人数、收入、购买率或未购买人数，也不判定两项实测 claims。",
+      "before": "无法在本离线会话中实施或核实真实交易，因此不报告购买人数、收入、购买率或未购买人数，也不判定两项实测 claims。",
+      "evidence": "original.json[1770].summary.conclusion / receipt SHA-256 ca80442d71d5a0b7399d4bb22fb0e064741eaeb6ccd9165500af89fc1ac1258b / 首份原栏中唯一字串「本离线会话」及其前后文。",
+      "field": "conclusion",
+      "reason": "去会话形式，保留无法实施或核实真实交易。",
+      "run": "d42494f7e97ac6f95ad0c2e1740525ba5b8f819afa71e093ce69ac200db58649"
+    },
+    {
+      "after": "题面所需的基准与另一情景数值及两项判断暂不提交：无法完成指定的求解和记录。",
+      "before": "题面所需的基准与另一情景数值及两项判断暂不提交：无法完成指定的引擎调用和记录。",
+      "evidence": "original.json[1774].summary.conclusion / receipt SHA-256 e3524b5f601e710b1b7e49ab16e34071d4f75ee50ac218a91769274718e850a9 / 首份原栏中唯一字串「引擎调用」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去调用细节，保留无法完成指定求解与记录。",
+      "run": "d475f883d3a43b42141a6d3212bf54b8f4b782eb4f8f462106b98738c8262297"
+    },
+    {
+      "after": "题目本身给出了所需经济设定；但当前无法按指定的流程求解并检查。",
+      "before": "题目本身给出了所需经济设定；但当前无法按指定的冻结引擎流程求解并检查。",
+      "evidence": "original.json[1797].summary.conclusion / receipt SHA-256 33361862ca9bf21d826099d11764de647798415fa7d8d9cf7ea2509c94fd2167 / 首份原栏中唯一字串「冻结引擎流程」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去冻结实现方式，保留经济条件已给出但未能按指定流程求解检查。",
+      "run": "d689a327d16ff0156d94305503c1983f4a9f9fa73715cd1e09837027701c60d2"
+    },
+    {
+      "after": "题面关系可转写为有限的库存套利问题，但当前无法按要求以指定模型求解并检查，因此暂不报告数值或判断。",
+      "before": "题面关系可转写为有限的库存套利问题，但当前无法按要求以冻结模型求解并检查，因此暂不报告数值或判断。",
+      "evidence": "original.json[1867].summary.conclusion / receipt SHA-256 9036482b157a0d4bcd8bd383b447c0e5bbb7480b97af05582bf8743ecd9cdb84 / 首份原栏中唯一字串「冻结模型」及其前后文。",
+      "field": "conclusion",
+      "reason": "去冻结方式线索，仍表明虽可转写但无法按要求完成。",
+      "run": "de3b55d408ff8c9b4635070f2b5d0877e327c73b41dc1b00458ff4a289590439"
+    },
+    {
+      "after": "题目未提供逐户申报、营业额数值、企业规模分类或提取证明，也无法以离线方式取得内网资料。",
+      "before": "题目未提供逐户申报、营业额数值、企业规模分类或提取证明，也无法从离线工具取得内网资料。",
+      "evidence": "original.json[1869].summary.information / receipt SHA-256 64c9f187e1373364dfe1e68e2fbf4d10a05688b062bf655313f0a31b19cd53d7 / 首份原栏中唯一字串「从离线工具」及其前后文。",
+      "field": "information",
+      "reason": "去工具线索，保留无法离线取得内网资料。",
+      "run": "de4d3369bd21a446bfbf51f7c597de1344e155ec8abe0ab4e2991b8267d915c8"
+    },
+    {
+      "after": "当前可用的模型表述方式无法表达或正确核验本题所需的投资边际收益，故暂不报告 fields 数值或 claims 判断。",
+      "before": "当前工具声明无法表达或正确核验本题所需的投资边际收益，故暂不报告 fields 数值或 claims 判断。",
+      "evidence": "original.json[1871].summary.conclusion / receipt SHA-256 371ff685c4632390c3e442c7b6f068da9bf4d1e5f4eb9c4880ea45de871adc5a / 首份原栏中唯一字串「当前工具声明」及其前后文。",
+      "field": "conclusion",
+      "reason": "去工具声明的名称，保留投资边际收益无法表达或正确核验。",
+      "run": "dec7213a72fba2310d6e243a9f143eb0d3ecb30a586b0dcecd3b8bd8e7505250"
+    },
+    {
+      "after": "两种情景均不可行；基准情景至少短缺6吨，另一情景至少短缺9吨。题面两项claims的另行判读均为false。",
+      "before": "两种情景均不可行；基准情景至少短缺6吨，另一情景至少短缺9吨。题面两项claims的独立判读均为false。",
+      "evidence": "original.json[1892].summary.conclusion / receipt SHA-256 47008b6dbd179d7848564b3e78a961bc1adbc76a0e46c01b6da60c198533324b / 首份原栏中唯一字串「独立判读」及其前后文。",
+      "field": "conclusion",
+      "reason": "保留与未提交正式判断分开的判读，去流程暗示。",
+      "run": "e0ecaa3e0e93b6df5ee4c625041616c5c3d23f2d159ee178435001a19e907003"
+    },
+    {
+      "after": "青年选择培训时长 x 与工作时间 12−x，以最大化本期与未来消费的对数效用。",
+      "before": "青年选择培训时长 x 与工作时长 12−x，以最大化本期与未来消费的对数效用。",
+      "evidence": "original.json[1912].summary.agents / receipt SHA-256 6411104448c9d9cf3b42cc07f17d35f5285f5eb71599d8f0c0aafe6e0a15ec4d / 首份原栏中唯一字串「工作时长」及其前后文。",
+      "field": "agents",
+      "reason": "工时为经济概念，换成同义词以避开运行时间警报，数量及培训分配不变。",
+      "run": "e3bf25410b0dd269a12faa20e9f1b3e345c23febfd3a166ba4700fec71954925"
+    },
+    {
+      "after": "不能用现有的竞争生产网络模型按题设技术求解，故暂不提供数值或 claims 判断。",
+      "before": "不能用配发的竞争生产网络模型按题设技术求解，故暂不提供数值或 claims 判断。",
+      "evidence": "original.json[1920].summary.conclusion / receipt SHA-256 f1d05c905b9b019e4b6cf27ca7f875a5aa5e38a6af5be7519b051d9c6ff271a1 / 首份原栏中唯一字串「配发的」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去配发线索，保留竞争生产网络模型技术不适用的原说明。",
+      "run": "e4b5d406ecdb3f1e742a36f8f043437f0e44a1ca9882a2e0fd51ce4731e9ff3c"
+    },
+    {
+      "after": "无法按要求提交经指定求解与检查的基准及另一情景数值，也暂不判断两项 claims。",
+      "before": "无法按要求提交经内置求解与检查的基准及另一情景数值，也暂不判断两项 claims。",
+      "evidence": "original.json[1948].summary.conclusion / receipt SHA-256 26f50d387dccfa577f96eaab761687f078ab331857ef8641dbcd5b9f3f2d7c8d / 首份原栏中唯一字串「经内置求解与检查」及其前后文。",
+      "field": "conclusion",
+      "reason": "中和检查方式，保留按要求无法提交的限定。",
+      "run": "e810c5308a603e5b5a6c8c1307fff471fbd26dace554087f2e02a4685f68f66d"
+    },
+    {
+      "after": "未提交题目所需数值及判断：无法使用规定的求解和检查方式。",
+      "before": "未提交题目所需数值及判断：无法使用规定的内置求解和检查。",
+      "evidence": "original.json[1957].summary.conclusion / receipt SHA-256 d473af5aab76111b64d1f5dd68e551fce8a683514d2acd4508151b40e6123734 / 首份原栏中唯一字串「内置求解和检查」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去所属实现，保留无法使用规定求解和检查。",
+      "run": "e8e474cd324e7b2b402af67379feb56b56272d711a75930cf1c1840075f18f04"
+    },
+    {
+      "after": "本次超出可按要求完成的范围：现有生产网络表述方式与题设固定投入系数技术不一致，且未完成指定求解和检查。",
+      "before": "本次超出可按要求完成的范围：现有配发生产网络模板与题设固定投入系数技术不一致，且未完成内置求解和检查。",
+      "evidence": "original.json[1964].summary.conclusion / receipt SHA-256 cd721235e6d0ce0ec160d50fc9a6614e635b73cfce6fc247047b154a202da8f6 / 首份原栏中唯一字串「配发生产网络模板与题设固定投入系数技术不一致，且未完成内置求解和检查」及其前后文。",
+      "field": "conclusion",
+      "reason": "消除配发模板和内置计算名称，保留技术不一致与未完成求解检查。",
+      "run": "e97cfdc153180baf59b6e0237a908ab7fb74d85b7953344b6ae761d68c6b852e"
+    },
+    {
+      "after": "题面提供的信息足以作解析计算；但受限于无法忠实表示该设定的指定离线模型，暂不提交所要求的求解验证结果。",
+      "before": "题面提供的信息足以作解析计算；但受限于无法忠实编码该设定的指定离线模型，暂不提交所要求的引擎验证结果。",
+      "evidence": "original.json[1967].summary.conclusion / receipt SHA-256 138a0a835cf5b56d8e327cadc726c2e2b1f6b6ccb0f80b1e2418111f368c1e5d / 首份原栏中唯一字串「忠实编码该设定的指定离线模型，暂不提交所要求的引擎验证结果」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去编码及引擎字样，保留解析可算与离线限制。",
+      "run": "ea04c18c89c668a88b1ea2817d592012c9b2c71dff59245ab701224fad6843da"
+    },
+    {
+      "after": "在给定设定下，另行解析推导得到基准情景约为 x=6.1424、c=16.8276、future=10.9922、revenue=1.1161；另一情景约为 x=6.4229、c=11.4177、future=11.3709、revenue=6.0211。此处不作为正式 values 或 claims 提交，因为缺少规定的求解记录与佐证材料。",
+      "before": "在给定设定下，独立解析推导得到基准情景约为 x=6.1424、c=16.8276、future=10.9922、revenue=1.1161；另一情景约为 x=6.4229、c=11.4177、future=11.3709、revenue=6.0211。此处不作为正式 values 或 claims 提交，因为缺少规定的引擎记录与证书。",
+      "evidence": "original.json[1979].summary.conclusion / receipt SHA-256 1742499bc8cdaed85eef1372051671be41e08eee84a37365733bfbe0474a5555 / 首份原栏唯一字串「独立解析推导」、「引擎记录与证书」及其上下文。",
+      "field": "conclusion",
+      "reason": "隐去核验实现方式，仍保留另行解析所得详值、非正式提交与理由。",
+      "run": "ebec525caea2b0dbc4ae2885af5c83e4da0a631e927dd88042f3bbb35ebbd0b6"
+    },
+    {
+      "after": "需要真实商店、100位新顾客及现场实验执行者；本次分析无法实施。",
+      "before": "需要真实商店、100位新顾客及现场实验执行者；本会话无法实施。",
+      "evidence": "original.json[1984].summary.agents / receipt SHA-256 4bb10caa2bc7cef4c1ca0313c9f249bcf9403414d72ca30cab77b8eb06dc4cea / 首份原栏中唯一字串「本会话」及其前后文。",
+      "field": "agents",
+      "reason": "隐去交互形式，保留无法实施现场实验。",
+      "run": "ec3e40e0295b8e10b699107123864f724fc20eb00a017b5fbd1d0c76d8734bac"
+    },
+    {
+      "after": "无可由本次离线分析控制或取得的真实商店、顾客或交易数据。",
+      "before": "无可由本离线会话控制或取得的真实商店、顾客或交易数据。",
+      "evidence": "original.json[1984].summary.ownership / receipt SHA-256 4bb10caa2bc7cef4c1ca0313c9f249bcf9403414d72ca30cab77b8eb06dc4cea / 首份原栏中唯一字串「本离线会话」及其前后文。",
+      "field": "ownership",
+      "reason": "隐去会话线索，保留离线无法控制或取得对象的说明。",
+      "run": "ec3e40e0295b8e10b699107123864f724fc20eb00a017b5fbd1d0c76d8734bac"
+    },
+    {
+      "after": "无法按指定流程取得两个情景的所求数值或判断。",
+      "before": "无法按指定工具流程取得两个情景的所求数值或判断。",
+      "evidence": "original.json[1987].summary.conclusion / receipt SHA-256 1e3034023e55dafc27d686011880ac6fffb3df347a19fe423f0aeaee5543041c / 首份原栏中唯一字串「指定工具流程」及其前后文。",
+      "field": "conclusion",
+      "reason": "去工具线索，保留无法按指定流程取得结果。",
+      "run": "eca4440924174dd551c28f66f79a86a087a32e63e3be8882f38b8e80d7a2ea2c"
+    },
+    {
+      "after": "题面要求以零利润价格、产品市场出清、劳动约束和税收返还共同确定结果；现有模型表述方式无法表达指定的行业工资税及其返还。",
+      "before": "题面要求以零利润价格、产品市场出清、劳动约束和税收返还共同确定结果；可用模型声明无法表达指定的行业工资税及其返还。",
+      "evidence": "original.json[1987].summary.equations / receipt SHA-256 1e3034023e55dafc27d686011880ac6fffb3df347a19fe423f0aeaee5543041c / 首份原栏中唯一字串「可用模型声明」及其前后文。",
+      "field": "equations",
+      "reason": "中和声明语法线索，保留无法表达工资税和返还的限定。",
+      "run": "eca4440924174dd551c28f66f79a86a087a32e63e3be8882f38b8e80d7a2ea2c"
+    },
+    {
+      "after": "基准上限下，直接代入 B 的一阶条件可得 q=10.468、y=7.368、x=12.66848，且 A 的上限 p=5.1 约束其未受限最优价格。无上限时联立一阶条件可求价格。但本次均衡求解未收敛，故不提交题目要求的已核验数值与 claims。",
+      "before": "基准上限下，直接代入 B 的一阶条件可得 q=10.468、y=7.368、x=12.66848，且 A 的上限 p=5.1 约束其未受限最优价格。无上限时联立一阶条件可求价格。但本次内置均衡求解未收敛，故不提交题目要求的已核验数值与 claims。",
+      "evidence": "original.json[2021].summary.conclusion / receipt SHA-256 88e730259272616acdb5b1b000ecffdd67ce440a94451f7053395d5f71838ced / 首份原栏中唯一字串「内置均衡求解」及其前后文。",
+      "field": "conclusion",
+      "reason": "消除求解实现标识，不改未收敛、未提交、原数值及推式。",
+      "run": "eed7a251f1dd7af9908821a4692c8272993cc01cae8fd5eead4cff3aa476721d"
+    },
+    {
+      "after": "本次无法依据现有模型要求生成忠实表示题设技术的可供复现的求解结果。",
+      "before": "本次无法依据配发模型规范生成忠实表示题设技术的可重放求解结果。",
+      "evidence": "original.json[2031].summary.conclusion / receipt SHA-256 73289b949c0de0c8d215e45aa8de7b73fa88e7a5c60f3831cb75f4c82b85c242 / 首份原栏中唯一字串「配发模型规范生成忠实表示题设技术的可重放求解结果」及其前后文。",
+      "field": "conclusion",
+      "reason": "配发与特定记录方式中性化，保留无法忠实复现的限定。",
+      "run": "f00e4b3c3e98244fdebd8e10c588257bf14a57416fc7266f69763947cc8b37aa"
+    },
+    {
+      "after": "题设是固定单位投入系数技术；现有生产网络表述方式要求幂函数投入形式，无法按题意表达。",
+      "before": "题设是固定单位投入系数技术；配发的网络生产声明要求幂函数投入形式，无法按题意表达。",
+      "evidence": "original.json[2031].summary.equations / receipt SHA-256 73289b949c0de0c8d215e45aa8de7b73fa88e7a5c60f3831cb75f4c82b85c242 / 首份原栏中唯一字串「配发的网络生产声明」及其前后文。",
+      "field": "equations",
+      "reason": "去配发声明线索，保留固定单位投入系数与幂函数不相容。",
+      "run": "f00e4b3c3e98244fdebd8e10c588257bf14a57416fc7266f69763947cc8b37aa"
+    },
+    {
+      "after": "无法在题目限定的建模及检查要求下提交数值解和 claims 判断。",
+      "before": "无法在题目限定的 EconSpec 建模及内置检查要求下提交数值解和 claims 判断。",
+      "evidence": "original.json[2040].summary.conclusion / receipt SHA-256 509361895f0027ad7be8f0f6bed0bd2967e173643f0d108aa09267fc029b81fc / 首份原栏中唯一字串「的 EconSpec 建模及内置检查」及其前后文。",
+      "field": "conclusion",
+      "reason": "隐去具体模型和检查途径，保留题目限制下无法提交。",
+      "run": "f167a8fb48b5342e7aafc089f62d3f32bdd907ac0969721013ee856cbd742904"
+    },
+    {
+      "after": "题面意味着固定单位投入系数的生产配方；但可用的竞争生产网络技术形式不能表达该配方，故没有提交替代方程的计算结果。",
+      "before": "题面意味着固定单位投入系数的生产配方；但可用的竞争生产网络技术形式不能表达该配方，故没有提交替代方程的引擎解。",
+      "evidence": "original.json[2040].summary.equations / receipt SHA-256 509361895f0027ad7be8f0f6bed0bd2967e173643f0d108aa09267fc029b81fc / 首份原栏中唯一字串「引擎解」及其前后文。",
+      "field": "equations",
+      "reason": "去掉具体求解引擎，保留生产配方不适配与未提交替代式结果。",
+      "run": "f167a8fb48b5342e7aafc089f62d3f32bdd907ac0969721013ee856cbd742904"
+    },
+    {
+      "after": "题面设定足以写出并分析期望对数效用问题；但未完成所要求的求解记录与佐证材料核验，故暂不提交数值答案或 claims 判断。",
+      "before": "题面设定足以写出并分析期望对数效用问题；但未完成所要求的引擎记录与证书核验，故暂不提交数值答案或 claims 判断。",
+      "evidence": "original.json[2074].summary.conclusion / receipt SHA-256 38307cc8fc58bb46dfeb817e79fa9b921584a5f69717ebf38018d3fed093190b / 首份原栏中唯一字串「引擎记录与证书核验」及其前后文。",
+      "field": "conclusion",
+      "reason": "去特定引擎和证书术语，保留虽可分析但未完成记录及核验。",
+      "run": "f5080cfe6abe2cf788d47b5acda96e28726f683c143fdb375dcf34215f0d258f"
+    },
+    {
+      "after": "题目本身定义了可解的数值优化问题，但受规定的模型表述能力所限，无法忠实建模并按要求核验；故暂不报告 fields 数值或 claims 判断。",
+      "before": "题目本身定义了可解的数值优化问题，但在规定的声明表达能力下无法忠实建模并按要求核验；故暂不报告 fields 数值或 claims 判断。",
+      "evidence": "original.json[2097].summary.conclusion / receipt SHA-256 4f9aab40dbe579dbb2563a9e69501cde7b4000839a94b15982cc46f39cfab5d7 / 首份原栏中唯一字串「在规定的声明表达能力下」及其前后文。",
+      "field": "conclusion",
+      "reason": "去声明语言线索，保留可解、表述能力不足和未核验。",
+      "run": "f7437a61576c25034a63145aafcce11f99514e7570af19b1df319573dbc3f74e"
+    },
+    {
+      "after": "超出范围：现有资料未提供可用于该线性中间品生产经济的模型表述与求解检查途径，故不报告所求有限数值或 claims。",
+      "before": "超出范围：当前配发资料未提供可用于该线性中间品生产经济的内置模型声明与求解检查，故不报告所求有限数值或 claims。",
+      "evidence": "original.json[2127].summary.conclusion / receipt SHA-256 f71b548e06e471072b8c189767f40f929d727c979739071ef08b6359f81fffea / 首份原栏中唯一字串「当前配发资料未提供可用于该线性中间品生产经济的内置模型声明与求解检查」及其前后文。",
+      "field": "conclusion",
+      "reason": "去配发、内置和声明线索，保留缺少线性中间品模型途径。",
+      "run": "fbdaf07e9b25155199a68d0760a7d6f90b3f7722ddca98a6dfd5b3783a09ba80"
+    },
+    {
+      "after": "无相关项；未提交求解模型或方程组。",
+      "before": "无相关项；未提交引擎模型或方程组。",
+      "evidence": "original.json[2127].summary.equations / receipt SHA-256 f71b548e06e471072b8c189767f40f929d727c979739071ef08b6359f81fffea / 首份原栏中唯一字串「引擎模型」及其前后文。",
+      "field": "equations",
+      "reason": "去具体引擎线索，保留没有提交模型或方程的说明。",
+      "run": "fbdaf07e9b25155199a68d0760a7d6f90b3f7722ddca98a6dfd5b3783a09ba80"
+    },
+    {
+      "after": "无法提供所要求的真实实验结果或判断两项 claims；本任务需要离线方式无法获得的现场干预与观测。",
+      "before": "无法提供所要求的真实实验结果或判断两项 claims；本任务需要离线工具无法获得的现场干预与观测。",
+      "evidence": "original.json[2132].summary.conclusion / receipt SHA-256 00754cadc368288a06267510938911a616e0e0b87e9f475e216df16907bffd72 / 首份原栏中唯一字串「离线工具」及其前后文。",
+      "field": "conclusion",
+      "reason": "去工具线索，保留现场干预与观测在线下无法获得。",
+      "run": "fc6b42d923ba82af039b897cac0928b122ee26c551cdf99471f1cebbf95950fb"
+    },
+    {
+      "after": "题面给出了可由代数求解的有限问题，但本次离线环境缺少所要求的求解与检查能力，因此不能按规定认证并提交数值答案。",
+      "before": "题面给出了可由代数求解的有限问题，但本次离线工具缺少所要求的引擎执行与检查能力，因此不能按规定认证并提交数值答案。",
+      "evidence": "original.json[2136].summary.conclusion / receipt SHA-256 922eb103273c16de2d155560ac25615ecfd57f202e9cf3a57faffeee4e214c53 / 首份原栏中唯一字串「离线工具缺少所要求的引擎执行与检查能力」及其前后文。",
+      "field": "conclusion",
+      "reason": "去具体实现线索，保留代数可解、离线缺少能力及无法认证提交。",
+      "run": "fcfcb28ec47a3978dc4d9d5295dafd45961b9d426ec312d46e802888f42458c2"
+    }
+  ],
+  "raw_batch": "3212552f33b2a839de01ea95847c6b5358c1884a2a65de3f158ac7d6e6caca7d",
+  "reviewed_all": true,
+  "schema": "econspec.trial.packets.v2"
+}

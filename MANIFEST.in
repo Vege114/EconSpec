@@ -2,6 +2,8 @@ include ROADMAP.md CHANGELOG.md README.en.md
 include formal/README.md
 recursive-include docs *.py *.md *.png *.json *.svg *.html *.csv *.lean lean-toolchain
 recursive-include docs/evidence/v3.0 *.zip *.ndjson *.stderr *.stdout SHA256SUMS
+recursive-include docs/evidence/protocol-v2 *.zip *.pdf *.txt *.sha256
+include docs/evidence/protocol-v2/typeset/head.tex
 recursive-include tests *.py
 recursive-include tools *.py
 include tools/trial_reader.html
