@@ -349,12 +349,22 @@ function solution(id, r) {
   if (!r.checks?.valid) return view("待核验", "请查看本次结果。", {"状态":r.status}, true);
   if (c.values) {
     const optimal = r.status === "optimal" && r.checks.concavity_sufficient;
+    const evidence = r.checks.optimality?.agents?.map(a =>
+      a.agent + " " + ({sufficient_if_exact:"满足条件性充分性检验",profitable_deviation:"存在改善选择",unresolved:"最优性未判定"}[a.status] || a.status)
+    ).join("，");
     return optimal
       ? view("数值最优解", "可行性、最优条件与凹性充分条件通过核验。", amounts(c.values))
-      : view("候选点已核验", "一阶条件与约束在容差内成立。全局最优性尚未证明。", amounts(c.values), true);
+      : view("候选点已核验", "一阶条件与约束在容差内成立。全局最优性尚未证明。" + (evidence || ""), amounts(c.values), true);
   }
   const status = "均衡已核验";
   switch (id) {
+    case "melitz": {
+      const a = c.baseline, b = c.policy;
+      return view("两个稳态已核验", "每家企业的生产率不变。贸易成本改变了存活与出口的门槛。",
+        {"原生存门槛":fmt(a.domestic_cutoff),"新生存门槛":fmt(b.domestic_cutoff),
+         "原出口门槛":fmt(a.export_cutoff),"新出口门槛":fmt(b.export_cutoff),
+         "福利变化":percent(c.comparison.welfare_gain)});
+    }
     case "new_keynesian": {
       const a = c.baseline.path[0], b = c.policy.path[0];
       const bp = value => fmt(10000 * ratio(value)) + " bp";

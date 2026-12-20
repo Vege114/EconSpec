@@ -1,0 +1,28 @@
+{
+  "kind": "economy.system",
+  "agents": [
+    {
+      "id": "owner",
+      "objective": "-(x**2-1)**2",
+      "controls": [
+        "x"
+      ]
+    }
+  ],
+  "variables": [
+    {
+      "id": "x",
+      "domain": "real",
+      "initial": 0
+    }
+  ],
+  "equations": [],
+  "starts": [
+    {
+      "x": 1
+    },
+    {
+      "x": -1
+    }
+  ]
+}

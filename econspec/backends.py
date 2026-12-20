@@ -13,6 +13,7 @@ from . import (
     incidence,
     instruments,
     knowledge_growth,
+    melitz,
     network,
     new_keynesian,
     olg,
@@ -43,6 +44,11 @@ class Family:
 
 
 FAMILIES = (
+    Family(
+        melitz,
+        "verify_melitz",
+        "Check firm selection, both zero-profit thresholds, free entry, productivity, resource use and welfare.",
+    ),
     Family(
         new_keynesian,
         "verify_new_keynesian",

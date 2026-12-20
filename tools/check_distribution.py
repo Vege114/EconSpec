@@ -166,6 +166,10 @@ def check_install(work, version, wheel, evidence, check_lean):
         "v2.1/automation.json",
         "v2.2/new_keynesian.json",
         "v2.2/pension.json",
+        "v2.3/cournot.json",
+        "v2.3/deviation.json",
+        "v2.3/multiple.json",
+        "v2.3/melitz.json",
     ):
         replay = json.loads(run(cli, "replay", evidence / rel))
         if replay["status"] != "reproduced":

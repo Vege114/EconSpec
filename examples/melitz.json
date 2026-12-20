@@ -1,0 +1,16 @@
+{
+  "kind": "trade.melitz",
+  "parameters": {
+    "labor": 1200,
+    "partners": 2,
+    "sigma": 3,
+    "shape": 4,
+    "minimum": 1,
+    "fixed_labor": 1,
+    "export_labor": 2,
+    "entry_labor": 2,
+    "exit_rate": "1/10",
+    "baseline_iceberg": "3/2",
+    "iceberg": "6/5"
+  }
+}

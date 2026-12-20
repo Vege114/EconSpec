@@ -1,0 +1,20 @@
+{
+  "kind": "economy.system",
+  "agents": [
+    {
+      "id": "owner",
+      "objective": "x**2",
+      "controls": [
+        "x"
+      ]
+    }
+  ],
+  "variables": [
+    {
+      "id": "x",
+      "domain": "real",
+      "initial": 0
+    }
+  ],
+  "equations": []
+}

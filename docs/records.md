@@ -51,6 +51,10 @@ python3 -m econspec verify-report docs/evidence/v2.0/ramsey
 
 ### 自定义系统的存档候选
 
+通过 Python 接口导出的浮点参数在命令行中按十进制无损解析。编译模型中的原始参数副本按十进制书写核对，实际数值有改动时拒绝重放。
+
+v2.3 起 `solution.solver.best_response_audit` 标识逐主体审查。每个已通过一阶检查的候选都要保留 `checks.optimality`。重放时还会以存档中的主体选择和价格重新检查每项证据。更早的记录没有审查版本和审查字段，可继续核对原来保存的内容。
+
 从 v2.0.2 起，`run_model` 和 `solve_equilibrium` 的重放在重算比对后调用与 `verify_system` 相同的原方程核验。以最大化 `-(1e8*(x-1))**2` 为例，存档的 1 改为 1.00000000000002 后，坐标差很小，但驻点误差超标。单候选错误定位到 `record.result.solution.candidate`，多候选逐个检查，路径如 `record.result.solution.candidates[1].candidate`。直接求解记录的路径省略 `.solution`。未收敛且未产生候选的记录仍可重放。
 
 自定义系统的方程名由建模者选择。`household.budget`、`household.rate` 和 `household.gamma` 三个名字均使用相同的残差容差。正值决策仍按相对量级核对，编译后的参数须精确一致。可用以下命令检查旧版报告及篡改用例。

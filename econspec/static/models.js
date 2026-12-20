@@ -317,13 +317,19 @@ function showSolution(run) {
       })
       table('不同初值得到的候选',['核验','变量','最大残差'],choices)
     }
-    if (candidate) systemSearch(run.solver)
+    if (candidate) { bestResponses(run.candidates || []); systemSearch(run.solver) }
     else if (run.solver) $('results').append(el('pre',pretty(run.solver)))
     return
   }
   $('answer-title').textContent=candidate?'候选点':'市场结果'
   $('status').textContent=candidate?'候选点通过核验':'均衡通过核验'
   current.meta.render(run)
+  if (run.checks?.optimality?.status==='profitable_deviation') {
+    $('status').textContent='存在可行偏离'
+    $('status').classList.add('caution')
+    $('finding').textContent='一阶条件通过，但有主体能在不违反自身约束的情况下提高目标。'
+    $('finding').classList.add('caution')
+  }
   if (current.key!=='compute_trade') note('原求解值的最大残差为 '+residual(run.checks.residual)+'。下方可修改候选值并另行核验。')
 }
 function network(run) {
@@ -404,6 +410,31 @@ function varieties(run) {
   note('当前价格为 '+fmt(run.candidate.price)+'，家庭收到许可费返还 '+fmt(run.candidate.rebate)+
     '。无进入负担情景将许可费与合规劳动设为零，仍保留固定生产成本。')
 }
+function bestResponse(a) {
+  if (a.status==='profitable_deviation') {
+    const d=a.deviation
+    const choice=Object.entries(d.controls).map(([k,v])=>k+' = '+fmt(v)).join('，')
+    return '可行偏离至 '+choice+'，目标增加 '+fmt(d.gain)
+  }
+  if (a.status==='sufficient_if_exact') return '若一阶条件精确成立，则为最优反应'
+  const reasons=a.unresolved_checks.map(issue=>{
+    if (issue==='objective_concavity') return '目标凹性未确认'
+    if (issue==='nonzero_private_residuals') return '个体条件残差非零'
+    if (issue.startsWith('constraint_shape.')) return '可行集凸性未确认'
+    return '需复查约束或乘子'
+  })
+  return '尚未判定。'+Array.from(new Set(reasons)).join('，')
+}
+function bestResponses(points) {
+  const curvature={affine:'仿射',concave:'凹',convex:'凸',unknown:'未判定'}
+  const rows=points.flatMap(({checks},i)=>(checks.optimality?.agents||[]).map(a=>[
+    i+1, a.agent, curvature[a.objective_curvature]||'未判定', bestResponse(a)
+  ]))
+  if (!rows.length) return
+  heading('逐主体最优性')
+  note('逐个改变本人的控制变量，保持其他选择和价格不变。偏离时只检查该主体的约束。')
+  table('主体最优性',['候选','主体','目标曲率','核验结果'],rows)
+}
 function system(run) {
   const {values,multipliers}=run.candidate
   const noteText='核验覆盖已列出的条件，不能据此断言全局最优或解唯一。'
@@ -418,6 +449,7 @@ function system(run) {
   table('候选值',['标识','含义','数值'],rows)
   const slacks=Object.entries(run.checks.slacks)
   if (slacks.length) note('约束余量为 '+slacks.map(([k,v])=>k+' '+fmt(v)).join('，')+'。乘子为零时约束仍可能正好取等号。')
+  bestResponses([run])
   systemSearch(run.solver)
 }
 function systemSearch(solver) {
@@ -525,6 +557,12 @@ function showAudit() {
   summary.textContent='共 '+values.length+' 项检查，最大残差 '+residual(checks.residual)+
     (Number.isFinite(checks.tolerance)?'，容差 '+residual(checks.tolerance):'')+'。'
   if (checks.reason) summary.textContent+=plain(checks.reason)
+  for (const a of checks.optimality?.agents||[]) summary.textContent+=' '+a.agent+' '+bestResponse(a)+'。'
+  if (checks.optimality?.status==='profitable_deviation') {
+    tag.textContent='一阶条件通过，存在可行偏离'
+    tag.classList.add('caution')
+    summary.classList.add('caution')
+  }
   for (const [key,value] of values) {
     const eq=equationFor(key)
     const tr=row([eq?linkButton(key,()=>focusEquations(eq.id)):key,residual(value)])

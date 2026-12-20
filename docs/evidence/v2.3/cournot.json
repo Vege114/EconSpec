@@ -1,0 +1,549 @@
+{
+  "format_version": "2",
+  "tool": "run_model",
+  "arguments": {
+    "model": {
+      "kind": "economy.system",
+      "source": "Two quantity-setting firms with linear inverse demand and unequal marginal costs. Units are illustrative.",
+      "parameters": {
+        "a": {
+          "value": 14,
+          "domain": "positive"
+        },
+        "b": {
+          "value": 1,
+          "domain": "positive"
+        },
+        "mcA": {
+          "value": 2,
+          "domain": "nonnegative"
+        },
+        "mcB": {
+          "value": 5,
+          "domain": "nonnegative"
+        },
+        "cap": {
+          "value": 3,
+          "domain": "positive"
+        }
+      },
+      "variables": [
+        {
+          "id": "x",
+          "initial": 4,
+          "domain": "real"
+        },
+        {
+          "id": "y",
+          "initial": 2,
+          "domain": "real"
+        },
+        {
+          "id": "P",
+          "initial": 8,
+          "domain": "positive"
+        }
+      ],
+      "agents": [
+        {
+          "id": "A",
+          "controls": [
+            "x"
+          ],
+          "objective": "(a - b * (x + y) - mcA) * x",
+          "constraints": [
+            {
+              "id": "nonnegative",
+              "expression": "x >= 0"
+            },
+            {
+              "id": "capacity",
+              "expression": "x <= cap"
+            }
+          ],
+          "source": "A anticipates the effect of x on its sales price, holding y fixed."
+        },
+        {
+          "id": "B",
+          "controls": [
+            "y"
+          ],
+          "objective": "(a - b * (x + y) - mcB) * y",
+          "constraints": [
+            {
+              "id": "nonnegative",
+              "expression": "y >= 0"
+            }
+          ],
+          "source": "B takes x as given and knows inverse demand."
+        }
+      ],
+      "equations": [
+        {
+          "id": "price",
+          "expression": "P = a - b * (x + y)",
+          "source": "Common sale price"
+        }
+      ]
+    }
+  },
+  "result": {
+    "compiled": {
+      "kind": "economy.system",
+      "model": {
+        "kind": "economy.system",
+        "source": "Two quantity-setting firms with linear inverse demand and unequal marginal costs. Units are illustrative.",
+        "parameters": {
+          "a": {
+            "value": 14,
+            "domain": "positive"
+          },
+          "b": {
+            "value": 1,
+            "domain": "positive"
+          },
+          "mcA": {
+            "value": 2,
+            "domain": "nonnegative"
+          },
+          "mcB": {
+            "value": 5,
+            "domain": "nonnegative"
+          },
+          "cap": {
+            "value": 3,
+            "domain": "positive"
+          }
+        },
+        "variables": [
+          {
+            "id": "x",
+            "initial": 4,
+            "domain": "real"
+          },
+          {
+            "id": "y",
+            "initial": 2,
+            "domain": "real"
+          },
+          {
+            "id": "P",
+            "initial": 8,
+            "domain": "positive"
+          }
+        ],
+        "agents": [
+          {
+            "id": "A",
+            "controls": [
+              "x"
+            ],
+            "objective": "(a - b * (x + y) - mcA) * x",
+            "constraints": [
+              {
+                "id": "nonnegative",
+                "expression": "x >= 0"
+              },
+              {
+                "id": "capacity",
+                "expression": "x <= cap"
+              }
+            ],
+            "source": "A anticipates the effect of x on its sales price, holding y fixed."
+          },
+          {
+            "id": "B",
+            "controls": [
+              "y"
+            ],
+            "objective": "(a - b * (x + y) - mcB) * y",
+            "constraints": [
+              {
+                "id": "nonnegative",
+                "expression": "y >= 0"
+              }
+            ],
+            "source": "B takes x as given and knows inverse demand."
+          }
+        ],
+        "equations": [
+          {
+            "id": "price",
+            "expression": "P = a - b * (x + y)",
+            "source": "Common sale price"
+          }
+        ]
+      },
+      "parameters": {
+        "a": 14.0,
+        "b": 1.0,
+        "mcA": 2.0,
+        "mcB": 5.0,
+        "cap": 3.0
+      },
+      "variables": {
+        "x": "real",
+        "y": "real",
+        "P": "positive",
+        "mu_A_nonnegative": "nonnegative",
+        "mu_A_capacity": "nonnegative",
+        "mu_B_nonnegative": "nonnegative"
+      },
+      "numeraire": null,
+      "agents": [
+        {
+          "id": "A",
+          "controls": [
+            "x"
+          ],
+          "objective": "(((a - (b * (x + y))) - mcA) * x)",
+          "constraints": [
+            "A.nonnegative",
+            "A.capacity"
+          ],
+          "source": "A anticipates the effect of x on its sales price, holding y fixed."
+        },
+        {
+          "id": "B",
+          "controls": [
+            "y"
+          ],
+          "objective": "(((a - (b * (x + y))) - mcB) * y)",
+          "constraints": [
+            "B.nonnegative"
+          ],
+          "source": "B takes x as given and knows inverse demand."
+        }
+      ],
+      "convention": "Maximize each private objective with other variables fixed. Add multiplier times right minus left for = or <=, and left minus right for >=.",
+      "equations": [
+        {
+          "id": "stationarity.A.x",
+          "expression": "(((((0 - b) * x) + ((a - (b * (x + y))) - mcA)) + mu_A_nonnegative) + (mu_A_capacity * -1)) = 0",
+          "source": "A anticipates the effect of x on its sales price, holding y fixed.",
+          "field": "model.agents[0].objective",
+          "used_for_closure": true,
+          "variables": [
+            "mu_A_capacity",
+            "mu_A_nonnegative",
+            "x",
+            "y"
+          ]
+        },
+        {
+          "id": "stationarity.B.y",
+          "expression": "((((0 - b) * y) + ((a - (b * (x + y))) - mcB)) + mu_B_nonnegative) = 0",
+          "source": "B takes x as given and knows inverse demand.",
+          "field": "model.agents[1].objective",
+          "used_for_closure": true,
+          "variables": [
+            "mu_B_nonnegative",
+            "x",
+            "y"
+          ]
+        },
+        {
+          "id": "A.nonnegative",
+          "expression": "0 <= mu_A_nonnegative ⟂ x >= 0",
+          "source": "model.agents[0].constraints[0]",
+          "field": "model.agents[0].constraints[0].expression",
+          "used_for_closure": true,
+          "variables": [
+            "mu_A_nonnegative",
+            "x"
+          ],
+          "multiplier": "mu_A_nonnegative"
+        },
+        {
+          "id": "A.capacity",
+          "expression": "0 <= mu_A_capacity ⟂ (cap - x) >= 0",
+          "source": "model.agents[0].constraints[1]",
+          "field": "model.agents[0].constraints[1].expression",
+          "used_for_closure": true,
+          "variables": [
+            "mu_A_capacity",
+            "x"
+          ],
+          "multiplier": "mu_A_capacity"
+        },
+        {
+          "id": "B.nonnegative",
+          "expression": "0 <= mu_B_nonnegative ⟂ y >= 0",
+          "source": "model.agents[1].constraints[0]",
+          "field": "model.agents[1].constraints[0].expression",
+          "used_for_closure": true,
+          "variables": [
+            "mu_B_nonnegative",
+            "y"
+          ],
+          "multiplier": "mu_B_nonnegative"
+        },
+        {
+          "id": "system.price",
+          "expression": "P = (a - (b * (x + y)))",
+          "source": "Common sale price",
+          "field": "model.equations[0].expression",
+          "used_for_closure": true,
+          "variables": [
+            "P",
+            "x",
+            "y"
+          ]
+        }
+      ],
+      "diagnostics": {
+        "unknowns": 6,
+        "closure_equations": 6,
+        "structural_rank": 6,
+        "check_only": 0,
+        "square": true
+      },
+      "scope": "First-order candidates only. Structural rank does not prove regularity, existence, sufficiency or uniqueness."
+    },
+    "solution": {
+      "status": "candidate",
+      "converged": true,
+      "solver": {
+        "best_response_audit": "1",
+        "method": "active_set_damped_newton",
+        "starts": 1,
+        "max_iterations": 60,
+        "attempts": [
+          {
+            "start": 0,
+            "active": [],
+            "iterations": 1,
+            "residual": 0.0,
+            "outcome": "rejected",
+            "condition": "A.capacity",
+            "verification_residual": 0.4
+          },
+          {
+            "start": 0,
+            "active": [
+              "B.nonnegative"
+            ],
+            "iterations": 1,
+            "residual": 0.0,
+            "outcome": "rejected",
+            "condition": "dual.B.nonnegative",
+            "verification_residual": 3.0
+          },
+          {
+            "start": 0,
+            "active": [
+              "A.capacity"
+            ],
+            "iterations": 1,
+            "residual": 0.0,
+            "outcome": "verified_candidate",
+            "candidate_index": 0
+          },
+          {
+            "start": 0,
+            "active": [
+              "A.capacity",
+              "B.nonnegative"
+            ],
+            "iterations": 1,
+            "residual": 0.0,
+            "outcome": "rejected",
+            "condition": "dual.B.nonnegative",
+            "verification_residual": 6.0
+          },
+          {
+            "start": 0,
+            "active": [
+              "A.nonnegative"
+            ],
+            "iterations": 1,
+            "residual": 8.881784197001252e-16,
+            "outcome": "rejected",
+            "condition": "dual.A.nonnegative",
+            "verification_residual": 7.500000000000002
+          },
+          {
+            "start": 0,
+            "active": [
+              "A.nonnegative",
+              "B.nonnegative"
+            ],
+            "iterations": 1,
+            "residual": 0.0,
+            "outcome": "rejected",
+            "condition": "dual.A.nonnegative",
+            "verification_residual": 12.0
+          },
+          {
+            "start": 0,
+            "active": [
+              "A.nonnegative",
+              "A.capacity"
+            ],
+            "iterations": 0,
+            "residual": 1.0,
+            "outcome": "singular_step"
+          },
+          {
+            "start": 0,
+            "active": [
+              "A.nonnegative",
+              "A.capacity",
+              "B.nonnegative"
+            ],
+            "iterations": 0,
+            "residual": 1.0,
+            "outcome": "singular_step"
+          }
+        ],
+        "distinct_candidates": 1,
+        "existence_proved": false,
+        "uniqueness_proved": false,
+        "optimality_proved": false
+      },
+      "candidate": {
+        "values": {
+          "x": 3.0,
+          "y": 3.0,
+          "P": 8.0
+        },
+        "multipliers": {
+          "mu_A_nonnegative": 0.0,
+          "mu_A_capacity": 3.0,
+          "mu_B_nonnegative": 0.0
+        }
+      },
+      "checks": {
+        "tolerance": 1e-08,
+        "scope": "first_order_and_market_conditions",
+        "optimality_proved": false,
+        "valid": true,
+        "residual": 0.0,
+        "residuals": {
+          "A.nonnegative": 0.0,
+          "dual.A.nonnegative": 0.0,
+          "complementarity.A.nonnegative": 0.0,
+          "A.capacity": 0.0,
+          "dual.A.capacity": 0.0,
+          "complementarity.A.capacity": 0.0,
+          "stationarity.A.x": 0.0,
+          "tangent.A": 0.0,
+          "B.nonnegative": 0.0,
+          "dual.B.nonnegative": 0.0,
+          "complementarity.B.nonnegative": 0.0,
+          "stationarity.B.y": 0.0,
+          "tangent.B": 0.0,
+          "system.price": 0.0
+        },
+        "objectives": {
+          "A": 18.0,
+          "B": 9.0
+        },
+        "slacks": {
+          "A.nonnegative": 3.0,
+          "A.capacity": 0.0,
+          "B.nonnegative": 3.0
+        },
+        "optimality": {
+          "status": "sufficient_if_exact",
+          "scope": "Private best responses only. Floating-point KKT checks cannot prove exact optimality, existence or uniqueness.",
+          "agents": [
+            {
+              "agent": "A",
+              "status": "sufficient_if_exact",
+              "reason": "The objective is concave on a convex feasible set. Exact KKT would suffice.",
+              "fixed": {
+                "y": 3.0,
+                "P": 8.0
+              },
+              "controls": {
+                "x": 3.0
+              },
+              "positive_controls": [],
+              "value": 18.0,
+              "objective_curvature": "concave",
+              "curvature_check": {
+                "method": "quadratic",
+                "hessian": [
+                  [
+                    "-2"
+                  ]
+                ]
+              },
+              "constraints": [
+                {
+                  "id": "A.nonnegative",
+                  "relation": ">=",
+                  "slack": 3.0,
+                  "multiplier": 0.0,
+                  "slack_curvature": "affine",
+                  "curvature_check": {
+                    "method": "affine"
+                  },
+                  "convex_set_certified": true
+                },
+                {
+                  "id": "A.capacity",
+                  "relation": "<=",
+                  "slack": 0.0,
+                  "multiplier": 3.0,
+                  "slack_curvature": "affine",
+                  "curvature_check": {
+                    "method": "affine"
+                  },
+                  "convex_set_certified": true
+                }
+              ],
+              "nonzero_private_residuals": {},
+              "quadratic_stationarity_zero": true,
+              "unresolved_checks": [],
+              "trials": 10,
+              "deviation": null
+            },
+            {
+              "agent": "B",
+              "status": "sufficient_if_exact",
+              "reason": "The objective is concave on a convex feasible set. Exact KKT would suffice.",
+              "fixed": {
+                "x": 3.0,
+                "P": 8.0
+              },
+              "controls": {
+                "y": 3.0
+              },
+              "positive_controls": [],
+              "value": 9.0,
+              "objective_curvature": "concave",
+              "curvature_check": {
+                "method": "quadratic",
+                "hessian": [
+                  [
+                    "-2"
+                  ]
+                ]
+              },
+              "constraints": [
+                {
+                  "id": "B.nonnegative",
+                  "relation": ">=",
+                  "slack": 3.0,
+                  "multiplier": 0.0,
+                  "slack_curvature": "affine",
+                  "curvature_check": {
+                    "method": "affine"
+                  },
+                  "convex_set_certified": true
+                }
+              ],
+              "nonzero_private_residuals": {},
+              "quadratic_stationarity_zero": true,
+              "unresolved_checks": [],
+              "trials": 10,
+              "deviation": null
+            }
+          ]
+        }
+      }
+    }
+  }
+}

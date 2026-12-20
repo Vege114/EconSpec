@@ -1,0 +1,174 @@
+{
+  "format_version": "2",
+  "tool": "run_model",
+  "arguments": {
+    "model": {
+      "kind": "economy.system",
+      "agents": [
+        {
+          "id": "owner",
+          "objective": "x**2",
+          "controls": [
+            "x"
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "id": "x",
+          "domain": "real",
+          "initial": 0
+        }
+      ],
+      "equations": []
+    }
+  },
+  "result": {
+    "compiled": {
+      "kind": "economy.system",
+      "model": {
+        "kind": "economy.system",
+        "agents": [
+          {
+            "id": "owner",
+            "objective": "x**2",
+            "controls": [
+              "x"
+            ]
+          }
+        ],
+        "variables": [
+          {
+            "id": "x",
+            "domain": "real",
+            "initial": 0
+          }
+        ],
+        "equations": []
+      },
+      "parameters": {},
+      "variables": {
+        "x": "real"
+      },
+      "numeraire": null,
+      "agents": [
+        {
+          "id": "owner",
+          "controls": [
+            "x"
+          ],
+          "objective": "(x ** 2)",
+          "constraints": [],
+          "source": "model.agents[0]"
+        }
+      ],
+      "convention": "Maximize each private objective with other variables fixed. Add multiplier times right minus left for = or <=, and left minus right for >=.",
+      "equations": [
+        {
+          "id": "stationarity.owner.x",
+          "expression": "(2 * x) = 0",
+          "source": "model.agents[0]",
+          "field": "model.agents[0].objective",
+          "used_for_closure": true,
+          "variables": [
+            "x"
+          ]
+        }
+      ],
+      "diagnostics": {
+        "unknowns": 1,
+        "closure_equations": 1,
+        "structural_rank": 1,
+        "check_only": 0,
+        "square": true
+      },
+      "scope": "First-order candidates only. Structural rank does not prove regularity, existence, sufficiency or uniqueness."
+    },
+    "solution": {
+      "status": "candidate",
+      "converged": true,
+      "solver": {
+        "best_response_audit": "1",
+        "method": "active_set_damped_newton",
+        "starts": 1,
+        "max_iterations": 60,
+        "attempts": [
+          {
+            "start": 0,
+            "active": [],
+            "iterations": 0,
+            "residual": 0.0,
+            "outcome": "verified_candidate",
+            "candidate_index": 0
+          }
+        ],
+        "distinct_candidates": 1,
+        "existence_proved": false,
+        "uniqueness_proved": false,
+        "optimality_proved": false
+      },
+      "candidate": {
+        "values": {
+          "x": 0.0
+        },
+        "multipliers": {}
+      },
+      "checks": {
+        "tolerance": 1e-08,
+        "scope": "first_order_and_market_conditions",
+        "optimality_proved": false,
+        "valid": true,
+        "residual": 0.0,
+        "residuals": {
+          "stationarity.owner.x": 0.0,
+          "tangent.owner": 0.0
+        },
+        "objectives": {
+          "owner": 0.0
+        },
+        "slacks": {},
+        "optimality": {
+          "status": "profitable_deviation",
+          "scope": "Private best responses only. Floating-point KKT checks cannot prove exact optimality, existence or uniqueness.",
+          "agents": [
+            {
+              "agent": "owner",
+              "status": "profitable_deviation",
+              "reason": "A private choice improves the objective with the other variables fixed.",
+              "fixed": {},
+              "controls": {
+                "x": 0.0
+              },
+              "positive_controls": [],
+              "value": 0.0,
+              "objective_curvature": "convex",
+              "curvature_check": {
+                "method": "quadratic",
+                "hessian": [
+                  [
+                    "2"
+                  ]
+                ]
+              },
+              "constraints": [],
+              "nonzero_private_residuals": {},
+              "quadratic_stationarity_zero": true,
+              "unresolved_checks": [
+                "objective_concavity"
+              ],
+              "trials": 1,
+              "deviation": {
+                "controls": {
+                  "x": 1.0
+                },
+                "value": 1.0,
+                "gain": 1.0,
+                "slacks": {}
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

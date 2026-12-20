@@ -73,6 +73,18 @@ python3 -m econspec solve examples/cournot.json
 
 单次运行支持至多 12 个主体，每个主体 12 个控制变量，48 个参数，32 个原始变量，含乘子总计 40 个未知量，64 条显式系统等式，6 条不等式，4 组额外起点。分支数乘起点数至多 128，生成公式总长度受限，迭代计算累计至多遍历 300 万个表达式节点。超限会报错，不根据部分成功分支替代整个结果。
 
+## 谁还能找到更好的选择？
+
+`checks.valid` 表示原方程和一阶条件的数值检查通过。随后读 `checks.optimality.agents`。逐主体检查保持其他人的选择和价格不变，允许自己的控制变量一起变动。双寡头示例中能核实给定对方产量时的目标凹性与可行集凸性。浮点解仍带有数值误差。
+
+```sh
+python3 -m econspec solve examples/deviation.json
+python3 -m econspec solve examples/multiple.json
+python3 -m econspec replay docs/evidence/v2.3/cournot.json
+```
+
+第一个例子最大化 $x^2$，驻点 0 通过一阶检查，改成 1 让目标提高 1。第二个例子最大化 $-(x^2-1)^2$，三组初值给出三个驻点。每个候选旁分别保存核验，找不到改善选择的两个点保留“尚未判定”。[最优性说明](optimality.md)列出曲率规则、证据边界和偏离搜索的范围。
+
 ## 在程序中独立检查一个候选
 
 ```python

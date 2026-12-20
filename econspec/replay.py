@@ -11,6 +11,7 @@ from . import (
     heckscher,
     instruments,
     knowledge_growth,
+    melitz,
     network,
     olg,
     ramsey,
@@ -128,6 +129,18 @@ def _allocation_level(kind, path):
 
 def _compare(saved, computed, path: str, *, model=None) -> None:
     """Find a discrepancy, keeping JSON booleans distinct from integers."""
+    # On the SDK -> JSON -> CLI route, a floating input is decoded as
+    # Decimal. The compiled copy of the exact same primitive uses its
+    # lossless decimal spelling. Never apply this rule to result values.
+    if (
+        type(saved) is Decimal
+        and type(computed) is str
+        and isinstance(model, dict)
+        and model.get("kind") == system.KIND
+        and path.startswith("record.result.compiled.model.")
+        and str(saved) == computed
+    ):
+        return
     # A browser serializes 1.0 as 1, and the CLI parses decimals losslessly.
     # Only the numeric backend produces floats. Leave exact strings unchanged.
     if isinstance(computed, float) and _in_float_range(saved):
@@ -173,10 +186,10 @@ def _compare(saved, computed, path: str, *, model=None) -> None:
             and ".residuals." not in path
             and not funding_gap
         )
-        # The two decimal dynamic backends publish deterministic levels.
+        # Decimal backends publish deterministic levels.
         # Near the income, investment and discount boundaries, accepting a
         # small relative change in a gross factor can erase the net margin.
-        if kind in (knowledge_growth.KIND, olg.KIND):
+        if kind in (knowledge_growth.KIND, olg.KIND, melitz.KIND):
             if Decimal(str(saved)) == Decimal(str(computed)):
                 return
             raise SpecError("replay_mismatch", path, "The published dynamic path changed.")
@@ -234,7 +247,15 @@ def _audit_system(model, saved, path):
     )
     for prefix, point in points:
         try:
-            if system.verify(problem, point["candidate"])["valid"]:
+            check = system.verify(problem, point["candidate"])
+            if check["valid"]:
+                if "optimality" in point["checks"]:
+                    _compare(
+                        point["checks"]["optimality"],
+                        check["optimality"],
+                        f"{prefix}.checks.optimality",
+                        model=model,
+                    )
                 continue
         except SpecError:
             pass
@@ -307,6 +328,18 @@ def _recompute(record: dict) -> tuple[dict, dict]:
         report.update(recorded_lean=saved["lean"], current_lean=computed["lean"])
         saved = {**saved, "lean": computed["lean"]}
     model = args["review"]["model"] if name == "ask" and "review" in args else args.get("model")
+    if name in ("run_model", "solve_equilibrium") and model.get("kind") == system.KIND:
+        original = (
+            saved.get("solution") if name == "run_model" and isinstance(saved, dict) else saved
+        )
+        old_solver = original.get("solver") if isinstance(original, dict) else None
+        if isinstance(old_solver, dict) and "best_response_audit" not in old_solver:
+            # Pre-v2.3 exports have neither an audit version nor per-agent
+            # assessments. Missing evidence in versioned results must fail.
+            current = computed["solution"] if name == "run_model" else computed
+            current["solver"].pop("best_response_audit")
+            for point in current.get("candidates", [current]):
+                point["checks"].pop("optimality", None)
     _compare(saved, computed, "record.result", model=model)
     if name == "test_proposition" and "observation" in args["comparison"]:
         from .dynamic_claim import audit_saved

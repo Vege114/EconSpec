@@ -253,7 +253,7 @@ _TOOLS = {
         {"model": _SUPPORTED_MODEL},
     ),
     "solve_equilibrium": (
-        "Solve a supported model. Inspect status, convergence and checks before using a solution. economy.system reports first-order candidates only. Exchange uses rational strings. Data-compute returns planner and market solutions.",
+        "Solve a supported model. Inspect status, convergence and checks before using a solution. For economy.system inspect each first-order candidate and its per-agent optimality diagnostics. Exchange uses rational strings. Data-compute returns planner and market solutions.",
         {"model": _SUPPORTED_MODEL},
     ),
     "verify_equilibrium": (

@@ -237,6 +237,17 @@ class ModelsBrowser(unittest.TestCase):
         q("#results button").first.click()
         expect(q("#audit-status")).to_have_text("当前候选通过核验")
         self.assertIsNone(self.record("economic_system")["result"]["solution"]["candidate"])
+        expect(q("#results")).to_contain_text("逐主体最优性")
+        expect(q("#results")).to_contain_text("尚未判定")
+        spec["agents"][0]["objective"] = "x**2"
+        spec["variables"][0]["initial"] = 0
+        spec.pop("starts")
+        q("#model").fill(json.dumps(spec))
+        q("#solve").click()
+        expect(q("#status")).to_have_text("存在可行偏离")
+        expect(q("#results")).to_contain_text("可行偏离至 x = 1")
+        expect(q("#results")).to_contain_text("目标增加 1")
+        self.widths()
         spec["agents"][0]["objective"] = "x*x*x/3+x"
         q("#model").fill(json.dumps(spec))
         q("#solve").click()

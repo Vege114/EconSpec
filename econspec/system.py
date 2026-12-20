@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 
 from . import algebra as alg
+from . import optimality
 from .data_compute import number
 from .model import NUMBER_PATTERN, SpecError, fields
 from .optimization import _affine_point, _linear_step, _pivots
@@ -581,6 +582,10 @@ def _check(m, env):
 
 
 def verify(m: System, candidate: dict) -> dict:
+    return _verify(m, candidate, assess=True)
+
+
+def _verify(m: System, candidate: dict, *, assess: bool) -> dict:
     fields(candidate, "candidate", ("values", "multipliers"))
     env = dict(m.parameters)
     for key, names in (
@@ -613,6 +618,11 @@ def verify(m: System, candidate: dict) -> dict:
         "residuals": residuals,
         "objectives": utility,
         "slacks": slacks,
+        **(
+            {"optimality": optimality.assess(m, env, utility, residuals)}
+            if assess and worst <= TOL
+            else {}
+        ),
     }
 
 
@@ -687,7 +697,7 @@ def _attempt(m, start, active, budget):
                 if c.inequality and -SOLVE_TOL <= env[c.multiplier] < 0:
                     env[c.multiplier] = 0.0
             candidate = _candidate(m, env)
-            report = verify(m, candidate)
+            report = _verify(m, candidate, assess=False)
             if report["valid"]:
                 return {**progress, "outcome": "verified_candidate"}, {
                     "candidate": candidate,
@@ -759,7 +769,12 @@ def solve(m: System) -> dict:
                     found.append(outcome)
                 info["candidate_index"] = index
             attempts.append(info)
+    # Repeated active sets can lead to the same point. Only run unilateral
+    # deviation searches once for each distinct first-order candidate.
+    for point in found:
+        point["checks"] = verify(m, point["candidate"])
     diagnosis = {
+        "best_response_audit": "1",
         "method": "active_set_damped_newton",
         "starts": 1 + len(m.starts),
         "max_iterations": MAX_ITERATIONS,

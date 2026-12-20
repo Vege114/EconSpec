@@ -141,6 +141,7 @@ class StdioTests(unittest.IsolatedAsyncioTestCase):
                 ("generations", "verify_olg"),
                 ("automation", "verify_automation"),
                 ("new_keynesian", "verify_new_keynesian"),
+                ("melitz", "verify_melitz"),
                 ("ramsey", "verify_ramsey"),
                 ("economic_system", "verify_system"),
                 ("cournot", "verify_system"),

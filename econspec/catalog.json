@@ -35,6 +35,7 @@
       "optimization": "主体最优化"
     },
     "paper": {
+      "melitz_2003": "Melitz（2003）异质性企业与国际贸易",
       "xie_wei_li_2026": "谢丹夏、魏文石、李尧（2026）《数据与算力经济》",
       "courtault_2014": "Courtault 与 Magnani（2014）",
       "korpela_2019": "Korpela、Lombardi 与 Vartiainen（2019）",
@@ -1314,6 +1315,23 @@
       "mcp": "solve_equilibrium",
       "web": null,
       "docs": "docs/new-keynesian.md"
+    },
+    {
+      "id": "melitz",
+      "title": "Melitz 企业选择与出口门槛",
+      "summary": "降低冰山贸易成本，比较国内生存门槛、出口企业、行业生产率和消费者福利。",
+      "category": "model",
+      "kind": "trade.melitz",
+      "mechanisms": ["trade", "entry", "labor", "welfare", "production"],
+      "paper": "melitz_2003",
+      "source": "Melitz（2003）对称经济体，采用 Pareto 分布与教学参数。",
+      "solver": "branches",
+      "numeric_scope": "对生产率分布分段积分，单独核对进入、选择、生产率、行业支出与资源。只覆盖部分企业出口的稳态。",
+      "keywords": ["Pareto", "出口固定成本", "iceberg", "Melitz", "出口门槛", "贸易自由化", "异质性企业"],
+      "example_file": "examples/melitz.json",
+      "mcp": "solve_equilibrium",
+      "web": null,
+      "docs": "docs/melitz.md"
     }
   ]
 }

@@ -1,0 +1,595 @@
+{
+  "format_version": "2",
+  "tool": "run_model",
+  "arguments": {
+    "model": {
+      "kind": "trade.melitz",
+      "parameters": {
+        "labor": 1200,
+        "partners": 2,
+        "sigma": 3,
+        "shape": 4,
+        "minimum": 1,
+        "fixed_labor": 1,
+        "export_labor": 2,
+        "entry_labor": 2,
+        "exit_rate": "1/10",
+        "baseline_iceberg": "3/2",
+        "iceberg": "6/5"
+      }
+    }
+  },
+  "result": {
+    "compiled": {
+      "model": {
+        "kind": "trade.melitz",
+        "parameters": {
+          "labor": "1200",
+          "partners": "2",
+          "sigma": "3",
+          "shape": "4",
+          "minimum": "1",
+          "fixed_labor": "1",
+          "export_labor": "2",
+          "entry_labor": "2",
+          "exit_rate": "1/10",
+          "baseline_iceberg": "3/2",
+          "iceberg": "6/5"
+        }
+      },
+      "reference": {
+        "article": "Melitz (2003), Econometrica 71(6), 1695–1725",
+        "url": "https://doi.org/10.1111/1468-0262.00467"
+      },
+      "numeraire": "wage = 1",
+      "assumptions": [
+        "Stationary symmetric countries. Each exporter serves every foreign destination.",
+        "Entry labor is sunk before the draw. Productivity stays fixed until exogenous exit.",
+        "Export labor is the per-period cost per destination, paid only when exporting.",
+        "Pareto draws, identical CES preferences and no discounting beyond the exit hazard."
+      ],
+      "cases": {
+        "baseline": "baseline_iceberg",
+        "policy": "iceberg"
+      },
+      "parameters": {
+        "labor": "1200",
+        "partners": "2",
+        "sigma": "3",
+        "shape": "4",
+        "minimum": "1",
+        "fixed_labor": "1",
+        "export_labor": "2",
+        "entry_labor": "2",
+        "exit_rate": "1/10",
+        "baseline_iceberg": "3/2",
+        "iceberg": "6/5"
+      },
+      "definitions": [
+        "s = sigma-1, k = shape, n = partners, f = fixed_labor, fx = export_labor",
+        "d = domestic_cutoff, x = export_cutoff, tau = the case's iceberg factor",
+        "rd(phi) = labor*(price_index*phi/markup)^s, rx(phi) = rd(phi)/tau^s",
+        "I(j,z) = integral from z to infinity of phi^j dG(phi) = k/(k-j)*(minimum/z)^k*z^j",
+        "J(j) = I(j,d) + n/tau^s*I(j,x)"
+      ],
+      "variables": {
+        "markup": "positive",
+        "domestic_cutoff": "positive",
+        "export_cutoff": "positive",
+        "survival": "positive",
+        "export_share": "positive",
+        "firms": "positive",
+        "exporters": "positive",
+        "entrants": "positive",
+        "varieties": "positive",
+        "mean_profit": "positive",
+        "domestic_revenue": "positive",
+        "export_revenue": "positive",
+        "variable_labor": "positive",
+        "overhead_labor": "positive",
+        "export_labor_used": "nonnegative",
+        "entry_labor_used": "positive",
+        "domestic_productivity": "positive",
+        "export_productivity": "positive",
+        "industry_productivity": "positive",
+        "delivered_productivity": "positive",
+        "price_index": "positive",
+        "welfare": "positive"
+      },
+      "equations": [
+        {
+          "id": "markup",
+          "expression": "(sigma-1)*markup = sigma",
+          "variables": [
+            "markup"
+          ],
+          "source": "Melitz (2003), pp. 1699 and 1708, (2)–(5), (15)",
+          "used_for_closure": true
+        },
+        {
+          "id": "domestic_zero_profit",
+          "expression": "0 <= d-minimum ⟂ rd(d)/sigma-f+n*max(rx(d)/sigma-fx,0) >= 0",
+          "variables": [
+            "domestic_cutoff",
+            "price_index",
+            "markup"
+          ],
+          "source": "Melitz (2003), pp. 1709–1711, (16), (19), with a Pareto lower bound",
+          "used_for_closure": true
+        },
+        {
+          "id": "export_zero_profit",
+          "expression": "0 <= x-d ⟂ rx(x)/sigma-fx >= 0",
+          "variables": [
+            "export_cutoff",
+            "domestic_cutoff",
+            "price_index",
+            "markup"
+          ],
+          "source": "Melitz (2003), pp. 1709–1711, (16), (19), with a Pareto lower bound",
+          "used_for_closure": true
+        },
+        {
+          "id": "survival",
+          "expression": "survival = I(0,d)",
+          "variables": [
+            "survival",
+            "domestic_cutoff"
+          ],
+          "source": "EconSpec Pareto specialization of Melitz (2003), (8)–(9)",
+          "used_for_closure": true
+        },
+        {
+          "id": "export_share",
+          "expression": "survival*export_share = I(0,x)",
+          "variables": [
+            "survival",
+            "export_share",
+            "export_cutoff"
+          ],
+          "source": "EconSpec Pareto specialization of Melitz (2003), (8)–(9)",
+          "used_for_closure": true
+        },
+        {
+          "id": "domestic_productivity",
+          "expression": "domestic_productivity^s = I(s,d)/I(0,d)",
+          "variables": [
+            "domestic_productivity",
+            "domestic_cutoff"
+          ],
+          "source": "EconSpec Pareto specialization of Melitz (2003), (8)–(9)",
+          "used_for_closure": true
+        },
+        {
+          "id": "export_productivity",
+          "expression": "export_productivity^s = I(s,x)/I(0,x)",
+          "variables": [
+            "export_productivity",
+            "export_cutoff"
+          ],
+          "source": "EconSpec Pareto specialization of Melitz (2003), (8)–(9)",
+          "used_for_closure": true
+        },
+        {
+          "id": "mean_profit",
+          "expression": "mean_profit = E[rd(phi)/sigma-f+n*max(rx(phi)/sigma-fx,0) | phi>=d]",
+          "variables": [
+            "mean_profit",
+            "domestic_cutoff",
+            "price_index",
+            "markup"
+          ],
+          "source": "Melitz (2003), pp. 1711–1712, (18)–(21) and FE",
+          "used_for_closure": true
+        },
+        {
+          "id": "free_entry",
+          "expression": "survival*mean_profit = exit_rate*entry_labor",
+          "variables": [
+            "survival",
+            "mean_profit"
+          ],
+          "source": "Melitz (2003), pp. 1711–1712, (18)–(21) and FE",
+          "used_for_closure": true
+        },
+        {
+          "id": "stationarity",
+          "expression": "survival*entrants = exit_rate*firms",
+          "variables": [
+            "survival",
+            "entrants",
+            "firms"
+          ],
+          "source": "Melitz (2003), pp. 1699, 1708–1709 and 1712, labor and stationarity",
+          "used_for_closure": true
+        },
+        {
+          "id": "exporters",
+          "expression": "exporters = firms*export_share",
+          "variables": [
+            "exporters",
+            "firms",
+            "export_share"
+          ],
+          "source": "Melitz (2003), pp. 1709–1711, (16), (19), with a Pareto lower bound",
+          "used_for_closure": true
+        },
+        {
+          "id": "varieties",
+          "expression": "varieties = firms+n*exporters",
+          "variables": [
+            "varieties",
+            "firms",
+            "exporters"
+          ],
+          "source": "Melitz (2003), pp. 1710–1711, §6.2 and (17)",
+          "used_for_closure": true
+        },
+        {
+          "id": "domestic_sales",
+          "expression": "domestic_revenue = firms*rd(domestic_productivity)",
+          "variables": [
+            "domestic_revenue",
+            "firms",
+            "domestic_productivity",
+            "price_index",
+            "markup"
+          ],
+          "source": "Melitz (2003), pp. 1699 and 1708, (2)–(5), (15)",
+          "used_for_closure": true
+        },
+        {
+          "id": "foreign_sales",
+          "expression": "export_revenue = n*exporters*rx(export_productivity)",
+          "variables": [
+            "export_revenue",
+            "exporters",
+            "export_productivity",
+            "price_index",
+            "markup"
+          ],
+          "source": "Melitz (2003), pp. 1699 and 1708, (2)–(5), (15)",
+          "used_for_closure": true
+        },
+        {
+          "id": "goods",
+          "expression": "domestic_revenue+export_revenue = labor",
+          "variables": [
+            "domestic_revenue",
+            "export_revenue"
+          ],
+          "source": "Melitz (2003), pp. 1711–1712, (18)–(21) and FE",
+          "used_for_closure": true
+        },
+        {
+          "id": "variable_labor",
+          "expression": "markup*variable_labor = domestic_revenue+export_revenue",
+          "variables": [
+            "markup",
+            "variable_labor",
+            "domestic_revenue",
+            "export_revenue"
+          ],
+          "source": "Melitz (2003), pp. 1699, 1708–1709 and 1712, labor and stationarity",
+          "used_for_closure": true
+        },
+        {
+          "id": "overhead",
+          "expression": "overhead_labor = firms*f",
+          "variables": [
+            "overhead_labor",
+            "firms"
+          ],
+          "source": "Melitz (2003), pp. 1699, 1708–1709 and 1712, labor and stationarity",
+          "used_for_closure": true
+        },
+        {
+          "id": "export_cost",
+          "expression": "export_labor_used = n*exporters*fx",
+          "variables": [
+            "export_labor_used",
+            "exporters"
+          ],
+          "source": "Melitz (2003), pp. 1699, 1708–1709 and 1712, labor and stationarity",
+          "used_for_closure": true
+        },
+        {
+          "id": "entry_cost",
+          "expression": "entry_labor_used = entrants*entry_labor",
+          "variables": [
+            "entry_labor_used",
+            "entrants"
+          ],
+          "source": "Melitz (2003), pp. 1699, 1708–1709 and 1712, labor and stationarity",
+          "used_for_closure": true
+        },
+        {
+          "id": "industry_productivity",
+          "expression": "industry_productivity = J(s)/J(s-1)",
+          "variables": [
+            "industry_productivity",
+            "domestic_cutoff",
+            "export_cutoff"
+          ],
+          "source": "Melitz (2003), p. 1721, (D.2), with h(phi) = -1/phi",
+          "used_for_closure": true
+        },
+        {
+          "id": "delivered_productivity",
+          "expression": "varieties*delivered_productivity^s = firms*J(s)/I(0,d)",
+          "variables": [
+            "delivered_productivity",
+            "varieties",
+            "firms",
+            "domestic_cutoff",
+            "export_cutoff"
+          ],
+          "source": "Melitz (2003), pp. 1710–1711, §6.2 and (17)",
+          "used_for_closure": true
+        },
+        {
+          "id": "welfare",
+          "expression": "price_index*welfare = 1",
+          "variables": [
+            "price_index",
+            "welfare"
+          ],
+          "source": "Melitz (2003), pp. 1710–1711, §6.2 and (17)",
+          "used_for_closure": true
+        },
+        {
+          "id": "index",
+          "expression": "price_index^(-s) = varieties*(delivered_productivity/markup)^s",
+          "variables": [
+            "price_index",
+            "varieties",
+            "delivered_productivity",
+            "markup"
+          ],
+          "source": "Melitz (2003), pp. 1710–1711, §6.2 and (17)",
+          "used_for_closure": false
+        },
+        {
+          "id": "investment",
+          "expression": "firms*mean_profit = entry_labor_used",
+          "variables": [
+            "firms",
+            "mean_profit",
+            "entry_labor_used"
+          ],
+          "source": "Melitz (2003), pp. 1711–1712, (18)–(21) and FE",
+          "used_for_closure": false
+        },
+        {
+          "id": "entry_integral",
+          "expression": "labor*(price_index/markup)^s*J(s)/sigma-f*I(0,d)-n*fx*I(0,x) = exit_rate*entry_labor",
+          "variables": [
+            "price_index",
+            "markup",
+            "domestic_cutoff",
+            "export_cutoff"
+          ],
+          "source": "Melitz (2003), pp. 1711–1712, (18)–(21) and FE",
+          "used_for_closure": false
+        },
+        {
+          "id": "resources",
+          "expression": "variable_labor+overhead_labor+export_labor_used+entry_labor_used = labor",
+          "variables": [
+            "variable_labor",
+            "overhead_labor",
+            "export_labor_used",
+            "entry_labor_used"
+          ],
+          "source": "Melitz (2003), pp. 1699, 1708–1709 and 1712, labor and stationarity",
+          "used_for_closure": false
+        }
+      ],
+      "comparison": "Policy minus baseline. Intervals are left closed and weighted by ex ante draws."
+    },
+    "solution": {
+      "status": "verified",
+      "converged": true,
+      "candidate": {
+        "baseline": {
+          "iceberg": "3/2",
+          "markup": 1.5,
+          "domestic_cutoff": 1.5642788734587805,
+          "export_cutoff": 3.318336597268671,
+          "survival": 0.1670103092783505,
+          "export_share": 0.04938271604938271,
+          "firms": 167.01030927835052,
+          "exporters": 8.24742268041237,
+          "entrants": 100.0,
+          "varieties": 183.50515463917526,
+          "mean_profit": 1.1975308641975309,
+          "domestic_revenue": 1002.0618556701031,
+          "export_revenue": 197.93814432989691,
+          "variable_labor": 800.0,
+          "overhead_labor": 167.01030927835052,
+          "export_labor_used": 32.98969072164948,
+          "entry_labor_used": 200.0,
+          "domestic_productivity": 2.2122243981791136,
+          "export_productivity": 4.692836620376341,
+          "industry_productivity": 2.5705468809719183,
+          "delivered_productivity": 2.3095110344555363,
+          "price_index": 0.04794541515105125,
+          "welfare": 20.85705164611707
+        },
+        "policy": {
+          "iceberg": "6/5",
+          "markup": 1.5,
+          "domestic_cutoff": 1.6499587697543379,
+          "export_cutoff": 2.8000728834516138,
+          "survival": 0.1349297241020302,
+          "export_share": 0.12056327160493827,
+          "firms": 134.9297241020302,
+          "exporters": 16.267568974492452,
+          "entrants": 100.0,
+          "varieties": 167.4648620510151,
+          "mean_profit": 1.4822530864197532,
+          "domestic_revenue": 809.5783446121811,
+          "export_revenue": 390.4216553878188,
+          "variable_labor": 800.0,
+          "overhead_labor": 134.9297241020302,
+          "export_labor_used": 65.07027589796981,
+          "entry_labor_used": 200.0,
+          "domestic_productivity": 2.3333940695430115,
+          "export_productivity": 3.959901047410411,
+          "industry_productivity": 2.856696309937314,
+          "delivered_productivity": 2.5500062187613945,
+          "price_index": 0.04545568130236778,
+          "welfare": 21.99945026339117
+        },
+        "comparison": {
+          "delta_domestic_cutoff": 0.0856798962955574,
+          "delta_export_cutoff": -0.5182637138170572,
+          "delta_export_share": 0.07118055555555557,
+          "delta_firms": -32.08058517632032,
+          "delta_exporters": 8.020146294080082,
+          "delta_export_revenue": 192.4835110579219,
+          "delta_domestic_productivity": 0.1211696713638979,
+          "delta_industry_productivity": 0.2861494289653957,
+          "delta_delivered_productivity": 0.2404951843058582,
+          "delta_welfare": 1.1423986172741,
+          "welfare_gain": 0.054772775973193646,
+          "intervals": [
+            {
+              "lower": 1.0,
+              "upper": 1.5642788734587805,
+              "baseline": "exit",
+              "policy": "exit",
+              "draw_share": 0.8329896907216495
+            },
+            {
+              "lower": 1.5642788734587805,
+              "upper": 1.6499587697543379,
+              "baseline": "domestic_only",
+              "policy": "exit",
+              "draw_share": 0.0320805851763203
+            },
+            {
+              "lower": 1.6499587697543379,
+              "upper": 2.8000728834516138,
+              "baseline": "domestic_only",
+              "policy": "domestic_only",
+              "draw_share": 0.11866215512753774
+            },
+            {
+              "lower": 2.8000728834516138,
+              "upper": 3.318336597268671,
+              "baseline": "domestic_only",
+              "policy": "domestic_and_export",
+              "draw_share": 0.008020146294080082
+            },
+            {
+              "lower": 3.318336597268671,
+              "upper": null,
+              "baseline": "domestic_and_export",
+              "policy": "domestic_and_export",
+              "draw_share": 0.008247422680412368
+            }
+          ]
+        }
+      },
+      "checks": {
+        "valid": true,
+        "residual": 4.356864426787183e-16,
+        "tolerance": 1e-10,
+        "residuals": {
+          "baseline.iceberg": 0.0,
+          "baseline.domain": 0.0,
+          "baseline.selection": 0.0,
+          "baseline.domestic_zero_profit": -1.1597471685331666e-16,
+          "baseline.export_zero_profit": -5.604742856961447e-17,
+          "baseline.markup": 0.0,
+          "baseline.survival": 1.1114441637949244e-16,
+          "baseline.export_share": -2.6454234325956092e-18,
+          "baseline.domestic_productivity": -1.5084983948541598e-16,
+          "baseline.export_productivity": -1.365090111441872e-16,
+          "baseline.industry_productivity": -3.103170545782633e-17,
+          "baseline.delivered_productivity": -1.513928759454742e-17,
+          "baseline.index": 1.2897771174658333e-16,
+          "baseline.entry_integral": -4.356864426787183e-16,
+          "baseline.free_entry": -6.269568537609775e-17,
+          "baseline.mean_profit": 2.6184634092312816e-16,
+          "baseline.stationarity": -2.3089750279924553e-16,
+          "baseline.exporters": -4.4805917259756106e-17,
+          "baseline.varieties": 0.0,
+          "baseline.domestic_sales": 9.601586911669115e-17,
+          "baseline.foreign_sales": 1.6280401130985837e-16,
+          "baseline.goods": 8.333333333333334e-18,
+          "baseline.variable_labor": 9.869913655748849e-17,
+          "baseline.overhead": 0.0,
+          "baseline.export_cost": 0.0,
+          "baseline.entry_cost": 0.0,
+          "baseline.investment": 5.705740104365533e-17,
+          "baseline.resources": 0.0,
+          "baseline.welfare": -2.178054089301625e-16,
+          "policy.iceberg": 0.0,
+          "policy.domain": 0.0,
+          "policy.selection": 0.0,
+          "policy.domestic_zero_profit": 6.002027189847632e-17,
+          "policy.export_zero_profit": 4.782098762505812e-17,
+          "policy.markup": 0.0,
+          "policy.survival": 1.4480938109535895e-16,
+          "policy.export_share": -3.77105685468364e-17,
+          "policy.domestic_productivity": -6.0996421367091e-18,
+          "policy.export_productivity": 1.6200904648346384e-17,
+          "policy.industry_productivity": -1.4555649532294618e-17,
+          "policy.delivered_productivity": -4.7417705217034163e-17,
+          "policy.index": -2.393786604883737e-17,
+          "policy.entry_integral": 3.001511331887763e-17,
+          "policy.free_entry": 1.3141070751473318e-16,
+          "policy.mean_profit": -4.341378689950339e-17,
+          "policy.stationarity": -1.4480938109535895e-16,
+          "policy.exporters": -6.983851916412035e-17,
+          "policy.varieties": -2.3885607709045694e-17,
+          "policy.domestic_sales": -1.8354136243345573e-16,
+          "policy.foreign_sales": -2.4060350678917846e-16,
+          "policy.goods": -8.333333333333333e-17,
+          "policy.variable_labor": -1.187732764829057e-16,
+          "policy.overhead": 0.0,
+          "policy.export_cost": 3.0736e-17,
+          "policy.entry_cost": 0.0,
+          "policy.investment": 1.3141070751473318e-16,
+          "policy.resources": 8.333333333333334e-18,
+          "policy.welfare": -6.09012266554974e-17,
+          "comparison.delta_domestic_cutoff": 0.0,
+          "comparison.delta_export_cutoff": 0.0,
+          "comparison.delta_export_share": 1.4048780487804875e-16,
+          "comparison.delta_firms": 0.0,
+          "comparison.delta_exporters": 0.0,
+          "comparison.delta_export_revenue": 5.195250203530843e-17,
+          "comparison.delta_domestic_productivity": 0.0,
+          "comparison.delta_industry_productivity": 0.0,
+          "comparison.delta_delivered_productivity": 0.0,
+          "comparison.delta_welfare": 0.0,
+          "comparison.welfare_gain": 3.0693509748641554e-17,
+          "comparison.intervals[0].partition": 0.0,
+          "comparison.intervals[0].baseline": 0.0,
+          "comparison.intervals[0].policy": 0.0,
+          "comparison.intervals[0].draw_share": -2.2283905264205163e-17,
+          "comparison.intervals[1].partition": 0.0,
+          "comparison.intervals[1].baseline": 0.0,
+          "comparison.intervals[1].policy": 0.0,
+          "comparison.intervals[1].draw_share": -3.0449147953908254e-17,
+          "comparison.intervals[2].partition": 0.0,
+          "comparison.intervals[2].baseline": 0.0,
+          "comparison.intervals[2].policy": 0.0,
+          "comparison.intervals[2].draw_share": 8.696535268508811e-17,
+          "comparison.intervals[3].partition": 0.0,
+          "comparison.intervals[3].baseline": 0.0,
+          "comparison.intervals[3].policy": 0.0,
+          "comparison.intervals[3].draw_share": -3.9298821257332303e-17,
+          "comparison.intervals[4].partition": 0.0,
+          "comparison.intervals[4].baseline": 0.0,
+          "comparison.intervals[4].policy": 0.0,
+          "comparison.intervals[4].draw_share": -5.640841446051063e-17,
+          "comparison.coverage": 0.0,
+          "comparison.probability": -1e-17
+        }
+      }
+    }
+  }
+}

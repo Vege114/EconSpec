@@ -295,6 +295,16 @@ class ExpressionTests(unittest.TestCase):
 
 
 class ArchivedCandidates(unittest.TestCase):
+    def test_sdk_numeric_export_survives_lossless_cli_decoder(self):
+        model = json.loads((ROOT / "examples/economic_system.json").read_text())
+        result = call_tool("export_experiment", {"model": model})
+        saved = decode_json(encode_json(result).encode())
+        self.assertEqual(replay(saved)["status"], "reproduced")
+        saved["result"]["compiled"]["model"]["parameters"]["psi"]["value"] += 1
+        with self.assertRaises(SpecError) as ctx:
+            replay(saved)
+        self.assertTrue(ctx.exception.path.endswith("psi.value"))
+
     def test_audit_uses_stored_levels_in_both_envelopes_and_all_branches(self):
         for tool in ("solve_equilibrium", "run_model"):
             for multiple in (False, True):
