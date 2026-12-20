@@ -358,6 +358,20 @@ function solution(id, r) {
   }
   const status = "均衡已核验";
   switch (id) {
+    case "dynamic_ramsey":
+    case "fiscal_growth":
+    case "rbc": {
+      const first = c.nodes[0].values;
+      const metrics = {"可达历史":c.nodes.length, "初期消费":fmt(first.c), "初期投资":fmt(first.investment)};
+      if (id==="rbc") metrics["初期工时"]=fmt(first.hours);
+      if (id==="fiscal_growth") metrics["初期工资"]=fmt(first.w);
+      return view("跨期候选已核验","各期欧拉方程、状态继承和市场通过数值核验。尚未证明全局最优。",metrics,true);
+    }
+    case "aiyagari":
+      return view("两组稳态分布已核验","在给定资产网格上求解。分位数和借款比例受网格精度影响。",
+        {"原负债家庭":percent(c.baseline.debt_share),"新负债家庭":percent(c.policy.debt_share),
+         "原利率":percent(c.baseline.interest),"新利率":percent(c.policy.interest),
+         "原资产中位数":fmt(c.baseline.p50),"新资产中位数":fmt(c.policy.p50)});
     case "melitz": {
       const a = c.baseline, b = c.policy;
       return view("两个稳态已核验", "每家企业的生产率不变。贸易成本改变了存活与出口的门槛。",

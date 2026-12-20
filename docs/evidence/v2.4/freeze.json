@@ -1,0 +1,29 @@
+{
+  "design": "Unseen savings constraint model after the finite-history solver freeze",
+  "created_at": "2026-12-20T07:08:47.648433+00:00",
+  "files": {
+    "econspec/dynamic.py": "249a1ceff731741a94abc134e544e2bdc56cb09c06a24014a4dded0d2f627275",
+    "econspec/system.py": "329b923bb364ac9139997a3ce34ff33d2cec0f06c86973622ee324eba028dbe0",
+    "econspec/algebra.py": "45269cab09a5369a265a48805b5634630b70a54987ccc4f5aeeda36b432fbe69",
+    "econspec/optimization.py": "0a1b472ea01493c60f684e89bdb194be4baf6bcc4ca34817e6f1623d88da46bf",
+    "econspec/data_compute.py": "c0471cb4c1de6c70222558210dff0476d22d9863b5243517395f181d2bb907b9",
+    "econspec/model.py": "0eee522d6db06debd323c9ea1dcd65caf7d877ca0698b96c174c70ff49f1b03b",
+    "econspec/static_model.py": "5dd95948f6c0cd7c2869e043d1988aac41a522a39f4d7d3c3d68eb88353c0d6b",
+    "econspec/static_compile.py": "0230141d76916a0b89d52da9a4001f245276cab526e365e2d49ebe29a604f719",
+    "econspec/backends.py": "4aca5ad9a6cc4be9c9ddb6b5e548e44f7373a5787f8bdd4306aecb2ed33054ce",
+    "econspec/api.py": "076b3a7f785b84651ca0c31c34869ae328d3471d4d7f3c78da539f6617515561",
+    "econspec/replay.py": "3057219836302472e1028257cc85dba30093074b80b2a4aed76866621ccb3b95",
+    "econspec/jsonio.py": "4c1180719ef7a7d5900b15156fb7f7bbd70e3b15cd1a5043f36f22935a1bbd06",
+    "econspec/records.py": "216fd12608dceb93b6655ce7cf78695f8754da6486061485e8a20a6b27e2d257",
+    "docs/dynamic.md": "5f8c43bd4bb6ca79ab5f2d9861a51187d2af6af542038747530ca9025480d0b5",
+    "examples/dynamic_ramsey.json": "6eaf1e9181754b5428e1116d17364010cd23672326e294c0a9799f861588a9bd",
+    "examples/rbc.json": "80a200ddbef42e3ec7c340ba050bc194d25834047017e95215cc3e7cbd9271fe",
+    "examples/fiscal_growth.json": "d75cadfd7c9a915a8fa10007c976513588148030a668f52b17c557ed1f27b42b"
+  },
+  "criteria": {
+    "scope": "A new economic question and model authored after this checkpoint by an independent AI session. Only the documented declaration format and frozen engine are available for solving.",
+    "procedure": "File-only changes for the application. No new solver branches. Compare two otherwise identical regimes. Exhibit a slack inequality and a strictly positive multiplier in the binding regime. Independently derive a quantitative prediction and audit all dates.",
+    "absolute_tolerance": 1e-08,
+    "required": "Valid original equations, exact inheritance, complementary slackness and consistent sign of the multiplier. Report any attempts to change declarations and retain failures."
+  }
+}

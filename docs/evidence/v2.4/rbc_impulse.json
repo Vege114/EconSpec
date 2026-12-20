@@ -1,0 +1,875 @@
+{
+  "valid": true,
+  "audits": {
+    "low": {
+      "valid": true,
+      "initial": 0,
+      "histories": [
+        {
+          "id": 0,
+          "history": [
+            0
+          ],
+          "probability": "1"
+        },
+        {
+          "id": 1,
+          "history": [
+            0,
+            0
+          ],
+          "probability": "4/5"
+        },
+        {
+          "id": 2,
+          "history": [
+            0,
+            1
+          ],
+          "probability": "1/5"
+        },
+        {
+          "id": 3,
+          "history": [
+            0,
+            0,
+            0
+          ],
+          "probability": "16/25"
+        },
+        {
+          "id": 4,
+          "history": [
+            0,
+            0,
+            1
+          ],
+          "probability": "4/25"
+        },
+        {
+          "id": 5,
+          "history": [
+            0,
+            1,
+            0
+          ],
+          "probability": "1/25"
+        },
+        {
+          "id": 6,
+          "history": [
+            0,
+            1,
+            1
+          ],
+          "probability": "4/25"
+        },
+        {
+          "id": 7,
+          "history": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "probability": "64/125"
+        },
+        {
+          "id": 8,
+          "history": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "probability": "16/125"
+        },
+        {
+          "id": 9,
+          "history": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "probability": "4/125"
+        },
+        {
+          "id": 10,
+          "history": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "probability": "16/125"
+        },
+        {
+          "id": 11,
+          "history": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "probability": "4/125"
+        },
+        {
+          "id": 12,
+          "history": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "probability": "1/125"
+        },
+        {
+          "id": 13,
+          "history": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "probability": "4/125"
+        },
+        {
+          "id": 14,
+          "history": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "probability": "16/125"
+        }
+      ],
+      "expected_utility": {
+        "family": -0.7220616508100173,
+        "firm": 9.33878807477717e-14
+      },
+      "residuals": {
+        "n0.inheritance": 0.0,
+        "n0.capital_market": 0.0,
+        "n0.labor_market": 0.0,
+        "n0.production": 3.900777182953505e-14,
+        "n0.wage": 9.80005370682218e-14,
+        "n0.rental": 4.323085758837228e-15,
+        "n0.hours": 1.9424020447147523e-13,
+        "n0.marginal_utility": 1.1230958917191157e-13,
+        "n0.investment": 4e-16,
+        "n0.resources": 2.6892228170464946e-14,
+        "n0.budget": 3.5276237201008772e-15,
+        "n0.zero_profit": 3.9036463658802307e-14,
+        "t0.probability": 0.0,
+        "n1.inheritance": 0,
+        "n1.capital_market": 0.0,
+        "n1.labor_market": 0.0,
+        "n1.production": 2.9737938436865155e-14,
+        "n1.wage": 9.861095333480688e-14,
+        "n1.rental": 7.403956668583556e-15,
+        "n1.hours": 1.6550653028792022e-13,
+        "n1.marginal_utility": 7.216303490491562e-14,
+        "n1.investment": 6e-17,
+        "n1.resources": 3.236206156313484e-14,
+        "n1.budget": 7.151758719040323e-16,
+        "n1.zero_profit": 3.011666759107124e-14,
+        "n2.inheritance": 0,
+        "n2.capital_market": 0.0,
+        "n2.labor_market": 0.0,
+        "n2.production": 1.6861750247725877e-14,
+        "n2.wage": 5.2640845883384254e-14,
+        "n2.rental": 4.9624950539484e-15,
+        "n2.hours": 7.010078287842823e-14,
+        "n2.marginal_utility": 3.529738470980609e-14,
+        "n2.investment": 9e-17,
+        "n2.resources": 9.968249752274124e-15,
+        "n2.budget": 2.1731666880980678e-15,
+        "n2.zero_profit": 1.6715793541316518e-14,
+        "t1.probability": 0.0,
+        "n3.inheritance": 0,
+        "n3.capital_market": 0.0,
+        "n3.labor_market": 0.0,
+        "n3.production": 2.0622965081472962e-14,
+        "n3.wage": 1.035400478409465e-13,
+        "n3.rental": 1.2762400660915277e-14,
+        "n3.hours": 5.752687079614353e-13,
+        "n3.marginal_utility": 4.439474002823668e-13,
+        "n3.investment": 1.36e-16,
+        "n3.resources": 4.057703491852704e-14,
+        "n3.budget": 7.804206943359466e-15,
+        "n3.zero_profit": 2.0584653390236506e-14,
+        "n4.inheritance": 0,
+        "n4.capital_market": 0.0,
+        "n4.labor_market": 0.0,
+        "n4.production": 5.324283946744458e-15,
+        "n4.wage": 3.4722435489134397e-14,
+        "n4.rental": 5.9580829987582235e-15,
+        "n4.hours": 3.305805109241168e-13,
+        "n4.marginal_utility": 2.6503586966299327e-13,
+        "n4.investment": 3.6e-17,
+        "n4.resources": 1.3175716053255542e-14,
+        "n4.budget": 2.9610664873192566e-15,
+        "n4.zero_profit": 5.3660473942082836e-15,
+        "n5.inheritance": 0,
+        "n5.capital_market": 0.0,
+        "n5.labor_market": 0.0,
+        "n5.production": 2.2834139513494193e-14,
+        "n5.wage": 1.0806915481835698e-13,
+        "n5.rental": 1.2224177216034612e-14,
+        "n5.hours": 5.234531919793488e-13,
+        "n5.marginal_utility": 3.864716588206065e-13,
+        "n5.investment": 2e-16,
+        "n5.resources": 3.7065860486505806e-14,
+        "n5.budget": 5.370310441018775e-15,
+        "n5.zero_profit": 2.2941592122745944e-14,
+        "n6.inheritance": 0,
+        "n6.capital_market": 0.0,
+        "n6.labor_market": 0.0,
+        "n6.production": 6.10817325142016e-15,
+        "n6.wage": 3.530535161183873e-14,
+        "n6.rental": 5.620028662442752e-15,
+        "n6.hours": 2.837743105848716e-13,
+        "n6.marginal_utility": 2.1984965621608387e-13,
+        "n6.investment": 1e-16,
+        "n6.resources": 1.129182674857984e-14,
+        "n6.budget": 1.937820209727975e-15,
+        "n6.zero_profit": 6.010136167873502e-15,
+        "t2.probability": 0.0,
+        "n7.inheritance": 0,
+        "n7.capital_market": 0.0,
+        "n7.labor_market": 0.0,
+        "n7.production": 1.6784252648984716e-14,
+        "n7.wage": 1.2029697827846672e-13,
+        "n7.rental": 1.9808128520630564e-14,
+        "n7.hours": 5.640034330984441e-12,
+        "n7.marginal_utility": 5.4911786949299246e-12,
+        "n7.investment": 1.36e-16,
+        "n7.resources": 5.0115747351015285e-14,
+        "n7.budget": 1.660796280701679e-14,
+        "n7.zero_profit": 1.6810998032763766e-14,
+        "n8.inheritance": 0,
+        "n8.capital_market": 0.0,
+        "n8.labor_market": 0.0,
+        "n8.production": 1.8506612458485544e-16,
+        "n8.wage": 6.4129173427381044e-15,
+        "n8.rental": 1.7331868661577577e-15,
+        "n8.hours": 2.842486254449205e-12,
+        "n8.marginal_utility": 2.577050102015676e-12,
+        "n8.investment": 6.4e-17,
+        "n8.resources": 1.1214933875415144e-14,
+        "n8.budget": 5.376022582618244e-15,
+        "n8.zero_profit": 1.5781262382896738e-16,
+        "n9.inheritance": 0,
+        "n9.capital_market": 0.0,
+        "n9.labor_market": 0.0,
+        "n9.production": 2.2764805478951795e-14,
+        "n9.wage": 1.4246176925630342e-13,
+        "n9.rental": 2.068322665766147e-14,
+        "n9.hours": 5.180230298206614e-12,
+        "n9.marginal_utility": 4.95661123042639e-12,
+        "n9.investment": 3.2e-17,
+        "n9.resources": 4.5935194521048205e-14,
+        "n9.budget": 1.1314207098880181e-14,
+        "n9.zero_profit": 2.2887249739860735e-14,
+        "n10.inheritance": 0,
+        "n10.capital_market": 0.0,
+        "n10.labor_market": 0.0,
+        "n10.production": 5.941502136437914e-16,
+        "n10.wage": 1.3484204804135662e-14,
+        "n10.rental": 3.2323031975698393e-15,
+        "n10.hours": 2.4512097495200315e-12,
+        "n10.marginal_utility": 2.176398133817634e-12,
+        "n10.investment": 3.2e-17,
+        "n10.resources": 1.0305849786356209e-14,
+        "n10.budget": 4.498572625797391e-15,
+        "n10.zero_profit": 8.00691085585175e-16,
+        "n11.inheritance": 0,
+        "n11.capital_market": 0.0,
+        "n11.labor_market": 0.0,
+        "n11.production": 1.9226011667771084e-14,
+        "n11.wage": 1.283694057082454e-13,
+        "n11.rental": 1.9530453846628262e-14,
+        "n11.hours": 5.158538469649728e-12,
+        "n11.marginal_utility": 4.9505811408887275e-12,
+        "n11.investment": 8.4e-17,
+        "n11.resources": 4.9073988332228916e-14,
+        "n11.budget": 1.4656909517024567e-14,
+        "n11.zero_profit": 1.94730396455607e-14,
+        "n12.inheritance": 0,
+        "n12.capital_market": 0.0,
+        "n12.labor_market": 0.0,
+        "n12.production": 3.9567702688070923e-16,
+        "n12.wage": 9.802821610569892e-15,
+        "n12.rental": 2.4165209302063292e-15,
+        "n12.hours": 2.4925821689265753e-12,
+        "n12.marginal_utility": 2.2229997478910097e-12,
+        "n12.investment": 2.54e-16,
+        "n12.resources": 1.0534322973119292e-14,
+        "n12.budget": 4.903570018105739e-15,
+        "n12.zero_profit": 5.061824201367439e-16,
+        "n13.inheritance": 0,
+        "n13.capital_market": 0.0,
+        "n13.labor_market": 0.0,
+        "n13.production": 2.436382275109213e-14,
+        "n13.wage": 1.4409456329944035e-13,
+        "n13.rental": 1.9531392454544975e-14,
+        "n13.hours": 4.63658328421131e-12,
+        "n13.marginal_utility": 4.378838135017448e-12,
+        "n13.investment": 1.6e-16,
+        "n13.resources": 4.1636177248907874e-14,
+        "n13.budget": 8.2297565598426e-15,
+        "n13.zero_profit": 2.450237372107934e-14,
+        "n14.inheritance": 0,
+        "n14.capital_market": 0.0,
+        "n14.labor_market": 0.0,
+        "n14.production": 9.60342371626014e-16,
+        "n14.wage": 1.4977775486960763e-14,
+        "n14.rental": 3.429529876712745e-15,
+        "n14.hours": 2.096856474117868e-12,
+        "n14.marginal_utility": 1.838138095380024e-12,
+        "n14.investment": 1.6e-16,
+        "n14.resources": 9.439657628373986e-15,
+        "n14.budget": 3.874870766306079e-15,
+        "n14.zero_profit": 1.0103041945752744e-15,
+        "t3.probability": 0.0,
+        "n0.conditional_euler": 3.91513478832331e-14,
+        "n1.conditional_euler": 3.336113162185029e-13,
+        "n2.conditional_euler": 2.1760546355532618e-13,
+        "n3.conditional_euler": 4.4952528590948786e-12,
+        "n4.conditional_euler": 2.495458784360985e-12,
+        "n5.conditional_euler": 4.0349548024387775e-12,
+        "n6.conditional_euler": 2.1438882880944273e-12,
+        "n7.terminal_euler": 5.230265595024913e-12,
+        "n8.terminal_euler": 2.536548482113704e-12,
+        "n9.terminal_euler": 4.633294577081599e-12,
+        "n10.terminal_euler": 2.120387771891865e-12,
+        "n11.terminal_euler": 4.6695335120936154e-12,
+        "n12.terminal_euler": 2.1781280824175905e-12,
+        "n13.terminal_euler": 4.0489104025163264e-12,
+        "n14.terminal_euler": 1.7805136472769066e-12,
+        "utility.family": 1.706346487575348e-16,
+        "utility.firm": 3.2943091290093046e-16
+      },
+      "largest_error": 5.640034330984441e-12,
+      "condition": "n7.hours",
+      "tolerance": 1e-09
+    },
+    "high": {
+      "valid": true,
+      "initial": 1,
+      "histories": [
+        {
+          "id": 0,
+          "history": [
+            1
+          ],
+          "probability": "1"
+        },
+        {
+          "id": 1,
+          "history": [
+            1,
+            0
+          ],
+          "probability": "1/5"
+        },
+        {
+          "id": 2,
+          "history": [
+            1,
+            1
+          ],
+          "probability": "4/5"
+        },
+        {
+          "id": 3,
+          "history": [
+            1,
+            0,
+            0
+          ],
+          "probability": "4/25"
+        },
+        {
+          "id": 4,
+          "history": [
+            1,
+            0,
+            1
+          ],
+          "probability": "1/25"
+        },
+        {
+          "id": 5,
+          "history": [
+            1,
+            1,
+            0
+          ],
+          "probability": "4/25"
+        },
+        {
+          "id": 6,
+          "history": [
+            1,
+            1,
+            1
+          ],
+          "probability": "16/25"
+        },
+        {
+          "id": 7,
+          "history": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "probability": "16/125"
+        },
+        {
+          "id": 8,
+          "history": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "probability": "4/125"
+        },
+        {
+          "id": 9,
+          "history": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "probability": "1/125"
+        },
+        {
+          "id": 10,
+          "history": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "probability": "4/125"
+        },
+        {
+          "id": 11,
+          "history": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "probability": "16/125"
+        },
+        {
+          "id": 12,
+          "history": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "probability": "4/125"
+        },
+        {
+          "id": 13,
+          "history": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "probability": "16/125"
+        },
+        {
+          "id": 14,
+          "history": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "probability": "64/125"
+        }
+      ],
+      "expected_utility": {
+        "family": -0.5727457403356927,
+        "firm": 6.352278673452219e-14
+      },
+      "residuals": {
+        "n0.inheritance": 0.0,
+        "n0.capital_market": 0.0,
+        "n0.labor_market": 0.0,
+        "n0.production": 2.6964776598051603e-14,
+        "n0.wage": 6.055728119255543e-14,
+        "n0.rental": 2.9860862886724002e-15,
+        "n0.hours": 7.571480192500075e-14,
+        "n0.marginal_utility": 4.755955368158085e-14,
+        "n0.investment": 4.4e-16,
+        "n0.resources": 5.6752234019483974e-15,
+        "n0.budget": 6.0069567788256156e-15,
+        "n0.zero_profit": 2.7193516845734356e-14,
+        "t0.probability": 0.0,
+        "n1.inheritance": 0,
+        "n1.capital_market": 0.0,
+        "n1.labor_market": 0.0,
+        "n1.production": 2.824697039922824e-14,
+        "n1.wage": 9.348151999846502e-14,
+        "n1.rental": 6.8325257773583e-15,
+        "n1.hours": 1.4549430768445698e-13,
+        "n1.marginal_utility": 6.078703870704858e-14,
+        "n1.investment": 1.16e-16,
+        "n1.resources": 2.775302960077176e-14,
+        "n1.budget": 2.0915651933094721e-16,
+        "n1.zero_profit": 2.8520537264248346e-14,
+        "n2.inheritance": 0,
+        "n2.capital_market": 0.0,
+        "n2.labor_market": 0.0,
+        "n2.production": 1.5071979811287135e-14,
+        "n2.wage": 4.745357727116238e-14,
+        "n2.rental": 4.3942757798366774e-15,
+        "n2.hours": 5.740620011783197e-14,
+        "n2.marginal_utility": 2.8217591176451038e-14,
+        "n2.investment": 7.6e-17,
+        "n2.resources": 7.968020188712864e-15,
+        "n2.budget": 2.157904109035593e-15,
+        "n2.zero_profit": 1.4961749726961714e-14,
+        "t1.probability": 0.0,
+        "n3.inheritance": 0,
+        "n3.capital_market": 0.0,
+        "n3.labor_market": 0.0,
+        "n3.production": 1.998553440224347e-14,
+        "n3.wage": 9.989211517278767e-14,
+        "n3.rental": 1.1863540947747858e-14,
+        "n3.hours": 5.268053089208507e-13,
+        "n3.marginal_utility": 3.9489709448844585e-13,
+        "n3.investment": 4.4e-17,
+        "n3.resources": 3.741446559775653e-14,
+        "n3.budget": 6.694131080760116e-15,
+        "n3.zero_profit": 2.0158643770710463e-14,
+        "n4.inheritance": 0,
+        "n4.capital_market": 0.0,
+        "n4.labor_market": 0.0,
+        "n4.production": 4.934793630777325e-15,
+        "n4.wage": 3.125437721726105e-14,
+        "n4.rental": 5.274612593735517e-15,
+        "n4.hours": 2.9209982731197e-13,
+        "n4.marginal_utility": 2.291319994528153e-13,
+        "n4.investment": 5.6e-17,
+        "n4.resources": 1.1265206369222676e-14,
+        "n4.budget": 2.4230408361334017e-15,
+        "n4.zero_profit": 4.75070817707612e-15,
+        "n5.inheritance": 0,
+        "n5.capital_market": 0.0,
+        "n5.labor_market": 0.0,
+        "n5.production": 2.17121558217326e-14,
+        "n5.wage": 1.0260763022330682e-13,
+        "n5.rental": 1.1192716854625042e-14,
+        "n5.hours": 4.704503033044833e-13,
+        "n5.marginal_utility": 3.384687718668194e-13,
+        "n5.investment": 6e-17,
+        "n5.resources": 3.36878441782674e-14,
+        "n5.budget": 4.395509629423651e-15,
+        "n5.zero_profit": 2.205481261303088e-14,
+        "n6.inheritance": 0,
+        "n6.capital_market": 0.0,
+        "n6.labor_market": 0.0,
+        "n6.production": 5.2443907571753485e-15,
+        "n6.wage": 3.151125321589566e-14,
+        "n6.rental": 4.892328388450378e-15,
+        "n6.hours": 2.4659703351086357e-13,
+        "n6.marginal_utility": 1.8721453909775066e-13,
+        "n6.investment": 6e-17,
+        "n6.resources": 9.755609242824651e-15,
+        "n6.budget": 1.5905424772039259e-15,
+        "n6.zero_profit": 5.378536554533585e-15,
+        "t2.probability": 0.0,
+        "n7.inheritance": 0,
+        "n7.capital_market": 0.0,
+        "n7.labor_market": 0.0,
+        "n7.production": 1.687623320995854e-14,
+        "n7.wage": 1.1827653216901659e-13,
+        "n7.rental": 1.870568121173098e-14,
+        "n7.hours": 5.2442640233071196e-12,
+        "n7.marginal_utility": 5.052552166610107e-12,
+        "n7.investment": 1.74e-16,
+        "n7.resources": 4.727376679004146e-14,
+        "n7.budget": 1.4915688480650966e-14,
+        "n7.zero_profit": 1.696429380124591e-14,
+        "n8.inheritance": 0,
+        "n8.capital_market": 0.0,
+        "n8.labor_market": 0.0,
+        "n8.production": 6.37153092220283e-17,
+        "n8.wage": 6.276896042673198e-15,
+        "n8.rental": 1.6152774096710915e-15,
+        "n8.hours": 2.575293276065321e-12,
+        "n8.marginal_utility": 2.30525766592029e-12,
+        "n8.investment": 1.24e-16,
+        "n8.resources": 1.0136284690777971e-14,
+        "n8.budget": 4.67695026714136e-15,
+        "n8.zero_profit": 2.2845120840239354e-16,
+        "n9.inheritance": 0,
+        "n9.capital_market": 0.0,
+        "n9.labor_market": 0.0,
+        "n9.production": 2.1866335175955264e-14,
+        "n9.wage": 1.347779083601641e-13,
+        "n9.rental": 1.9032720584382603e-14,
+        "n9.hours": 4.7308337728689114e-12,
+        "n9.marginal_utility": 4.483122867425327e-12,
+        "n9.investment": 1.44e-16,
+        "n9.resources": 4.113366482404474e-14,
+        "n9.budget": 9.311879741429144e-15,
+        "n9.zero_profit": 2.1830055076505488e-14,
+        "n10.inheritance": 0,
+        "n10.capital_market": 0.0,
+        "n10.labor_market": 0.0,
+        "n10.production": 7.574789378037821e-16,
+        "n10.wage": 1.1914538927557357e-14,
+        "n10.rental": 2.8179356149070116e-15,
+        "n10.hours": 2.1766722295111792e-12,
+        "n10.marginal_utility": 1.9144779455351074e-12,
+        "n10.investment": 4.4e-17,
+        "n10.resources": 8.942521062196219e-15,
+        "n10.budget": 3.860873423696102e-15,
+        "n10.zero_profit": 6.7816547613149905e-16,
+        "n11.inheritance": 0,
+        "n11.capital_market": 0.0,
+        "n11.labor_market": 0.0,
+        "n11.production": 1.8938220207485515e-14,
+        "n11.wage": 1.2329388585432144e-13,
+        "n11.rental": 1.8174727690595456e-14,
+        "n11.hours": 4.732411367597895e-12,
+        "n11.marginal_utility": 4.496616476963233e-12,
+        "n11.investment": 6.6e-17,
+        "n11.resources": 4.463177979251448e-14,
+        "n11.budget": 1.255022607971793e-14,
+        "n11.zero_profit": 1.8987334326607404e-14,
+        "n12.inheritance": 0,
+        "n12.capital_market": 0.0,
+        "n12.labor_market": 0.0,
+        "n12.production": 3.6421035548386346e-16,
+        "n12.wage": 8.786016339154285e-15,
+        "n12.rental": 2.2156631533350152e-15,
+        "n12.hours": 2.2230380645691356e-12,
+        "n12.marginal_utility": 1.963307155916202e-12,
+        "n12.investment": 3.6e-17,
+        "n12.resources": 9.235789644516137e-15,
+        "n12.budget": 4.228708309582406e-15,
+        "n12.zero_profit": 3.0612457080613065e-16,
+        "n13.inheritance": 0,
+        "n13.capital_market": 0.0,
+        "n13.labor_market": 0.0,
+        "n13.production": 2.274446150361663e-14,
+        "n13.wage": 1.3457340521183176e-13,
+        "n13.rental": 1.7673622743523384e-14,
+        "n13.hours": 4.180307741265606e-12,
+        "n13.marginal_utility": 3.911719777722806e-12,
+        "n13.investment": 1.4e-16,
+        "n13.resources": 3.685553849638337e-14,
+        "n13.budget": 6.496230048574334e-15,
+        "n13.zero_profit": 2.316547391245978e-14,
+        "n14.inheritance": 0,
+        "n14.capital_market": 0.0,
+        "n14.labor_market": 0.0,
+        "n14.production": 8.612876934253163e-16,
+        "n14.wage": 1.3224809717609204e-14,
+        "n14.rental": 2.9306047927758267e-15,
+        "n14.hours": 1.8379719487790095e-12,
+        "n14.marginal_utility": 1.5961466320232455e-12,
+        "n14.investment": 7e-17,
+        "n14.resources": 7.968712306574684e-15,
+        "n14.budget": 3.2185208709806558e-15,
+        "n14.zero_profit": 9.548450957864088e-16,
+        "t3.probability": 0.0,
+        "n0.conditional_euler": 6.446083224802076e-15,
+        "n1.conditional_euler": 2.9866120942208377e-13,
+        "n2.conditional_euler": 1.889023705002594e-13,
+        "n3.conditional_euler": 4.126030016204745e-12,
+        "n4.conditional_euler": 2.2178979637020297e-12,
+        "n5.conditional_euler": 3.657698744034495e-12,
+        "n6.conditional_euler": 1.8826228070043783e-12,
+        "n7.terminal_euler": 4.785310959978486e-12,
+        "n8.terminal_euler": 2.26453789745272e-12,
+        "n9.terminal_euler": 4.166282687244655e-12,
+        "n10.terminal_euler": 1.861002341194229e-12,
+        "n11.terminal_euler": 4.216574049276854e-12,
+        "n12.terminal_euler": 1.919624476533497e-12,
+        "n13.terminal_euler": 3.595046176263293e-12,
+        "n14.terminal_euler": 1.5426104938634198e-12,
+        "utility.family": 9.574906619242501e-17,
+        "utility.firm": 3.623738356709068e-17
+      },
+      "largest_error": 5.2442640233071196e-12,
+      "condition": "n7.hours",
+      "tolerance": 1e-09
+    }
+  },
+  "expected_changes": [
+    {
+      "period": 0,
+      "consumption": {
+        "low": 1.0404386500045777,
+        "high": 1.074668248723258,
+        "change": 0.0342295987186803,
+        "direction": "up"
+      },
+      "hours": {
+        "low": 0.44281757725807536,
+        "high": 0.4547128324017058,
+        "change": 0.01189525514363044,
+        "direction": "up"
+      },
+      "investment": {
+        "low": -0.2444370796390634,
+        "high": -0.17919106580287564,
+        "change": 0.06524601383618776,
+        "direction": "up"
+      }
+    },
+    {
+      "period": 1,
+      "consumption": {
+        "low": 1.0301190586328663,
+        "high": 1.066293022643286,
+        "change": 0.03617396401041976,
+        "direction": "up"
+      },
+      "hours": {
+        "low": 0.43671549650510866,
+        "high": 0.4365692074619432,
+        "change": -0.000146289043165448,
+        "direction": "down"
+      },
+      "investment": {
+        "low": -0.27057212936348324,
+        "high": -0.2530409404728615,
+        "change": 0.017531188890621753,
+        "direction": "up"
+      }
+    },
+    {
+      "period": 2,
+      "consumption": {
+        "low": 1.026637380843941,
+        "high": 1.062730656602054,
+        "change": 0.03609327575811304,
+        "direction": "up"
+      },
+      "hours": {
+        "low": 0.4205647702761152,
+        "high": 0.4140942403072135,
+        "change": -0.006470529968901729,
+        "direction": "down"
+      },
+      "investment": {
+        "low": -0.3269236216649944,
+        "high": -0.33585492902064434,
+        "change": -0.008931307355649967,
+        "direction": "down"
+      }
+    },
+    {
+      "period": 3,
+      "consumption": {
+        "low": 1.0317845801424044,
+        "high": 1.0666877120941207,
+        "change": 0.034903131951716314,
+        "direction": "up"
+      },
+      "hours": {
+        "low": 0.3919292112112617,
+        "high": 0.38269017780028014,
+        "change": -0.009239033410981543,
+        "direction": "down"
+      },
+      "investment": {
+        "low": -0.41811837877463637,
+        "high": -0.4413483168243965,
+        "change": -0.02322993804976012,
+        "direction": "down"
+      }
+    }
+  ],
+  "surprises": [
+    {
+      "initial": 0,
+      "period": 1,
+      "inherited_capital": 2.515562920360937,
+      "nodes": [
+        1,
+        2
+      ],
+      "consumption": {
+        "low": 1.0228685417390808,
+        "high": 1.0591211262080085,
+        "change": 0.0362525844689277,
+        "direction": "up",
+        "forecast": 1.0301190586328663,
+        "low_innovation": -0.00725051689378554,
+        "high_innovation": 0.02900206757514216
+      },
+      "hours": {
+        "low": 0.4347086841384655,
+        "high": 0.44474274597168134,
+        "change": 0.01003406183321584,
+        "direction": "up",
+        "forecast": 0.43671549650510866,
+        "low_innovation": -0.002006812366643168,
+        "high_innovation": 0.008027249466572671
+      },
+      "investment": {
+        "low": -0.2814429981938204,
+        "high": -0.22708865404213463,
+        "change": 0.05435434415168577,
+        "direction": "up",
+        "forecast": -0.27057212936348324,
+        "low_innovation": -0.010870868830337154,
+        "high_innovation": 0.043483475321348615
+      }
+    },
+    {
+      "initial": 1,
+      "period": 1,
+      "inherited_capital": 2.5808089341971248,
+      "nodes": [
+        1,
+        2
+      ],
+      "consumption": {
+        "low": 1.0372251571745437,
+        "high": 1.0735599890104717,
+        "change": 0.036334831835928,
+        "direction": "up",
+        "forecast": 1.066293022643286,
+        "low_innovation": -0.0290678654687424,
+        "high_innovation": 0.0072669663671856
+      },
+      "hours": {
+        "low": 0.4284485268682397,
+        "high": 0.4385993776103691,
+        "change": 0.0101508507421294,
+        "direction": "up",
+        "forecast": 0.4365692074619432,
+        "low_innovation": -0.00812068059370352,
+        "high_innovation": 0.00203017014842588
+      },
+      "investment": {
+        "low": -0.2966405876091965,
+        "high": -0.24214102868877774,
+        "change": 0.05449955892041876,
+        "direction": "up",
+        "forecast": -0.2530409404728615,
+        "low_innovation": -0.04359964713633501,
+        "high_innovation": 0.010899911784083753
+      }
+    }
+  ]
+}

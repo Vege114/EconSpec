@@ -181,6 +181,10 @@ class BoxesBrowser(unittest.TestCase):
         q("#run").click()
         expect(q("#region-name")).to_contain_text("未同时改善")
         expect(q("#map")).to_contain_text("区间位置")
+        # The previous map can still have matching captions while the new
+        # solution is being drawn. Only measure a visible region.
+        expect(q("#outcome")).to_be_visible(timeout=30000)
+        expect(q("#map .block").first).to_be_visible(timeout=30000)
         self.assertGreater(q("#map .block").first.bounding_box()["width"], 50)
         q("#eta1-0-1").fill("0.66")
         q("#run").click()

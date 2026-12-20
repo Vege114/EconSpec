@@ -8,6 +8,8 @@ from decimal import Decimal
 from sys import float_info
 
 from . import (
+    aiyagari,
+    dynamic,
     heckscher,
     instruments,
     knowledge_growth,
@@ -136,7 +138,7 @@ def _compare(saved, computed, path: str, *, model=None) -> None:
         type(saved) is Decimal
         and type(computed) is str
         and isinstance(model, dict)
-        and model.get("kind") == system.KIND
+        and model.get("kind") in (system.KIND, dynamic.KIND)
         and path.startswith("record.result.compiled.model.")
         and str(saved) == computed
     ):
@@ -146,7 +148,7 @@ def _compare(saved, computed, path: str, *, model=None) -> None:
     if isinstance(computed, float) and _in_float_range(saved):
         key = path.rsplit(".", 1)[-1]
         kind = model.get("kind") if isinstance(model, dict) else None
-        if kind == system.KIND:
+        if kind in (system.KIND, dynamic.KIND):
             # An equation id is a single user key even if it contains periods.
             # A constraint called "rate" is unrelated to the fiscal rate input.
             if ".compiled.model." in path or path.startswith(
@@ -235,6 +237,24 @@ def _compare(saved, computed, path: str, *, model=None) -> None:
         if not isinstance(computed, (list, dict)) and saved == computed:
             return
     raise SpecError("replay_mismatch", path, "Saved output differs from the recomputed result.")
+
+
+def _audit_path(model, saved, path):
+    if saved["candidate"] is None or not saved["checks"]["valid"]:
+        return
+    backend = dynamic if model["kind"] == dynamic.KIND else aiyagari
+    try:
+        audit = backend.verify(backend.parse(model), saved["candidate"])
+        if audit["valid"]:
+            _compare(saved["checks"], audit, path + ".checks", model=model)
+            return
+    except SpecError:
+        pass
+    raise SpecError(
+        "replay_mismatch",
+        path + ".candidate",
+        "The archived allocation fails its own independent checks.",
+    )
 
 
 def _audit_system(model, saved, path):
@@ -346,9 +366,12 @@ def _recompute(record: dict) -> tuple[dict, dict]:
 
         audit_saved(args, saved)
     if name in ("run_model", "solve_equilibrium"):
-        audit = {ramsey.KIND: _audit_ramsey, system.KIND: _audit_system}.get(
-            args["model"].get("kind")
-        )
+        audit = {
+            ramsey.KIND: _audit_ramsey,
+            system.KIND: _audit_system,
+            dynamic.KIND: _audit_path,
+            aiyagari.KIND: _audit_path,
+        }.get(args["model"].get("kind"))
         if audit:
             if name == "run_model":
                 audit(args["model"], saved["solution"], "record.result.solution")

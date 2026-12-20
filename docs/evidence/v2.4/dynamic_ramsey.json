@@ -1,0 +1,2849 @@
+{
+  "format_version": "2",
+  "tool": "run_model",
+  "arguments": {
+    "model": {
+      "kind": "dynamic.system",
+      "source": "Finite Ramsey experiment from examples/ramsey.json. Production good is the numeraire.",
+      "periods": 12,
+      "parameters": {
+        "alpha": {
+          "value": "1/3",
+          "domain": "positive",
+          "source": "Capital income share"
+        },
+        "beta": {
+          "value": "0.96",
+          "domain": "positive",
+          "source": "Private discount factor"
+        },
+        "delta": {
+          "value": "0.08",
+          "domain": "positive",
+          "source": "Physical depreciation"
+        },
+        "sigma": {
+          "value": 2,
+          "domain": "positive",
+          "source": "Relative risk aversion"
+        },
+        "bequest_weight": {
+          "value": 1,
+          "domain": "positive",
+          "source": "Terminal continuation weight"
+        }
+      },
+      "series": {
+        "A": [
+          1,
+          1,
+          1,
+          1,
+          "1.1",
+          "1.1",
+          "1.1",
+          "1.1",
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "states": {
+        "k": {
+          "initial": 3,
+          "domain": "positive",
+          "guess": 3,
+          "source": "Capital inherited before the first decision"
+        }
+      },
+      "variables": [
+        {
+          "id": "c",
+          "domain": "positive",
+          "initial": "1.3"
+        },
+        {
+          "id": "kd",
+          "domain": "positive",
+          "initial": 3
+        },
+        {
+          "id": "hd",
+          "domain": "positive",
+          "initial": 1
+        },
+        {
+          "id": "r",
+          "domain": "positive",
+          "initial": "0.16"
+        },
+        {
+          "id": "w",
+          "domain": "positive",
+          "initial": "0.96"
+        },
+        {
+          "id": "y",
+          "domain": "positive",
+          "initial": "1.4"
+        },
+        {
+          "id": "investment",
+          "domain": "real",
+          "initial": "0.25"
+        }
+      ],
+      "agents": [
+        {
+          "id": "family",
+          "controls": [
+            "c",
+            "next_k"
+          ],
+          "discount": "beta",
+          "objective": "(c**(1-sigma)-1)/(1-sigma)",
+          "terminal": "bequest_weight*(k**(1-sigma)-1)/(1-sigma)",
+          "constraints": [
+            {
+              "id": "budget",
+              "expression": "c+next_k = (1-delta+r)*k + w",
+              "source": "All inherited capital and one unit of labor belong to the household."
+            }
+          ],
+          "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k)."
+        },
+        {
+          "id": "firm",
+          "controls": [
+            "kd",
+            "hd"
+          ],
+          "objective": "A*kd**alpha*hd**(1-alpha)-r*kd-w*hd",
+          "source": "Competitive rental and hiring with constant returns to scale."
+        }
+      ],
+      "equations": [
+        {
+          "id": "capital",
+          "expression": "kd=k",
+          "source": "Capital market"
+        },
+        {
+          "id": "labor",
+          "expression": "hd=1",
+          "source": "One unit of labor"
+        },
+        {
+          "id": "output",
+          "expression": "y=A*kd**alpha*hd**(1-alpha)",
+          "source": "Final production"
+        },
+        {
+          "id": "accumulation",
+          "expression": "investment=next_k-(1-delta)*k",
+          "source": "Gross investment after depreciation"
+        },
+        {
+          "id": "goods",
+          "expression": "y=c+investment",
+          "source": "Independent goods balance",
+          "check_only": true
+        }
+      ]
+    }
+  },
+  "result": {
+    "compiled": {
+      "kind": "dynamic.system",
+      "model": {
+        "kind": "dynamic.system",
+        "source": "Finite Ramsey experiment from examples/ramsey.json. Production good is the numeraire.",
+        "periods": 12,
+        "parameters": {
+          "alpha": {
+            "value": "1/3",
+            "domain": "positive",
+            "source": "Capital income share"
+          },
+          "beta": {
+            "value": "0.96",
+            "domain": "positive",
+            "source": "Private discount factor"
+          },
+          "delta": {
+            "value": "0.08",
+            "domain": "positive",
+            "source": "Physical depreciation"
+          },
+          "sigma": {
+            "value": 2,
+            "domain": "positive",
+            "source": "Relative risk aversion"
+          },
+          "bequest_weight": {
+            "value": 1,
+            "domain": "positive",
+            "source": "Terminal continuation weight"
+          }
+        },
+        "series": {
+          "A": [
+            1,
+            1,
+            1,
+            1,
+            "1.1",
+            "1.1",
+            "1.1",
+            "1.1",
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "states": {
+          "k": {
+            "initial": 3,
+            "domain": "positive",
+            "guess": 3,
+            "source": "Capital inherited before the first decision"
+          }
+        },
+        "variables": [
+          {
+            "id": "c",
+            "domain": "positive",
+            "initial": "1.3"
+          },
+          {
+            "id": "kd",
+            "domain": "positive",
+            "initial": 3
+          },
+          {
+            "id": "hd",
+            "domain": "positive",
+            "initial": 1
+          },
+          {
+            "id": "r",
+            "domain": "positive",
+            "initial": "0.16"
+          },
+          {
+            "id": "w",
+            "domain": "positive",
+            "initial": "0.96"
+          },
+          {
+            "id": "y",
+            "domain": "positive",
+            "initial": "1.4"
+          },
+          {
+            "id": "investment",
+            "domain": "real",
+            "initial": "0.25"
+          }
+        ],
+        "agents": [
+          {
+            "id": "family",
+            "controls": [
+              "c",
+              "next_k"
+            ],
+            "discount": "beta",
+            "objective": "(c**(1-sigma)-1)/(1-sigma)",
+            "terminal": "bequest_weight*(k**(1-sigma)-1)/(1-sigma)",
+            "constraints": [
+              {
+                "id": "budget",
+                "expression": "c+next_k = (1-delta+r)*k + w",
+                "source": "All inherited capital and one unit of labor belong to the household."
+              }
+            ],
+            "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k)."
+          },
+          {
+            "id": "firm",
+            "controls": [
+              "kd",
+              "hd"
+            ],
+            "objective": "A*kd**alpha*hd**(1-alpha)-r*kd-w*hd",
+            "source": "Competitive rental and hiring with constant returns to scale."
+          }
+        ],
+        "equations": [
+          {
+            "id": "capital",
+            "expression": "kd=k",
+            "source": "Capital market"
+          },
+          {
+            "id": "labor",
+            "expression": "hd=1",
+            "source": "One unit of labor"
+          },
+          {
+            "id": "output",
+            "expression": "y=A*kd**alpha*hd**(1-alpha)",
+            "source": "Final production"
+          },
+          {
+            "id": "accumulation",
+            "expression": "investment=next_k-(1-delta)*k",
+            "source": "Gross investment after depreciation"
+          },
+          {
+            "id": "goods",
+            "expression": "y=c+investment",
+            "source": "Independent goods balance",
+            "check_only": true
+          }
+        ]
+      },
+      "unknowns_per_history": [
+        "next_k",
+        "c",
+        "kd",
+        "hd",
+        "r",
+        "w",
+        "y",
+        "investment",
+        "mu_family_budget"
+      ],
+      "diagnostics": {
+        "unknowns": 108,
+        "closure_equations": 108,
+        "check_only": 12,
+        "conditional_euler": 11,
+        "terminal": 1,
+        "complementarity": 0
+      },
+      "terminal_payoffs": [
+        {
+          "agent": "family",
+          "field": "model.agents[0].terminal",
+          "expression": "((bequest_weight * ((k ** (1 - sigma)) - 1)) / (1 - sigma))",
+          "discount": 0.96
+        },
+        {
+          "agent": "firm",
+          "field": null,
+          "expression": "0",
+          "discount": 1.0
+        }
+      ],
+      "states": [
+        {
+          "id": "k",
+          "next": "next_k",
+          "initial": 3.0,
+          "source": "Capital inherited before the first decision"
+        }
+      ],
+      "histories": [
+        {
+          "id": 0,
+          "period": 0,
+          "shock": 0,
+          "conditional_probability": 1.0,
+          "parent": null,
+          "children": [
+            1
+          ],
+          "exogenous": {
+            "A": 1.0
+          }
+        },
+        {
+          "id": 1,
+          "period": 1,
+          "shock": 0,
+          "conditional_probability": 1.0,
+          "parent": 0,
+          "children": [
+            2
+          ],
+          "exogenous": {
+            "A": 1.0
+          }
+        },
+        {
+          "id": 2,
+          "period": 2,
+          "shock": 0,
+          "conditional_probability": 1.0,
+          "parent": 1,
+          "children": [
+            3
+          ],
+          "exogenous": {
+            "A": 1.0
+          }
+        },
+        {
+          "id": 3,
+          "period": 3,
+          "shock": 0,
+          "conditional_probability": 1.0,
+          "parent": 2,
+          "children": [
+            4
+          ],
+          "exogenous": {
+            "A": 1.0
+          }
+        },
+        {
+          "id": 4,
+          "period": 4,
+          "shock": 0,
+          "conditional_probability": 1.0,
+          "parent": 3,
+          "children": [
+            5
+          ],
+          "exogenous": {
+            "A": 1.1
+          }
+        },
+        {
+          "id": 5,
+          "period": 5,
+          "shock": 0,
+          "conditional_probability": 1.0,
+          "parent": 4,
+          "children": [
+            6
+          ],
+          "exogenous": {
+            "A": 1.1
+          }
+        },
+        {
+          "id": 6,
+          "period": 6,
+          "shock": 0,
+          "conditional_probability": 1.0,
+          "parent": 5,
+          "children": [
+            7
+          ],
+          "exogenous": {
+            "A": 1.1
+          }
+        },
+        {
+          "id": 7,
+          "period": 7,
+          "shock": 0,
+          "conditional_probability": 1.0,
+          "parent": 6,
+          "children": [
+            8
+          ],
+          "exogenous": {
+            "A": 1.1
+          }
+        },
+        {
+          "id": 8,
+          "period": 8,
+          "shock": 0,
+          "conditional_probability": 1.0,
+          "parent": 7,
+          "children": [
+            9
+          ],
+          "exogenous": {
+            "A": 1.0
+          }
+        },
+        {
+          "id": 9,
+          "period": 9,
+          "shock": 0,
+          "conditional_probability": 1.0,
+          "parent": 8,
+          "children": [
+            10
+          ],
+          "exogenous": {
+            "A": 1.0
+          }
+        },
+        {
+          "id": 10,
+          "period": 10,
+          "shock": 0,
+          "conditional_probability": 1.0,
+          "parent": 9,
+          "children": [
+            11
+          ],
+          "exogenous": {
+            "A": 1.0
+          }
+        },
+        {
+          "id": 11,
+          "period": 11,
+          "shock": 0,
+          "conditional_probability": 1.0,
+          "parent": 10,
+          "children": [],
+          "exogenous": {
+            "A": 1.0
+          }
+        }
+      ],
+      "equations": [
+        {
+          "node": 0,
+          "timing": "within_period",
+          "agent": "family",
+          "control": "c",
+          "id": "stationarity.family.c",
+          "expression": "(((((1 - sigma) * (c ** ((1 - sigma) - 1))) * (1 - sigma)) / ((1 - sigma) * (1 - sigma))) + (mu_family_budget * -1)) = 0",
+          "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k).",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 0,
+          "timing": "conditional_expectation",
+          "agent": "family",
+          "control": "next_k",
+          "id": "stationarity.family.next_k",
+          "expression": "(mu_family_budget * -1) + 0.96 * (1.0 * n1((mu_family_budget * ((1 - delta) + r)))) = 0",
+          "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k).",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression",
+            "model.agents[0].discount",
+            "model.states.k"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 0,
+          "timing": "within_period",
+          "agent": "firm",
+          "control": "kd",
+          "id": "stationarity.firm.kd",
+          "expression": "(((A * (alpha * (kd ** (alpha - 1)))) * (hd ** (1 - alpha))) - r) = 0",
+          "source": "Competitive rental and hiring with constant returns to scale.",
+          "field": "model.agents[1].objective",
+          "inputs": [
+            "model.agents[1].objective"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 0,
+          "timing": "within_period",
+          "agent": "firm",
+          "control": "hd",
+          "id": "stationarity.firm.hd",
+          "expression": "(((A * (kd ** alpha)) * ((1 - alpha) * (hd ** ((1 - alpha) - 1)))) - w) = 0",
+          "source": "Competitive rental and hiring with constant returns to scale.",
+          "field": "model.agents[1].objective",
+          "inputs": [
+            "model.agents[1].objective"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 0,
+          "variables": [
+            "c",
+            "k",
+            "next_k",
+            "r",
+            "w"
+          ],
+          "timing": "equality",
+          "multiplier": "mu_family_budget",
+          "id": "family.budget",
+          "expression": "(c + next_k) = ((((1 - delta) + r) * k) + w)",
+          "source": "All inherited capital and one unit of labor belong to the household.",
+          "field": "model.agents[0].constraints[0].expression",
+          "inputs": [
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 0,
+          "variables": [
+            "k",
+            "kd"
+          ],
+          "timing": "equality",
+          "id": "system.capital",
+          "expression": "kd = k",
+          "source": "Capital market",
+          "field": "model.equations[0].expression",
+          "inputs": [
+            "model.equations[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 0,
+          "variables": [
+            "hd"
+          ],
+          "timing": "equality",
+          "id": "system.labor",
+          "expression": "hd = 1",
+          "source": "One unit of labor",
+          "field": "model.equations[1].expression",
+          "inputs": [
+            "model.equations[1].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 0,
+          "variables": [
+            "hd",
+            "kd",
+            "y"
+          ],
+          "timing": "equality",
+          "id": "system.output",
+          "expression": "y = ((A * (kd ** alpha)) * (hd ** (1 - alpha)))",
+          "source": "Final production",
+          "field": "model.equations[2].expression",
+          "inputs": [
+            "model.equations[2].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 0,
+          "variables": [
+            "investment",
+            "k",
+            "next_k"
+          ],
+          "timing": "equality",
+          "id": "system.accumulation",
+          "expression": "investment = (next_k - ((1 - delta) * k))",
+          "source": "Gross investment after depreciation",
+          "field": "model.equations[3].expression",
+          "inputs": [
+            "model.equations[3].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 0,
+          "variables": [
+            "c",
+            "investment",
+            "y"
+          ],
+          "timing": "identity",
+          "id": "system.goods",
+          "expression": "y = (c + investment)",
+          "source": "Independent goods balance",
+          "field": "model.equations[4].expression",
+          "inputs": [
+            "model.equations[4].expression"
+          ],
+          "used_for_closure": false
+        },
+        {
+          "node": 1,
+          "timing": "within_period",
+          "agent": "family",
+          "control": "c",
+          "id": "stationarity.family.c",
+          "expression": "(((((1 - sigma) * (c ** ((1 - sigma) - 1))) * (1 - sigma)) / ((1 - sigma) * (1 - sigma))) + (mu_family_budget * -1)) = 0",
+          "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k).",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 1,
+          "timing": "conditional_expectation",
+          "agent": "family",
+          "control": "next_k",
+          "id": "stationarity.family.next_k",
+          "expression": "(mu_family_budget * -1) + 0.96 * (1.0 * n2((mu_family_budget * ((1 - delta) + r)))) = 0",
+          "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k).",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression",
+            "model.agents[0].discount",
+            "model.states.k"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 1,
+          "timing": "within_period",
+          "agent": "firm",
+          "control": "kd",
+          "id": "stationarity.firm.kd",
+          "expression": "(((A * (alpha * (kd ** (alpha - 1)))) * (hd ** (1 - alpha))) - r) = 0",
+          "source": "Competitive rental and hiring with constant returns to scale.",
+          "field": "model.agents[1].objective",
+          "inputs": [
+            "model.agents[1].objective"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 1,
+          "timing": "within_period",
+          "agent": "firm",
+          "control": "hd",
+          "id": "stationarity.firm.hd",
+          "expression": "(((A * (kd ** alpha)) * ((1 - alpha) * (hd ** ((1 - alpha) - 1)))) - w) = 0",
+          "source": "Competitive rental and hiring with constant returns to scale.",
+          "field": "model.agents[1].objective",
+          "inputs": [
+            "model.agents[1].objective"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 1,
+          "variables": [
+            "c",
+            "k",
+            "next_k",
+            "r",
+            "w"
+          ],
+          "timing": "equality",
+          "multiplier": "mu_family_budget",
+          "id": "family.budget",
+          "expression": "(c + next_k) = ((((1 - delta) + r) * k) + w)",
+          "source": "All inherited capital and one unit of labor belong to the household.",
+          "field": "model.agents[0].constraints[0].expression",
+          "inputs": [
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 1,
+          "variables": [
+            "k",
+            "kd"
+          ],
+          "timing": "equality",
+          "id": "system.capital",
+          "expression": "kd = k",
+          "source": "Capital market",
+          "field": "model.equations[0].expression",
+          "inputs": [
+            "model.equations[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 1,
+          "variables": [
+            "hd"
+          ],
+          "timing": "equality",
+          "id": "system.labor",
+          "expression": "hd = 1",
+          "source": "One unit of labor",
+          "field": "model.equations[1].expression",
+          "inputs": [
+            "model.equations[1].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 1,
+          "variables": [
+            "hd",
+            "kd",
+            "y"
+          ],
+          "timing": "equality",
+          "id": "system.output",
+          "expression": "y = ((A * (kd ** alpha)) * (hd ** (1 - alpha)))",
+          "source": "Final production",
+          "field": "model.equations[2].expression",
+          "inputs": [
+            "model.equations[2].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 1,
+          "variables": [
+            "investment",
+            "k",
+            "next_k"
+          ],
+          "timing": "equality",
+          "id": "system.accumulation",
+          "expression": "investment = (next_k - ((1 - delta) * k))",
+          "source": "Gross investment after depreciation",
+          "field": "model.equations[3].expression",
+          "inputs": [
+            "model.equations[3].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 1,
+          "variables": [
+            "c",
+            "investment",
+            "y"
+          ],
+          "timing": "identity",
+          "id": "system.goods",
+          "expression": "y = (c + investment)",
+          "source": "Independent goods balance",
+          "field": "model.equations[4].expression",
+          "inputs": [
+            "model.equations[4].expression"
+          ],
+          "used_for_closure": false
+        },
+        {
+          "node": 2,
+          "timing": "within_period",
+          "agent": "family",
+          "control": "c",
+          "id": "stationarity.family.c",
+          "expression": "(((((1 - sigma) * (c ** ((1 - sigma) - 1))) * (1 - sigma)) / ((1 - sigma) * (1 - sigma))) + (mu_family_budget * -1)) = 0",
+          "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k).",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 2,
+          "timing": "conditional_expectation",
+          "agent": "family",
+          "control": "next_k",
+          "id": "stationarity.family.next_k",
+          "expression": "(mu_family_budget * -1) + 0.96 * (1.0 * n3((mu_family_budget * ((1 - delta) + r)))) = 0",
+          "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k).",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression",
+            "model.agents[0].discount",
+            "model.states.k"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 2,
+          "timing": "within_period",
+          "agent": "firm",
+          "control": "kd",
+          "id": "stationarity.firm.kd",
+          "expression": "(((A * (alpha * (kd ** (alpha - 1)))) * (hd ** (1 - alpha))) - r) = 0",
+          "source": "Competitive rental and hiring with constant returns to scale.",
+          "field": "model.agents[1].objective",
+          "inputs": [
+            "model.agents[1].objective"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 2,
+          "timing": "within_period",
+          "agent": "firm",
+          "control": "hd",
+          "id": "stationarity.firm.hd",
+          "expression": "(((A * (kd ** alpha)) * ((1 - alpha) * (hd ** ((1 - alpha) - 1)))) - w) = 0",
+          "source": "Competitive rental and hiring with constant returns to scale.",
+          "field": "model.agents[1].objective",
+          "inputs": [
+            "model.agents[1].objective"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 2,
+          "variables": [
+            "c",
+            "k",
+            "next_k",
+            "r",
+            "w"
+          ],
+          "timing": "equality",
+          "multiplier": "mu_family_budget",
+          "id": "family.budget",
+          "expression": "(c + next_k) = ((((1 - delta) + r) * k) + w)",
+          "source": "All inherited capital and one unit of labor belong to the household.",
+          "field": "model.agents[0].constraints[0].expression",
+          "inputs": [
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 2,
+          "variables": [
+            "k",
+            "kd"
+          ],
+          "timing": "equality",
+          "id": "system.capital",
+          "expression": "kd = k",
+          "source": "Capital market",
+          "field": "model.equations[0].expression",
+          "inputs": [
+            "model.equations[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 2,
+          "variables": [
+            "hd"
+          ],
+          "timing": "equality",
+          "id": "system.labor",
+          "expression": "hd = 1",
+          "source": "One unit of labor",
+          "field": "model.equations[1].expression",
+          "inputs": [
+            "model.equations[1].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 2,
+          "variables": [
+            "hd",
+            "kd",
+            "y"
+          ],
+          "timing": "equality",
+          "id": "system.output",
+          "expression": "y = ((A * (kd ** alpha)) * (hd ** (1 - alpha)))",
+          "source": "Final production",
+          "field": "model.equations[2].expression",
+          "inputs": [
+            "model.equations[2].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 2,
+          "variables": [
+            "investment",
+            "k",
+            "next_k"
+          ],
+          "timing": "equality",
+          "id": "system.accumulation",
+          "expression": "investment = (next_k - ((1 - delta) * k))",
+          "source": "Gross investment after depreciation",
+          "field": "model.equations[3].expression",
+          "inputs": [
+            "model.equations[3].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 2,
+          "variables": [
+            "c",
+            "investment",
+            "y"
+          ],
+          "timing": "identity",
+          "id": "system.goods",
+          "expression": "y = (c + investment)",
+          "source": "Independent goods balance",
+          "field": "model.equations[4].expression",
+          "inputs": [
+            "model.equations[4].expression"
+          ],
+          "used_for_closure": false
+        },
+        {
+          "node": 3,
+          "timing": "within_period",
+          "agent": "family",
+          "control": "c",
+          "id": "stationarity.family.c",
+          "expression": "(((((1 - sigma) * (c ** ((1 - sigma) - 1))) * (1 - sigma)) / ((1 - sigma) * (1 - sigma))) + (mu_family_budget * -1)) = 0",
+          "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k).",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 3,
+          "timing": "conditional_expectation",
+          "agent": "family",
+          "control": "next_k",
+          "id": "stationarity.family.next_k",
+          "expression": "(mu_family_budget * -1) + 0.96 * (1.0 * n4((mu_family_budget * ((1 - delta) + r)))) = 0",
+          "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k).",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression",
+            "model.agents[0].discount",
+            "model.states.k"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 3,
+          "timing": "within_period",
+          "agent": "firm",
+          "control": "kd",
+          "id": "stationarity.firm.kd",
+          "expression": "(((A * (alpha * (kd ** (alpha - 1)))) * (hd ** (1 - alpha))) - r) = 0",
+          "source": "Competitive rental and hiring with constant returns to scale.",
+          "field": "model.agents[1].objective",
+          "inputs": [
+            "model.agents[1].objective"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 3,
+          "timing": "within_period",
+          "agent": "firm",
+          "control": "hd",
+          "id": "stationarity.firm.hd",
+          "expression": "(((A * (kd ** alpha)) * ((1 - alpha) * (hd ** ((1 - alpha) - 1)))) - w) = 0",
+          "source": "Competitive rental and hiring with constant returns to scale.",
+          "field": "model.agents[1].objective",
+          "inputs": [
+            "model.agents[1].objective"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 3,
+          "variables": [
+            "c",
+            "k",
+            "next_k",
+            "r",
+            "w"
+          ],
+          "timing": "equality",
+          "multiplier": "mu_family_budget",
+          "id": "family.budget",
+          "expression": "(c + next_k) = ((((1 - delta) + r) * k) + w)",
+          "source": "All inherited capital and one unit of labor belong to the household.",
+          "field": "model.agents[0].constraints[0].expression",
+          "inputs": [
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 3,
+          "variables": [
+            "k",
+            "kd"
+          ],
+          "timing": "equality",
+          "id": "system.capital",
+          "expression": "kd = k",
+          "source": "Capital market",
+          "field": "model.equations[0].expression",
+          "inputs": [
+            "model.equations[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 3,
+          "variables": [
+            "hd"
+          ],
+          "timing": "equality",
+          "id": "system.labor",
+          "expression": "hd = 1",
+          "source": "One unit of labor",
+          "field": "model.equations[1].expression",
+          "inputs": [
+            "model.equations[1].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 3,
+          "variables": [
+            "hd",
+            "kd",
+            "y"
+          ],
+          "timing": "equality",
+          "id": "system.output",
+          "expression": "y = ((A * (kd ** alpha)) * (hd ** (1 - alpha)))",
+          "source": "Final production",
+          "field": "model.equations[2].expression",
+          "inputs": [
+            "model.equations[2].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 3,
+          "variables": [
+            "investment",
+            "k",
+            "next_k"
+          ],
+          "timing": "equality",
+          "id": "system.accumulation",
+          "expression": "investment = (next_k - ((1 - delta) * k))",
+          "source": "Gross investment after depreciation",
+          "field": "model.equations[3].expression",
+          "inputs": [
+            "model.equations[3].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 3,
+          "variables": [
+            "c",
+            "investment",
+            "y"
+          ],
+          "timing": "identity",
+          "id": "system.goods",
+          "expression": "y = (c + investment)",
+          "source": "Independent goods balance",
+          "field": "model.equations[4].expression",
+          "inputs": [
+            "model.equations[4].expression"
+          ],
+          "used_for_closure": false
+        },
+        {
+          "node": 4,
+          "timing": "within_period",
+          "agent": "family",
+          "control": "c",
+          "id": "stationarity.family.c",
+          "expression": "(((((1 - sigma) * (c ** ((1 - sigma) - 1))) * (1 - sigma)) / ((1 - sigma) * (1 - sigma))) + (mu_family_budget * -1)) = 0",
+          "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k).",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 4,
+          "timing": "conditional_expectation",
+          "agent": "family",
+          "control": "next_k",
+          "id": "stationarity.family.next_k",
+          "expression": "(mu_family_budget * -1) + 0.96 * (1.0 * n5((mu_family_budget * ((1 - delta) + r)))) = 0",
+          "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k).",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression",
+            "model.agents[0].discount",
+            "model.states.k"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 4,
+          "timing": "within_period",
+          "agent": "firm",
+          "control": "kd",
+          "id": "stationarity.firm.kd",
+          "expression": "(((A * (alpha * (kd ** (alpha - 1)))) * (hd ** (1 - alpha))) - r) = 0",
+          "source": "Competitive rental and hiring with constant returns to scale.",
+          "field": "model.agents[1].objective",
+          "inputs": [
+            "model.agents[1].objective"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 4,
+          "timing": "within_period",
+          "agent": "firm",
+          "control": "hd",
+          "id": "stationarity.firm.hd",
+          "expression": "(((A * (kd ** alpha)) * ((1 - alpha) * (hd ** ((1 - alpha) - 1)))) - w) = 0",
+          "source": "Competitive rental and hiring with constant returns to scale.",
+          "field": "model.agents[1].objective",
+          "inputs": [
+            "model.agents[1].objective"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 4,
+          "variables": [
+            "c",
+            "k",
+            "next_k",
+            "r",
+            "w"
+          ],
+          "timing": "equality",
+          "multiplier": "mu_family_budget",
+          "id": "family.budget",
+          "expression": "(c + next_k) = ((((1 - delta) + r) * k) + w)",
+          "source": "All inherited capital and one unit of labor belong to the household.",
+          "field": "model.agents[0].constraints[0].expression",
+          "inputs": [
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 4,
+          "variables": [
+            "k",
+            "kd"
+          ],
+          "timing": "equality",
+          "id": "system.capital",
+          "expression": "kd = k",
+          "source": "Capital market",
+          "field": "model.equations[0].expression",
+          "inputs": [
+            "model.equations[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 4,
+          "variables": [
+            "hd"
+          ],
+          "timing": "equality",
+          "id": "system.labor",
+          "expression": "hd = 1",
+          "source": "One unit of labor",
+          "field": "model.equations[1].expression",
+          "inputs": [
+            "model.equations[1].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 4,
+          "variables": [
+            "hd",
+            "kd",
+            "y"
+          ],
+          "timing": "equality",
+          "id": "system.output",
+          "expression": "y = ((A * (kd ** alpha)) * (hd ** (1 - alpha)))",
+          "source": "Final production",
+          "field": "model.equations[2].expression",
+          "inputs": [
+            "model.equations[2].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 4,
+          "variables": [
+            "investment",
+            "k",
+            "next_k"
+          ],
+          "timing": "equality",
+          "id": "system.accumulation",
+          "expression": "investment = (next_k - ((1 - delta) * k))",
+          "source": "Gross investment after depreciation",
+          "field": "model.equations[3].expression",
+          "inputs": [
+            "model.equations[3].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 4,
+          "variables": [
+            "c",
+            "investment",
+            "y"
+          ],
+          "timing": "identity",
+          "id": "system.goods",
+          "expression": "y = (c + investment)",
+          "source": "Independent goods balance",
+          "field": "model.equations[4].expression",
+          "inputs": [
+            "model.equations[4].expression"
+          ],
+          "used_for_closure": false
+        },
+        {
+          "node": 5,
+          "timing": "within_period",
+          "agent": "family",
+          "control": "c",
+          "id": "stationarity.family.c",
+          "expression": "(((((1 - sigma) * (c ** ((1 - sigma) - 1))) * (1 - sigma)) / ((1 - sigma) * (1 - sigma))) + (mu_family_budget * -1)) = 0",
+          "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k).",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 5,
+          "timing": "conditional_expectation",
+          "agent": "family",
+          "control": "next_k",
+          "id": "stationarity.family.next_k",
+          "expression": "(mu_family_budget * -1) + 0.96 * (1.0 * n6((mu_family_budget * ((1 - delta) + r)))) = 0",
+          "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k).",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression",
+            "model.agents[0].discount",
+            "model.states.k"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 5,
+          "timing": "within_period",
+          "agent": "firm",
+          "control": "kd",
+          "id": "stationarity.firm.kd",
+          "expression": "(((A * (alpha * (kd ** (alpha - 1)))) * (hd ** (1 - alpha))) - r) = 0",
+          "source": "Competitive rental and hiring with constant returns to scale.",
+          "field": "model.agents[1].objective",
+          "inputs": [
+            "model.agents[1].objective"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 5,
+          "timing": "within_period",
+          "agent": "firm",
+          "control": "hd",
+          "id": "stationarity.firm.hd",
+          "expression": "(((A * (kd ** alpha)) * ((1 - alpha) * (hd ** ((1 - alpha) - 1)))) - w) = 0",
+          "source": "Competitive rental and hiring with constant returns to scale.",
+          "field": "model.agents[1].objective",
+          "inputs": [
+            "model.agents[1].objective"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 5,
+          "variables": [
+            "c",
+            "k",
+            "next_k",
+            "r",
+            "w"
+          ],
+          "timing": "equality",
+          "multiplier": "mu_family_budget",
+          "id": "family.budget",
+          "expression": "(c + next_k) = ((((1 - delta) + r) * k) + w)",
+          "source": "All inherited capital and one unit of labor belong to the household.",
+          "field": "model.agents[0].constraints[0].expression",
+          "inputs": [
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 5,
+          "variables": [
+            "k",
+            "kd"
+          ],
+          "timing": "equality",
+          "id": "system.capital",
+          "expression": "kd = k",
+          "source": "Capital market",
+          "field": "model.equations[0].expression",
+          "inputs": [
+            "model.equations[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 5,
+          "variables": [
+            "hd"
+          ],
+          "timing": "equality",
+          "id": "system.labor",
+          "expression": "hd = 1",
+          "source": "One unit of labor",
+          "field": "model.equations[1].expression",
+          "inputs": [
+            "model.equations[1].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 5,
+          "variables": [
+            "hd",
+            "kd",
+            "y"
+          ],
+          "timing": "equality",
+          "id": "system.output",
+          "expression": "y = ((A * (kd ** alpha)) * (hd ** (1 - alpha)))",
+          "source": "Final production",
+          "field": "model.equations[2].expression",
+          "inputs": [
+            "model.equations[2].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 5,
+          "variables": [
+            "investment",
+            "k",
+            "next_k"
+          ],
+          "timing": "equality",
+          "id": "system.accumulation",
+          "expression": "investment = (next_k - ((1 - delta) * k))",
+          "source": "Gross investment after depreciation",
+          "field": "model.equations[3].expression",
+          "inputs": [
+            "model.equations[3].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 5,
+          "variables": [
+            "c",
+            "investment",
+            "y"
+          ],
+          "timing": "identity",
+          "id": "system.goods",
+          "expression": "y = (c + investment)",
+          "source": "Independent goods balance",
+          "field": "model.equations[4].expression",
+          "inputs": [
+            "model.equations[4].expression"
+          ],
+          "used_for_closure": false
+        },
+        {
+          "node": 6,
+          "timing": "within_period",
+          "agent": "family",
+          "control": "c",
+          "id": "stationarity.family.c",
+          "expression": "(((((1 - sigma) * (c ** ((1 - sigma) - 1))) * (1 - sigma)) / ((1 - sigma) * (1 - sigma))) + (mu_family_budget * -1)) = 0",
+          "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k).",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 6,
+          "timing": "conditional_expectation",
+          "agent": "family",
+          "control": "next_k",
+          "id": "stationarity.family.next_k",
+          "expression": "(mu_family_budget * -1) + 0.96 * (1.0 * n7((mu_family_budget * ((1 - delta) + r)))) = 0",
+          "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k).",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression",
+            "model.agents[0].discount",
+            "model.states.k"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 6,
+          "timing": "within_period",
+          "agent": "firm",
+          "control": "kd",
+          "id": "stationarity.firm.kd",
+          "expression": "(((A * (alpha * (kd ** (alpha - 1)))) * (hd ** (1 - alpha))) - r) = 0",
+          "source": "Competitive rental and hiring with constant returns to scale.",
+          "field": "model.agents[1].objective",
+          "inputs": [
+            "model.agents[1].objective"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 6,
+          "timing": "within_period",
+          "agent": "firm",
+          "control": "hd",
+          "id": "stationarity.firm.hd",
+          "expression": "(((A * (kd ** alpha)) * ((1 - alpha) * (hd ** ((1 - alpha) - 1)))) - w) = 0",
+          "source": "Competitive rental and hiring with constant returns to scale.",
+          "field": "model.agents[1].objective",
+          "inputs": [
+            "model.agents[1].objective"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 6,
+          "variables": [
+            "c",
+            "k",
+            "next_k",
+            "r",
+            "w"
+          ],
+          "timing": "equality",
+          "multiplier": "mu_family_budget",
+          "id": "family.budget",
+          "expression": "(c + next_k) = ((((1 - delta) + r) * k) + w)",
+          "source": "All inherited capital and one unit of labor belong to the household.",
+          "field": "model.agents[0].constraints[0].expression",
+          "inputs": [
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 6,
+          "variables": [
+            "k",
+            "kd"
+          ],
+          "timing": "equality",
+          "id": "system.capital",
+          "expression": "kd = k",
+          "source": "Capital market",
+          "field": "model.equations[0].expression",
+          "inputs": [
+            "model.equations[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 6,
+          "variables": [
+            "hd"
+          ],
+          "timing": "equality",
+          "id": "system.labor",
+          "expression": "hd = 1",
+          "source": "One unit of labor",
+          "field": "model.equations[1].expression",
+          "inputs": [
+            "model.equations[1].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 6,
+          "variables": [
+            "hd",
+            "kd",
+            "y"
+          ],
+          "timing": "equality",
+          "id": "system.output",
+          "expression": "y = ((A * (kd ** alpha)) * (hd ** (1 - alpha)))",
+          "source": "Final production",
+          "field": "model.equations[2].expression",
+          "inputs": [
+            "model.equations[2].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 6,
+          "variables": [
+            "investment",
+            "k",
+            "next_k"
+          ],
+          "timing": "equality",
+          "id": "system.accumulation",
+          "expression": "investment = (next_k - ((1 - delta) * k))",
+          "source": "Gross investment after depreciation",
+          "field": "model.equations[3].expression",
+          "inputs": [
+            "model.equations[3].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 6,
+          "variables": [
+            "c",
+            "investment",
+            "y"
+          ],
+          "timing": "identity",
+          "id": "system.goods",
+          "expression": "y = (c + investment)",
+          "source": "Independent goods balance",
+          "field": "model.equations[4].expression",
+          "inputs": [
+            "model.equations[4].expression"
+          ],
+          "used_for_closure": false
+        },
+        {
+          "node": 7,
+          "timing": "within_period",
+          "agent": "family",
+          "control": "c",
+          "id": "stationarity.family.c",
+          "expression": "(((((1 - sigma) * (c ** ((1 - sigma) - 1))) * (1 - sigma)) / ((1 - sigma) * (1 - sigma))) + (mu_family_budget * -1)) = 0",
+          "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k).",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 7,
+          "timing": "conditional_expectation",
+          "agent": "family",
+          "control": "next_k",
+          "id": "stationarity.family.next_k",
+          "expression": "(mu_family_budget * -1) + 0.96 * (1.0 * n8((mu_family_budget * ((1 - delta) + r)))) = 0",
+          "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k).",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression",
+            "model.agents[0].discount",
+            "model.states.k"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 7,
+          "timing": "within_period",
+          "agent": "firm",
+          "control": "kd",
+          "id": "stationarity.firm.kd",
+          "expression": "(((A * (alpha * (kd ** (alpha - 1)))) * (hd ** (1 - alpha))) - r) = 0",
+          "source": "Competitive rental and hiring with constant returns to scale.",
+          "field": "model.agents[1].objective",
+          "inputs": [
+            "model.agents[1].objective"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 7,
+          "timing": "within_period",
+          "agent": "firm",
+          "control": "hd",
+          "id": "stationarity.firm.hd",
+          "expression": "(((A * (kd ** alpha)) * ((1 - alpha) * (hd ** ((1 - alpha) - 1)))) - w) = 0",
+          "source": "Competitive rental and hiring with constant returns to scale.",
+          "field": "model.agents[1].objective",
+          "inputs": [
+            "model.agents[1].objective"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 7,
+          "variables": [
+            "c",
+            "k",
+            "next_k",
+            "r",
+            "w"
+          ],
+          "timing": "equality",
+          "multiplier": "mu_family_budget",
+          "id": "family.budget",
+          "expression": "(c + next_k) = ((((1 - delta) + r) * k) + w)",
+          "source": "All inherited capital and one unit of labor belong to the household.",
+          "field": "model.agents[0].constraints[0].expression",
+          "inputs": [
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 7,
+          "variables": [
+            "k",
+            "kd"
+          ],
+          "timing": "equality",
+          "id": "system.capital",
+          "expression": "kd = k",
+          "source": "Capital market",
+          "field": "model.equations[0].expression",
+          "inputs": [
+            "model.equations[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 7,
+          "variables": [
+            "hd"
+          ],
+          "timing": "equality",
+          "id": "system.labor",
+          "expression": "hd = 1",
+          "source": "One unit of labor",
+          "field": "model.equations[1].expression",
+          "inputs": [
+            "model.equations[1].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 7,
+          "variables": [
+            "hd",
+            "kd",
+            "y"
+          ],
+          "timing": "equality",
+          "id": "system.output",
+          "expression": "y = ((A * (kd ** alpha)) * (hd ** (1 - alpha)))",
+          "source": "Final production",
+          "field": "model.equations[2].expression",
+          "inputs": [
+            "model.equations[2].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 7,
+          "variables": [
+            "investment",
+            "k",
+            "next_k"
+          ],
+          "timing": "equality",
+          "id": "system.accumulation",
+          "expression": "investment = (next_k - ((1 - delta) * k))",
+          "source": "Gross investment after depreciation",
+          "field": "model.equations[3].expression",
+          "inputs": [
+            "model.equations[3].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 7,
+          "variables": [
+            "c",
+            "investment",
+            "y"
+          ],
+          "timing": "identity",
+          "id": "system.goods",
+          "expression": "y = (c + investment)",
+          "source": "Independent goods balance",
+          "field": "model.equations[4].expression",
+          "inputs": [
+            "model.equations[4].expression"
+          ],
+          "used_for_closure": false
+        },
+        {
+          "node": 8,
+          "timing": "within_period",
+          "agent": "family",
+          "control": "c",
+          "id": "stationarity.family.c",
+          "expression": "(((((1 - sigma) * (c ** ((1 - sigma) - 1))) * (1 - sigma)) / ((1 - sigma) * (1 - sigma))) + (mu_family_budget * -1)) = 0",
+          "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k).",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 8,
+          "timing": "conditional_expectation",
+          "agent": "family",
+          "control": "next_k",
+          "id": "stationarity.family.next_k",
+          "expression": "(mu_family_budget * -1) + 0.96 * (1.0 * n9((mu_family_budget * ((1 - delta) + r)))) = 0",
+          "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k).",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression",
+            "model.agents[0].discount",
+            "model.states.k"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 8,
+          "timing": "within_period",
+          "agent": "firm",
+          "control": "kd",
+          "id": "stationarity.firm.kd",
+          "expression": "(((A * (alpha * (kd ** (alpha - 1)))) * (hd ** (1 - alpha))) - r) = 0",
+          "source": "Competitive rental and hiring with constant returns to scale.",
+          "field": "model.agents[1].objective",
+          "inputs": [
+            "model.agents[1].objective"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 8,
+          "timing": "within_period",
+          "agent": "firm",
+          "control": "hd",
+          "id": "stationarity.firm.hd",
+          "expression": "(((A * (kd ** alpha)) * ((1 - alpha) * (hd ** ((1 - alpha) - 1)))) - w) = 0",
+          "source": "Competitive rental and hiring with constant returns to scale.",
+          "field": "model.agents[1].objective",
+          "inputs": [
+            "model.agents[1].objective"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 8,
+          "variables": [
+            "c",
+            "k",
+            "next_k",
+            "r",
+            "w"
+          ],
+          "timing": "equality",
+          "multiplier": "mu_family_budget",
+          "id": "family.budget",
+          "expression": "(c + next_k) = ((((1 - delta) + r) * k) + w)",
+          "source": "All inherited capital and one unit of labor belong to the household.",
+          "field": "model.agents[0].constraints[0].expression",
+          "inputs": [
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 8,
+          "variables": [
+            "k",
+            "kd"
+          ],
+          "timing": "equality",
+          "id": "system.capital",
+          "expression": "kd = k",
+          "source": "Capital market",
+          "field": "model.equations[0].expression",
+          "inputs": [
+            "model.equations[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 8,
+          "variables": [
+            "hd"
+          ],
+          "timing": "equality",
+          "id": "system.labor",
+          "expression": "hd = 1",
+          "source": "One unit of labor",
+          "field": "model.equations[1].expression",
+          "inputs": [
+            "model.equations[1].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 8,
+          "variables": [
+            "hd",
+            "kd",
+            "y"
+          ],
+          "timing": "equality",
+          "id": "system.output",
+          "expression": "y = ((A * (kd ** alpha)) * (hd ** (1 - alpha)))",
+          "source": "Final production",
+          "field": "model.equations[2].expression",
+          "inputs": [
+            "model.equations[2].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 8,
+          "variables": [
+            "investment",
+            "k",
+            "next_k"
+          ],
+          "timing": "equality",
+          "id": "system.accumulation",
+          "expression": "investment = (next_k - ((1 - delta) * k))",
+          "source": "Gross investment after depreciation",
+          "field": "model.equations[3].expression",
+          "inputs": [
+            "model.equations[3].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 8,
+          "variables": [
+            "c",
+            "investment",
+            "y"
+          ],
+          "timing": "identity",
+          "id": "system.goods",
+          "expression": "y = (c + investment)",
+          "source": "Independent goods balance",
+          "field": "model.equations[4].expression",
+          "inputs": [
+            "model.equations[4].expression"
+          ],
+          "used_for_closure": false
+        },
+        {
+          "node": 9,
+          "timing": "within_period",
+          "agent": "family",
+          "control": "c",
+          "id": "stationarity.family.c",
+          "expression": "(((((1 - sigma) * (c ** ((1 - sigma) - 1))) * (1 - sigma)) / ((1 - sigma) * (1 - sigma))) + (mu_family_budget * -1)) = 0",
+          "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k).",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 9,
+          "timing": "conditional_expectation",
+          "agent": "family",
+          "control": "next_k",
+          "id": "stationarity.family.next_k",
+          "expression": "(mu_family_budget * -1) + 0.96 * (1.0 * n10((mu_family_budget * ((1 - delta) + r)))) = 0",
+          "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k).",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression",
+            "model.agents[0].discount",
+            "model.states.k"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 9,
+          "timing": "within_period",
+          "agent": "firm",
+          "control": "kd",
+          "id": "stationarity.firm.kd",
+          "expression": "(((A * (alpha * (kd ** (alpha - 1)))) * (hd ** (1 - alpha))) - r) = 0",
+          "source": "Competitive rental and hiring with constant returns to scale.",
+          "field": "model.agents[1].objective",
+          "inputs": [
+            "model.agents[1].objective"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 9,
+          "timing": "within_period",
+          "agent": "firm",
+          "control": "hd",
+          "id": "stationarity.firm.hd",
+          "expression": "(((A * (kd ** alpha)) * ((1 - alpha) * (hd ** ((1 - alpha) - 1)))) - w) = 0",
+          "source": "Competitive rental and hiring with constant returns to scale.",
+          "field": "model.agents[1].objective",
+          "inputs": [
+            "model.agents[1].objective"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 9,
+          "variables": [
+            "c",
+            "k",
+            "next_k",
+            "r",
+            "w"
+          ],
+          "timing": "equality",
+          "multiplier": "mu_family_budget",
+          "id": "family.budget",
+          "expression": "(c + next_k) = ((((1 - delta) + r) * k) + w)",
+          "source": "All inherited capital and one unit of labor belong to the household.",
+          "field": "model.agents[0].constraints[0].expression",
+          "inputs": [
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 9,
+          "variables": [
+            "k",
+            "kd"
+          ],
+          "timing": "equality",
+          "id": "system.capital",
+          "expression": "kd = k",
+          "source": "Capital market",
+          "field": "model.equations[0].expression",
+          "inputs": [
+            "model.equations[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 9,
+          "variables": [
+            "hd"
+          ],
+          "timing": "equality",
+          "id": "system.labor",
+          "expression": "hd = 1",
+          "source": "One unit of labor",
+          "field": "model.equations[1].expression",
+          "inputs": [
+            "model.equations[1].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 9,
+          "variables": [
+            "hd",
+            "kd",
+            "y"
+          ],
+          "timing": "equality",
+          "id": "system.output",
+          "expression": "y = ((A * (kd ** alpha)) * (hd ** (1 - alpha)))",
+          "source": "Final production",
+          "field": "model.equations[2].expression",
+          "inputs": [
+            "model.equations[2].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 9,
+          "variables": [
+            "investment",
+            "k",
+            "next_k"
+          ],
+          "timing": "equality",
+          "id": "system.accumulation",
+          "expression": "investment = (next_k - ((1 - delta) * k))",
+          "source": "Gross investment after depreciation",
+          "field": "model.equations[3].expression",
+          "inputs": [
+            "model.equations[3].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 9,
+          "variables": [
+            "c",
+            "investment",
+            "y"
+          ],
+          "timing": "identity",
+          "id": "system.goods",
+          "expression": "y = (c + investment)",
+          "source": "Independent goods balance",
+          "field": "model.equations[4].expression",
+          "inputs": [
+            "model.equations[4].expression"
+          ],
+          "used_for_closure": false
+        },
+        {
+          "node": 10,
+          "timing": "within_period",
+          "agent": "family",
+          "control": "c",
+          "id": "stationarity.family.c",
+          "expression": "(((((1 - sigma) * (c ** ((1 - sigma) - 1))) * (1 - sigma)) / ((1 - sigma) * (1 - sigma))) + (mu_family_budget * -1)) = 0",
+          "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k).",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 10,
+          "timing": "conditional_expectation",
+          "agent": "family",
+          "control": "next_k",
+          "id": "stationarity.family.next_k",
+          "expression": "(mu_family_budget * -1) + 0.96 * (1.0 * n11((mu_family_budget * ((1 - delta) + r)))) = 0",
+          "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k).",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression",
+            "model.agents[0].discount",
+            "model.states.k"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 10,
+          "timing": "within_period",
+          "agent": "firm",
+          "control": "kd",
+          "id": "stationarity.firm.kd",
+          "expression": "(((A * (alpha * (kd ** (alpha - 1)))) * (hd ** (1 - alpha))) - r) = 0",
+          "source": "Competitive rental and hiring with constant returns to scale.",
+          "field": "model.agents[1].objective",
+          "inputs": [
+            "model.agents[1].objective"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 10,
+          "timing": "within_period",
+          "agent": "firm",
+          "control": "hd",
+          "id": "stationarity.firm.hd",
+          "expression": "(((A * (kd ** alpha)) * ((1 - alpha) * (hd ** ((1 - alpha) - 1)))) - w) = 0",
+          "source": "Competitive rental and hiring with constant returns to scale.",
+          "field": "model.agents[1].objective",
+          "inputs": [
+            "model.agents[1].objective"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 10,
+          "variables": [
+            "c",
+            "k",
+            "next_k",
+            "r",
+            "w"
+          ],
+          "timing": "equality",
+          "multiplier": "mu_family_budget",
+          "id": "family.budget",
+          "expression": "(c + next_k) = ((((1 - delta) + r) * k) + w)",
+          "source": "All inherited capital and one unit of labor belong to the household.",
+          "field": "model.agents[0].constraints[0].expression",
+          "inputs": [
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 10,
+          "variables": [
+            "k",
+            "kd"
+          ],
+          "timing": "equality",
+          "id": "system.capital",
+          "expression": "kd = k",
+          "source": "Capital market",
+          "field": "model.equations[0].expression",
+          "inputs": [
+            "model.equations[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 10,
+          "variables": [
+            "hd"
+          ],
+          "timing": "equality",
+          "id": "system.labor",
+          "expression": "hd = 1",
+          "source": "One unit of labor",
+          "field": "model.equations[1].expression",
+          "inputs": [
+            "model.equations[1].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 10,
+          "variables": [
+            "hd",
+            "kd",
+            "y"
+          ],
+          "timing": "equality",
+          "id": "system.output",
+          "expression": "y = ((A * (kd ** alpha)) * (hd ** (1 - alpha)))",
+          "source": "Final production",
+          "field": "model.equations[2].expression",
+          "inputs": [
+            "model.equations[2].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 10,
+          "variables": [
+            "investment",
+            "k",
+            "next_k"
+          ],
+          "timing": "equality",
+          "id": "system.accumulation",
+          "expression": "investment = (next_k - ((1 - delta) * k))",
+          "source": "Gross investment after depreciation",
+          "field": "model.equations[3].expression",
+          "inputs": [
+            "model.equations[3].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 10,
+          "variables": [
+            "c",
+            "investment",
+            "y"
+          ],
+          "timing": "identity",
+          "id": "system.goods",
+          "expression": "y = (c + investment)",
+          "source": "Independent goods balance",
+          "field": "model.equations[4].expression",
+          "inputs": [
+            "model.equations[4].expression"
+          ],
+          "used_for_closure": false
+        },
+        {
+          "node": 11,
+          "timing": "within_period",
+          "agent": "family",
+          "control": "c",
+          "id": "stationarity.family.c",
+          "expression": "(((((1 - sigma) * (c ** ((1 - sigma) - 1))) * (1 - sigma)) / ((1 - sigma) * (1 - sigma))) + (mu_family_budget * -1)) = 0",
+          "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k).",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 11,
+          "timing": "terminal",
+          "agent": "family",
+          "control": "next_k",
+          "id": "stationarity.family.next_k",
+          "expression": "(mu_family_budget * -1) + 0.96 * (terminal((((bequest_weight * ((1 - sigma) * (k ** ((1 - sigma) - 1)))) * (1 - sigma)) / ((1 - sigma) * (1 - sigma))))) = 0",
+          "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k).",
+          "field": "model.agents[0].objective",
+          "inputs": [
+            "model.agents[0].objective",
+            "model.agents[0].constraints[0].expression",
+            "model.agents[0].terminal",
+            "model.agents[0].discount",
+            "model.states.k"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 11,
+          "timing": "within_period",
+          "agent": "firm",
+          "control": "kd",
+          "id": "stationarity.firm.kd",
+          "expression": "(((A * (alpha * (kd ** (alpha - 1)))) * (hd ** (1 - alpha))) - r) = 0",
+          "source": "Competitive rental and hiring with constant returns to scale.",
+          "field": "model.agents[1].objective",
+          "inputs": [
+            "model.agents[1].objective"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 11,
+          "timing": "within_period",
+          "agent": "firm",
+          "control": "hd",
+          "id": "stationarity.firm.hd",
+          "expression": "(((A * (kd ** alpha)) * ((1 - alpha) * (hd ** ((1 - alpha) - 1)))) - w) = 0",
+          "source": "Competitive rental and hiring with constant returns to scale.",
+          "field": "model.agents[1].objective",
+          "inputs": [
+            "model.agents[1].objective"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 11,
+          "variables": [
+            "c",
+            "k",
+            "next_k",
+            "r",
+            "w"
+          ],
+          "timing": "equality",
+          "multiplier": "mu_family_budget",
+          "id": "family.budget",
+          "expression": "(c + next_k) = ((((1 - delta) + r) * k) + w)",
+          "source": "All inherited capital and one unit of labor belong to the household.",
+          "field": "model.agents[0].constraints[0].expression",
+          "inputs": [
+            "model.agents[0].constraints[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 11,
+          "variables": [
+            "k",
+            "kd"
+          ],
+          "timing": "equality",
+          "id": "system.capital",
+          "expression": "kd = k",
+          "source": "Capital market",
+          "field": "model.equations[0].expression",
+          "inputs": [
+            "model.equations[0].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 11,
+          "variables": [
+            "hd"
+          ],
+          "timing": "equality",
+          "id": "system.labor",
+          "expression": "hd = 1",
+          "source": "One unit of labor",
+          "field": "model.equations[1].expression",
+          "inputs": [
+            "model.equations[1].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 11,
+          "variables": [
+            "hd",
+            "kd",
+            "y"
+          ],
+          "timing": "equality",
+          "id": "system.output",
+          "expression": "y = ((A * (kd ** alpha)) * (hd ** (1 - alpha)))",
+          "source": "Final production",
+          "field": "model.equations[2].expression",
+          "inputs": [
+            "model.equations[2].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 11,
+          "variables": [
+            "investment",
+            "k",
+            "next_k"
+          ],
+          "timing": "equality",
+          "id": "system.accumulation",
+          "expression": "investment = (next_k - ((1 - delta) * k))",
+          "source": "Gross investment after depreciation",
+          "field": "model.equations[3].expression",
+          "inputs": [
+            "model.equations[3].expression"
+          ],
+          "used_for_closure": true
+        },
+        {
+          "node": 11,
+          "variables": [
+            "c",
+            "investment",
+            "y"
+          ],
+          "timing": "identity",
+          "id": "system.goods",
+          "expression": "y = (c + investment)",
+          "source": "Independent goods balance",
+          "field": "model.equations[4].expression",
+          "inputs": [
+            "model.equations[4].expression"
+          ],
+          "used_for_closure": false
+        }
+      ],
+      "scope": "Current-value KKT on each observed history. Check-only markets do not close the system."
+    },
+    "solution": {
+      "status": "candidate",
+      "converged": true,
+      "candidate": {
+        "nodes": [
+          {
+            "id": 0,
+            "states": {
+              "k": 3.0
+            },
+            "values": {
+              "next_k": 3.0112177575049186,
+              "c": 1.1910318128024897,
+              "kd": 3.0,
+              "hd": 1.0,
+              "r": 0.16024995225637867,
+              "w": 0.9614997135382723,
+              "y": 1.4422495703074083,
+              "investment": 0.25121775750491826
+            },
+            "multipliers": {
+              "mu_family_budget": 0.704941821665468
+            }
+          },
+          {
+            "id": 1,
+            "states": {
+              "k": 3.0112177575049186
+            },
+            "values": {
+              "next_k": 3.0016997674017274,
+              "c": 1.2126655489414762,
+              "kd": 3.0112177575049186,
+              "hd": 1.0,
+              "r": 0.1598517162300485,
+              "w": 0.9626966529591189,
+              "y": 1.444044979438678,
+              "investment": 0.23137943049720247
+            },
+            "multipliers": {
+              "mu_family_budget": 0.6800141042807396
+            }
+          },
+          {
+            "id": 2,
+            "states": {
+              "k": 3.0016997674017274
+            },
+            "values": {
+              "next_k": 2.9692003894422982,
+              "c": 1.2348853030919007,
+              "kd": 3.0016997674017274,
+              "hd": 1.0,
+              "r": 0.1601894502341981,
+              "w": 0.9616812710164062,
+              "y": 1.4425219065246093,
+              "investment": 0.20763660343270843
+            },
+            "multipliers": {
+              "mu_family_budget": 0.6557627693353779
+            }
+          },
+          {
+            "id": 3,
+            "states": {
+              "k": 2.9692003894422982
+            },
+            "values": {
+              "next_k": 2.910770138037042,
+              "c": 1.2581911668035433,
+              "kd": 2.9692003894422982,
+              "hd": 1.0,
+              "r": 0.1613562304141236,
+              "w": 0.9581979643691144,
+              "y": 1.4372969465536714,
+              "investment": 0.1791057797501279
+            },
+            "multipliers": {
+              "mu_family_budget": 0.6316939772900609
+            }
+          },
+          {
+            "id": 4,
+            "states": {
+              "k": 2.910770138037042
+            },
+            "values": {
+              "next_k": 2.9556375492848534,
+              "c": 1.2928579428055902,
+              "kd": 2.910770138037042,
+              "hd": 1.0,
+              "r": 0.1798592686946111,
+              "w": 1.0470579767309096,
+              "y": 1.5705869650963642,
+              "investment": 0.27772902229077406
+            },
+            "multipliers": {
+              "mu_family_budget": 0.5982715956543458
+            }
+          },
+          {
+            "id": 5,
+            "states": {
+              "k": 2.9556375492848534
+            },
+            "values": {
+              "next_k": 2.970424870340253,
+              "c": 1.3273773478636544,
+              "kd": 2.9556375492848534,
+              "hd": 1.0,
+              "r": 0.17803442252741758,
+              "w": 1.0524104485745616,
+              "y": 1.5786156728618421,
+              "investment": 0.2512383249981879
+            },
+            "multipliers": {
+              "mu_family_budget": 0.56755923677889
+            }
+          },
+          {
+            "id": 6,
+            "states": {
+              "k": 2.970424870340253
+            },
+            "values": {
+              "next_k": 2.9515834283748976,
+              "c": 1.3624513990621683,
+              "kd": 2.970424870340253,
+              "hd": 1.0,
+              "r": 0.17744307248353397,
+              "w": 1.0541626311493555,
+              "y": 1.581243946724033,
+              "investment": 0.21879254766186434
+            },
+            "multipliers": {
+              "mu_family_budget": 0.5387136272803927
+            }
+          },
+          {
+            "id": 7,
+            "states": {
+              "k": 2.9515834283748976
+            },
+            "values": {
+              "next_k": 2.894417554570961,
+              "c": 1.3989327690606583,
+              "kd": 2.9515834283748976,
+              "hd": 1.0,
+              "r": 0.17819741028467556,
+              "w": 1.0519290463511424,
+              "y": 1.5778935695267131,
+              "investment": 0.17896080046605498
+            },
+            "multipliers": {
+              "mu_family_budget": 0.5109828371126932
+            }
+          },
+          {
+            "id": 8,
+            "states": {
+              "k": 2.894417554570961
+            },
+            "values": {
+              "next_k": 2.6608342586284364,
+              "c": 1.4271574155406999,
+              "kd": 2.894417554570961,
+              "hd": 1.0,
+              "r": 0.16412369640232027,
+              "w": 0.9500850159759016,
+              "y": 1.4251275239638521,
+              "investment": -0.0020298915768476454
+            },
+            "multipliers": {
+              "mu_family_budget": 0.4909714550336032
+            }
+          },
+          {
+            "id": 9,
+            "states": {
+              "k": 2.6608342586284364
+            },
+            "values": {
+              "next_k": 2.371381769348538,
+              "c": 1.4622965678621638,
+              "kd": 2.6608342586284364,
+              "hd": 1.0,
+              "r": 0.17359352801713948,
+              "w": 0.9238072128483603,
+              "y": 1.3857108192725405,
+              "investment": -0.07658574858962358
+            },
+            "multipliers": {
+              "mu_family_budget": 0.46765876524583944
+            }
+          },
+          {
+            "id": 10,
+            "states": {
+              "k": 2.371381769348538
+            },
+            "values": {
+              "next_k": 2.0074332234227175,
+              "c": 1.5077609480543381,
+              "kd": 2.371381769348538,
+              "hd": 1.0,
+              "r": 0.18744668346431947,
+              "w": 0.8890152957842667,
+              "y": 1.3335229436764,
+              "investment": -0.17423800437793754
+            },
+            "multipliers": {
+              "mu_family_budget": 0.4398808126881514
+            }
+          },
+          {
+            "id": 11,
+            "states": {
+              "k": 2.0074332234227175
+            },
+            "values": {
+              "next_k": 1.538298862605872,
+              "c": 1.5700197022033806,
+              "kd": 2.0074332234227175,
+              "hd": 1.0,
+              "r": 0.20946815474630523,
+              "w": 0.8409866661735684,
+              "y": 1.2614799992603525,
+              "investment": -0.30853970294302807
+            },
+            "multipliers": {
+              "mu_family_budget": 0.4056857893318926
+            }
+          }
+        ],
+        "utilities": {
+          "family": 2.606495662918838,
+          "firm": -1.7763568394002505e-15
+        }
+      },
+      "checks": {
+        "valid": true,
+        "residual": 6.38378239159465e-16,
+        "residuals": {
+          "n0.inherit.k": 0.0,
+          "n0.family.budget": 0.0,
+          "n0.system.capital": 0.0,
+          "n0.system.labor": 0.0,
+          "n0.system.output": 0.0,
+          "n0.system.accumulation": -1.1102230246251565e-16,
+          "n0.system.goods": 3.079142604670059e-16,
+          "n1.inherit.k": 0.0,
+          "n1.family.budget": 0.0,
+          "n1.system.capital": 0.0,
+          "n1.system.labor": 0.0,
+          "n1.system.output": 0.0,
+          "n1.system.accumulation": 1.3877787807814457e-16,
+          "n1.system.goods": -4.612971370421092e-16,
+          "n2.inherit.k": 0.0,
+          "n2.family.budget": 0.0,
+          "n2.system.capital": 0.0,
+          "n2.system.labor": 0.0,
+          "n2.system.output": 1.5392806439937642e-16,
+          "n2.system.accumulation": -6.38378239159465e-16,
+          "n2.system.goods": 1.5392806439937642e-16,
+          "n3.inherit.k": 0.0,
+          "n3.family.budget": -2.1304549377056107e-16,
+          "n3.system.capital": 0.0,
+          "n3.system.labor": 0.0,
+          "n3.system.output": 0.0,
+          "n3.system.accumulation": 4.718447854656915e-16,
+          "n3.system.goods": 1.54487634206311e-16,
+          "n4.inherit.k": 0.0,
+          "n4.family.budget": 0.0,
+          "n4.system.capital": 0.0,
+          "n4.system.labor": 0.0,
+          "n4.system.output": 0.0,
+          "n4.system.accumulation": -3.885780586188048e-16,
+          "n4.system.goods": 0.0,
+          "n5.inherit.k": 0.0,
+          "n5.family.budget": 0.0,
+          "n5.system.capital": 0.0,
+          "n5.system.labor": 0.0,
+          "n5.system.output": 1.4065779831166308e-16,
+          "n5.system.accumulation": 1.1102230246251565e-16,
+          "n5.system.goods": -1.4065779831166306e-16,
+          "n6.inherit.k": 0.0,
+          "n6.family.budget": 0.0,
+          "n6.system.capital": 0.0,
+          "n6.system.labor": 0.0,
+          "n6.system.output": 0.0,
+          "n6.system.accumulation": -5.551115123125783e-17,
+          "n6.system.goods": 1.4042400313060847e-16,
+          "n7.inherit.k": 0.0,
+          "n7.family.budget": 0.0,
+          "n7.system.capital": 0.0,
+          "n7.system.labor": 0.0,
+          "n7.system.output": 1.4072216860078418e-16,
+          "n7.system.accumulation": -2.498001805406602e-16,
+          "n7.system.goods": -1.4072216860078418e-16,
+          "n8.inherit.k": 0.0,
+          "n8.family.budget": 0.0,
+          "n8.system.capital": 0.0,
+          "n8.system.labor": 0.0,
+          "n8.system.output": 0.0,
+          "n8.system.accumulation": 9.6710833785707e-17,
+          "n8.system.goods": 0.0,
+          "n9.inherit.k": 0.0,
+          "n9.family.budget": 0.0,
+          "n9.system.capital": 0.0,
+          "n9.system.labor": 0.0,
+          "n9.system.output": 1.6023877553442106e-16,
+          "n9.system.accumulation": -2.7755575615628914e-16,
+          "n9.system.goods": 1.6023877553442106e-16,
+          "n10.inherit.k": 0.0,
+          "n10.family.budget": 2.5266838085559293e-16,
+          "n10.system.capital": 0.0,
+          "n10.system.labor": 0.0,
+          "n10.system.output": 0.0,
+          "n10.system.accumulation": 3.608224830031759e-16,
+          "n10.system.goods": -4.995293241364292e-16,
+          "n11.inherit.k": 0.0,
+          "n11.family.budget": 0.0,
+          "n11.system.capital": 0.0,
+          "n11.system.labor": 0.0,
+          "n11.system.output": 1.7601912440563737e-16,
+          "n11.system.accumulation": 5.551115123125783e-17,
+          "n11.system.goods": 0.0,
+          "n0.stationarity.family.c": 7.874571989516714e-17,
+          "n0.stationarity.family.next_k": -7.874571989516717e-17,
+          "n0.stationarity.firm.kd": 0.0,
+          "n0.stationarity.firm.hd": 0.0,
+          "n1.stationarity.family.c": 8.163235274358425e-17,
+          "n1.stationarity.family.next_k": 8.163235274358425e-17,
+          "n1.stationarity.firm.kd": 0.0,
+          "n1.stationarity.firm.hd": -1.1102230246251565e-16,
+          "n2.stationarity.family.c": 8.465126998215974e-17,
+          "n2.stationarity.family.next_k": 8.465126998215974e-17,
+          "n2.stationarity.firm.kd": 0.0,
+          "n2.stationarity.firm.hd": 0.0,
+          "n3.stationarity.family.c": 8.787665107936947e-17,
+          "n3.stationarity.family.next_k": 8.787665107936947e-17,
+          "n3.stationarity.firm.kd": 0.0,
+          "n3.stationarity.firm.hd": -1.1102230246251565e-16,
+          "n4.stationarity.family.c": -9.278587122382732e-17,
+          "n4.stationarity.family.next_k": 9.278587122382732e-17,
+          "n4.stationarity.firm.kd": 0.0,
+          "n4.stationarity.firm.hd": 0.0,
+          "n5.stationarity.family.c": 0.0,
+          "n5.stationarity.family.next_k": -1.9561359461368047e-16,
+          "n5.stationarity.firm.kd": 8.203542149156788e-17,
+          "n5.stationarity.firm.hd": -2.220446049250313e-16,
+          "n6.stationarity.family.c": 0.0,
+          "n6.stationarity.family.next_k": 1.0304389646034528e-16,
+          "n6.stationarity.firm.kd": 0.0,
+          "n6.stationarity.firm.hd": 0.0,
+          "n7.stationarity.family.c": -1.0863603862885767e-16,
+          "n7.stationarity.family.next_k": 0.0,
+          "n7.stationarity.firm.kd": 0.0,
+          "n7.stationarity.firm.hd": -2.220446049250313e-16,
+          "n8.stationarity.family.c": 0.0,
+          "n8.stationarity.family.next_k": 1.6959586141558426e-16,
+          "n8.stationarity.firm.kd": 0.0,
+          "n8.stationarity.firm.hd": 0.0,
+          "n9.stationarity.family.c": 5.935005965522387e-17,
+          "n9.stationarity.family.next_k": 5.935005965522387e-17,
+          "n9.stationarity.firm.kd": 0.0,
+          "n9.stationarity.firm.hd": 0.0,
+          "n10.stationarity.family.c": -1.2619589131888744e-16,
+          "n10.stationarity.family.next_k": 0.0,
+          "n10.stationarity.firm.kd": 0.0,
+          "n10.stationarity.firm.hd": 0.0,
+          "n11.stationarity.family.c": -6.841643544216434e-17,
+          "n11.stationarity.family.next_k": 6.841643544216434e-17,
+          "n11.stationarity.firm.kd": 0.0,
+          "n11.stationarity.firm.hd": -1.1102230246251565e-16,
+          "utility.family": 0.0,
+          "utility.firm": 0.0
+        },
+        "binding": [],
+        "tolerance": 1e-08,
+        "scope": "Conditional Euler, feasibility, complementary slackness, inheritance and market checks.",
+        "optimality_proved": false
+      },
+      "solver": {
+        "method": "semismooth Newton on history-specific KKT",
+        "optimality_proved": false,
+        "histories": 12,
+        "unknowns": 108,
+        "tolerance": 1e-08,
+        "iterations": 6,
+        "residual": 8.881784197001252e-16
+      }
+    }
+  }
+}

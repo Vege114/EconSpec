@@ -8,7 +8,9 @@ from dataclasses import dataclass
 from types import ModuleType
 
 from . import (
+    aiyagari,
     automation,
+    dynamic,
     heckscher,
     incidence,
     instruments,
@@ -44,6 +46,16 @@ class Family:
 
 
 FAMILIES = (
+    Family(
+        aiyagari,
+        "verify_aiyagari",
+        "Check household policies against every feasible continuation segment, stationarity, assets and interest-rate clearing.",
+    ),
+    Family(
+        dynamic,
+        "verify_dynamic",
+        "Re-evaluate conditional Euler equations, constraints, state inheritance, terminal utility and every market at each observed history.",
+    ),
     Family(
         melitz,
         "verify_melitz",

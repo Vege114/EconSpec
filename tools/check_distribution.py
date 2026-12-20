@@ -170,12 +170,35 @@ def check_install(work, version, wheel, evidence, check_lean):
         "v2.3/deviation.json",
         "v2.3/multiple.json",
         "v2.3/melitz.json",
+        "v2.4/dynamic_ramsey.json",
+        "v2.4/ramsey_base.json",
+        "v2.4/rbc.json",
+        "v2.4/rbc_high.json",
+        "v2.4/fiscal_growth.json",
+        "v2.4/fiscal_research.json",
+        "v2.4/fiscal_issuance.json",
+        "v2.4/aiyagari.json",
     ):
         replay = json.loads(run(cli, "replay", evidence / rel))
         if replay["status"] != "reproduced":
             raise SystemExit(f"Replay failed: {rel}")
         print(f"Replayed {rel}")
 
+    impulse = json.loads(
+        run(
+            python,
+            "-I",
+            "-m",
+            "econspec.controls.rbc",
+            evidence / "v2.4/rbc.json",
+            evidence / "v2.4/rbc_high.json",
+        )
+    )
+    if not impulse["valid"] or impulse != json.loads(
+        (evidence / "v2.4/rbc_impulse.json").read_text()
+    ):
+        raise SystemExit("Independent RBC control failed.")
+    print("Rebuilt two-state impulse responses from the archived decisions")
     for rel, count in (
         ("v1.1/regions", 5),
         ("v1.1/choice", 3),

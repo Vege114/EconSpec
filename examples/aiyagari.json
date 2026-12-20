@@ -1,0 +1,16 @@
+{
+  "kind": "households.aiyagari",
+  "parameters": {
+    "beta": "24/25",
+    "alpha": "9/25",
+    "productivity": 1,
+    "depreciation": "2/25",
+    "baseline_borrowing_limit": 0,
+    "borrowing_limit": 1
+  },
+  "income": {
+    "efficiency": ["1/2", "3/2"],
+    "transition": [["9/10", "1/10"], ["1/10", "9/10"]]
+  },
+  "grid": {"asset_max": 45, "intervals": 240}
+}

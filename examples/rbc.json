@@ -1,0 +1,165 @@
+{
+  "kind": "dynamic.system",
+  "source": "Two-state RBC teaching economy. Initial productivity is observed before hours and next capital are chosen.",
+  "periods": 4,
+  "parameters": {
+    "alpha": {
+      "value": "1/3",
+      "domain": "positive",
+      "source": "Capital income share"
+    },
+    "beta": {
+      "value": 0.96,
+      "domain": "positive",
+      "source": "Private discount factor"
+    },
+    "delta": {
+      "value": 0.08,
+      "domain": "positive",
+      "source": "Physical depreciation"
+    },
+    "sigma": {
+      "value": 2,
+      "domain": "positive",
+      "source": "Relative risk aversion"
+    },
+    "bequest_weight": {
+      "value": 1,
+      "domain": "positive",
+      "source": "Terminal continuation weight"
+    },
+    "chi": {
+      "value": 2.5,
+      "domain": "positive",
+      "source": "Marginal labor disutility coefficient"
+    }
+  },
+  "series": {},
+  "states": {
+    "k": {
+      "initial": 3,
+      "domain": "positive",
+      "guess": 3,
+      "source": "Capital inherited before the first decision"
+    }
+  },
+  "variables": [
+    {
+      "id": "c",
+      "domain": "positive",
+      "initial": 1.3
+    },
+    {
+      "id": "kd",
+      "domain": "positive",
+      "initial": 3
+    },
+    {
+      "id": "hd",
+      "domain": "positive",
+      "initial": 1
+    },
+    {
+      "id": "r",
+      "domain": "positive",
+      "initial": 0.16
+    },
+    {
+      "id": "w",
+      "domain": "positive",
+      "initial": 0.96
+    },
+    {
+      "id": "y",
+      "domain": "positive",
+      "initial": 1.4
+    },
+    {
+      "id": "investment",
+      "domain": "real",
+      "initial": 0.25
+    },
+    {
+      "id": "hours",
+      "domain": "positive",
+      "initial": 0.6
+    }
+  ],
+  "agents": [
+    {
+      "id": "family",
+      "controls": [
+        "c",
+        "next_k",
+        "hours"
+      ],
+      "discount": "beta",
+      "objective": "(c**(1-sigma)-1)/(1-sigma) - chi*hours**2/2",
+      "terminal": "bequest_weight*(k**(1-sigma)-1)/(1-sigma)",
+      "constraints": [
+        {
+          "id": "budget",
+          "expression": "c+next_k = (1-delta+r)*k + w*hours",
+          "source": "Household budget inclusive of hours supplied."
+        }
+      ],
+      "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k)."
+    },
+    {
+      "id": "firm",
+      "controls": [
+        "kd",
+        "hd"
+      ],
+      "objective": "A*kd**alpha*hd**(1-alpha)-r*kd-w*hd",
+      "source": "Competitive rental and hiring with constant returns to scale."
+    }
+  ],
+  "equations": [
+    {
+      "id": "capital",
+      "expression": "kd=k",
+      "source": "Capital market"
+    },
+    {
+      "id": "labor",
+      "expression": "hd=hours",
+      "source": "Labor demand equals private hours."
+    },
+    {
+      "id": "output",
+      "expression": "y=A*kd**alpha*hd**(1-alpha)",
+      "source": "Final production"
+    },
+    {
+      "id": "accumulation",
+      "expression": "investment=next_k-(1-delta)*k",
+      "source": "Gross investment after depreciation"
+    },
+    {
+      "id": "goods",
+      "expression": "y=c+investment",
+      "source": "Independent goods balance",
+      "check_only": true
+    }
+  ],
+  "process": {
+    "initial": 0,
+    "values": {
+      "A": [
+        "19/20",
+        "21/20"
+      ]
+    },
+    "transition": [
+      [
+        "4/5",
+        "1/5"
+      ],
+      [
+        "1/5",
+        "4/5"
+      ]
+    ]
+  }
+}

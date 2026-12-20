@@ -1,0 +1,150 @@
+{
+  "kind": "dynamic.system",
+  "source": "Finite Ramsey experiment from examples/ramsey.json. Production good is the numeraire.",
+  "periods": 12,
+  "parameters": {
+    "alpha": {
+      "value": "1/3",
+      "domain": "positive",
+      "source": "Capital income share"
+    },
+    "beta": {
+      "value": 0.96,
+      "domain": "positive",
+      "source": "Private discount factor"
+    },
+    "delta": {
+      "value": 0.08,
+      "domain": "positive",
+      "source": "Physical depreciation"
+    },
+    "sigma": {
+      "value": 2,
+      "domain": "positive",
+      "source": "Relative risk aversion"
+    },
+    "bequest_weight": {
+      "value": 1,
+      "domain": "positive",
+      "source": "Terminal continuation weight"
+    }
+  },
+  "series": {
+    "A": [
+      1,
+      1,
+      1,
+      1,
+      1.1,
+      1.1,
+      1.1,
+      1.1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "states": {
+    "k": {
+      "initial": 3,
+      "domain": "positive",
+      "guess": 3,
+      "source": "Capital inherited before the first decision"
+    }
+  },
+  "variables": [
+    {
+      "id": "c",
+      "domain": "positive",
+      "initial": 1.3
+    },
+    {
+      "id": "kd",
+      "domain": "positive",
+      "initial": 3
+    },
+    {
+      "id": "hd",
+      "domain": "positive",
+      "initial": 1
+    },
+    {
+      "id": "r",
+      "domain": "positive",
+      "initial": 0.16
+    },
+    {
+      "id": "w",
+      "domain": "positive",
+      "initial": 0.96
+    },
+    {
+      "id": "y",
+      "domain": "positive",
+      "initial": 1.4
+    },
+    {
+      "id": "investment",
+      "domain": "real",
+      "initial": 0.25
+    }
+  ],
+  "agents": [
+    {
+      "id": "family",
+      "controls": [
+        "c",
+        "next_k"
+      ],
+      "discount": "beta",
+      "objective": "(c**(1-sigma)-1)/(1-sigma)",
+      "terminal": "bequest_weight*(k**(1-sigma)-1)/(1-sigma)",
+      "constraints": [
+        {
+          "id": "budget",
+          "expression": "c+next_k = (1-delta+r)*k + w",
+          "source": "All inherited capital and one unit of labor belong to the household."
+        }
+      ],
+      "source": "Expected lifetime utility with a terminal bequest. For sigma=1 use log(c) and bequest_weight*log(k)."
+    },
+    {
+      "id": "firm",
+      "controls": [
+        "kd",
+        "hd"
+      ],
+      "objective": "A*kd**alpha*hd**(1-alpha)-r*kd-w*hd",
+      "source": "Competitive rental and hiring with constant returns to scale."
+    }
+  ],
+  "equations": [
+    {
+      "id": "capital",
+      "expression": "kd=k",
+      "source": "Capital market"
+    },
+    {
+      "id": "labor",
+      "expression": "hd=1",
+      "source": "One unit of labor"
+    },
+    {
+      "id": "output",
+      "expression": "y=A*kd**alpha*hd**(1-alpha)",
+      "source": "Final production"
+    },
+    {
+      "id": "accumulation",
+      "expression": "investment=next_k-(1-delta)*k",
+      "source": "Gross investment after depreciation"
+    },
+    {
+      "id": "goods",
+      "expression": "y=c+investment",
+      "source": "Independent goods balance",
+      "check_only": true
+    }
+  ]
+}
