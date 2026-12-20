@@ -1,5 +1,10 @@
 # 版本记录
 
+## v2.0.1
+
+- 修复跨平台重放时的预算方程误报。[Ramsey 路径](docs/ramsey.md)、[异质家庭](docs/households.md)和[自定义系统](docs/system.md)的预算残差使用现有数值容差。财政支出上限和构造为零的政府余额仍须精确匹配。
+- 可直接重放原来的[三套动态报告](docs/evidence/v2.0/)。求解、图表、数据和证明均沿用 v2.0.0，详见[复核规则](docs/records.md)。
+
 ## v2.0.0
 
 - [跨期路径](docs/paths.md)新增[知识积累](docs/knowledge-growth.md)、[有限期 Ramsey 储蓄](docs/ramsey.md)和[两期代际交叠](docs/olg.md)。可用 [`/paths`](docs/paths-web.md) 改变政策日历和初值，检查每期约束与稳态，导出逐期表和实验记录。

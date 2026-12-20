@@ -3,6 +3,7 @@
 import csv
 import io
 import json
+import math
 import subprocess
 import sys
 import tempfile
@@ -82,6 +83,11 @@ class AnalysisReports(unittest.TestCase):
     def test_replay_requires_fiscal_sign_and_coordinates(self):
         record = call_tool("export_choice", example("budget_choice"))
         self.assertEqual(replay(record)["tool"], "choose_policy")
+        changed = deepcopy(record)
+        changed["result"]["budget"] = math.nextafter(record["result"]["budget"], 0)
+        with self.assertRaises(SpecError) as err:
+            replay(changed)
+        self.assertEqual(err.exception.path, "record.result.budget")
         for key, change in (
             ("budget_slack", lambda x: -x),
             ("rate", lambda x: x + 1e-15),
@@ -98,6 +104,42 @@ class AnalysisReports(unittest.TestCase):
         record["result"]["axes"][0]["values"][0] += 1e-15
         with self.assertRaises(SpecError):
             replay(record)
+
+    def test_budget_residuals_are_errors_not_policy_limits(self):
+        # A residual can be a bare field or the last part of a named equation.
+        # Reproduce cross-platform roundoff on both live and archived results.
+        for rel, fields in (
+            ("v2.0/ramsey/record.json", ("budget",)),
+            ("v1.2/households.json", ("households.A.budget", "households.B.budget")),
+            ("v1.3/economic_system.json", ("household.budget",)),
+        ):
+            with self.subTest(example=rel):
+                record = json.loads((ROOT / "docs/evidence" / rel).read_bytes())
+                solution = record["result"]["solution"]
+                residuals = solution["checks"]["residuals"]
+                for key in fields:
+                    residuals[key] += 4e-16
+                if "baseline_checks" in solution:
+                    solution["baseline_checks"]["residuals"]["budget"] = 0.0
+                self.assertEqual(replay(record)["status"], "reproduced")
+                residuals[fields[0]] = 2e-13
+                with self.assertRaises(SpecError) as err:
+                    replay(record)
+                self.assertEqual(err.exception.code, "replay_mismatch")
+                self.assertTrue(err.exception.path.endswith(".residuals." + fields[0]))
+
+    def test_constructed_zero_fiscal_accounts_stay_exact(self):
+        raw = (ROOT / "docs/evidence/v1.2/instrument_mix.json").read_bytes()
+        for path in (("candidate",), ("checks", "residuals")):
+            record = json.loads(raw)
+            row = record["result"]["solution"]
+            for key in path:
+                row = row[key]
+            self.assertEqual(row["government_balance"], 0)
+            row["government_balance"] = 1e-16
+            with self.subTest(path=path), self.assertRaises(SpecError) as err:
+                replay(record)
+            self.assertTrue(err.exception.path.endswith(".government_balance"))
 
     def test_underflow_does_not_pass_zero_budget(self):
         source = small_region()

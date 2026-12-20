@@ -1,12 +1,12 @@
 # EconSpec
 
-[中文](README.md) · [Download v2.0.0](https://github.com/Vege114/EconSpec/archive/refs/tags/v2.0.0.zip) · [Model library](docs/catalog.md) · [Research pilot in English](docs/trials-en.md)
+[中文](README.md) · [Download v2.0.1](https://github.com/Vege114/EconSpec/archive/refs/tags/v2.0.1.zip) · [Model library](docs/catalog.md) · [Research pilot in English](docs/trials-en.md)
 
 EconSpec is a local economics lab. Change an assumption, solve the model and see which prices, quantities or households are affected. A saved experiment includes the inputs and the results so someone else can repeat it.
 
 ## Try an experiment
 
-**To read a finished report**, unzip the [source archive](https://github.com/Vege114/EconSpec/archive/refs/tags/v2.0.0.zip) and open `docs/evidence/v2.0/knowledge_growth/index.html` in your browser. The two CSV files next to it contain the time series and comparisons. This works offline without Python.
+**To read a finished report**, unzip the [source archive](https://github.com/Vege114/EconSpec/archive/refs/tags/v2.0.1.zip) and open `docs/evidence/v2.0/knowledge_growth/index.html` in your browser. The two CSV files next to it contain the time series and comparisons. This works offline without Python.
 
 **To change the assumptions**, use Python 3.11 or later. Open a terminal in the folder that contains `pyproject.toml`. On Windows, replace `python3` with `py -3`. The core lab runs from source using the Python standard library.
 

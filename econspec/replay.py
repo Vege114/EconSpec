@@ -178,8 +178,16 @@ def _compare(saved, computed, path: str, *, model=None) -> None:
             level = ".values." in path and any(
                 v["id"] == key and v["domain"] == "positive" for v in model["variables"]
             )
+        # Budget equations can be named "budget", "household.budget" or
+        # "households.A.budget". Only their residuals use the error tolerance.
+        budget_residual = key == "budget" and ".residuals." in path
         if (
-            (key in _EXACT_COORDINATES and not user_field and kind not in _ALLOCATION_ROOTS)
+            (
+                key in _EXACT_COORDINATES
+                and not budget_residual
+                and not user_field
+                and kind not in _ALLOCATION_ROOTS
+            )
             or (
                 key == "capacity"
                 and not user_field
