@@ -1,0 +1,24 @@
+{
+  "agreement_sha256": "250d6e6f7952f5ff079758b67201609ec4794a9801a61e4819c1d4f4d91f7b86",
+  "audit_manifest_sha256": "ae6b2f3544d375343aca0653292abff099e7c36d486a9de49f91e7f18cb3db52",
+  "batch": "62c3018c5fc103eb27d7da441f3746817c0dd4457c61d8ce8949fa0c2ffdf25e",
+  "files": {
+    "accounting.json": "83222039e34f2074bc74c96b97ff7394d35df32b100c330b37d5abe74f373f41",
+    "audits.json": "e0ff8fa7f57ccd4153c88f4205fc044e2702176efe50abe88893a7a4f23ceccb",
+    "changes.json": "79f31327c272d4588b723b31fc088254fac1d59012306714097dfcbd9bf89fc2",
+    "deliveries.json": "c00e42c918841b92c6b2a7728774e3a3cdb7f2fbc22b48843a86fb892fb008b1",
+    "deviations.json": "17e7f0c7203c81f6029aee1cc60bd66feef5267dcdcf4f7e5d5ff9a372d47bcd",
+    "replays.json": "5f5598ab355b35743f8675c4d839369ea04ce497adc2e42efa479442511bb288",
+    "reviews/first.json": "c70a53b8fd8131f5aa4f74bc244c4b40f8a3f07e957447d81bef726c68421d48",
+    "reviews/second.json": "0c0d2ec52e3162a70bc5f6b6268831b70f00035a507ec7fd857c05c70cf39e38",
+    "reviews/third.json": "4b5c5a28a31e6d15fac2315b49290441899837cc2506524c53977218af372d52"
+  },
+  "findings_sha256": "0dc7bebd13d73ec0549acda7ee68075c999c94d1478ab6112067c7086972e5e8",
+  "joined_sha256": "eebe573afa3eb156caae72c8b6e3940218366ea9f53cfb286d2b7196db839367",
+  "ledger_tip": "9cc440e1b0787973d2f05e7ef868b29b0860b071a59eef176e840b65e1c0fdb5",
+  "prepared_sha256": "c5d01f30b0dc155846fc0e9a3d5cef75c99ae30f58be637aca84504113e15b29",
+  "raw_batch": "3212552f33b2a839de01ea95847c6b5358c1884a2a65de3f158ac7d6e6caca7d",
+  "registration_sha256": "78fe2d66ed80a31aa86673f0b1b312a71af0e919fd26041bc6bf7da2b5741b16",
+  "reviewed_sha256": "92e9f7c316146228b25e07188017c79f8a3fa927fba660fb161790cf840b5fdb",
+  "schema": "econspec.study.blind-lock.v2"
+}
