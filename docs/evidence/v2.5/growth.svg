@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 456" width="1060" height="456" role="img" aria-labelledby="title description">
+<title id="title">图 7 的可读坐标更接近资本净增量</title>
+<desc id="description">两幅图使用同一纵轴，空心圆是原图的测量值。增长率只命中 1 点。资本净增量命中 34 点。两种解释都保留 2 个无法读数的点。</desc>
+<rect width="1060" height="456" fill="#faf9f5" rx="12"/>
+<g font-family="system-ui, sans-serif" font-size="14" fill="#163538">
+<text x="32" y="38" font-weight="700" font-size="19">同一组图上坐标，两种纵轴解释</text>
+<path d="M532 32h24" stroke="#086c65" stroke-width="3"/><text x="563" y="37">储蓄率 50%</text>
+<path d="M678 32h24" stroke="#b14e29" stroke-width="3"/><text x="709" y="37">储蓄率 70%</text>
+<circle cx="842" cy="32" r="4" stroke="#36474d" stroke-width="2" fill="#faf9f5"/><text x="854" y="37">论文图 7 的可读点</text>
+<text x="52" y="85" font-size="17" font-weight="650">主检验 · 资本增长率</text>
+<text x="494" y="85" text-anchor="end" font-weight="650">吻合 1 / 34</text>
+<path d="M72 368.20h423.5" stroke="#d9dedb"/><text x="62" y="373.20" fill="#506866" text-anchor="end">-0.8</text>
+<path d="M72 321.80h423.5" stroke="#d9dedb"/><text x="62" y="326.80" fill="#506866" text-anchor="end">-0.4</text>
+<path d="M72 275.40h423.5" stroke="#98a9a6"/><text x="62" y="280.40" fill="#506866" text-anchor="end">0</text>
+<path d="M72 229.00h423.5" stroke="#d9dedb"/><text x="62" y="234.00" fill="#506866" text-anchor="end">0.4</text>
+<path d="M72 182.60h423.5" stroke="#d9dedb"/><text x="62" y="187.60" fill="#506866" text-anchor="end">0.8</text>
+<path d="M72 136.20h423.5" stroke="#d9dedb"/><text x="62" y="141.20" fill="#506866" text-anchor="end">1.2</text>
+<path d="M72 113.00h423.5" stroke="#d9dedb"/><text x="62" y="118.00" fill="#506866" text-anchor="end">1.4</text>
+<text x="72.00" y="392" text-anchor="middle">0</text>
+<text x="132.50" y="392" text-anchor="middle">5</text>
+<text x="193.00" y="392" text-anchor="middle">10</text>
+<text x="253.50" y="392" text-anchor="middle">15</text>
+<text x="314.00" y="392" text-anchor="middle">20</text>
+<text x="374.50" y="392" text-anchor="middle">25</text>
+<text x="435.00" y="392" text-anchor="middle">30</text>
+<text x="495.50" y="392" text-anchor="middle">35</text>
+<text x="283" y="426" text-anchor="middle" fill="#506866">每名劳动者的资本 k</text>
+<polyline points="84.100,229.000 108.300,253.514 132.500,261.062 156.700,265.078 180.900,267.667 205.100,269.512 229.300,270.914 253.500,272.024 277.700,272.933 301.900,273.694 326.100,274.343 350.300,274.906 374.500,275.400 398.700,275.838 422.900,276.230 447.100,276.583 471.300,276.903 495.500,277.196" fill="none" stroke="#086c65" stroke-width="2.8" stroke-linejoin="round"/>
+<circle cx="108.300" cy="209.940" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=3，读图 0.5643，计算 0.1887</title></circle>
+<circle cx="132.500" cy="204.248" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=5，读图 0.6134，计算 0.1236</title></circle>
+<circle cx="156.700" cy="203.299" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=7，读图 0.6216，计算 0.0890</title></circle>
+<circle cx="180.900" cy="206.145" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=9，读图 0.5970，计算 0.0667</title></circle>
+<circle cx="205.100" cy="210.888" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=11，读图 0.5561，计算 0.0508</title></circle>
+<circle cx="229.300" cy="217.529" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=13，读图 0.4989，计算 0.0387</title></circle>
+<circle cx="253.500" cy="225.119" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=15，读图 0.4335，计算 0.0291</title></circle>
+<circle cx="277.700" cy="233.657" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=17，读图 0.3599，计算 0.0213</title></circle>
+<circle cx="301.900" cy="243.144" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=19，读图 0.2781，计算 0.0147</title></circle>
+<circle cx="326.100" cy="253.580" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=21，读图 0.1881，计算 0.0091</title></circle>
+<circle cx="350.300" cy="264.016" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=23，读图 0.0981，计算 0.0043</title></circle>
+<circle cx="374.500" cy="275.400" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=25，读图 0.0000，计算 0.0000</title></circle>
+<circle cx="398.700" cy="287.733" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=27，读图 -0.1063，计算 -0.0038</title></circle>
+<circle cx="422.900" cy="300.066" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=29，读图 -0.2126，计算 -0.0072</title></circle>
+<circle cx="447.100" cy="312.399" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=31，读图 -0.3190，计算 -0.0102</title></circle>
+<circle cx="471.300" cy="324.732" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=33，读图 -0.4253，计算 -0.0130</title></circle>
+<circle cx="495.500" cy="338.014" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=35，读图 -0.5398，计算 -0.0155</title></circle>
+<polyline points="84.100,205.800 108.300,240.119 132.500,250.686 156.700,256.309 180.900,259.933 205.100,262.517 229.300,264.479 253.500,266.034 277.700,267.306 301.900,268.371 326.100,269.281 350.300,270.069 374.500,270.760 398.700,271.373 422.900,271.922 447.100,272.416 471.300,272.865 495.500,273.275" fill="none" stroke="#b14e29" stroke-width="2.8" stroke-linejoin="round"/>
+<circle cx="108.300" cy="170.569" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=3，读图 0.9037，计算 0.3041</title></circle>
+<circle cx="132.500" cy="152.069" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=5，读图 1.0632，计算 0.2130</title></circle>
+<circle cx="156.700" cy="141.633" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=7，读图 1.1532，计算 0.1646</title></circle>
+<circle cx="180.900" cy="135.941" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=9，读图 1.2022，计算 0.1333</title></circle>
+<circle cx="205.100" cy="134.044" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=11，读图 1.2186，计算 0.1111</title></circle>
+<circle cx="229.300" cy="134.044" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=13，读图 1.2186，计算 0.0941</title></circle>
+<circle cx="253.500" cy="134.993" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=15，读图 1.2104，计算 0.0807</title></circle>
+<circle cx="277.700" cy="137.839" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=17，读图 1.1859，计算 0.0698</title></circle>
+<circle cx="301.900" cy="141.633" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=19，读图 1.1532，计算 0.0606</title></circle>
+<circle cx="326.100" cy="147.326" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=21，读图 1.1041，计算 0.0528</title></circle>
+<circle cx="350.300" cy="153.018" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=23，读图 1.0550，计算 0.0460</title></circle>
+<circle cx="374.500" cy="159.659" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=25，读图 0.9978，计算 0.0400</title></circle>
+<circle cx="398.700" cy="167.248" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=27，读图 0.9323，计算 0.0347</title></circle>
+<circle cx="422.900" cy="174.838" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=29，读图 0.8669，计算 0.0300</title></circle>
+<circle cx="447.100" cy="183.376" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=31，读图 0.7933，计算 0.0257</title></circle>
+<circle cx="471.300" cy="191.914" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=33，读图 0.7197，计算 0.0219</title></circle>
+<circle cx="495.500" cy="201.401" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=35，读图 0.6379，计算 0.0183</title></circle>
+<text x="568" y="85" font-size="17" font-weight="650">备选解释 · 资本净增量</text>
+<text x="1010" y="85" text-anchor="end" font-weight="650">吻合 34 / 34</text>
+<path d="M588 368.20h423.5" stroke="#d9dedb"/><text x="578" y="373.20" fill="#506866" text-anchor="end">-0.8</text>
+<path d="M588 321.80h423.5" stroke="#d9dedb"/><text x="578" y="326.80" fill="#506866" text-anchor="end">-0.4</text>
+<path d="M588 275.40h423.5" stroke="#98a9a6"/><text x="578" y="280.40" fill="#506866" text-anchor="end">0</text>
+<path d="M588 229.00h423.5" stroke="#d9dedb"/><text x="578" y="234.00" fill="#506866" text-anchor="end">0.4</text>
+<path d="M588 182.60h423.5" stroke="#d9dedb"/><text x="578" y="187.60" fill="#506866" text-anchor="end">0.8</text>
+<path d="M588 136.20h423.5" stroke="#d9dedb"/><text x="578" y="141.20" fill="#506866" text-anchor="end">1.2</text>
+<path d="M588 113.00h423.5" stroke="#d9dedb"/><text x="578" y="118.00" fill="#506866" text-anchor="end">1.4</text>
+<text x="588.00" y="392" text-anchor="middle">0</text>
+<text x="648.50" y="392" text-anchor="middle">5</text>
+<text x="709.00" y="392" text-anchor="middle">10</text>
+<text x="769.50" y="392" text-anchor="middle">15</text>
+<text x="830.00" y="392" text-anchor="middle">20</text>
+<text x="890.50" y="392" text-anchor="middle">25</text>
+<text x="951.00" y="392" text-anchor="middle">30</text>
+<text x="1011.50" y="392" text-anchor="middle">35</text>
+<text x="799" y="426" text-anchor="middle" fill="#506866">每名劳动者的资本 k</text>
+<polyline points="600.100,229.000 624.300,209.741 648.500,203.708 672.700,203.146 696.900,205.800 721.100,210.636 745.300,217.078 769.500,224.767 793.700,233.460 817.900,242.984 842.100,253.211 866.300,264.042 890.500,275.400 914.700,287.223 938.900,299.460 963.100,312.070 987.300,325.015 1011.500,338.267" fill="none" stroke="#086c65" stroke-width="2.8" stroke-linejoin="round"/>
+<circle cx="624.300" cy="209.940" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=3，读图 0.5643，计算 0.5660</title></circle>
+<circle cx="648.500" cy="204.248" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=5，读图 0.6134，计算 0.6180</title></circle>
+<circle cx="672.700" cy="203.299" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=7，读图 0.6216，计算 0.6229</title></circle>
+<circle cx="696.900" cy="206.145" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=9，读图 0.5970，计算 0.6000</title></circle>
+<circle cx="721.100" cy="210.888" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=11，读图 0.5561，计算 0.5583</title></circle>
+<circle cx="745.300" cy="217.529" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=13，读图 0.4989，计算 0.5028</title></circle>
+<circle cx="769.500" cy="225.119" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=15，读图 0.4335，计算 0.4365</title></circle>
+<circle cx="793.700" cy="233.657" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=17，读图 0.3599，计算 0.3616</title></circle>
+<circle cx="817.900" cy="243.144" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=19，读图 0.2781，计算 0.2794</title></circle>
+<circle cx="842.100" cy="253.580" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=21，读图 0.1881，计算 0.1913</title></circle>
+<circle cx="866.300" cy="264.016" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=23，读图 0.0981，计算 0.0979</title></circle>
+<circle cx="890.500" cy="275.400" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=25，读图 0.0000，计算 0.0000</title></circle>
+<circle cx="914.700" cy="287.733" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=27，读图 -0.1063，计算 -0.1019</title></circle>
+<circle cx="938.900" cy="300.066" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=29，读图 -0.2126，计算 -0.2074</title></circle>
+<circle cx="963.100" cy="312.399" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=31，读图 -0.3190，计算 -0.3161</title></circle>
+<circle cx="987.300" cy="324.732" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=33，读图 -0.4253，计算 -0.4277</title></circle>
+<circle cx="1011.500" cy="338.014" r="3.9" fill="#faf9f5" stroke="#086c65" stroke-width="1.9"><title>k=35，读图 -0.5398，计算 -0.5420</title></circle>
+<polyline points="600.100,205.800 624.300,169.557 648.500,151.831 672.700,141.765 696.900,136.200 721.100,133.690 745.300,133.429 769.500,134.914 793.700,137.804 817.900,141.857 842.100,146.895 866.300,152.778 890.500,159.400 914.700,166.672 938.900,174.525 963.100,182.898 987.300,191.742 1011.500,201.014" fill="none" stroke="#b14e29" stroke-width="2.8" stroke-linejoin="round"/>
+<circle cx="624.300" cy="170.569" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=3，读图 0.9037，计算 0.9124</title></circle>
+<circle cx="648.500" cy="152.069" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=5，读图 1.0632，计算 1.0652</title></circle>
+<circle cx="672.700" cy="141.633" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=7，读图 1.1532，计算 1.1520</title></circle>
+<circle cx="696.900" cy="135.941" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=9，读图 1.2022，计算 1.2000</title></circle>
+<circle cx="721.100" cy="134.044" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=11，读图 1.2186，计算 1.2216</title></circle>
+<circle cx="745.300" cy="134.044" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=13，读图 1.2186，计算 1.2239</title></circle>
+<circle cx="769.500" cy="134.993" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=15，读图 1.2104，计算 1.2111</title></circle>
+<circle cx="793.700" cy="137.839" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=17，读图 1.1859，计算 1.1862</title></circle>
+<circle cx="817.900" cy="141.633" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=19，读图 1.1532，计算 1.1512</title></circle>
+<circle cx="842.100" cy="147.326" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=21，读图 1.1041，计算 1.1078</title></circle>
+<circle cx="866.300" cy="153.018" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=23，读图 1.0550，计算 1.0571</title></circle>
+<circle cx="890.500" cy="159.659" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=25，读图 0.9978，计算 1.0000</title></circle>
+<circle cx="914.700" cy="167.248" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=27，读图 0.9323，计算 0.9373</title></circle>
+<circle cx="938.900" cy="174.838" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=29，读图 0.8669，计算 0.8696</title></circle>
+<circle cx="963.100" cy="183.376" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=31，读图 0.7933，计算 0.7974</title></circle>
+<circle cx="987.300" cy="191.914" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=33，读图 0.7197，计算 0.7212</title></circle>
+<circle cx="1011.500" cy="201.401" r="3.9" fill="#faf9f5" stroke="#b14e29" stroke-width="1.9"><title>k=35，读图 0.6379，计算 0.6413</title></circle>
+</g></svg>
