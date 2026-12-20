@@ -340,6 +340,23 @@ def check_closed(meter, accounting, reg, costs):
     meter.check_collection(accounting, reg, costs, decode(collection))
 
 
+def _measured_cost_labels(markdown):
+    """Name what was measured without changing the registered generator or data."""
+    replacements = {
+        "| 实付美元 |": "| 按用量估价（美元） |",
+        "| 内核秒 |": "| 证书检查秒 |",
+        "复算用时已含内核用时。": (
+            "美元数按登记费率与完整会话用量估计，未核对实际扣款。"
+            "缺测请求的预算预留另见[计量记录](meter.json)。"
+            "复算用时包含证书检查，其中包括生成、编译和核对公理。"
+        ),
+    }
+    for original, label in replacements.items():
+        need(markdown.count(original) == 1, "Unexpected registered cost labels")
+        markdown = markdown.replace(original, label)
+    return markdown
+
+
 def rebuild(files, lock):
     """Validate provenance, replay the merge and return anonymous paper outputs."""
     if __package__:
@@ -384,6 +401,7 @@ def rebuild(files, lock):
     )
     results = design.analyze(plan, refs, merged)
     exhibits = tables.render(results, disputed_ids=disputed)
+    exhibits["tables.md"] = _measured_cost_labels(exhibits["tables.md"])
     reviews = stats.render(plan, receipts, first, second, audits, third)
     detail = breakdown.render(results, receipts, merged)
     need(

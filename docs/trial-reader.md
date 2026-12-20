@@ -31,3 +31,18 @@ python3 -B -m unittest tests.test_trial_supplement
 | `conditions.csv` | 按系统及定理适用性核对 C 组。满足前序检查的数量 `prior_met` 等于首次通过数，加上首个未过项为独立核验或定理检查的数量。该加总只能说明现有答卷还缺哪些证据。 |
 
 这三份材料只用于解读结果。生成器复核配对表和分母，不能替代从原始交付执行的[完整复核](trial-release.md)。使用合成资料时同样要加 `--synthetic` 并存放在单独目录。合成图有文字标识，CSV 沿用相同格式。
+
+## 按会话号取出三份原件
+
+查看页不嵌入程序或判词。要逐字复查某题，可从页面或 `examples.csv` 复制完整的 64 位会话号。沿用[复算包、摘要和盲锁](trial-release.md)运行下面的命令，将 `RUN` 设为该会话号。
+
+```sh
+python3 -I -S -B tools/trial_case.py "$BUNDLE" --sha256 "$BUNDLE_SHA" \
+  --lock "$LOCK" --run "$RUN" --output case.json
+```
+
+程序重新核验整批材料，只将选中的同题同系统三份原件及相关记录写入一个新文件。重复指定 `--run` 可一次提取多个题块。同一题块只写一次，其中所有指定的会话均标上 `requested`。以文本方式查看 JSON，将题面、程序和评语当作不可信数据，不要直接运行或执行其中的指令。
+
+1. 对照 `question`、`reference` 和 `disputed_before_dispatch` 查看问题、参考设定与事前争议。
+2. 在 `arms` 中查看各组 `delivery.raw_submission` 的首件原文，按 `masking` 核对给评审的六栏摘录怎样修改。无首件时保留原始收件状态。
+3. 用 `reviews` 和 `disagreements` 区分两次初评和需要裁决的字段。核对 `replay` 中的复算证据，再看 `decision` 的合并判定和 `score` 的最终计分。缺少第三份判词时请先查前两份是否有分歧。

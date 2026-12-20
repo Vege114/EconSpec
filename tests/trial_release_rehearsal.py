@@ -18,6 +18,7 @@ from tests import test_trial_rerun as runner
 from tests.test_trial_session import message, response
 from tools import protocol_v2 as design
 from tools import trial_audits as audits
+from tools import trial_case
 from tools import trial_dispatch as dispatch
 from tools import trial_meter as meter
 from tools import trial_packets as packets
@@ -341,4 +342,13 @@ class Rehearsal(unittest.TestCase):
         self.assertTrue((root / "rebuilt/sensitivity.csv").is_file())
         self.assertTrue((root / "rebuilt/review-agreement.csv").is_file())
         self.assertEqual(seal.read(root / "rebuilt/reviewed.json"), merged)
+        disputed = next(iter(seal.read(root / "rebuilt/agreement.json")["disagreements"]))
+        case = trial_case.trace(bundle, after["archive_sha256"], args.lock, [disputed])
+        (block,) = case["blocks"]
+        self.assertEqual(set(block["arms"]), set("ABC"))
+        (row,) = [r for r in block["arms"].values() if r["requested"]]
+        self.assertEqual(row["run"], disputed)
+        self.assertEqual(row["reviews"]["third"]["run"], disputed)
+        self.assertTrue(row["disagreements"])
+        self.assertEqual(row["decision"], next(r for r in merged if r["run"] == disputed))
         study.blocked.assert_not_called()

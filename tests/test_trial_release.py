@@ -21,6 +21,27 @@ from tools.trial_transport import encode
 
 
 class EnvelopeTests(unittest.TestCase):
+    def test_public_cost_note_changes_no_observation(self):
+        from tests.test_trial_breakdown import synthetic
+
+        result, _, _ = synthetic()
+        registered = pub.tables.render(result, synthetic=True)["tables.md"]
+        published = pub._measured_cost_labels(registered)
+        self.assertNotIn("实付美元", published)
+        self.assertNotIn("内核秒", published)
+        self.assertIn("未核对实际扣款", published)
+        self.assertIn("证书检查秒", published)
+        changes = [
+            before
+            for before, after in zip(registered.splitlines(), published.splitlines(), strict=True)
+            if before != after
+        ]
+        self.assertEqual(len(changes), 3)
+        self.assertTrue(changes[0].startswith("每格为中位数"))
+        self.assertTrue(all(line.startswith("| 题层 | 系统 | 组 |") for line in changes[1:]))
+        with self.assertRaisesRegex(ValueError, "Unexpected registered"):
+            pub._measured_cost_labels(published)
+
     def test_same_item_all_six_first_requests(self):
         plan = design.schedule([ITEM], bytes(32))
         reg = pub.registration()
