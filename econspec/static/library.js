@@ -355,6 +355,14 @@ function solution(id, r) {
   }
   const status = "均衡已核验";
   switch (id) {
+    case "new_keynesian": {
+      const a = c.baseline.path[0], b = c.policy.path[0];
+      const bp = value => fmt(10000 * ratio(value)) + " bp";
+      return view("两条脉冲响应已核验", "加息指利率规则的外生冲击。利率与通胀按当季基点计，产出缺口按百分比计。",
+        {"基准利率":bp(a.nominal_rate),"调整后利率":bp(b.nominal_rate),
+         "基准通胀":bp(a.inflation),"调整后通胀":bp(b.inflation),
+         "基准产出缺口":percent(ratio(a.output_gap)),"调整后产出缺口":percent(ratio(b.output_gap))});
+    }
     case "automation":
       return view("四种配置已核验", "劳动收入份额随产能与许可费归属变化。表中最后一项同时改变这两个条件。",
         {"基准份额":percent(ratio(r.baseline.labor_share)),"只扩容":percent(ratio(r.capacity_only.labor_share)),

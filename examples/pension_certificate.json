@@ -1,0 +1,16 @@
+{
+  "model": {
+    "kind": "olg.diamond",
+    "periods": 8,
+    "parameters": {
+      "productivity": 6,
+      "alpha": "1/5",
+      "beta": 1,
+      "depreciation": "1/2",
+      "population_growth": "1/4",
+      "initial_capital": 8,
+      "baseline_tax": "1/10",
+      "payroll_tax": "3/20"
+    }
+  }
+}

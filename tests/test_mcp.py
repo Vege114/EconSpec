@@ -124,12 +124,23 @@ class StdioTests(unittest.IsolatedAsyncioTestCase):
             result = await client.call_tool("replay_experiment", {"record": record})
             self.assertEqual(result.structured_content["status"], "reproduced")
 
+    async def test_dynamic_proposition(self):
+        spec = json.loads((ROOT / "examples/pension_claim.json").read_text())
+        async with asyncio.timeout(45), Client(SERVER) as client:
+            outcome = await client.call_tool("export_proposition", spec)
+            self.assertFalse(outcome.is_error)
+            record = outcome.structured_content
+            self.assertEqual(record["result"]["status"], "counterexample")
+            checked = await client.call_tool("replay_experiment", {"record": record})
+            self.assertEqual(checked.structured_content["status"], "reproduced")
+
     async def test_custom_and_template_equilibria(self):
         async with asyncio.timeout(45), Client(SERVER) as client:
             for stem, verifier in (
                 ("knowledge_growth", "verify_knowledge_growth"),
                 ("generations", "verify_olg"),
                 ("automation", "verify_automation"),
+                ("new_keynesian", "verify_new_keynesian"),
                 ("ramsey", "verify_ramsey"),
                 ("economic_system", "verify_system"),
                 ("cournot", "verify_system"),

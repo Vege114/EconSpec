@@ -4,7 +4,7 @@ Only the package libraries and rational literals enter the Lean subprocess.
 The model and any archived text stay outside this trust boundary.
 """
 
-from . import data_compute, instruments, knowledge_growth, production, proof, static_model
+from . import data_compute, instruments, knowledge_growth, olg, production, proof, static_model
 from .experiments import counterfactual
 from .model import KIND, SpecError, fields, parse_model, rational
 from .production_instance import production_instance
@@ -160,6 +160,10 @@ def certificate(inputs: dict, *, check: bool) -> dict:
         result = _exchange(raw, inputs["transfer"])
     elif "transfer" in inputs:
         raise SpecError("unexpected_field", "transfer", "A transfer only applies to exchange.")
+    elif kind == olg.KIND:
+        from . import pension_proof
+
+        return pension_proof.proof(raw, check=check)
     elif kind == knowledge_growth.KIND:
         from . import growth_proof
 

@@ -71,3 +71,7 @@ $$
 ## 知识积累
 
 [KnowledgeGrowth.lean](KnowledgeGrowth.lean) 将[长期增长条件](../docs/growth-proof.md)化为有理数比较。默认[已核对实例](../docs/evidence/v2.0/tail.json)报告 29 项公理审计，涵盖主政策、无补贴、立即永久和矫正补贴。用户可将自己的 `growth.knowledge_compute` 模型传给 `certificate --check`。正整数次根的存在性是尾部存在定理的前提，过渡期和福利求和采用[另一套核算](../docs/growth-audit.md)。
+
+## 现收现付养老金
+
+[Pension.lean](Pension.lean)使用有理数界，在竞争均衡条件下证明初代老人的方向，并在两套制度的消费乘积区间可分离时证明第 0 代的方向。用 `python3 -m econspec certificate examples/pension_certificate.json --check` 生成并审计[实例证书](../docs/pension-proof.md)。该证明未涉及稳态或临界弹性的唯一性。

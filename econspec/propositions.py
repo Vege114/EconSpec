@@ -8,7 +8,7 @@ from fractions import Fraction
 from itertools import pairwise
 from math import isfinite
 
-from . import capacity, data_compute
+from . import capacity, data_compute, dynamic_claim
 from .experiments import _Route, counterfactual
 from .model import KIND, SpecError, fields, parse_model, rational
 
@@ -51,6 +51,13 @@ def _adapter(spec, parameter, comparison):
 
     if kind != KIND and "transfer" in spec:
         raise SpecError("unexpected_field", "transfer", "Only exchange uses a transfer.")
+    if isinstance(kind, str) and kind in dynamic_claim.BACKENDS:
+        dynamic_claim.validate_options(spec)
+        return dynamic_claim.adapter(spec, parameter, comparison)
+    if "observation" in comparison or "conjecture" in comparison or "enclose" in spec["domain"]:
+        raise SpecError(
+            "unexpected_field", "comparison", "Dynamic observations require a path model."
+        )
     if kind == data_compute.KIND:
         base = data_compute.parse_spec(raw)
         validate(data_compute.PARAMETERS, data_compute.REGIMES, data_compute.QUANTITIES)
@@ -153,7 +160,7 @@ def _truth(gap, relation, tolerance):
     return {"gt": gap > 0, "ge": gap >= 0, "eq": gap == 0, "lt": gap < 0, "le": gap <= 0}[relation]
 
 
-def _bracket(lo, hi, a, b, evaluate, width, what):
+def _bracket(lo, hi, a, b, evaluate, width, what, *, retain_signs=False):
     """Refine only adjacent, solved points and keep failed interiors visible."""
 
     def label(v):
@@ -172,6 +179,16 @@ def _bracket(lo, hi, a, b, evaluate, width, what):
         if value is None:
             return None
         if what == "sign_change" and value.gap == 0:
+            if retain_signs:
+                # A rounded zero cannot substitute for a pair of signed,
+                # independently checked endpoint solutions.
+                lq, rq = (lo + mid) / 2, (mid + hi) / 2
+                lv, rv = evaluate(lq), evaluate(rq)
+                if lv is None or rv is None or not (lv.gap < 0 < rv.gap or rv.gap < 0 < lv.gap):
+                    return None
+                lo, hi, a, b = lq, rq, lv, rv
+                label_lo = label(a)
+                continue
             lo = hi = mid
             a = b = value
             break
@@ -193,12 +210,12 @@ def _bracket(lo, hi, a, b, evaluate, width, what):
 
 def run(spec: dict) -> dict:
     fields(spec, "claim", ("model", "domain", "comparison"), ("transfer",))
-    domain = fields(spec["domain"], "domain", ("parameter", "values", "precision"))
+    domain = fields(spec["domain"], "domain", ("parameter", "values", "precision"), ("enclose",))
     comparison = fields(
         spec["comparison"],
         "comparison",
         ("quantifier", "left", "right", "metric", "relation"),
-        ("tolerance",),
+        ("tolerance", "observation", "conjecture"),
     )
     quantifier = comparison["quantifier"]
     _select(quantifier, QUANTIFIERS, "comparison.quantifier")
@@ -236,6 +253,10 @@ def run(spec: dict) -> dict:
 
     def evaluate(x):
         nonlocal attempts
+        if "observation" in comparison and attempts >= 512:
+            raise SpecError(
+                "work_limit", "domain", "Narrow the dynamic search to at most 512 evaluations."
+            )
         attempts += 1
         try:
             value = adapter(x)
@@ -264,6 +285,17 @@ def run(spec: dict) -> dict:
             "branch": value.branch,
             "status": "verified" if truth is not None else "within_tolerance",
         }
+        if "observation" in comparison:
+            point["checks"] = {k: v["valid"] for k, v in value.evidence["checks"].items()}
+            if "lifetime" in point["checks"]:
+                audit = value.evidence["checks"]["lifetime"]
+                point["max_lifetime_error"] = audit["largest_error"]
+                comp = value.evidence["solutions"]["comparison"]
+                point["policy_cev_vs_baseline"] = {
+                    "initial_old": comp["initial_old"]["consumption_equivalent"],
+                    "birth_zero": comp["cohorts"][0]["consumption_equivalent"],
+                    "steady": comp["steady"]["consumption_equivalent"],
+                }
         points.append(point)
         if witness is None and truth is not None and truth == (quantifier == "exists"):
             witness = {**deepcopy(point), **value.evidence}
@@ -275,7 +307,16 @@ def run(spec: dict) -> dict:
             if old.branch != value.branch:
                 changes.append("branch_switch")
             for what in changes:
-                found = _bracket(start, x, old, value, evaluate, width, what)
+                found = _bracket(
+                    start,
+                    x,
+                    old,
+                    value,
+                    evaluate,
+                    width,
+                    what,
+                    retain_signs="observation" in comparison,
+                )
                 if found is None or not found["resolved"]:
                     blocked.append({"lower": str(start), "upper": str(x), "kind": what})
                 else:
@@ -288,7 +329,7 @@ def run(spec: dict) -> dict:
         status = "undetermined"
     else:
         status = "no_counterexample_in_grid" if quantifier == "forall" else "no_witness_in_grid"
-    return {
+    result = {
         "status": status,
         "scope": "finite_grid",
         "parameter": parameter,
@@ -308,3 +349,7 @@ def run(spec: dict) -> dict:
         "unsolved": unsolved,
         "unresolved_intervals": blocked,
     }
+    if "observation" in comparison:
+        dynamic_claim.finish(result, spec, grid, evaluate)
+        result["attempts"] = attempts
+    return result

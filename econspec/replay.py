@@ -308,6 +308,10 @@ def _recompute(record: dict) -> tuple[dict, dict]:
         saved = {**saved, "lean": computed["lean"]}
     model = args["review"]["model"] if name == "ask" and "review" in args else args.get("model")
     _compare(saved, computed, "record.result", model=model)
+    if name == "test_proposition" and "observation" in args["comparison"]:
+        from .dynamic_claim import audit_saved
+
+        audit_saved(args, saved)
     if name in ("run_model", "solve_equilibrium"):
         audit = {ramsey.KIND: _audit_ramsey, system.KIND: _audit_system}.get(
             args["model"].get("kind")

@@ -1,5 +1,11 @@
 # 版本记录
 
+## v2.2.0
+
+- [动态命题](docs/dynamic-claims.md)可比较指定队列、时期或稳态，保留猜想、受检网格、缺口、反例、修订命题和两侧路径。
+- [养老金连续区间核验](docs/pension-interval.md)与[条件证明](docs/pension-proof.md)分别记录向外舍入的数值界和通过 Lean 的实例方向。
+- [新凯恩斯 DSGE](docs/new-keynesian.md)复核两组调价频率下的利率、通胀和产出响应，标记不确定与单位根情形。
+
 ## v2.1.0
 
 - [提问建模](docs/ask.md)在 CLI、网页和 MCP 统一起草。确认后逐代核对一生预算、比较稳态并导出[七文件报告](docs/evidence/v2.1/pension/)。保留输入出处、人工修改和问题边界。

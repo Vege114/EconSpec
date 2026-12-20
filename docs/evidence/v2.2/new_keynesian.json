@@ -1,0 +1,526 @@
+{
+  "format_version": "2",
+  "tool": "run_model",
+  "arguments": {
+    "model": {
+      "kind": "dsge.new_keynesian",
+      "periods": 8,
+      "parameters": {
+        "beta": "99/100",
+        "sigma": 1,
+        "chi": 1,
+        "phi_pi": "3/2",
+        "phi_x": "1/8",
+        "persistence": "1/4",
+        "shock": "1/400",
+        "baseline_reset_probability": "1/4",
+        "reset_probability": "1/2"
+      }
+    }
+  },
+  "result": {
+    "compiled": {
+      "kind": "dsge.new_keynesian",
+      "model": {
+        "kind": "dsge.new_keynesian",
+        "periods": 8,
+        "parameters": {
+          "beta": "99/100",
+          "sigma": "1",
+          "chi": "1",
+          "phi_pi": "3/2",
+          "phi_x": "1/8",
+          "persistence": "1/4",
+          "shock": "1/400",
+          "baseline_reset_probability": "1/4",
+          "reset_probability": "1/2"
+        }
+      },
+      "equations": [
+        {
+          "id": "calvo",
+          "expression": "kappa=q*(1-beta*(1-q))*(sigma+chi)/(1-q)",
+          "source": "Eric Sims (2024), A High-Level Overview of the New Keynesian Model, p. 1"
+        },
+        {
+          "id": "is",
+          "expression": "sigma*(x[t]-E_t x[t+1]) + i[t] - E_t pi[t+1] = 0",
+          "source": "Galí (August 2006), The Basic New Keynesian Model, ch. 3, (22), natural rate deviation zero"
+        },
+        {
+          "id": "phillips",
+          "expression": "pi[t] = beta*E_t pi[t+1] + kappa*x[t]",
+          "source": "Galí (August 2006), The Basic New Keynesian Model, ch. 3, (21)"
+        },
+        {
+          "id": "rule",
+          "expression": "i[t] = phi_pi*pi[t] + phi_x*x[t] + u[t]",
+          "source": "Galí (August 2006), The Basic New Keynesian Model, ch. 3, (25), in deviations"
+        },
+        {
+          "id": "shock",
+          "expression": "u[0]=shock, E_t u[t+1]=persistence*u[t]",
+          "source": "Galí (August 2006), The Basic New Keynesian Model, ch. 3, §4.1.1"
+        },
+        {
+          "id": "real_rate",
+          "expression": "r[t]=i[t]-E_t pi[t+1]",
+          "source": "Galí (August 2006), The Basic New Keynesian Model, ch. 3, §4.1.1"
+        },
+        {
+          "id": "unique",
+          "expression": "kappa*(phi_pi-1)+(1-beta)*phi_x > 0",
+          "source": "Galí (August 2006), The Basic New Keynesian Model, ch. 3, (27)"
+        }
+      ],
+      "variables": {
+        "x": "output_gap",
+        "pi": "inflation",
+        "i": "nominal_rate",
+        "r": "real_rate",
+        "u": "shock",
+        "q": {
+          "baseline": "baseline_reset_probability",
+          "policy": "reset_probability"
+        }
+      },
+      "scope": "Infinite-horizon quarterly log deviations. Compare two Calvo reset probabilities at the same policy innovation. No interest-rate floor or smoothing.",
+      "diagnostics": {
+        "baseline": {
+          "reset_probability": "1/4",
+          "kappa": "103/600",
+          "trace": "5485/3318",
+          "determinant": "396/553",
+          "det_I_minus_M": "209/3318",
+          "status": "determinate"
+        },
+        "policy": {
+          "reset_probability": "1/2",
+          "kappa": "101/100",
+          "trace": "833/704",
+          "determinant": "3/8",
+          "det_I_minus_M": "135/704",
+          "status": "determinate"
+        }
+      }
+    },
+    "solution": {
+      "status": "verified",
+      "converged": true,
+      "arithmetic": "exact",
+      "diagnostics": {
+        "baseline": {
+          "reset_probability": "1/4",
+          "kappa": "103/600",
+          "trace": "5485/3318",
+          "determinant": "396/553",
+          "det_I_minus_M": "209/3318",
+          "status": "determinate"
+        },
+        "policy": {
+          "reset_probability": "1/2",
+          "kappa": "101/100",
+          "trace": "833/704",
+          "determinant": "3/8",
+          "det_I_minus_M": "135/704",
+          "status": "determinate"
+        }
+      },
+      "candidate": {
+        "baseline": {
+          "reset_probability": "1/4",
+          "path": [
+            {
+              "t": 0,
+              "shock": "1/400",
+              "output_gap": "-903/419050",
+              "inflation": "-103/209525",
+              "nominal_rate": "2503/1676200",
+              "real_rate": "2709/1676200"
+            },
+            {
+              "t": 1,
+              "shock": "1/1600",
+              "output_gap": "-903/1676200",
+              "inflation": "-103/838100",
+              "nominal_rate": "2503/6704800",
+              "real_rate": "2709/6704800"
+            },
+            {
+              "t": 2,
+              "shock": "1/6400",
+              "output_gap": "-903/6704800",
+              "inflation": "-103/3352400",
+              "nominal_rate": "2503/26819200",
+              "real_rate": "2709/26819200"
+            },
+            {
+              "t": 3,
+              "shock": "1/25600",
+              "output_gap": "-903/26819200",
+              "inflation": "-103/13409600",
+              "nominal_rate": "2503/107276800",
+              "real_rate": "2709/107276800"
+            },
+            {
+              "t": 4,
+              "shock": "1/102400",
+              "output_gap": "-903/107276800",
+              "inflation": "-103/53638400",
+              "nominal_rate": "2503/429107200",
+              "real_rate": "2709/429107200"
+            },
+            {
+              "t": 5,
+              "shock": "1/409600",
+              "output_gap": "-903/429107200",
+              "inflation": "-103/214553600",
+              "nominal_rate": "2503/1716428800",
+              "real_rate": "2709/1716428800"
+            },
+            {
+              "t": 6,
+              "shock": "1/1638400",
+              "output_gap": "-903/1716428800",
+              "inflation": "-103/858214400",
+              "nominal_rate": "2503/6865715200",
+              "real_rate": "2709/6865715200"
+            },
+            {
+              "t": 7,
+              "shock": "1/6553600",
+              "output_gap": "-903/6865715200",
+              "inflation": "-103/3432857600",
+              "nominal_rate": "2503/27462860800",
+              "real_rate": "2709/27462860800"
+            }
+          ]
+        },
+        "policy": {
+          "reset_probability": "1/2",
+          "path": [
+            {
+              "t": 0,
+              "shock": "1/400",
+              "output_gap": "-301/307350",
+              "inflation": "-202/153675",
+              "nominal_rate": "499/1229400",
+              "real_rate": "301/409800"
+            },
+            {
+              "t": 1,
+              "shock": "1/1600",
+              "output_gap": "-301/1229400",
+              "inflation": "-101/307350",
+              "nominal_rate": "499/4917600",
+              "real_rate": "301/1639200"
+            },
+            {
+              "t": 2,
+              "shock": "1/6400",
+              "output_gap": "-301/4917600",
+              "inflation": "-101/1229400",
+              "nominal_rate": "499/19670400",
+              "real_rate": "301/6556800"
+            },
+            {
+              "t": 3,
+              "shock": "1/25600",
+              "output_gap": "-301/19670400",
+              "inflation": "-101/4917600",
+              "nominal_rate": "499/78681600",
+              "real_rate": "301/26227200"
+            },
+            {
+              "t": 4,
+              "shock": "1/102400",
+              "output_gap": "-301/78681600",
+              "inflation": "-101/19670400",
+              "nominal_rate": "499/314726400",
+              "real_rate": "301/104908800"
+            },
+            {
+              "t": 5,
+              "shock": "1/409600",
+              "output_gap": "-301/314726400",
+              "inflation": "-101/78681600",
+              "nominal_rate": "499/1258905600",
+              "real_rate": "301/419635200"
+            },
+            {
+              "t": 6,
+              "shock": "1/1638400",
+              "output_gap": "-301/1258905600",
+              "inflation": "-101/314726400",
+              "nominal_rate": "499/5035622400",
+              "real_rate": "301/1678540800"
+            },
+            {
+              "t": 7,
+              "shock": "1/6553600",
+              "output_gap": "-301/5035622400",
+              "inflation": "-101/1258905600",
+              "nominal_rate": "499/20142489600",
+              "real_rate": "301/6714163200"
+            }
+          ]
+        },
+        "comparison": [
+          {
+            "t": 0,
+            "delta_output_gap": "302806/257590035",
+            "delta_inflation": "-1059821/1287950175",
+            "delta_nominal_rate": "-5601911/5151800700",
+            "delta_real_rate": "-151403/171726690"
+          },
+          {
+            "t": 1,
+            "delta_output_gap": "151403/515180070",
+            "delta_inflation": "-1059821/5151800700",
+            "delta_nominal_rate": "-5601911/20607202800",
+            "delta_real_rate": "-151403/686906760"
+          },
+          {
+            "t": 2,
+            "delta_output_gap": "151403/2060720280",
+            "delta_inflation": "-1059821/20607202800",
+            "delta_nominal_rate": "-5601911/82428811200",
+            "delta_real_rate": "-151403/2747627040"
+          },
+          {
+            "t": 3,
+            "delta_output_gap": "151403/8242881120",
+            "delta_inflation": "-1059821/82428811200",
+            "delta_nominal_rate": "-5601911/329715244800",
+            "delta_real_rate": "-151403/10990508160"
+          },
+          {
+            "t": 4,
+            "delta_output_gap": "151403/32971524480",
+            "delta_inflation": "-1059821/329715244800",
+            "delta_nominal_rate": "-5601911/1318860979200",
+            "delta_real_rate": "-151403/43962032640"
+          },
+          {
+            "t": 5,
+            "delta_output_gap": "151403/131886097920",
+            "delta_inflation": "-1059821/1318860979200",
+            "delta_nominal_rate": "-5601911/5275443916800",
+            "delta_real_rate": "-151403/175848130560"
+          },
+          {
+            "t": 6,
+            "delta_output_gap": "151403/527544391680",
+            "delta_inflation": "-1059821/5275443916800",
+            "delta_nominal_rate": "-5601911/21101775667200",
+            "delta_real_rate": "-151403/703392522240"
+          },
+          {
+            "t": 7,
+            "delta_output_gap": "151403/2110177566720",
+            "delta_inflation": "-1059821/21101775667200",
+            "delta_nominal_rate": "-5601911/84407102668800",
+            "delta_real_rate": "-151403/2813570088960"
+          }
+        ]
+      },
+      "checks": {
+        "valid": true,
+        "scope": "Exact linearized equations, independent closed-form IRFs, local determinacy and differences.",
+        "residual": 0,
+        "baseline": {
+          "valid": true,
+          "margin": "209/2400",
+          "residuals": {
+            "reset_probability": "0",
+            "path[0].innovation_path": "0",
+            "path[0].is": "0",
+            "path[0].phillips": "0",
+            "path[0].rule": "0",
+            "path[0].real_rate": "0",
+            "path[0].reference_output_gap": "0",
+            "path[0].reference_inflation": "0",
+            "path[0].reference_nominal_rate": "0",
+            "path[0].reference_real_rate": "0",
+            "path[1].innovation_path": "0",
+            "path[1].is": "0",
+            "path[1].phillips": "0",
+            "path[1].rule": "0",
+            "path[1].real_rate": "0",
+            "path[1].reference_output_gap": "0",
+            "path[1].reference_inflation": "0",
+            "path[1].reference_nominal_rate": "0",
+            "path[1].reference_real_rate": "0",
+            "path[2].innovation_path": "0",
+            "path[2].is": "0",
+            "path[2].phillips": "0",
+            "path[2].rule": "0",
+            "path[2].real_rate": "0",
+            "path[2].reference_output_gap": "0",
+            "path[2].reference_inflation": "0",
+            "path[2].reference_nominal_rate": "0",
+            "path[2].reference_real_rate": "0",
+            "path[3].innovation_path": "0",
+            "path[3].is": "0",
+            "path[3].phillips": "0",
+            "path[3].rule": "0",
+            "path[3].real_rate": "0",
+            "path[3].reference_output_gap": "0",
+            "path[3].reference_inflation": "0",
+            "path[3].reference_nominal_rate": "0",
+            "path[3].reference_real_rate": "0",
+            "path[4].innovation_path": "0",
+            "path[4].is": "0",
+            "path[4].phillips": "0",
+            "path[4].rule": "0",
+            "path[4].real_rate": "0",
+            "path[4].reference_output_gap": "0",
+            "path[4].reference_inflation": "0",
+            "path[4].reference_nominal_rate": "0",
+            "path[4].reference_real_rate": "0",
+            "path[5].innovation_path": "0",
+            "path[5].is": "0",
+            "path[5].phillips": "0",
+            "path[5].rule": "0",
+            "path[5].real_rate": "0",
+            "path[5].reference_output_gap": "0",
+            "path[5].reference_inflation": "0",
+            "path[5].reference_nominal_rate": "0",
+            "path[5].reference_real_rate": "0",
+            "path[6].innovation_path": "0",
+            "path[6].is": "0",
+            "path[6].phillips": "0",
+            "path[6].rule": "0",
+            "path[6].real_rate": "0",
+            "path[6].reference_output_gap": "0",
+            "path[6].reference_inflation": "0",
+            "path[6].reference_nominal_rate": "0",
+            "path[6].reference_real_rate": "0",
+            "path[7].innovation_path": "0",
+            "path[7].is": "0",
+            "path[7].phillips": "0",
+            "path[7].rule": "0",
+            "path[7].real_rate": "0",
+            "path[7].reference_output_gap": "0",
+            "path[7].reference_inflation": "0",
+            "path[7].reference_nominal_rate": "0",
+            "path[7].reference_real_rate": "0"
+          }
+        },
+        "policy": {
+          "valid": true,
+          "margin": "81/160",
+          "residuals": {
+            "reset_probability": "0",
+            "path[0].innovation_path": "0",
+            "path[0].is": "0",
+            "path[0].phillips": "0",
+            "path[0].rule": "0",
+            "path[0].real_rate": "0",
+            "path[0].reference_output_gap": "0",
+            "path[0].reference_inflation": "0",
+            "path[0].reference_nominal_rate": "0",
+            "path[0].reference_real_rate": "0",
+            "path[1].innovation_path": "0",
+            "path[1].is": "0",
+            "path[1].phillips": "0",
+            "path[1].rule": "0",
+            "path[1].real_rate": "0",
+            "path[1].reference_output_gap": "0",
+            "path[1].reference_inflation": "0",
+            "path[1].reference_nominal_rate": "0",
+            "path[1].reference_real_rate": "0",
+            "path[2].innovation_path": "0",
+            "path[2].is": "0",
+            "path[2].phillips": "0",
+            "path[2].rule": "0",
+            "path[2].real_rate": "0",
+            "path[2].reference_output_gap": "0",
+            "path[2].reference_inflation": "0",
+            "path[2].reference_nominal_rate": "0",
+            "path[2].reference_real_rate": "0",
+            "path[3].innovation_path": "0",
+            "path[3].is": "0",
+            "path[3].phillips": "0",
+            "path[3].rule": "0",
+            "path[3].real_rate": "0",
+            "path[3].reference_output_gap": "0",
+            "path[3].reference_inflation": "0",
+            "path[3].reference_nominal_rate": "0",
+            "path[3].reference_real_rate": "0",
+            "path[4].innovation_path": "0",
+            "path[4].is": "0",
+            "path[4].phillips": "0",
+            "path[4].rule": "0",
+            "path[4].real_rate": "0",
+            "path[4].reference_output_gap": "0",
+            "path[4].reference_inflation": "0",
+            "path[4].reference_nominal_rate": "0",
+            "path[4].reference_real_rate": "0",
+            "path[5].innovation_path": "0",
+            "path[5].is": "0",
+            "path[5].phillips": "0",
+            "path[5].rule": "0",
+            "path[5].real_rate": "0",
+            "path[5].reference_output_gap": "0",
+            "path[5].reference_inflation": "0",
+            "path[5].reference_nominal_rate": "0",
+            "path[5].reference_real_rate": "0",
+            "path[6].innovation_path": "0",
+            "path[6].is": "0",
+            "path[6].phillips": "0",
+            "path[6].rule": "0",
+            "path[6].real_rate": "0",
+            "path[6].reference_output_gap": "0",
+            "path[6].reference_inflation": "0",
+            "path[6].reference_nominal_rate": "0",
+            "path[6].reference_real_rate": "0",
+            "path[7].innovation_path": "0",
+            "path[7].is": "0",
+            "path[7].phillips": "0",
+            "path[7].rule": "0",
+            "path[7].real_rate": "0",
+            "path[7].reference_output_gap": "0",
+            "path[7].reference_inflation": "0",
+            "path[7].reference_nominal_rate": "0",
+            "path[7].reference_real_rate": "0"
+          }
+        },
+        "residuals": {
+          "comparison[0].delta_output_gap": "0",
+          "comparison[0].delta_inflation": "0",
+          "comparison[0].delta_nominal_rate": "0",
+          "comparison[0].delta_real_rate": "0",
+          "comparison[1].delta_output_gap": "0",
+          "comparison[1].delta_inflation": "0",
+          "comparison[1].delta_nominal_rate": "0",
+          "comparison[1].delta_real_rate": "0",
+          "comparison[2].delta_output_gap": "0",
+          "comparison[2].delta_inflation": "0",
+          "comparison[2].delta_nominal_rate": "0",
+          "comparison[2].delta_real_rate": "0",
+          "comparison[3].delta_output_gap": "0",
+          "comparison[3].delta_inflation": "0",
+          "comparison[3].delta_nominal_rate": "0",
+          "comparison[3].delta_real_rate": "0",
+          "comparison[4].delta_output_gap": "0",
+          "comparison[4].delta_inflation": "0",
+          "comparison[4].delta_nominal_rate": "0",
+          "comparison[4].delta_real_rate": "0",
+          "comparison[5].delta_output_gap": "0",
+          "comparison[5].delta_inflation": "0",
+          "comparison[5].delta_nominal_rate": "0",
+          "comparison[5].delta_real_rate": "0",
+          "comparison[6].delta_output_gap": "0",
+          "comparison[6].delta_inflation": "0",
+          "comparison[6].delta_nominal_rate": "0",
+          "comparison[6].delta_real_rate": "0",
+          "comparison[7].delta_output_gap": "0",
+          "comparison[7].delta_inflation": "0",
+          "comparison[7].delta_nominal_rate": "0",
+          "comparison[7].delta_real_rate": "0"
+        }
+      }
+    }
+  }
+}

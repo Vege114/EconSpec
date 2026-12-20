@@ -164,6 +164,8 @@ def check_install(work, version, wheel, evidence, check_lean):
         "v1.3/varieties.json",
         "v1.4/trials.json",
         "v2.1/automation.json",
+        "v2.2/new_keynesian.json",
+        "v2.2/pension.json",
     ):
         replay = json.loads(run(cli, "replay", evidence / rel))
         if replay["status"] != "reproduced":
@@ -217,7 +219,12 @@ def check_install(work, version, wheel, evidence, check_lean):
         raise SystemExit("Knowledge-market present-value control failed")
     print("Checked 128 issuance calendars against lifetime budgets")
     if check_lean:
-        for rel in ("v1.5/mix.json", "v1.5/cover.json", "v2.0/tail.json"):
+        for rel in (
+            "v1.5/mix.json",
+            "v1.5/cover.json",
+            "v2.0/tail.json",
+            "v2.2/proof/certificate.json",
+        ):
             replay = json.loads(run(cli, "replay", evidence / rel))
             if replay["status"] != "reproduced" or "current_lean" not in replay:
                 raise SystemExit(f"Lean replay failed: {rel}")

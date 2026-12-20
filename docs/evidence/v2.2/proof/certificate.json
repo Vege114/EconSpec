@@ -1,0 +1,677 @@
+{
+  "format_version": "2",
+  "tool": "check_certificate",
+  "arguments": {
+    "model": {
+      "kind": "olg.diamond",
+      "periods": 8,
+      "parameters": {
+        "productivity": 6,
+        "alpha": "1/5",
+        "beta": 1,
+        "depreciation": "1/2",
+        "population_growth": "1/4",
+        "initial_capital": 8,
+        "baseline_tax": "1/10",
+        "payroll_tax": "3/20"
+      }
+    }
+  },
+  "result": {
+    "library": "Pension",
+    "library_source": "import Std\n\n/-!\n# Pay-as-you-go pensions in an overlapping-generations economy\n\nThe initial retirees own the same stock under both permanent tax rates.\nNew cohorts may face different future prices. The utility comparison at\nβ = 1 uses products of positive consumptions, without evaluating logarithms.\n-/\n\nnamespace EconSpec.Pension\nopen Lean.Grind\n\nvariable {F : Type u} [Field F] [LE F] [LT F] [Std.IsLinearOrder F]\n  [Std.LawfulOrderLT F] [OrderedRing F]\n\nprivate theorem cancel_pos {x y c : F} (hc : 0 < c) :\n    x * c < y * c ↔ x < y := by\n  refine ⟨fun h => ?_, fun h => OrderedRing.mul_lt_mul_of_pos_right h hc⟩\n  by_cases h' : y < x\n  · have := OrderedRing.mul_lt_mul_of_pos_right h' hc\n    grind\n  · by_cases h' : x = y <;> grind\n\nprivate theorem cancel_eq {x y c : F} (hc : 0 < c) :\n    x * c = y * c ↔ x = y := by\n  have := cancel_pos (x := x) (y := y) hc\n  have := cancel_pos (x := y) (y := x) hc\n  grind\n\nprivate theorem divide {x c : F} (hc : 0 < c) : x / c * c = x := by\n  rw [Field.div_eq_mul_inv]\n  have := Field.mul_inv_cancel (show c ≠ 0 by grind)\n  grind\n\nstructure Inputs (F : Type u) where\n  A : F\n  α : F\n  β : F\n  ω : F\n  G : F\n  k : F\n  base : F\n  reform : F\n\ndef Inputs.Valid (m : Inputs F) : Prop :=\n  0 < m.A ∧ 0 < m.α ∧ m.α < 1 ∧ 0 < m.β ∧ 0 ≤ m.ω ∧ m.ω ≤ 1 ∧\n  0 < m.G ∧ 0 < m.k ∧ 0 ≤ m.base ∧ m.base < 1 ∧ 0 ≤ m.reform ∧ m.reform < 1\n\n/-- Output per worker y is common at the reform date. Rental income equals αy. -/\ndef old (m : Inputs F) (τ y : F) : F :=\n  m.G * (m.ω * m.k + m.α * y) + m.G * (τ * ((1 - m.α) * y))\n\nomit [LE F] [LT F] [Std.IsLinearOrder F] [Std.LawfulOrderLT F] [OrderedRing F] in\n/-- The ratio of workers to retirees converts payroll contributions into pensions. -/\ntheorem payg (workers retirees G τ w : F) (pop : G * retirees = workers) :\n    workers * (τ * w) = retirees * (G * (τ * w)) := by\n  rw [← pop]\n  grind\n\nomit [LE F] [LT F] [Std.IsLinearOrder F] [Std.LawfulOrderLT F] [OrderedRing F] in\ntheorem old_change (m : Inputs F) (y : F) :\n    old m m.reform y - old m m.base y =\n      (m.reform - m.base) * (m.G * ((1 - m.α) * y)) := by\n  unfold old\n  grind\n\ntheorem old_sign {m : Inputs F} (hm : m.Valid) {y : F} (hy : 0 < y) :\n    0 < old m m.base y ∧\n    (old m m.base y < old m m.reform y ↔ m.base < m.reform) ∧\n    (old m m.base y = old m m.reform y ↔ m.base = m.reform) ∧\n    (old m m.reform y < old m m.base y ↔ m.reform < m.base) := by\n  obtain ⟨_, ha, _, _, ho, _, hg, hk, hb, _, _, _⟩ := hm\n  have hw := OrderedRing.mul_pos (show 0 < 1 - m.α by grind) hy\n  have hg' := OrderedRing.mul_pos hg hw\n  have inc := OrderedRing.mul_pos ha hy\n  have kept := OrderedRing.mul_nonneg ho (show 0 ≤ m.k by grind)\n  have capital := OrderedRing.mul_pos hg (show 0 < m.ω*m.k + m.α*y by grind)\n  have benefit := OrderedRing.mul_nonneg hb (show 0 ≤ m.G*((1-m.α)*y) by grind)\n  have := cancel_pos (x := m.base) (y := m.reform) hg'\n  have := cancel_pos (x := m.reform) (y := m.base) hg'\n  have := cancel_eq (x := m.base) (y := m.reform) hg'\n  unfold old\n  grind\n\ntheorem old_equivalent {m : Inputs F} (hm : m.Valid) {y e : F} (hy : 0 < y)\n    (ce : (1 + e) * old m m.base y = old m m.reform y) :\n    (0 < e ↔ m.base < m.reform) ∧ (e = 0 ↔ m.base = m.reform) ∧\n    (e < 0 ↔ m.reform < m.base) := by\n  obtain ⟨h, _, _, _⟩ := old_sign hm hy\n  have := cancel_pos (x := 1) (y := 1+e) h\n  have := cancel_pos (x := 1+e) (y := 1) h\n  have := cancel_eq (x := 1+e) (y := 1) h\n  grind\n\n/-- y is young consumption. d is the same cohort's retirement consumption\nat the next date, purchased at gross return R, with next benefit b. -/\nstructure Choice (β τ w R b s y d : F) : Prop where\n  gross : 0 < R\n  young : 0 < y\n  retired : 0 < d\n  income : y + s = (1 - τ) * w\n  pension : d = s * R + b\n  euler : d = β * R * y\n\ndef wealth (τ w R b : F) : F := (1 - τ) * w + b / R\n\nvariable {β τ w R b s y d : F}\n\ntheorem lifetime_budget (h : Choice β τ w R b s y d) : y + d / R = wealth τ w R b := by\n  have hb := divide (x := b) h.gross\n  have hd := divide (x := d) h.gross\n  have := congrArg (fun z => z * R) h.income\n  have := h.pension\n  apply (cancel_eq h.gross).mp\n  unfold wealth\n  grind\n\ntheorem consumption (h : Choice β τ w R b s y d) :\n    (1 + β) * y = wealth τ w R b ∧ (1 + β) * d = β * R * wealth τ w R b := by\n  have eu := h.euler\n  have hd := divide (x := d) h.gross\n  have hd' : d / R = β * y := (cancel_eq h.gross).mp (by grind)\n  have budget := lifetime_budget h\n  rw [hd'] at budget\n  have := congrArg (fun z => β * R * z) budget\n  grind\n\n/-- At equal utility weights the stationary bundle strictly maximizes the\nproduct among bundles exhausting the same present-value budget. -/\ntheorem product_optimum (h : Choice 1 τ w R b s y d) (x z : F)\n    (hx : x + z / R = wealth τ w R b) :\n    x * z ≤ y * d ∧ (x * z = y * d ↔ x = y ∧ z = d) := by\n  have hr := h.gross\n  have := h.euler\n  have := congrArg (fun u => u * R) (hx.trans (lifetime_budget h).symm)\n  have := divide (x := z) hr\n  have := divide (x := d) hr\n  have eq : z = d + (y-x) * R := by grind\n  have gap : y*d - x*z = (y-x) * (y-x) * R := by rw [eq]; grind\n  by_cases hxy : x = y\n  · grind\n  · have square : 0 < (y-x)*(y-x) := by\n      by_cases hlt : x < y\n      · have pos : 0 < y-x := by grind\n        exact OrderedRing.mul_pos pos pos\n      · have pos : 0 < x-y := by grind\n        have := OrderedRing.mul_pos pos pos\n        grind\n    have := OrderedRing.mul_pos square hr\n    grind\n\ntheorem price_index (h : Choice 1 τ w R b s y d) :\n    4 * (y * d) = R * (wealth τ w R b * wealth τ w R b) := by\n  have c := (consumption h).1\n  rw [← c, h.euler]\n  grind\n\n/-- e is a relative change, so its gross factor is strictly positive. -/\ntheorem equivalent_sign {u v e : F} (hu : 0 < u) (he : 0 < 1 + e)\n    (eq : (1+e) * (1+e) * u = v) :\n    (0 < e ↔ u < v) ∧ (e = 0 ↔ u = v) ∧ (e < 0 ↔ v < u) := by\n  have := cancel_pos (x := 1) (y := (1+e)*(1+e)) hu\n  have := cancel_pos (x := (1+e)*(1+e)) (y := 1) hu\n  have := cancel_eq (x := 1) (y := (1+e)*(1+e)) hu\n  have := cancel_pos (x := 0) (y := e) (show 0 < 2+e by grind)\n  have := cancel_pos (x := e) (y := 0) (show 0 < 2+e by grind)\n  have := cancel_eq (x := e) (y := 0) (show 0 < 2+e by grind)\n  grind\n\ntheorem cohort_sign {τ' w' R' b' s' y' d' e : F}\n    (h : Choice 1 τ w R b s y d) (h' : Choice 1 τ' w' R' b' s' y' d')\n    (he : 0 < 1 + e) (eq : (1+e) * (1+e) * (y*d) = y'*d') :\n    (0 < e ↔ R * (wealth τ w R b * wealth τ w R b) <\n      R' * (wealth τ' w' R' b' * wealth τ' w' R' b')) := by\n  rw [← price_index h, ← price_index h']\n  have := (equivalent_sign (OrderedRing.mul_pos h.young h.retired) he eq).1\n  grind\n\n/-! Rational enclosures for the impact cohort. With α = p/q we write\nthe inherited stock as u^q and the next stock as z^q. Then the wage\nis (1-α) A u^p and next-period gross return is ω + α A / z^(q-p). -/\n\nprivate theorem positive_power {x : F} (hx : 0 < x) (n : Nat) : 0 < x^n := by\n  induction n with\n  | zero => rw [Semiring.pow_zero]; grind\n  | succ n ih => rw [Semiring.pow_succ]; exact OrderedRing.mul_pos ih hx\n\nprivate theorem weak_power {x y : F} (hx : 0 < x) (h : x ≤ y) (n : Nat) : x^n ≤ y^n := by\n  induction n with\n  | zero => simp only [Semiring.pow_zero]; grind\n  | succ n ih =>\n    rw [Semiring.pow_succ, Semiring.pow_succ]\n    have := OrderedRing.mul_le_mul_of_nonneg_right ih (show 0 ≤ x by grind)\n    have := OrderedRing.mul_le_mul_of_nonneg_left h\n      (Std.le_of_lt (positive_power (show 0 < y by grind) n))\n    grind\n\nprivate theorem div_le {x y a b : F} (hx : 0 ≤ x) (h : x ≤ y)\n    (hb : 0 < b) (ha : b ≤ a) : x/a ≤ y/b := by\n  have ha' : 0 < a := by grind\n  have num : 0 ≤ y := by grind\n  have pos : 0 ≤ y/b := by\n    have := divide (x := y) hb\n    have := cancel_pos (x := y/b) (y := 0) hb\n    grind\n  have := OrderedRing.mul_le_mul_of_nonneg_left ha pos\n  have := divide (x := y) hb\n  have := divide (x := x) ha'\n  have := cancel_pos (x := y/b) (y := x/a) ha'\n  grind\n\nnamespace Inputs\n\ndef wage (m : Inputs F) (p : Nat) (x : F) := (1 - m.α) * m.A * x^p\n\ndef gross (m : Inputs F) (p q : Nat) (z : F) := m.ω + m.α * m.A / z^(q-p)\n\ndef net (m : Inputs F) (τ : F) (p : Nat) (u : F) := (1 - τ) * m.wage p u\n\ndef payout (m : Inputs F) (τ : F) (p : Nat) (z : F) := m.G * (τ * m.wage p z)\n\n/-- Required take-home pay when the two utility weights are equal. -/\ndef required (m : Inputs F) (τ : F) (p q : Nat) (z : F) :=\n  m.G * z^q + m.G * z^q + m.payout τ p z / m.gross p q z\n\nvariable {m : Inputs F} {p q : Nat} {x z : F}\n\ntheorem wage_mono (hm : m.Valid) (hx : 0 < x) (hz : x ≤ z) (p : Nat) :\n    0 < m.wage p x ∧ m.wage p x ≤ m.wage p z := by\n  obtain ⟨hA, _, _, _, _, _, _, _, _, _, _, _⟩ := hm\n  have positive := OrderedRing.mul_pos (show 0 < 1 - m.α by grind) hA\n  exact ⟨OrderedRing.mul_pos positive (positive_power hx p),\n    OrderedRing.mul_le_mul_of_nonneg_left (weak_power hx hz p) (by grind)⟩\n\ntheorem gross_anti (hm : m.Valid) (hx : 0 < x) (hz : x ≤ z) (p q : Nat) :\n    0 < m.gross p q z ∧ m.gross p q z ≤ m.gross p q x := by\n  obtain ⟨hA, ha, _, _, _, _, _, _, _, _, _, _⟩ := hm\n  have num := OrderedRing.mul_pos ha hA\n  have pos := positive_power (show 0 < z by grind) (q-p)\n  have := div_le (show 0 ≤ m.α * m.A by grind) (Std.le_refl _)\n    (positive_power hx (q-p)) (weak_power hx hz _)\n  have := divide (x := m.α * m.A) pos\n  have := cancel_pos (x := 0) (y := m.α * m.A / z^(q-p)) pos\n  unfold gross\n  grind\n\ntheorem required_mono (hm : m.Valid) (ht : 0 ≤ τ) (hx : 0 < x)\n    (hz : x ≤ z) (p q : Nat) : m.required τ p q x ≤ m.required τ p q z := by\n  have hg := hm.2.2.2.2.2.2.1\n  obtain ⟨hw,hw'⟩ := wage_mono hm hx hz p\n  obtain ⟨hr,hr'⟩ := gross_anti hm hx hz p q\n  have hg' : 0 ≤ m.G := by grind\n  have pos : 0 ≤ m.payout τ p x :=\n    OrderedRing.mul_nonneg hg' (OrderedRing.mul_nonneg ht (by grind))\n  have ord : m.payout τ p x ≤ m.payout τ p z :=\n    OrderedRing.mul_le_mul_of_nonneg_left (OrderedRing.mul_le_mul_of_nonneg_left hw' ht) hg'\n  have := div_le pos ord hr hr'\n  have := OrderedRing.mul_le_mul_of_nonneg_left (weak_power hx hz q) hg'\n  unfold required\n  grind\n\n/-- The four assumptions on the chosen trajectory do not involve a numerical root. -/\ndef Impact (m : Inputs F) (τ : F) (p q : Nat) (u z y d : F) : Prop :=\n  0 < z ∧ Choice m.β τ (m.wage p u) (m.gross p q z) (m.payout τ p z) (m.G * z^q) y d\n\ntheorem clearing {u : F} (hb : m.β = 1) (h : m.Impact τ p q u z y d) :\n    m.required τ p q z = m.net τ p u ∧ y = m.net τ p u - m.G * z^q ∧\n    d = m.gross p q z * y := by\n  have choice := h.2\n  have := choice.income\n  have := choice.euler\n  have eq := (consumption choice).1\n  unfold wealth at eq\n  unfold required net\n  grind\n\nend Inputs\n\nstructure Band (F : Type u) where\n  lo : F\n  hi : F\n\ndef Brackets (m : Inputs F) (τ : F) (p q : Nat) (k z : Band F) : Prop :=\n  0 < k.lo ∧ 0 < k.hi ∧ k.lo^q < m.k ∧ m.k < k.hi^q ∧ 0 < z.lo ∧ 0 < z.hi ∧\n  m.required τ p q z.lo < m.net τ p k.lo ∧\n  m.net τ p k.hi < m.required τ p q z.hi ∧\n  0 < m.net τ p k.lo - m.G * z.hi^q\n\n/-- For a lower bound use the lower wage and the upper future capital.\nFor an upper bound use the upper wage and the lower future capital. -/\ndef bound (m : Inputs F) (τ : F) (p q : Nat) (u z : F) : F :=\n  let c := m.net τ p u - m.G * z^q\n  c * (m.gross p q z * c)\n\nprivate theorem product_mono {a b r s : F} (ha : 0 < a) (hb : a ≤ b)\n    (hr : 0 < r) (hs : r ≤ s) : a * (r*a) ≤ b * (s*b) := by\n  have a0 : 0 ≤ a := by grind\n  have b0 : 0 ≤ b := by grind\n  have s0 : 0 ≤ s := by grind\n  have := OrderedRing.mul_le_mul_of_nonneg_right hs a0\n  have := OrderedRing.mul_le_mul_of_nonneg_left hb s0\n  have step : r * a ≤ s * b := by grind\n  have := OrderedRing.mul_le_mul_of_nonneg_left step a0\n  have := OrderedRing.mul_le_mul_of_nonneg_right hb (OrderedRing.mul_nonneg s0 b0)\n  grind\n\ntheorem impact_bounds {m : Inputs F} {p q : Nat} {k z : Band F} {u x : F}\n    (hm : m.Valid) (hb : m.β = 1) (ht : 0 ≤ τ) (ht' : τ < 1)\n    (box : Brackets m τ p q k z) (hu : 0 < u) (init : u^q = m.k)\n    (h : m.Impact τ p q u x y d) :\n    bound m τ p q k.lo z.hi ≤ y*d ∧ y*d ≤ bound m τ p q k.hi z.lo := by\n  obtain ⟨kl,kh,kl',kh',zl,zh,zl',zh',positive⟩ := box\n  have lo : k.lo ≤ u := by\n    by_cases cmp : u ≤ k.lo\n    · have c := weak_power hu cmp q\n      rw [init] at c\n      exact False.elim ((Std.not_lt.mpr c) kl')\n    · grind\n  have hi : u ≤ k.hi := by\n    by_cases cmp : k.hi ≤ u\n    · have c := weak_power kh cmp q\n      rw [init] at c\n      exact False.elim ((Std.not_lt.mpr c) kh')\n    · grind\n  have netlo : m.net τ p k.lo ≤ m.net τ p u :=\n    OrderedRing.mul_le_mul_of_nonneg_left (Inputs.wage_mono hm kl lo p).2 (by grind)\n  have nethi : m.net τ p u ≤ m.net τ p k.hi :=\n    OrderedRing.mul_le_mul_of_nonneg_left (Inputs.wage_mono hm hu hi p).2 (by grind)\n  obtain ⟨eq,cons,ret⟩ := Inputs.clearing hb h\n  have hx := h.1\n  have xl : z.lo ≤ x := by\n    by_cases cmp : x ≤ z.lo\n    · have := Inputs.required_mono hm ht hx cmp p q; grind\n    · grind\n  have xh : x ≤ z.hi := by\n    by_cases cmp : z.hi ≤ x\n    · have := Inputs.required_mono hm ht zh cmp p q; grind\n    · grind\n  have hg : 0 ≤ m.G := by have := hm.2.2.2.2.2.2.1; grind\n  have := OrderedRing.mul_le_mul_of_nonneg_left (weak_power zl xl q) hg\n  have := OrderedRing.mul_le_mul_of_nonneg_left (weak_power hx xh q) hg\n  obtain ⟨rl,rl'⟩ := Inputs.gross_anti hm hx xh p q\n  obtain ⟨rh,rh'⟩ := Inputs.gross_anti hm zl xl p q\n  rw [ret]\n  exact ⟨product_mono positive (by grind) rl rl', product_mono h.2.young (by grind) rh rh'⟩\n\n/-- The certificate checks rational inequalities. This interface specifies\nhow those inequalities transfer to the field containing the equilibrium. -/\nstructure Embed (F : Type u) [Field F] [LE F] [LT F] where\n  val : Rat → F\n  lt : ∀ x y, val x < val y ↔ x < y\n  le : ∀ x y, val x ≤ val y ↔ x ≤ y\n  zero : val 0 = 0\n  one : val 1 = 1\n  add : ∀ x y, val (x + y) = val x + val y\n  sub : ∀ x y, val (x - y) = val x - val y\n  mul : ∀ x y, val (x * y) = val x * val y\n  div : ∀ x y, val (x / y) = val x / val y\n\nnamespace Embed\n\ndef lift (i : Embed F) (m : Inputs Rat) : Inputs F :=\n  ⟨i.val m.A,i.val m.α,i.val m.β,i.val m.ω,i.val m.G,i.val m.k,i.val m.base,i.val m.reform⟩\n\ndef band (i : Embed F) (z : Band Rat) : Band F := ⟨i.val z.lo,i.val z.hi⟩\n\nomit [Std.IsLinearOrder F] [Std.LawfulOrderLT F] [OrderedRing F] in\nprivate theorem pow (i : Embed F) (x : Rat) (k : Nat) :\n    i.val (x^k) = (i.val x)^k := by\n  induction k with\n  | zero => rw [Rat.pow_zero, Semiring.pow_zero, i.one]\n  | succ k ih => rw [Rat.pow_succ, Semiring.pow_succ (i.val x), i.mul, ih]\n\nomit [Std.IsLinearOrder F] [Std.LawfulOrderLT F] [OrderedRing F] in\ntheorem valid (i : Embed F) {a : Inputs Rat} (h : a.Valid) : (i.lift a).Valid := by\n  unfold Inputs.Valid at *\n  simp only [lift, ← i.zero, ← i.one, i.lt, i.le]\n  exact h\n\nomit [Std.IsLinearOrder F] [Std.LawfulOrderLT F] [OrderedRing F] in\ntheorem brackets (i : Embed F) {a : Inputs Rat} {t : Rat} {p q : Nat} {k z : Band Rat}\n    (h : Brackets a t p q k z) : Brackets (i.lift a) (i.val t) p q (i.band k) (i.band z) := by\n  unfold Brackets Inputs.required Inputs.gross Inputs.payout Inputs.net Inputs.wage at *\n  simp only [lift, band, ← i.zero, ← i.one, ← i.pow, ← i.mul, ← i.sub, ← i.add, ← i.div, i.lt]\n  exact h\n\nomit [Std.IsLinearOrder F] [Std.LawfulOrderLT F] [OrderedRing F] in\ntheorem product_bound (i : Embed F) (a : Inputs Rat) (t : Rat) (p q : Nat) (k z : Rat) :\n    bound (i.lift a) (i.val t) p q (i.val k) (i.val z) = i.val (bound a t p q k z) := by\n  simp only [bound, Inputs.gross, Inputs.net, Inputs.wage, lift,\n    ← i.one, ← i.pow, ← i.mul, ← i.sub, ← i.add, ← i.div]\n\nend Embed\n\ntheorem certify (i : Embed F) {a : Inputs Rat} {t : Rat} {p q : Nat} {k z : Band Rat}\n    {u x : F} (hm : a.Valid) (hb : a.β = 1) (ht : 0 ≤ t) (ht' : t < 1)\n    (box : Brackets a t p q k z) (hu : 0 < u) (init : u^q = i.val a.k)\n    (h : (i.lift a).Impact (i.val t) p q u x y d) :\n    i.val (bound a t p q k.lo z.hi) ≤ y*d ∧ y*d ≤ i.val (bound a t p q k.hi z.lo) := by\n  have eq : (i.lift a).β = 1 := by simp only [Embed.lift, hb, i.one]\n  have rate : 0 ≤ i.val t := by rw [← i.zero, i.le]; exact ht\n  have net : i.val t < 1 := by rw [← i.one, i.lt]; exact ht'\n  rw [← i.product_bound, ← i.product_bound]\n  exact impact_bounds (i.valid hm) eq rate net (i.brackets box) hu init h\n\nend EconSpec.Pension\n\n#print axioms EconSpec.Pension.payg\n#print axioms EconSpec.Pension.old_change\n#print axioms EconSpec.Pension.old_sign\n#print axioms EconSpec.Pension.old_equivalent\n#print axioms EconSpec.Pension.lifetime_budget\n#print axioms EconSpec.Pension.consumption\n#print axioms EconSpec.Pension.product_optimum\n#print axioms EconSpec.Pension.price_index\n#print axioms EconSpec.Pension.equivalent_sign\n#print axioms EconSpec.Pension.cohort_sign\n#print axioms EconSpec.Pension.Inputs.wage_mono\n#print axioms EconSpec.Pension.Inputs.gross_anti\n#print axioms EconSpec.Pension.Inputs.required_mono\n#print axioms EconSpec.Pension.Inputs.clearing\n#print axioms EconSpec.Pension.impact_bounds\n#print axioms EconSpec.Pension.Embed.valid\n#print axioms EconSpec.Pension.Embed.brackets\n#print axioms EconSpec.Pension.Embed.product_bound\n#print axioms EconSpec.Pension.certify\n",
+    "source": "import Pension\nopen Lean.Grind EconSpec.Pension\n\ndef a : Inputs Rat := ⟨6, (1/5), 1, (1/2), (5/4), 8, (1/10), (3/20)⟩\ndef p : Nat := 1\ndef q : Nat := 5\ndef periods : Nat := 8\n\ntheorem parameters :\n    0 < p ∧ p < q ∧ (p : Rat) / q = a.α ∧ a.α = (1/5) ∧\n    a.A = 6 ∧ a.β = 1 ∧\n    a.ω = 1 - (1/2) ∧ a.G = 1 + (1/4) ∧\n    a.k = 8 ∧ a.base = (1/10) ∧ a.reform = (3/20) ∧\n    periods = 8 ∧ 0 < periods := by\n  decide +kernel\n\ntheorem calibration : a.Valid := by\n  unfold Inputs.Valid\n  decide +kernel\n\ntheorem coefficients :\n    a.G * (a.reform - a.base) = (1/16) ∧\n    a.G * a.base = (1/8) ∧\n    a.G * a.reform = (3/16) := by\n  decide +kernel\n\nvariable {F : Type u} [Field F] [LE F] [LT F] [Std.IsLinearOrder F]\n  [Std.LawfulOrderLT F] [OrderedRing F]\n\nomit [Std.IsLinearOrder F] [Std.LawfulOrderLT F] [OrderedRing F] in\ntheorem funding (i : Embed F) (workers retirees w₀ w₁ : F)\n    (pop : i.val a.G * retirees = workers) :\n    workers * (i.val a.base * w₀) = retirees * (i.val a.G * (i.val a.base * w₀)) ∧\n    workers * (i.val a.reform * w₁) = retirees * (i.val a.G * (i.val a.reform * w₁)) :=\n  ⟨payg _ _ _ _ _ pop, payg _ _ _ _ _ pop⟩\n\ntheorem checked (i : Embed F) (Y e : F) (hy : 0 < Y)\n    (ce : (1 + e) * old (i.lift a) (i.val a.base) Y = old (i.lift a) (i.val a.reform) Y) :\n    0 < e := by\n  apply (old_equivalent (i.valid calibration) hy ce).1.mpr\n  change i.val a.base < i.val a.reform\n  rw [i.lt]; decide +kernel\n\ndef initialBand : Band Rat := ⟨(3178687/2097152), (1589345/1048576)⟩\ndef baseBand : Band Rat := ⟨(2490265/2097152), (622567/524288)⟩\ndef reformBand : Band Rat := ⟨(1217819/1048576), (2435641/2097152)⟩\n\ntheorem baseline_box : Brackets a a.base p q initialBand baseBand := by\n  unfold Brackets\n  decide +kernel\n\ntheorem reform_box : Brackets a a.reform p q initialBand reformBand := by\n  unfold Brackets\n  decide +kernel\n\ntheorem products :\n    bound a a.base p q initialBand.lo baseBand.hi = (336555668067749222698188199455649092327892996328534317165756176344065992123126625333757/23574558197932850132345053812100345503284993460226450192367878667201759391671910400000) ∧\n    bound a a.base p q initialBand.hi baseBand.lo = (3613779217377548714942541982736327910986132250464394574482837120711399964931560275626815804037/253128671424824465805153027395942560638467054538181971416671574448759337338671579791360000000) ∧\n    bound a a.reform p q initialBand.lo reformBand.hi = (291627739568118972413207485557550973628200848984999948337851340327759981132177033705945608733/20037999017783501176013104149207045087564192977228242340870092414252277520099964459417600000) ∧\n    bound a a.reform p q initialBand.hi reformBand.lo = (205764866549562390766845093549615954265564854011536248572295419825290449892175661239040893/14138069299277086964018437824243113645658026195111789069765401893222298985092542889984000) := by\n  decide +kernel\n\ntheorem separation :\n    bound a a.base p q initialBand.hi baseBand.lo <\n    bound a a.reform p q initialBand.lo reformBand.hi := by\n  decide +kernel\n\ntheorem impact_ce (i : Embed F) (u x₀ x₁ y₀ y₁ d₀ d₁ e : F)\n    (hu : 0 < u) (init : u^q = i.val a.k)\n    (h₀ : (i.lift a).Impact (i.val a.base) p q u x₀ y₀ d₀)\n    (h₁ : (i.lift a).Impact (i.val a.reform) p q u x₁ y₁ d₁)\n    (he : 0 < 1 + e) (ce : (1+e) * (1+e) * (y₀ * d₀) = y₁ * d₁) : 0 < e := by\n  have hb : a.β = 1 := by decide +kernel\n  have b := certify i calibration hb (by decide +kernel) (by decide +kernel)\n    baseline_box hu init h₀\n  have r := certify i calibration hb (by decide +kernel) (by decide +kernel)\n    reform_box hu init h₁\n  have pos := OrderedRing.mul_pos h₀.2.young h₀.2.retired\n  apply (equivalent_sign pos he ce).1.mpr\n  exact Std.lt_of_le_of_lt b.2 (Std.lt_of_lt_of_le ((i.lt _ _).mpr separation) r.1)\n\n#print axioms parameters\n#print axioms calibration\n#print axioms coefficients\n#print axioms funding\n#print axioms checked\n#print axioms baseline_box\n#print axioms reform_box\n#print axioms products\n#print axioms separation\n#print axioms impact_ce\n",
+    "toolchain": "leanprover/lean4:v4.24.0",
+    "status": "checked",
+    "theorem": "EconSpec.Pension.old_equivalent",
+    "binding": {
+      "model": {
+        "kind": "olg.diamond",
+        "periods": 8,
+        "parameters": {
+          "productivity": "6",
+          "alpha": "1/5",
+          "beta": "1",
+          "depreciation": "1/2",
+          "population_growth": "1/4",
+          "initial_capital": "8",
+          "payroll_tax": "3/20",
+          "baseline_tax": "1/10"
+        }
+      },
+      "theorems": [
+        "EconSpec.Pension.payg",
+        "EconSpec.Pension.old_change",
+        "EconSpec.Pension.old_sign",
+        "EconSpec.Pension.old_equivalent",
+        "EconSpec.Pension.lifetime_budget",
+        "EconSpec.Pension.consumption",
+        "EconSpec.Pension.product_optimum",
+        "EconSpec.Pension.price_index",
+        "EconSpec.Pension.equivalent_sign",
+        "EconSpec.Pension.cohort_sign",
+        "EconSpec.Pension.Inputs.wage_mono",
+        "EconSpec.Pension.Inputs.gross_anti",
+        "EconSpec.Pension.Inputs.required_mono",
+        "EconSpec.Pension.Inputs.clearing",
+        "EconSpec.Pension.impact_bounds",
+        "EconSpec.Pension.Embed.valid",
+        "EconSpec.Pension.Embed.brackets",
+        "EconSpec.Pension.Embed.product_bound",
+        "EconSpec.Pension.certify",
+        "parameters",
+        "calibration",
+        "coefficients",
+        "funding",
+        "checked",
+        "baseline_box",
+        "reform_box",
+        "products",
+        "separation",
+        "impact_ce"
+      ],
+      "variables": {
+        "α": "alpha",
+        "A": "productivity",
+        "β": "beta",
+        "ω": "1-depreciation",
+        "G": "1+population_growth",
+        "k": "initial_capital",
+        "base": "baseline_tax",
+        "reform": "payroll_tax",
+        "y": "young_consumption",
+        "d": "retirement_consumption",
+        "u^q": "capital[0]",
+        "x₀^q": "baseline.path[0].next_capital",
+        "x₁^q": "policy.path[0].next_capital",
+        "p/q": "alpha"
+      }
+    },
+    "evidence": {
+      "calculation": "verified",
+      "theorem": "proved_conditional",
+      "birth_zero": "proved_conditional"
+    },
+    "assumptions": [
+      "Exact ordered field with an embedding of rational inputs.",
+      "Common positive initial output and inherited capital, competitive factor shares and payroll-funded benefits.",
+      "Cohort conditions use positive consumption, positive returns, both budgets and the household Euler equation.",
+      "For the impact sign only: beta=1 and a positive gross equivalent scaling the baseline consumption product to the policy product."
+    ],
+    "claim": "PAYG balance and the initial retirees' consumption-equivalent sign. Rational enclosures separate first-cohort products at this calibration. No existence proof, other cohort or steady-state sign, logarithm implementation, continuous range or uniqueness of a crossing is certified.",
+    "compiled": {
+      "model": {
+        "kind": "olg.diamond",
+        "periods": 8,
+        "parameters": {
+          "productivity": "6",
+          "alpha": "1/5",
+          "beta": "1",
+          "depreciation": "1/2",
+          "population_growth": "1/4",
+          "initial_capital": "8",
+          "payroll_tax": "3/20",
+          "baseline_tax": "1/10"
+        }
+      },
+      "numeraire": "current consumption good",
+      "sources": [
+        {
+          "work": "Diamond (1965), American Economic Review 55(5), 1127, 1130–1132, (1), (8)–(10)",
+          "url": "https://assets.aeaweb.org/asset-server/files/9443.pdf"
+        },
+        {
+          "work": "MIT 14.451, OLG Handout, p. 11, with a wage-based contribution",
+          "url": "https://web.mit.edu/14.451/OldFiles/www/OLG_Handout.pdf#page=11"
+        }
+      ],
+      "cases": {
+        "baseline": "baseline_tax",
+        "policy": "payroll_tax"
+      },
+      "indices": {
+        "path": "t = 0,...,7. Forward prices include t+1 for the last cohort.",
+        "links": "Adjacent displayed dates only. Initial capital is common to the two cases.",
+        "steady": "Use stationarity instead of initial and link conditions. Omit population levels and fund."
+      },
+      "variables": {
+        "capital": "positive",
+        "output": "positive",
+        "wage": "positive",
+        "rental": "positive",
+        "gross_return": "positive",
+        "saving": "positive",
+        "young_consumption": "positive",
+        "old_consumption": "positive",
+        "next_capital": "positive",
+        "next_wage": "positive",
+        "next_gross_return": "positive",
+        "retirement_consumption": "positive",
+        "workers": "positive",
+        "retirees": "positive",
+        "contribution": "nonnegative",
+        "benefit": "nonnegative",
+        "next_benefit": "nonnegative",
+        "W": "real",
+        "net_investment": "real",
+        "gross_investment": "real"
+      },
+      "equations": [
+        {
+          "id": "initial",
+          "expression": "capital[0] = initial_capital",
+          "variables": [
+            "capital"
+          ],
+          "source": "EconSpec comparison at common inherited capital",
+          "used_for_closure": true
+        },
+        {
+          "id": "workers",
+          "expression": "workers[t] = G^t",
+          "variables": [
+            "workers"
+          ],
+          "source": "Diamond (1965), American Economic Review 55(5), 1127, 1130–1132, (1), (8)–(10)",
+          "used_for_closure": true
+        },
+        {
+          "id": "retirees",
+          "expression": "G*retirees = workers",
+          "variables": [
+            "retirees",
+            "workers"
+          ],
+          "source": "Diamond (1965), American Economic Review 55(5), 1127, 1130–1132, (1), (8)–(10)",
+          "used_for_closure": true
+        },
+        {
+          "id": "output",
+          "expression": "output = productivity*capital^alpha",
+          "variables": [
+            "output",
+            "capital"
+          ],
+          "source": "EconSpec log utility, Cobb–Douglas technology and partial depreciation",
+          "used_for_closure": true
+        },
+        {
+          "id": "wage",
+          "expression": "wage = (1-alpha)*output",
+          "variables": [
+            "wage",
+            "output"
+          ],
+          "source": "Diamond (1965), American Economic Review 55(5), 1127, 1130–1132, (1), (8)–(10)",
+          "used_for_closure": true
+        },
+        {
+          "id": "rental",
+          "expression": "rental*capital = alpha*output",
+          "variables": [
+            "rental",
+            "capital",
+            "output"
+          ],
+          "source": "Diamond (1965), American Economic Review 55(5), 1127, 1130–1132, (1), (8)–(10)",
+          "used_for_closure": true
+        },
+        {
+          "id": "profit",
+          "expression": "output = wage + rental*capital",
+          "variables": [
+            "output",
+            "wage",
+            "rental",
+            "capital"
+          ],
+          "source": "Diamond (1965), American Economic Review 55(5), 1127, 1130–1132, (1), (8)–(10)",
+          "used_for_closure": false
+        },
+        {
+          "id": "gross_return",
+          "expression": "gross_return = 1-depreciation+rental",
+          "variables": [
+            "gross_return",
+            "rental"
+          ],
+          "source": "EconSpec log utility, Cobb–Douglas technology and partial depreciation",
+          "used_for_closure": true
+        },
+        {
+          "id": "contribution",
+          "expression": "contribution = tax_rate*wage",
+          "variables": [
+            "contribution",
+            "wage"
+          ],
+          "source": "MIT 14.451, OLG Handout, p. 11, with a wage-based contribution",
+          "used_for_closure": true
+        },
+        {
+          "id": "benefit",
+          "expression": "benefit = G*contribution",
+          "variables": [
+            "benefit",
+            "contribution"
+          ],
+          "source": "MIT 14.451, OLG Handout, p. 11, with a wage-based contribution",
+          "used_for_closure": true
+        },
+        {
+          "id": "fund",
+          "expression": "workers*contribution = retirees*benefit",
+          "variables": [
+            "workers",
+            "contribution",
+            "retirees",
+            "benefit"
+          ],
+          "source": "MIT 14.451, OLG Handout, p. 11, with a wage-based contribution",
+          "used_for_closure": false
+        },
+        {
+          "id": "young_budget",
+          "expression": "young_consumption+saving+contribution = wage",
+          "variables": [
+            "young_consumption",
+            "saving",
+            "contribution",
+            "wage"
+          ],
+          "source": "MIT 14.451, OLG Handout, p. 11, with a wage-based contribution",
+          "used_for_closure": true
+        },
+        {
+          "id": "net_budget",
+          "expression": "young_consumption+saving = (1-tax_rate)*w(capital)",
+          "variables": [
+            "young_consumption",
+            "saving",
+            "capital"
+          ],
+          "source": "MIT 14.451, OLG Handout, p. 11, with a wage-based contribution",
+          "used_for_closure": false
+        },
+        {
+          "id": "old_budget",
+          "expression": "old_consumption = G*capital*gross_return+benefit",
+          "variables": [
+            "old_consumption",
+            "capital",
+            "gross_return",
+            "benefit"
+          ],
+          "source": "MIT 14.451, OLG Handout, p. 11, with a wage-based contribution",
+          "used_for_closure": true
+        },
+        {
+          "id": "accumulation",
+          "expression": "saving = G*next_capital",
+          "variables": [
+            "saving",
+            "next_capital"
+          ],
+          "source": "Diamond (1965), American Economic Review 55(5), 1127, 1130–1132, (1), (8)–(10)",
+          "used_for_closure": true
+        },
+        {
+          "id": "gross_investment",
+          "expression": "gross_investment = saving-(1-depreciation)*capital",
+          "variables": [
+            "gross_investment",
+            "saving",
+            "capital"
+          ],
+          "source": "EconSpec log utility, Cobb–Douglas technology and partial depreciation",
+          "used_for_closure": true
+        },
+        {
+          "id": "net_investment",
+          "expression": "net_investment = saving-capital",
+          "variables": [
+            "net_investment",
+            "saving",
+            "capital"
+          ],
+          "source": "EconSpec log utility, Cobb–Douglas technology and partial depreciation",
+          "used_for_closure": true
+        },
+        {
+          "id": "forward_wage",
+          "expression": "next_wage = (1-alpha)*productivity*next_capital^alpha",
+          "variables": [
+            "next_wage",
+            "next_capital"
+          ],
+          "source": "EconSpec log utility, Cobb–Douglas technology and partial depreciation",
+          "used_for_closure": true
+        },
+        {
+          "id": "forward_return",
+          "expression": "next_gross_return = 1-depreciation+alpha*productivity*next_capital^(alpha-1)",
+          "variables": [
+            "next_gross_return",
+            "next_capital"
+          ],
+          "source": "EconSpec log utility, Cobb–Douglas technology and partial depreciation",
+          "used_for_closure": true
+        },
+        {
+          "id": "forward_benefit",
+          "expression": "next_benefit = G*tax_rate*next_wage",
+          "variables": [
+            "next_benefit",
+            "next_wage"
+          ],
+          "source": "MIT 14.451, OLG Handout, p. 11, with a wage-based contribution",
+          "used_for_closure": true
+        },
+        {
+          "id": "retirement_budget",
+          "expression": "retirement_consumption = saving*next_gross_return+next_benefit",
+          "variables": [
+            "retirement_consumption",
+            "saving",
+            "next_gross_return",
+            "next_benefit"
+          ],
+          "source": "MIT 14.451, OLG Handout, p. 11, with a wage-based contribution",
+          "used_for_closure": true
+        },
+        {
+          "id": "lifetime_budget",
+          "expression": "young_consumption+retirement_consumption/next_gross_return = (1-tax_rate)*wage+next_benefit/next_gross_return",
+          "variables": [
+            "young_consumption",
+            "retirement_consumption",
+            "next_gross_return",
+            "wage",
+            "next_benefit"
+          ],
+          "source": "MIT 14.451, OLG Handout, p. 11, with a wage-based contribution",
+          "used_for_closure": false
+        },
+        {
+          "id": "euler",
+          "expression": "retirement_consumption = beta*next_gross_return*young_consumption",
+          "variables": [
+            "retirement_consumption",
+            "next_gross_return",
+            "young_consumption"
+          ],
+          "source": "EconSpec log utility, Cobb–Douglas technology and partial depreciation",
+          "used_for_closure": true
+        },
+        {
+          "id": "saving_euler",
+          "expression": "R(x)*G*x+G*tax_rate*w(x) = beta*R(x)*((1-tax_rate)*w(capital)-G*x), x=next_capital",
+          "variables": [
+            "capital",
+            "next_capital"
+          ],
+          "source": "EconSpec log utility, Cobb–Douglas technology and partial depreciation",
+          "used_for_closure": false
+        },
+        {
+          "id": "welfare",
+          "expression": "W = log(young_consumption)+beta*log(retirement_consumption)",
+          "variables": [
+            "W",
+            "young_consumption",
+            "retirement_consumption"
+          ],
+          "source": "EconSpec log utility, Cobb–Douglas technology and partial depreciation",
+          "used_for_closure": true
+        },
+        {
+          "id": "resources",
+          "expression": "young_consumption+old_consumption/G+G*next_capital = output+(1-depreciation)*capital",
+          "variables": [
+            "young_consumption",
+            "old_consumption",
+            "next_capital",
+            "output",
+            "capital"
+          ],
+          "source": "Diamond (1965), American Economic Review 55(5), 1127, 1130–1132, (1), (8)–(10) with partial depreciation",
+          "used_for_closure": false
+        },
+        {
+          "id": "link",
+          "expression": "capital[t+1] = next_capital[t]",
+          "variables": [
+            "capital",
+            "next_capital"
+          ],
+          "source": "Diamond (1965), American Economic Review 55(5), 1127, 1130–1132, (1), (8)–(10)",
+          "used_for_closure": true
+        },
+        {
+          "id": "cohort_link",
+          "expression": "old_consumption[t+1] = retirement_consumption[t]",
+          "variables": [
+            "old_consumption",
+            "retirement_consumption"
+          ],
+          "source": "MIT 14.451, OLG Handout, p. 11, with a wage-based contribution",
+          "used_for_closure": false
+        },
+        {
+          "id": "stationarity",
+          "expression": "next_capital = capital",
+          "variables": [
+            "next_capital",
+            "capital"
+          ],
+          "source": "EconSpec log utility, Cobb–Douglas technology and partial depreciation",
+          "used_for_closure": true
+        },
+        {
+          "id": "stationary_euler",
+          "expression": "R(k)*G*k+G*tax_rate*w(k) = beta*R(k)*((1-tax_rate)*w(k)-G*k), k=capital",
+          "variables": [
+            "capital"
+          ],
+          "source": "EconSpec log utility, Cobb–Douglas technology and partial depreciation",
+          "used_for_closure": false
+        }
+      ],
+      "reduced_system": [
+        "G = 1+population_growth, B = (1-alpha)*productivity, D = alpha*productivity",
+        "F(x) = x*(1+beta+tax_rate*B/(D+(1-depreciation)*x^(1-alpha)))",
+        "G*F(next_capital) = beta*(1-tax_rate)*wage",
+        "steady: z = capital^(1-alpha), z*(1+beta+tax_rate*B/(D+(1-depreciation)*z)) = beta*(1-tax_rate)*B/G"
+      ],
+      "comparison": {
+        "delta_W": "Policy minus baseline utility for each birth date and separately in steady state.",
+        "initial_old": "Previous consumption held fixed. delta_W = beta*log(policy_old/baseline_old).",
+        "consumption_equivalent": "exp(delta_W/(1+beta))-1 for full lives, policy_old/baseline_old-1 for the initial old."
+      }
+    },
+    "solution": {
+      "scope": "payg_initial_retirees_and_impact_cohort",
+      "population_factor": "5/4",
+      "baseline_per_wage": "1/8",
+      "policy_per_wage": "3/16",
+      "old_change_per_wage": "1/16",
+      "initial_old_sign": "positive",
+      "birth_zero": {
+        "status": "separated",
+        "sign": "positive",
+        "initial_root": [
+          "3178687/2097152",
+          "1589345/1048576"
+        ],
+        "baseline": {
+          "root": [
+            "2490265/2097152",
+            "622567/524288"
+          ],
+          "product": [
+            "336555668067749222698188199455649092327892996328534317165756176344065992123126625333757/23574558197932850132345053812100345503284993460226450192367878667201759391671910400000",
+            "3613779217377548714942541982736327910986132250464394574482837120711399964931560275626815804037/253128671424824465805153027395942560638467054538181971416671574448759337338671579791360000000"
+          ]
+        },
+        "reform": {
+          "root": [
+            "1217819/1048576",
+            "2435641/2097152"
+          ],
+          "product": [
+            "291627739568118972413207485557550973628200848984999948337851340327759981132177033705945608733/20037999017783501176013104149207045087564192977228242340870092414252277520099964459417600000",
+            "205764866549562390766845093549615954265564854011536248572295419825290449892175661239040893/14138069299277086964018437824243113645658026195111789069765401893222298985092542889984000"
+          ]
+        }
+      }
+    },
+    "lean": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "axioms": {
+      "EconSpec.Pension.payg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.Pension.old_change": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.Pension.old_sign": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.Pension.old_equivalent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.Pension.lifetime_budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.Pension.consumption": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.Pension.product_optimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.Pension.price_index": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.Pension.equivalent_sign": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.Pension.cohort_sign": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.Pension.Inputs.wage_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.Pension.Inputs.gross_anti": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.Pension.Inputs.required_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.Pension.Inputs.clearing": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.Pension.impact_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.Pension.Embed.valid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.Pension.Embed.brackets": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.Pension.Embed.product_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EconSpec.Pension.certify": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "parameters": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "calibration": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coefficients": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "funding": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "checked": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "baseline_box": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reform_box": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "products": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "separation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "impact_ce": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

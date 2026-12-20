@@ -14,6 +14,7 @@ from . import (
     instruments,
     knowledge_growth,
     network,
+    new_keynesian,
     olg,
     ramsey,
     system,
@@ -42,6 +43,11 @@ class Family:
 
 
 FAMILIES = (
+    Family(
+        new_keynesian,
+        "verify_new_keynesian",
+        "Audit Calvo price adjustment, policy feedback, local determinacy and both impulse responses against an independent closed form.",
+    ),
     Family(
         automation,
         "verify_automation",

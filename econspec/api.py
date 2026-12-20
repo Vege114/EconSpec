@@ -12,9 +12,11 @@ from . import (
     catalog,
     certificates,
     data_compute,
+    dynamic_claim,
     enclosures,
     instruments,
     knowledge_growth,
+    olg,
     optimization,
     policy,
     policy_plan,
@@ -195,14 +197,23 @@ _CLAIM = _object(
 )
 
 _PROPOSITION = {
-    "model": {"oneOf": [_MODEL, _PAPER_MODEL, _CAPACITY_MODEL]},
+    "model": {
+        "oneOf": [
+            _MODEL,
+            _PAPER_MODEL,
+            _CAPACITY_MODEL,
+            *(m.MODEL_SCHEMA for m in dynamic_claim.BACKENDS.values()),
+        ]
+    },
     "transfer": _TRANSFER,
     "domain": _object(
         {
             "parameter": _ID,
             "values": _array(_NUMBER, 1, propositions.MAX_POINTS, unique=True),
             "precision": _NUMBER,
-        }
+            "enclose": {"type": "boolean"},
+        },
+        ("enclose",),
     ),
     "comparison": _object(
         {
@@ -212,8 +223,10 @@ _PROPOSITION = {
             "metric": _ID,
             "relation": {"enum": list(propositions.RELATIONS)},
             "tolerance": _NUMBER,
+            "observation": dynamic_claim.OBSERVATION,
+            "conjecture": {"type": "string", "minLength": 1, "maxLength": 1000},
         },
-        ("tolerance",),
+        ("tolerance", "observation", "conjecture"),
     ),
 }
 
@@ -225,6 +238,7 @@ _PROOF_MODEL = {
         _PAPER_MODEL,
         instruments.MODEL_SCHEMA,
         knowledge_growth.MODEL_SCHEMA,
+        olg.MODEL_SCHEMA,
     ]
 }
 _BOX_EVIDENCE = {"spec": enclosures.SCHEMA, "certificate": {"type": "object"}}
@@ -281,7 +295,7 @@ _TOOLS = {
         {"scenario": _extension_schema(("resale", "synthesis"))},
     ),
     "test_proposition": (
-        "Compare verified market/planner, after/baseline or equilibrium/reference outcomes on a strictly increasing grid. Bracket sign or branch changes.",
+        "Compare verified outcomes and bracket sign or branch changes. For path models compare policy and baseline at a birth, period, initial_old, steady or lifetime observation.",
         _PROPOSITION,
     ),
     "export_proposition": (

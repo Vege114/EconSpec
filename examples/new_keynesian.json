@@ -1,0 +1,15 @@
+{
+  "kind": "dsge.new_keynesian",
+  "periods": 8,
+  "parameters": {
+    "beta": "99/100",
+    "sigma": 1,
+    "chi": 1,
+    "phi_pi": "3/2",
+    "phi_x": "1/8",
+    "persistence": "1/4",
+    "shock": "1/400",
+    "baseline_reset_probability": "1/4",
+    "reset_probability": "1/2"
+  }
+}

@@ -31,6 +31,7 @@
       "algorithm": "算法创新与扩散",
       "public_goods": "公共品",
       "oligopoly": "寡头竞争",
+      "monetary": "货币政策与黏性价格",
       "optimization": "主体最优化"
     },
     "paper": {
@@ -350,6 +351,7 @@
       "source": "采用 Diamond（1965）的竞争性两期框架，按工资比例缴费、养老金规则和数值由 EconSpec 自拟。",
       "solver": "transition",
       "numeric_scope": "逐期核对两期预算、养老金收支、资本和回报，分出生期比较消费等价变化。未加总代际福利。",
+      "lean_scope": "Pension.lean 在均衡条件下证明初代老人福利方向。可分离的整数次幂实例另核验出生 0 代方向。未证明稳态及唯一性。",
       "keywords": ["Diamond", "OLG", "overlapping generations", "pay as you go", "pension", "retirement", "代际交叠", "动态一般均衡", "养老金", "养老保险", "储蓄", "代际分配", "跨期决策"],
       "example_file": "examples/generations.json",
       "mcp": "solve_equilibrium",
@@ -1295,6 +1297,23 @@
       "mcp": "solve_equilibrium",
       "web": null,
       "docs": "docs/automation.md"
+    },
+    {
+      "id": "new_keynesian",
+      "title": "新凯恩斯 DSGE 与利率冲击",
+      "summary": "比较企业调价频率不同的两个经济体在一次加息后的通胀、实际利率和产出缺口。",
+      "category": "model",
+      "kind": "dsge.new_keynesian",
+      "mechanisms": ["monetary", "production", "labor"],
+      "paper": "econspec",
+      "source": "Galí 第 3 章的三方程框架与 Sims 的 Calvo 斜率，教学参数及比较由 EconSpec 设定。",
+      "solver": "exact",
+      "numeric_scope": "有理数判别局部确定性，按原方程和闭式响应复核每期。单位根或不确定时保留缺口。",
+      "keywords": ["Phillips", "Calvo", "NK", "Taylor", "Taylor rule", "IRF", "通货膨胀", "菲利普斯曲线", "货币冲击"],
+      "example_file": "examples/new_keynesian.json",
+      "mcp": "solve_equilibrium",
+      "web": null,
+      "docs": "docs/new-keynesian.md"
     }
   ]
 }

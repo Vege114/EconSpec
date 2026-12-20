@@ -1,0 +1,40 @@
+{
+  "model": {
+    "kind": "olg.diamond",
+    "periods": 8,
+    "parameters": {
+      "productivity": 6,
+      "alpha": "1/5",
+      "beta": 1,
+      "depreciation": "1/2",
+      "population_growth": "1/4",
+      "initial_capital": 8,
+      "baseline_tax": "1/10",
+      "payroll_tax": "3/20"
+    }
+  },
+  "domain": {
+    "parameter": "alpha",
+    "values": [
+      "1/6",
+      "1/5",
+      "0.25",
+      "0.27",
+      "1/3"
+    ],
+    "precision": "1/1000000000",
+    "enclose": true
+  },
+  "comparison": {
+    "conjecture": "提高缴费率总会损害第 0 期出生者的福利。",
+    "observation": {
+      "birth": 0
+    },
+    "tolerance": "1e-12",
+    "quantifier": "forall",
+    "left": "policy",
+    "right": "baseline",
+    "metric": "consumption_equivalent",
+    "relation": "lt"
+  }
+}
