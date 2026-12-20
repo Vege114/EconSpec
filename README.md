@@ -2,7 +2,7 @@
 
 [下载 v2.0.1](https://github.com/Vege114/EconSpec/archive/refs/tags/v2.0.1.zip) · [English](README.en.md) · [使用手册](docs/guide.md) · [更新记录](CHANGELOG.md)
 
-** EconSpec 的初衷，是让研究者只需提出一个经济学问题，就能借助 AI 自动建立一般均衡模型。** 目前，EconSpec 已能从家庭和企业的目标与约束出发，自动推导均衡条件、求解模型，并保存模型设定和结果，供他人独立复算。
+** EconSpec 的初衷，是让研究者只需提出一个经济学问题，就能借助 AI 自动建立一般均衡模型。 ** 目前，EconSpec 已能从家庭和企业的目标与约束出发，自动推导均衡条件、求解模型，并保存模型设定和结果，供他人独立复算。
 
 ## 先看一个结果
 
