@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-@@HASH@@'">
+<title>@@SAMPLE@@EconSpec · 首次交付的配对比较</title>
+<style>
+:root{--ink:#142d34;--muted:#51646a;--line:#ced9d6;--accent:#00685e;--warm:#9e442d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fcfcf9;color:var(--ink);font:16px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+main{max-width:69rem;margin:auto;padding:1.4rem clamp(.85rem,4vw,2.5rem) 3rem}
+header,.row,.tools,.page{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1rem}
+header,.row{justify-content:space-between}
+header{font-size:.92rem;border-bottom:2px solid var(--ink);padding-bottom:.7rem}
+header b{font:700 1.35rem Georgia,serif}
+small,p,footer,caption{font-size:.93rem;color:var(--muted);margin:.4rem 0}
+.sample{margin-left:auto;color:var(--warm);font-weight:700}
+.sample:empty,[hidden]{display:none!important}
+h1,h2{font-size:1.32rem;line-height:1.4;margin:.4rem 0 .65rem;letter-spacing:.025em}
+h1{font-size:clamp(1.45rem,3vw,2rem)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:1.5rem;padding:1.55rem 0 .6rem}
+.effect{font-size:1.15rem;color:var(--accent);line-height:1.4}
+.effect b{font-size:clamp(2rem,4vw,3.15rem);font-weight:650}
+table{border-collapse:collapse;width:100%;font-size:.9rem;text-align:right;line-height:1.45}
+caption{text-align:left}
+td,th{padding:.42rem .24rem;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+td:last-child{color:var(--accent);font-weight:650}
+section,footer{margin-top:1.35rem;padding-top:1rem;border-top:1px solid var(--line)}
+button,input,select{font:inherit;color:inherit;max-width:100%;border:1px solid #99ada9;border-radius:.22rem;background:white;padding:.3rem .55rem;min-height:2.6rem}
+button,select,summary{cursor:pointer}
+button:hover,summary:hover{background:#eef5f2}
+button:disabled{color:#697978;cursor:default;border-color:var(--line)}
+:focus-visible{outline:3px solid #1761ba;outline-offset:2px}
+.tools{align-items:end;margin:.75rem 0}
+.tools label{display:grid;gap:.1rem;font-size:.9rem;color:var(--muted)}
+.tools label>*{color:var(--ink);font-size:1rem}
+#scope{color:var(--accent);font-weight:650}
+#families{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.22rem 1.2rem;margin:.65rem 0}
+#families button{display:grid;align-items:center;grid-template-columns:2em 1fr 2.7em;gap:.3rem;border:1px solid transparent;background:transparent;padding:.2rem .35rem;text-align:right;font-size:.91rem}
+#families button:hover,#families button[aria-pressed=true]{background:#e3f1ec;border-color:var(--accent)}
+#families span{text-align:left;color:var(--muted)}
+.track{display:block;height:1.45rem;background:linear-gradient(to right,transparent calc(50% - .5px),#87a09e calc(50% - .5px),#87a09e calc(50% + .5px),transparent calc(50% + .5px));position:relative}
+.track i{position:absolute;top:25%;height:50%;left:50%;background:var(--accent)}
+.track .minus{left:auto;right:50%;background:var(--warm)}
+#query{flex:1;min-width:min(100%,13rem)}
+.page{font-size:.92rem;margin:.75rem 0;gap:.45rem}
+.page button{padding:.2rem .65rem}
+#counter{margin-right:auto}
+details{border-bottom:1px solid var(--line)}
+summary{display:grid;align-items:center;grid-template-columns:1.6fr repeat(3,1fr) 1rem;gap:.6rem;list-style:none;padding:.75rem .45rem;font-size:.93rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--accent)}
+details[open] summary::after{content:"−"}
+details[open]{background:#f1f5f2;padding-bottom:.7rem}
+code{font: .91em ui-monospace,monospace;-webkit-user-select:all;user-select:all;overflow-wrap:anywhere}
+summary code{display:block;font-size:1em}
+.pass{color:var(--accent)}
+.fail{color:var(--warm)}
+.run{padding:.35rem .6rem;font-size:.93rem}
+.run code{display:block;color:var(--muted)}
+@media(max-width:52rem){
+  .hero{grid-template-columns:1fr;gap:.6rem;padding-top:1rem}
+  #families{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:.6rem}
+}
+@media(max-width:42rem){
+  #families{grid-template-columns:repeat(2,minmax(0,1fr));gap:.22rem .65rem}
+  #families button{font-size:.84rem;grid-template-columns:1.5em 1fr 2.65em;padding:.1rem .2rem;gap:.15rem}
+  .tools{gap:.5rem}.tools label{flex:1 1 auto}
+  table{font-size:.83rem}td,th{padding:.45rem .12rem}
+  summary{grid-template-columns:repeat(3,1fr) 1rem;gap:.3rem;font-size:.86rem}
+  summary span:first-child{grid-column:1/4}
+  summary::after{grid-column:4;grid-row:1}
+  summary code{display:inline;margin-right:.6rem}
+  .sample{margin-left:0}
+}
+@media print{button:not(#families button),.tools,form{display:none}details,.hero{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header><b>EconSpec</b><span>第二轮配对试验</span><span class="sample">@@SAMPLE@@</span></header>
+<div class="hero">
+  <div>
+    <small>唯一主比较 · 完整题 · 两套固定系统合并</small>
+    <h1>首次交付的通过率差异</h1>
+    <div class="effect">B − A　<b>@@DELTA@@</b> 个百分点</div>
+    <p>近似 95% 区间　@@CI@@<br>逐一删族后的均值范围　@@LOO@@</p>
+  </div>
+  <table>
+    <caption>完整题首次通过数 / 会话数（通过率）</caption>
+    <thead><tr><th scope="col">方法</th><th scope="col">S1</th><th scope="col">S2</th><th scope="col">合并</th></tr></thead>
+    <tbody>@@MATRIX@@</tbody>
+  </table>
+</div>
+<p>240 道完整题各在 S1、S2 内配对。每族 10 题，共 24 族等权平均。缺交计失败。</p>
+<p>@@SYSTEMS@@C 在 B 上增加独立核验和适用时的 Lean 检查。</p>
+<noscript><p>上表为完整题摘要。可按题号和系统在 sessions.csv 核对个案，或启用本地脚本浏览全部题层。</p></noscript>
+<div id="explore" hidden>
+<section>
+  <div class="row"><h2>按题族查看差异</h2><button id="reset">回到主比较</button></div>
+  <div class="tools">
+    <label>题层<select id="kind"><option value="complete">完整题</option><option value="incomplete">条件不足</option><option value="unsupported">超出范围</option></select></label>
+    <label>系统<select id="system"><option value="pooled">两系统合并</option><option>S1</option><option>S2</option></select></label>
+    <label>比较<select id="contrast"><option value="B-A">B − A</option><option value="C-B">C − B</option><option value="C-A">C − A</option></select></label>
+    <span id="scope" role="status"></span>
+  </div>
+  <p id="secondary"></p>
+  <p>单位为百分点。竖线为零，两端为 −100 和 +100。正值表示左侧方法通过率更高。选择题族可查看该族配对。</p>
+  <div id="families"></div>
+</section>
+<section id="cases">
+  <div class="row"><h2 tabindex="-1" id="heading">同题、同系统的配对</h2><button id="back">返回题族</button></div>
+  <div class="tools">
+    <label>题族<select id="family"></select></label>
+    <label>配对结果<select id="outcome"></select></label>
+    <label id="query">在全部题层定位<input type="search" id="search" placeholder="完整题号或会话号 run" autocomplete="off" spellcheck="false" maxlength="68"></label>
+    <button id="find">定位</button>
+  </div>
+  <p id="formula"></p>
+  <p>展开一对查看作答状态、首项未过的检查和完整会话号。检查顺序固定，多项错误可能同时出现。</p>
+  <div class="page"><span id="counter" role="status"></span><button id="prev">上一页</button><button id="next">下一页</button></div>
+  <div id="list"></div>
+</section>
+</div>
+<footer>
+  <b>如何复核</b>
+  <p>按题层和题族序号对照 families.csv，按题号、系统和方法查 sessions.csv。复制 run 可在复算包的 deliveries.json 和重建的 reviewed.json 中核对首次交付与评审。</p>
+  <p>主表见 main.csv、paired.csv 和 discordance.csv。区间依赖题族间近似独立，各族差异相同时不估计。其余比较仅供描述。未检出差异不能说明等效，C 与 B 的差异也无法单独归因于 Lean。</p>
+</footer>
+</main>
+<script type="application/json" id="records">@@DATA@@</script>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const {views, pairs} = JSON.parse(get("records").textContent);
+const [kind, system, contrast, family, outcome, search] =
+  ["kind","system","contrast","family","outcome","search"].map(get);
+const size = 10, pad = n => String(n).padStart(2,"0");
+let page = 0, visible = [];
+function make(tag, text, cls) {
+  const el = document.createElement(tag);
+  if (text !== undefined) el.textContent = text;
+  if (cls) el.className = cls;
+  return el;
+}
+function card(pair) {
+  const detail = make("details"), summary = make("summary"), title = make("span");
+  title.append(make("code", pair.id), pair.system + " · 第 " + pad(pair.family) + " 族");
+  summary.append(title);
+  detail.append(summary);
+  for (const a of "ABC") {
+    const r = pair[a];
+    summary.append(make("span", a + (r.passed ? " 通过" : " 未过"), r.passed ? "pass" : "fail"));
+    const line = make("div", a + " · " + r.action + " · " + (r.passed ? "通过" : "首项未过为" + r.stage), "run");
+    line.append(make("code", r.run));
+    detail.append(line);
+  }
+  return detail;
+}
+function display() {
+  const start = page * size, part = visible.slice(start,start + size);
+  get("counter").textContent = visible.length ? "第 " + (start + 1) + "–" + (start + part.length)
+    + " 对，共 " + visible.length + " 对" : "当前条件下没有配对";
+  get("prev").disabled = page === 0;
+  get("next").disabled = start + size >= visible.length;
+  get("list").replaceChildren(...part.map(card));
+}
+function selectPairs() {
+  const [left,right] = contrast.value.split("-");
+  const group = pairs[kind.value].filter(p => (system.value === "pooled" || p.system === system.value)
+    && (!family.value || p.family === Number(family.value)));
+  const bins = {all:group, left:[], right:[], both:[], neither:[]};
+  for (const p of group) {
+    const slot = p[left].passed ? (p[right].passed ? "both" : "left") : (p[right].passed ? "right" : "neither");
+    bins[slot].push(p);
+  }
+  const selected = outcome.value || "all";
+  const labels = {all:"全部配对",left:"仅 " + left + " 通过",right:"仅 " + right + " 通过",both:"两者均过",neither:"两者均未过"};
+  outcome.replaceChildren(...Object.keys(bins).map(k => new Option(labels[k] + "（" + bins[k].length + "）",k)));
+  outcome.value = selected;
+  const est = views[kind.value][system.value][contrast.value];
+  const diff = family.value ? est.families[Number(family.value)-1] : est.delta;
+  const title = [kind,system,family].map(el => el.selectedOptions[0].text).join(" · ");
+  get("formula").textContent = title + " 共 " + group.length + " 对。仅 " + left + " 通过 "
+    + bins.left.length + " 对，仅 " + right + " 通过 " + bins.right.length + " 对。通过率差为 "
+    + (family.value && diff > 0 ? "+" : "") + diff + " 个百分点。";
+  for (const b of get("families").children) b.setAttribute("aria-pressed", String(b.value === family.value));
+  visible = bins[selected];
+  page = 0;
+  display();
+}
+function refresh(number = "") {
+  const view = views[kind.value][system.value], est = view[contrast.value];
+  const primary = kind.value === "complete" && system.value === "pooled" && contrast.value === "B-A";
+  get("scope").textContent = (primary ? "主比较" : "次要描述") + " · " + est.families.length + " 族 · " + est.delta + " 个百分点";
+  get("secondary").textContent = primary ? "" : Object.entries(view.rates).map(([a,r]) => a + " " + r).join("　")
+    + "。近似 95% 区间 " + est.ci + "，删族范围 " + est.loo + "。";
+  family.replaceChildren(new Option("全部题族",""));
+  get("families").replaceChildren();
+  est.families.forEach((v,i) => {
+    const label = "第 " + pad(i+1) + " 族", val = (v > 0 ? "+" : "") + v;
+    const b = make("button"), track = make("i",undefined,"track"), bar = make("i");
+    family.add(new Option(label,i+1));
+    b.value = String(i+1);
+    b.setAttribute("aria-label",label + "，差异 " + val + " 个百分点");
+    bar.style.width = Math.abs(v)/2 + "%";
+    if (v < 0) bar.className = "minus";
+    track.append(bar);
+    b.append(make("span",pad(i+1)),track,val);
+    b.onclick = () => {
+      family.value = b.value === family.value ? "" : b.value;
+      outcome.value = "all";
+      search.value = "";
+      selectPairs();
+      get("heading").focus();
+      get("cases").scrollIntoView();
+    };
+    get("families").append(b);
+  });
+  family.value = number;
+  outcome.value = "all";
+  selectPairs();
+}
+function locate() {
+  const q = search.value.trim().toLowerCase();
+  if (!q) { search.focus(); return; }
+  for (const [k,rows] of Object.entries(pairs)) {
+    const hit = rows.find(p => p.id.toLowerCase() === q || [..."ABC"].some(a => p[a].run === q));
+    if (!hit) continue;
+    kind.value = k;
+    system.value = q.startsWith("h") ? "pooled" : hit.system;
+    refresh(String(hit.family));
+    page = Math.floor(visible.indexOf(hit) / size);
+    display();
+    const rowsOnPage = visible.slice(page * size, (page + 1) * size);
+    rowsOnPage.forEach((p,i) => { get("list").children[i].open = p.id === hit.id; });
+    const found = get("list").querySelector("details[open]");
+    found.querySelector("summary").focus();
+    found.scrollIntoView();
+    return;
+  }
+  search.setCustomValidity("未找到完整的题号或会话号。");
+  search.reportValidity();
+}
+search.oninput = () => search.setCustomValidity("");
+search.onkeydown = e => { if (e.key === "Enter") locate(); };
+get("find").onclick = locate;
+for (const el of [kind, system, contrast]) el.onchange = () => { search.value = ""; refresh(); };
+for (const el of [family, outcome]) el.onchange = () => { search.value = ""; selectPairs(); };
+get("prev").onclick = () => { page--; display(); };
+get("next").onclick = () => { page++; display(); };
+get("back").onclick = () => get("families").children[Number(family.value || 1) - 1].focus();
+get("reset").onclick = () => {
+  kind.value = "complete"; system.value = "pooled"; contrast.value = "B-A";
+  search.value = "";
+  refresh();
+};
+refresh();
+get("explore").hidden = false;
+</script>
+</body>
+</html>

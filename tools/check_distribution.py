@@ -79,6 +79,8 @@ def distributions(work, version):
         archive.extractall(work, filter="data")
     for rel in (
         "tools/check_distribution.py",
+        "tools/trial_reader.py",
+        "tools/trial_reader.html",
         "tests/test_release.py",
         "README.md",
         "README.en.md",

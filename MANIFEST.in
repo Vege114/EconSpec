@@ -4,4 +4,5 @@ recursive-include docs *.py *.md *.png *.json *.svg *.html *.csv *.lean lean-too
 recursive-include docs/evidence/v3.0 *.zip *.ndjson *.stderr *.stdout SHA256SUMS
 recursive-include tests *.py
 recursive-include tools *.py
+include tools/trial_reader.html
 include econspec/trial_data.json econspec/catalog.json econspec/figure_refs.json econspec/paper_tables.json
