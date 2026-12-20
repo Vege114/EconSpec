@@ -1,12 +1,12 @@
 # EconSpec
 
-[中文](README.md) · [Download v2.0.1](https://github.com/Vege114/EconSpec/archive/refs/tags/v2.0.1.zip) · [Model library](docs/catalog.md) · [Research pilot in English](docs/trials-en.md)
+[中文](README.md) · [Download v2.0.2](https://github.com/Vege114/EconSpec/archive/refs/tags/v2.0.2.zip) · [Model library](docs/catalog.md) · [Research pilot in English](docs/trials-en.md)
 
 **I started EconSpec so researchers could ask an economic question and have AI build a general equilibrium model to explore it.** Given the objectives and constraints of households and firms, EconSpec can already derive equilibrium conditions, solve the model and save the assumptions and results so others can reproduce the analysis.
 
 ## Try an experiment
 
-**To read a finished report**, unzip the [source archive](https://github.com/Vege114/EconSpec/archive/refs/tags/v2.0.1.zip) and open `docs/evidence/v2.0/knowledge_growth/index.html` in your browser. The two CSV files next to it contain the time series and comparisons. This works offline without Python.
+**To read a finished report**, unzip the [source archive](https://github.com/Vege114/EconSpec/archive/refs/tags/v2.0.2.zip) and open `docs/evidence/v2.0/knowledge_growth/index.html` in your browser. The two CSV files next to it contain the time series and comparisons. This works offline without Python.
 
 **To change the assumptions**, use Python 3.11 or later. Open a terminal in the folder that contains `pyproject.toml`. On Windows, replace `python3` with `py -3`. The core lab runs from source using the Python standard library.
 

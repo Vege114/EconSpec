@@ -292,3 +292,57 @@ class ExpressionTests(unittest.TestCase):
             with self.subTest(name=name):
                 record = call_tool("export_experiment", {"model": example(name)})
                 self.assertEqual(replay(json.loads(encode_json(record)))["status"], "reproduced")
+
+
+class ArchivedCandidates(unittest.TestCase):
+    def test_audit_uses_stored_levels_in_both_envelopes_and_all_branches(self):
+        for tool in ("solve_equilibrium", "run_model"):
+            for multiple in (False, True):
+                model = one("-(1e8*(x**2-1))**2" if multiple else "-(1e8*(x-1))**2")
+                if multiple:
+                    model["starts"] = [{"x": -1}]
+                args = {"model": model}
+                record = {"tool": tool, "arguments": args, "result": call_tool(tool, args)}
+                for index in range(2 if multiple else 1):
+                    with self.subTest(tool=tool, multiple=multiple, index=index):
+                        saved = decode_json(encode_json(record).encode())
+                        self.assertEqual(replay(saved)["status"], "reproduced")
+                        row = saved["result"]
+                        path = "record.result"
+                        if tool == "run_model":
+                            row = row["solution"]
+                            path += ".solution"
+                        if multiple:
+                            row = row["candidates"][index]
+                            path += f".candidates[{index}]"
+                        point = row["candidate"]
+                        point["values"]["x"] = (-1 if index else 1) * 1.00000000000002
+                        self.assertFalse(system.verify(system.parse(model), point)["valid"])
+                        with self.assertRaises(SpecError) as caught:
+                            replay(saved)
+                        self.assertEqual(caught.exception.code, "replay_mismatch")
+                        self.assertEqual(caught.exception.path, path + ".candidate")
+
+    def test_user_equation_names_do_not_select_fiscal_comparison_rules(self):
+        for name in ("budget", "rate", "gamma", "government_balance", "capacity", "budget_slack"):
+            with self.subTest(name=name):
+                model = example()
+                model["agents"][0]["constraints"][0]["id"] = name
+                saved = call_tool("export_experiment", {"model": model})
+                errors = saved["result"]["solution"]["checks"]["residuals"]
+                errors["household." + name] += 2.2e-16
+                self.assertEqual(replay(saved)["status"], "reproduced")
+                errors["household." + name] += 2e-13
+                with self.assertRaises(SpecError) as caught:
+                    replay(saved)
+                self.assertTrue(caught.exception.path.endswith(".residuals.household." + name))
+
+    def test_no_candidates_is_reproducible_and_parameters_are_exact(self):
+        model = one("log(x)", -1)
+        record = call_tool("export_experiment", {"model": model})
+        self.assertEqual(record["result"]["solution"]["candidates"], [])
+        self.assertEqual(replay(record)["status"], "reproduced")
+        record = call_tool("export_experiment", {"model": example()})
+        record["result"]["compiled"]["parameters"]["psi"] += 2e-16
+        with self.assertRaises(SpecError):
+            replay(record)

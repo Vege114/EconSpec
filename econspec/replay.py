@@ -132,23 +132,36 @@ def _compare(saved, computed, path: str, *, model=None) -> None:
     if isinstance(computed, float) and _in_float_range(saved):
         key = path.rsplit(".", 1)[-1]
         kind = model.get("kind") if isinstance(model, dict) else None
-        user_field = kind == system.KIND and any(
-            f".{group}." in path for group in ("values", "multipliers", "objectives", "parameters")
-        )
+        if kind == system.KIND:
+            # An equation id is a single user key even if it contains periods.
+            # A constraint called "rate" is unrelated to the fiscal rate input.
+            if ".compiled.model." in path or path.startswith(
+                (
+                    "record.result.model.",
+                    "record.result.compiled.parameters.",
+                    "record.result.parameters.",
+                )
+            ):
+                matches = Decimal(str(saved)) == Decimal(str(computed))
+            else:
+                positive = ".candidate.values." in path and any(
+                    v["id"] == key and v["domain"] == "positive" for v in model["variables"]
+                )
+                matches = math.isclose(
+                    saved, computed, rel_tol=1e-12, abs_tol=0 if positive else 1e-13
+                )
+            if matches:
+                return
+            raise SpecError("replay_mismatch", path, "Saved system output changed.")
         funding_gap = (
             key == "tax" and path.startswith("record.result.cases[") and ".candidates[" in path
         )
-        if (
-            not user_field
-            and (key in ("budget_slack", "capacity_slack", "relative_gap") or funding_gap)
-            and (
-                saved > 0,
-                saved < 0,
-            )
-            != (
-                computed > 0,
-                computed < 0,
-            )
+        if (key in ("budget_slack", "capacity_slack", "relative_gap") or funding_gap) and (
+            saved > 0,
+            saved < 0,
+        ) != (
+            computed > 0,
+            computed < 0,
         ):
             # Subtracting nearly equal amounts loses relative accuracy. The monetary
             # levels are still checked separately, and the side of the cap matters.
@@ -174,27 +187,12 @@ def _compare(saved, computed, path: str, *, model=None) -> None:
             )
         if kind in _ALLOCATION_ROOTS:
             level = _allocation_level(kind, path)
-        if user_field:
-            level = ".values." in path and any(
-                v["id"] == key and v["domain"] == "positive" for v in model["variables"]
-            )
         # Budget equations can be named "budget", "household.budget" or
         # "households.A.budget". Only their residuals use the error tolerance.
         budget_residual = key == "budget" and ".residuals." in path
         if (
-            (
-                key in _EXACT_COORDINATES
-                and not budget_residual
-                and not user_field
-                and kind not in _ALLOCATION_ROOTS
-            )
-            or (
-                key == "capacity"
-                and not user_field
-                and ".switches[" not in path
-                and ".residuals." not in path
-            )
-            or (user_field and ".parameters." in path)
+            (key in _EXACT_COORDINATES and not budget_residual and kind not in _ALLOCATION_ROOTS)
+            or (key == "capacity" and ".switches[" not in path and ".residuals." not in path)
             or (
                 kind == ramsey.KIND
                 and (".compiled.model." in path or path.startswith("record.result.model."))
@@ -223,6 +221,27 @@ def _compare(saved, computed, path: str, *, model=None) -> None:
         if not isinstance(computed, (list, dict)) and saved == computed:
             return
     raise SpecError("replay_mismatch", path, "Saved output differs from the recomputed result.")
+
+
+def _audit_system(model, saved, path):
+    """A small change in a level may produce a large first-order error."""
+    problem = system.parse(model)
+    points = (
+        [(path, saved)]
+        if saved["candidate"] is not None
+        else [(f"{path}.candidates[{i}]", item) for i, item in enumerate(saved["candidates"])]
+    )
+    for prefix, point in points:
+        try:
+            if system.verify(problem, point["candidate"])["valid"]:
+                continue
+        except SpecError:
+            pass
+        raise SpecError(
+            "replay_mismatch",
+            f"{prefix}.candidate",
+            "The saved candidate fails the original first-order or market conditions.",
+        )
 
 
 def _audit_ramsey(model, saved, path):
@@ -287,11 +306,15 @@ def _recompute(record: dict) -> tuple[dict, dict]:
         report.update(recorded_lean=saved["lean"], current_lean=computed["lean"])
         saved = {**saved, "lean": computed["lean"]}
     _compare(saved, computed, "record.result", model=args.get("model"))
-    if name in ("run_model", "solve_equilibrium") and args["model"].get("kind") == ramsey.KIND:
-        if name == "run_model":
-            _audit_ramsey(args["model"], saved["solution"], "record.result.solution")
-        else:
-            _audit_ramsey(args["model"], saved, "record.result")
+    if name in ("run_model", "solve_equilibrium"):
+        audit = {ramsey.KIND: _audit_ramsey, system.KIND: _audit_system}.get(
+            args["model"].get("kind")
+        )
+        if audit:
+            if name == "run_model":
+                audit(args["model"], saved["solution"], "record.result.solution")
+            else:
+                audit(args["model"], saved, "record.result")
     if "comparative_statics" in record:
         curve = record["comparative_statics"]
         try:

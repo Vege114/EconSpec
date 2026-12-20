@@ -49,6 +49,17 @@ v2.0.1 起，核验器对上述字段及基准路径、异质家庭、自定义�
 python3 -m econspec verify-report docs/evidence/v2.0/ramsey
 ```
 
+### 自定义系统的存档候选
+
+从 v2.0.2 起，`run_model` 和 `solve_equilibrium` 的重放在重算比对后调用与 `verify_system` 相同的原方程核验。以最大化 `-(1e8*(x-1))**2` 为例，存档的 1 改为 1.00000000000002 后，坐标差很小，但驻点误差超标。单候选错误定位到 `record.result.solution.candidate`，多候选逐个检查，路径如 `record.result.solution.candidates[1].candidate`。直接求解记录的路径省略 `.solution`。未收敛且未产生候选的记录仍可重放。
+
+自定义系统的方程名由建模者选择。`household.budget`、`household.rate` 和 `household.gamma` 三个名字均使用相同的残差容差。正值决策仍按相对量级核对，编译后的参数须精确一致。可用以下命令检查旧版报告及篡改用例。
+
+```sh
+python3 -m econspec replay docs/evidence/v1.3/economic_system.json
+python3 -m unittest tests.test_system.ArchivedCandidates
+```
+
 ## 区间证书与派生报告
 
 对[区间报告](evidence/v1.5/boxes/)运行 `verify-report` 可重建并比较三个文件。`verify-box` 直接复验证书，`verify-box --independent` 加做整数和分数运算。请看返回的 `valid` 字段。部分记录也可以被完整重放，重放一致仅说明同一计算得到了同样的未决结果。另存的 `check_cover` 和 `check_certificate` 重放时会重新生成证明并运行 Lean。
