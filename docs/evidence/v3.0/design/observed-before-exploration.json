@@ -1,0 +1,165 @@
+{
+  "frozen_utc": "2026-12-20T07:54:06.344309+00:00",
+  "observations": [
+    {
+      "scenario": "g0_high_base",
+      "model_sha256": "e73a01c2fecaccf5e959eb830a185ddd046ff116e5911c445604d6e8c192807f",
+      "solution_sha256": "37e57074cf74bc9d9099e589f2f1ca0260e7f7b3a5e4093a03303cb11012abfb",
+      "status": "candidate",
+      "residual": 5.543758918856738e-16,
+      "riders": 0.95683846432063
+    },
+    {
+      "scenario": "g0_high_policy",
+      "model_sha256": "834f63d49a9ab7d585d9be3fe2901b9564ef171926de9edb5729cecf8e5e00e3",
+      "solution_sha256": "51ffd7cd99cab40c8972439e093239480937bca8609cc1fd6c8dd323655278e8",
+      "status": "candidate",
+      "residual": 3.3306690738754696e-16,
+      "riders": 0.9143725375213858
+    },
+    {
+      "scenario": "g0_low_base",
+      "model_sha256": "14072e7a671778f31106b6aaa228337c9f9080ef7cd88369755028effec0b4bd",
+      "solution_sha256": "526c720ad666f49e2240de4bca1e69552b06e9e25c3bca33d33e874686fe0b0f",
+      "status": "candidate",
+      "residual": 2.220446049250313e-16,
+      "riders": 1.011755701682881
+    },
+    {
+      "scenario": "g0_low_policy",
+      "model_sha256": "8ed27ae8c33a67967401ebc2fe6bde09e9459c2440cf7e335c37eb31d8c1d8f7",
+      "solution_sha256": "1fa1e4aa02859ed599bb484266b050268277213d5b77c6fadd576db72096dc56",
+      "status": "candidate",
+      "residual": 3.282236525821351e-16,
+      "riders": 0.9808777313646222
+    },
+    {
+      "scenario": "g1_high_base",
+      "model_sha256": "d331339434cfd9d37acb24f8eed788109573f9984d9a2ff6c0e1cd26157d490f",
+      "solution_sha256": "864e9e6014355530ef98bfe3955540cf6133ac67b6fa3e074d38cb7a31934bf1",
+      "status": "candidate",
+      "residual": 3.885780586188048e-16,
+      "riders": 0.978861923608281
+    },
+    {
+      "scenario": "g1_high_policy",
+      "model_sha256": "23f8fc3ad800dace3837e137c8d497e03712ea4626e29fcf28e1a141aaad49cd",
+      "solution_sha256": "3b2f14e1c60e035b08adf4f8196495d498314d8faed499ce09fb93976be331d6",
+      "status": "candidate",
+      "residual": 2.5673907444456745e-16,
+      "riders": 0.9396447043222371
+    },
+    {
+      "scenario": "g1_low_base",
+      "model_sha256": "19ed9f861e777efdd33b174515c5d83f324b6ffec3b422cc36db540911aca58f",
+      "solution_sha256": "66a2b816229a72eeb7b1261f9866eb155e7149f631761f155caafd9916c5b143",
+      "status": "candidate",
+      "residual": 4.970779429868856e-16,
+      "riders": 1.015984445630234
+    },
+    {
+      "scenario": "g1_low_policy",
+      "model_sha256": "853038ba40def8a2a8d5d1c195d95333e59489da597f7ed67834a25536cf40c5",
+      "solution_sha256": "c2a5298085b062d1124bb661e1171dca3c8c374e70aad8d6eae897660729e3f7",
+      "status": "candidate",
+      "residual": 2.48145874709265e-16,
+      "riders": 0.9959192719288786
+    },
+    {
+      "scenario": "g2_high_base",
+      "model_sha256": "56be939d80691b2310a8c806b720d650a1caf72668f226502e24dc925242ccea",
+      "solution_sha256": "620c6db80e782e7d4709bafcacd6ed318ff78e49426959ab4244d1770e508d58",
+      "status": "candidate",
+      "residual": 2.8102520310824275e-16,
+      "riders": 0.611636335399933
+    },
+    {
+      "scenario": "g2_high_policy",
+      "model_sha256": "fdb7b898e66b100d024d17a2b2d588955cb6427a98047a43882aff9341661101",
+      "solution_sha256": "f6a96a9a882f82372505e029fed1c66b87d2e1035b981be224ecd6d3d84fb024",
+      "status": "candidate",
+      "residual": 4.718447854656915e-16,
+      "riders": 0.6249556799151748
+    },
+    {
+      "scenario": "g2_low_base",
+      "model_sha256": "512083987d678f9f8323037e05f29f744c32ef5a293578c780b91a8fb3ad5ff5",
+      "solution_sha256": "3249c3073f194a1b351206e723b8b0f2cf1023db7b61a6a8de8a3be9005622cd",
+      "status": "candidate",
+      "residual": 4.163336342344337e-16,
+      "riders": 0.6282787486725105
+    },
+    {
+      "scenario": "g2_low_policy",
+      "model_sha256": "f26763f031c5c1bd09232f6912228d4561e53b42bd81f1da26165b580e89ad99",
+      "solution_sha256": "2e379768262f1d2cb9042a98a5462acca06ab1af6781bcd66d48cb1b5bf46baf",
+      "status": "candidate",
+      "residual": 5.273559366969494e-16,
+      "riders": 0.6316003527804364
+    },
+    {
+      "scenario": "g3_high_base",
+      "model_sha256": "bf7d36decb7cba78e47d3f420a4a5b655e43d181feb39716412a56c5f12935b7",
+      "solution_sha256": "9842daf3632280418654c170ae50b911ff106c6d0704cde2bbce88a4a4b94b5f",
+      "status": "candidate",
+      "residual": 3.413878270793621e-16,
+      "riders": 1.3839984628181106
+    },
+    {
+      "scenario": "g3_high_policy",
+      "model_sha256": "d78ce36fc6d69e8640ed9041c33d6323978c05c603f498477c364062b6acc175",
+      "solution_sha256": "7db7a15ae59334f963018451b2f8910094c11f5d2f8c8211fbaf3bc3345809c9",
+      "status": "candidate",
+      "residual": 3.413878270793621e-16,
+      "riders": 1.350437454294193
+    },
+    {
+      "scenario": "g3_low_base",
+      "model_sha256": "da3518b5982d80da494d1a0a6dc41753f433844aef4395e7ce3faa23882b33d3",
+      "solution_sha256": "f23a12663f1bde94a012b6aa0b442ab2d8942fd9b2bad5517c53315ce998a289",
+      "status": "candidate",
+      "residual": 2.886367929366029e-16,
+      "riders": 1.4152498735451755
+    },
+    {
+      "scenario": "g3_low_policy",
+      "model_sha256": "8bc5ea53e7f0b4c2013cbfe81685570332f50e1ce683d9c19fe13218280951b8",
+      "solution_sha256": "ba48b358a615bba416aba1b411c983576ae8de64d78ff46c5e2874641b2d3291",
+      "status": "candidate",
+      "residual": 2.255140518769849e-16,
+      "riders": 1.4015202325673328
+    },
+    {
+      "scenario": "g4_high_base",
+      "model_sha256": "577bfd2f4ffb9f5572f933d2c2df70d5e402c43c22d6a19caacc9594dea8620e",
+      "solution_sha256": "b8a7aa0e3d07a66b61c175fd017888898997369c495ebba6a8cfd5fa93b81ffd",
+      "status": "candidate",
+      "residual": 9.992007221626409e-16,
+      "riders": 0.7598733019032018
+    },
+    {
+      "scenario": "g4_high_policy",
+      "model_sha256": "271835ce6dbb6923cc6cb39c522dcf68a4535f42170265b00865a627020a972e",
+      "solution_sha256": "6dadb3dfc0c176843c5fffe49491ff2a52573d5298cb76fcb87b93b404018ceb",
+      "status": "candidate",
+      "residual": 3.3076055028238023e-16,
+      "riders": 0.7309932579397698
+    },
+    {
+      "scenario": "g4_low_base",
+      "model_sha256": "58268e3553cfeaf660a79cd0be004ba7f81153511edd1c7ce175ebfe4c17dcf5",
+      "solution_sha256": "fd869c5c74d9e637192a20b9bf5f7387da2cb05c4b40121cd5680492c9346ff5",
+      "status": "candidate",
+      "residual": 2.220446049250313e-16,
+      "riders": 0.8117110711880076
+    },
+    {
+      "scenario": "g4_low_policy",
+      "model_sha256": "78b397ab8286019f8d981fadb92f8dea413c391ab91ae004a388d1beee7bb1e9",
+      "solution_sha256": "5e78b0e267cac5564200926a4ea2f8f6b2286f5ca50c8fde6589091e76c17596",
+      "status": "candidate",
+      "residual": 8.394934249435765e-16,
+      "riders": 0.7829105219205958
+    }
+  ]
+}
