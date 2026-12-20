@@ -1,0 +1,202 @@
+{
+  "schema": "econspec.study.collection.v2",
+  "verified_at_utc": "2026-12-20 13:29:39 UTC",
+  "registration_sha256": "78fe2d66ed80a31aa86673f0b1b312a71af0e919fd26041bc6bf7da2b5741b16",
+  "ledger_tip": "9cc440e1b0787973d2f05e7ef868b29b0860b071a59eef176e840b65e1c0fdb5",
+  "scheduled": 2160,
+  "closed": 2160,
+  "pending": 0,
+  "preflight_cap_usd": "3",
+  "preflight_estimate_usd": "0.0011974",
+  "cap_usd": "57",
+  "metered_usd": "6.6032716",
+  "unverified_max_usd": "4.2413916",
+  "held_usd": "0",
+  "breach_usd": "0",
+  "uncommitted_usd": "46.1553368",
+  "unconfirmed": [
+    {
+      "category": "local_transport",
+      "code": "transport",
+      "http": "no_http",
+      "n": 10,
+      "param": "unset",
+      "type": "unset"
+    },
+    {
+      "category": "generic_request_block",
+      "code": "invalid_request_error",
+      "http": 400,
+      "n": 4,
+      "param": "unset",
+      "type": "invalid_request_error"
+    }
+  ],
+  "stops": [
+    {
+      "last_tip": "6c0d9260a77d92afbc127c6ec57b410139bf23f6146fec741d14e82915bb3aaf",
+      "closed": 13,
+      "unverified_usd": "0.4485912",
+      "measured_usd": "0.0346773",
+      "held_usd": "0",
+      "description": "本地传输异常一次，未取得 HTTP 响应，无法判断是否生成。原始失败记录摘要已核对。",
+      "action": "13 份结案归档可重建。无在途请求。按全额预留保留计量缺失，不重发。2、4、8 并发空凭据连通检查均能取得预期的 HTTP 401 后从同一排程续收。"
+    },
+    {
+      "last_tip": "952d124960ceace493b28ce09e575c1fa9760b2f166d4fa06595c1453bcd1a47",
+      "closed": 30,
+      "unverified_usd": "0.6700947",
+      "measured_usd": "0.0909433",
+      "held_usd": "0",
+      "description": "第二笔无 HTTP 响应的本地传输错误，服务端生成状态不明。",
+      "action": "30 份结案原件核验通过，全部预留结算，无重发。将降低并行题块数以减少故障波及，保留当前账本、原排程及全部已结案行。"
+    },
+    {
+      "last_tip": "fabebfd33003a77c1fe2173abed8ddcec538d1ece04fd2f505fc7de8b68db7d0",
+      "closed": 37,
+      "unverified_usd": "0.8923002",
+      "measured_usd": "0.1153003",
+      "held_usd": "0",
+      "description": "第三次传输中断。只读故障分类显示 TLS 握手前连接中断 (SSLEOFError, handshake)，尚未收到 HTTP 响应。",
+      "action": "37 份结案原件复核通过，无在途票据，累计未确认用量的预留上限 0.8923002 美元。保留所有已终结结果，不重发。对新题仅在建立 HTTPS 通道后开始唯一一次 HTTP 发送。"
+    },
+    {
+      "last_tip": "ae15592096dd40a7da62448335722c9b8db4fd7a4fcdb24267b7c60f69e1b57d",
+      "closed": 247,
+      "unverified_usd": "1.5638889",
+      "measured_usd": "0.7952901",
+      "held_usd": "0",
+      "description": "第 247 份结案时停批。出现一笔 HTTP 400 invalid_request_error 的通用请求拦截，具体原因不明。另有一笔无 HTTP 响应的连接异常，诊断阶段为 send。该批此前另有一次 TLS 握手提前关闭，下一次建立连接成功后仅发送一次。",
+      "action": "审阅非成功回执及摘要。原始 247 行复验通过，无未结预留，账本未锁定。两笔均保留不可确认用量并按原上限占用，不重发被拦截内容或其他已启动题，继续原排程中未启动的独立会话。"
+    },
+    {
+      "last_tip": "7364493fad441ad50c080e19cee28fba82c8be6e47cb181246208f9dffa38aa3",
+      "closed": 411,
+      "unverified_usd": "2.0068014",
+      "measured_usd": "1.3248875",
+      "held_usd": "0",
+      "description": "累计 411 个会话结案时停批。两次等待响应头时连接被关闭，均无 HTTP 回执，无法确认服务端是否生成。该段另有四次 TLS 提前关闭和一次建立连接超时，均在发送前。",
+      "action": "全部 411 个原件通过复验，账本无在途预留或超限。两笔故障照原限额占用。两次无凭据连通检查取得预期 HTTP 401 后按相同三题块并行上限续收，未重发。"
+    },
+    {
+      "last_tip": "3569dafb79709f5d7af6fd70e75432519890b8800aa28a53ce736ba0ad93b8f6",
+      "closed": 570,
+      "unverified_usd": "2.2286259",
+      "measured_usd": "1.8011021",
+      "held_usd": "0",
+      "description": "第 570 个会话结案时又出现一笔 HTTP 400 invalid_request_error 的通用请求拦截。服务端未给出具体原因或可确认的用量。",
+      "action": "归档复验覆盖全部 570 行，账本没有待结算预留。沿用原件和未知费用占用，未改写或重发该请求。继续原排程中的其他独立会话。"
+    },
+    {
+      "last_tip": "07653701ab84fd0af61a9280069623c24522f583f5e9659da4a822522655b746",
+      "closed": 622,
+      "unverified_usd": "2.6730879",
+      "measured_usd": "1.9569285",
+      "held_usd": "0",
+      "description": "累计 622 个会话结案时再次停批。新增一笔通用请求拦截（HTTP 400），另有一笔在发送阶段出现连接异常，没有 HTTP 回执。",
+      "action": "逐份只读复验覆盖 622 行，账本没有未结预留或超限。未确认的两笔保留原限额且不重发，不修改题面或工具，继续其余未启动会话。"
+    },
+    {
+      "last_tip": "781bfc2c14431ee2fc1a8da2a6c8f40fb07c29249c573d63c5f1ed9a21a9df08",
+      "closed": 694,
+      "unverified_usd": "3.1224963",
+      "measured_usd": "2.1267359",
+      "held_usd": "0",
+      "description": "累计 694 个会话结案时新增一笔通用请求拦截（HTTP 400），用量无法确认。",
+      "action": "保留这笔原始回执和全部未知费用占用。核对 694 份原件和账本末端，未重发，按原排程续收其他题。"
+    },
+    {
+      "last_tip": "4045b22d45e5891b3c688a566c4fb9e2c9a07b6b53c5f6ca090332480dbb8328",
+      "closed": 921,
+      "unverified_usd": "4.2413916",
+      "measured_usd": "2.7864809",
+      "held_usd": "0",
+      "description": "第 921 个会话结案时，三个在途请求在等待响应头时同时遇到连接关闭，均未获得 HTTP 回执。",
+      "action": "核对 921 份原件，账本无未结预留或超限。三笔未知用量按预留上限保留，不重发。三次不带凭据的连通检查均收到预期 HTTP 401 后从原排程续收。"
+    }
+  ],
+  "connection_setup": [
+    {
+      "after_closed": 37,
+      "failed_handshakes": {
+        "tls_eof-1": 1
+      },
+      "transport": [
+        {
+          "code": "connection",
+          "stage": "send"
+        }
+      ]
+    },
+    {
+      "after_closed": 247,
+      "failed_handshakes": {
+        "tls_eof-1": 4,
+        "timeout-1": 1
+      },
+      "transport": [
+        {
+          "code": "disconnected",
+          "stage": "headers"
+        },
+        {
+          "code": "disconnected",
+          "stage": "headers"
+        }
+      ]
+    },
+    {
+      "after_closed": 411,
+      "failed_handshakes": {
+        "tls_eof-1": 36,
+        "tls_eof-2": 2
+      },
+      "transport": []
+    },
+    {
+      "after_closed": 570,
+      "failed_handshakes": {
+        "tls_eof-1": 6
+      },
+      "transport": [
+        {
+          "code": "connection",
+          "stage": "send"
+        }
+      ]
+    },
+    {
+      "after_closed": 622,
+      "failed_handshakes": {},
+      "transport": []
+    },
+    {
+      "after_closed": 694,
+      "failed_handshakes": {
+        "tls_eof-1": 9
+      },
+      "transport": [
+        {
+          "code": "disconnected",
+          "stage": "headers"
+        },
+        {
+          "code": "disconnected",
+          "stage": "headers"
+        },
+        {
+          "code": "disconnected",
+          "stage": "headers"
+        }
+      ]
+    },
+    {
+      "after_closed": 921,
+      "failed_handshakes": {
+        "tls_eof-1": 7
+      },
+      "transport": []
+    }
+  ],
+  "scope": "只读核验排程、原件和计量账本，保留已结案的失败。结案数不表示成功交付数。美元数为按接口用量和登记费率估算的费用，未知用量按预留上限另列，不代表账户实付。独立归档、盲审、原件复算、锁定和揭盲另行记录。"
+}
