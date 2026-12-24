@@ -1,10 +1,12 @@
 # EconSpec
 
-[中文](README.md) · [Download v3.0.1](https://github.com/Vege114/EconSpec/archive/refs/tags/v3.0.1.zip) · [Model library](docs/catalog.md) · [Research pilot in English](docs/trials-en.md)
+[中文](README.md) · [Download v3.1.0](https://github.com/Vege114/EconSpec/archive/refs/tags/v3.1.0.zip) · [Model library](docs/catalog.md) · [Research pilot in English](docs/trials-en.md)
 
 **I started EconSpec so researchers could ask an economic question and have AI build a general equilibrium model to explore it.** Given the objectives and constraints of households and firms, EconSpec can already derive equilibrium conditions, solve the model and save the assumptions and results so others can reproduce the analysis.
 
 ## Start with a question
+
+For a comparison across scenarios, run `python3 -m econspec delivery example` to print a working Python program. [Multi-scenario delivery](docs/delivery/README.md) links reported numbers to solver outputs, replays each scenario and keeps independent review separate. The first-turn instructions and sample question are in Chinese.
 
 Run `python3 -m econspec ask "Who gains if the pension contribution rate rises from 10% to 15%?" > draft.json`. Review the rates, timing, financing and welfare measure. Use `python3 -m econspec ask --draft draft.json --confirm --output output/pension` to save a [cohort report](docs/ask.md). The local parser handles a limited set of questions. See also the [task automation experiment](docs/automation.md).
 
@@ -24,7 +26,7 @@ The [finite-horizon language](docs/dynamic.md) expands decisions on observed his
 
 ## Try an experiment
 
-**To read a finished report**, unzip the [source archive](https://github.com/Vege114/EconSpec/archive/refs/tags/v3.0.1.zip) and open `docs/evidence/v2.0/knowledge_growth/index.html` in your browser. The two CSV files next to it contain the time series and comparisons. This works offline without Python.
+**To read a finished report**, unzip the [source archive](https://github.com/Vege114/EconSpec/archive/refs/tags/v3.1.0.zip) and open `docs/evidence/v2.0/knowledge_growth/index.html` in your browser. The two CSV files next to it contain the time series and comparisons. This works offline without Python.
 
 **To change the assumptions**, use Python 3.11 or later. Open a terminal in the folder that contains `pyproject.toml`. On Windows, replace `python3` with `py -3`. The core lab runs from source using the Python standard library.
 

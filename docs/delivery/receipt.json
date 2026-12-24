@@ -1,0 +1,11 @@
+{
+  "values": {
+    "base_labor": 3,
+    "base_payroll": 6,
+    "base_profit": 7.8564064605510175,
+    "alt_labor": 1,
+    "alt_payroll": 4,
+    "alt_profit": 4
+  },
+  "claims": [true, false]
+}

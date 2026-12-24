@@ -5,7 +5,7 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
-from . import __version__, catalog, study_cli
+from . import __version__, catalog, delivery_cli, study_cli
 from .analyses import ANALYSES, BY_COMMAND
 from .api import call_tool, example_model, tool_definitions
 from .experiments import CONDITIONS, EFFECTS
@@ -36,6 +36,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=__version__)
     commands = parser.add_subparsers(dest="command", required=True)
     study_cli.register(commands)
+    delivery_cli.register(commands)
     commands.add_parser("demo", help="Run the two-household redistribution experiment.")
     lab = commands.add_parser("serve", help="Start the local interactive lab on 127.0.0.1.")
     from .server import PAGES
@@ -270,6 +271,8 @@ def _execute(args: argparse.Namespace) -> dict | list | str | None:
     cmd = args.command
     if cmd == "study":
         return study_cli.run(args)
+    if cmd == "delivery":
+        return delivery_cli.run(args, _read)
     if cmd == "demo":
         return _demo()
     if cmd == "serve":
@@ -509,12 +512,21 @@ def main() -> None:
     # even when the shell uses a legacy code page for pipes.
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure") and not stream.isatty():
-            stream.reconfigure(encoding="utf-8")
+            stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     args = _parser().parse_args()
     try:
         result = _execute(args)
         if result is not None:
-            print(result if isinstance(result, str) else encode_json(result, pretty=True))
+            if isinstance(result, str):
+                print(result)
+            elif isinstance(result, dict) and "record" in result and "sources" in result:
+                # Redirected deliveries must fit through the same CLI's JSON reader.
+                text = encode_json(result)
+                if len(text.encode("utf-8", errors="backslashreplace")) + 2 > MAX_INPUT:
+                    raise SpecError("delivery_too_large", "record", "Split into smaller studies.")
+                print(text)
+            else:
+                print(encode_json(result, pretty=True))
     except (SpecError, OSError) as exc:
         error = (
             exc.to_dict()

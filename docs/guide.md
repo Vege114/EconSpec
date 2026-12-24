@@ -1,5 +1,7 @@
 # EconSpec 使用手册
 
+交给 AI 比较多种情景时，用 [`delivery` 生成首轮说明](delivery/README.md)，再逐情景核对记录、输出字段和判断。独立验算与使用替代求解器分别审阅。
+
 [提问建模](ask.md)从原问题生成草案。调用 `ask` 只传 `question`，先核对假设和示例值。研究者确认后，用 `export_ask` 保存原问题和包含 `model`、`assumptions`、`confirmed` 的 `review`。
 
 想自建模型，可比较[静态最优性](optimality.md)、[跨期声明](dynamic.md)和[动态命题](dynamic-claims.md)。[冻结引擎后的储蓄实验](evidence/v2.4/orchard/report.md)提供一份从问题到回代的样例。

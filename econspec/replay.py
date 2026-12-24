@@ -414,6 +414,10 @@ def _recompute(record: dict) -> tuple[dict, dict]:
 
 def replay(record: dict) -> dict:
     """Recompute economics and certificates. Matching records do not establish authorship."""
+    if isinstance(record, dict) and "record" in record and "tool" not in record:
+        from .delivery import verify_delivery
+
+        return verify_delivery(record)
     return _recompute(record)[0]
 
 

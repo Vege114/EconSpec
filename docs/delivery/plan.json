@@ -1,0 +1,25 @@
+{
+  "models": {
+    "base": {
+      "kind": "optimization.separable",
+      "variables": [{"id": "labor", "start": 1, "lower": 0, "upper": 3}],
+      "objective": {"labor": {"sqrt": 8, "linear": -2}},
+      "constraints": []
+    },
+    "alt": {
+      "kind": "optimization.separable",
+      "variables": [{"id": "labor", "start": 1, "lower": 0, "upper": 3}],
+      "objective": {"labor": {"sqrt": 8, "linear": -4}},
+      "constraints": []
+    }
+  },
+  "sources": {
+    "base_labor": "base.solution.candidate.values.labor",
+    "base_payroll": {"op": "mul", "args": [2, "base.solution.candidate.values.labor"]},
+    "base_profit": "base.solution.checks.objective",
+    "alt_labor": "alt.solution.candidate.values.labor",
+    "alt_payroll": {"op": "mul", "args": [4, "alt.solution.candidate.values.labor"]},
+    "alt_profit": "alt.solution.checks.objective"
+  },
+  "claims": [true, false]
+}

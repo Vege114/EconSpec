@@ -28,6 +28,8 @@ codex mcp add econspec -- "$PWD/.venv/bin/econspec-mcp"
 
 ## 建模试验
 
+新任务可先调用 `delivery_instructions`，传入 `arm` 和含 `prompt`、`fields`、`claims` 的 `task`。把[示例计划](delivery/plan.json)直接作为 `build_delivery` 的入参即可保存两份记录。将其返回对象作为 `verify_delivery` 的 `delivery`，另传公开题面 `task` 和首交数字与判断 `expected` 做核对。[审阅者判断](delivery/README.md)由外部单独提供，模型不能通过 MCP 给自己签发通过结果。
+
 `trial_brief` 取六道公开题，`score_trial` 接收 `{"submission": 答案对象}`，只核对数值和判断，不认证实现方式。`run_trials` 从封存提交重新计算三条路径的成绩。分数与历史语义审阅、计时的区别见[盲测报告](trials.md)。三个接口都不执行用户程序。
 
 ## 创新算力补贴研究

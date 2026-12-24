@@ -43,6 +43,27 @@ class OptionalDependencyTests(unittest.TestCase):
 
 @unittest.skipUnless(HAS_MCP, "Install .[mcp] to run the stdio integration tests.")
 class StdioTests(unittest.IsolatedAsyncioTestCase):
+    async def test_multi_scenario_delivery(self):
+        def sample(name):
+            return json.loads((ROOT / "docs/delivery" / f"{name}.json").read_bytes())
+
+        async with asyncio.timeout(30), Client(SERVER) as client:
+            task = sample("task")
+            guide = await client.call_tool("delivery_instructions", {"task": task})
+            self.assertIn(task["prompt"], guide.structured_content["instructions"])
+            result = await client.call_tool("build_delivery", sample("plan"))
+            check = await client.call_tool(
+                "verify_delivery",
+                {
+                    "delivery": result.structured_content,
+                    "task": task,
+                    "expected": sample("receipt"),
+                },
+            )
+            self.assertFalse(check.is_error)
+            self.assertTrue(check.structured_content["receipt_checked"])
+            self.assertEqual(set(check.structured_content["records"]), {"base", "alt"})
+
     async def test_reviewed_ask_round_trip(self):
         async with asyncio.timeout(45), Client(SERVER) as client:
             question = "养老金缴费率从 10% 提高到 15%，哪一代受益？"

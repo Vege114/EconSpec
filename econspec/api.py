@@ -275,6 +275,32 @@ _TOOLS = {
         "Return a portable run_model record with inputs, equations, solution and checks.",
         {"model": _SUPPORTED_MODEL},
     ),
+    "delivery_instructions": (
+        "Start here for multi-scenario answers. Get a worked Python example and review rules.",
+        {"arm": {"type": "string", "enum": ["B", "C"]}, "task": {"type": "object"}},
+    ),
+    "build_delivery": (
+        (
+            "Solve named models together. Bind each output field to a path such as "
+            "base.solution.candidate.values.x or a JSON calculation over paths."
+        ),
+        {
+            "models": {"type": "object", "additionalProperties": {"type": "object"}},
+            "sources": {"type": "object"},
+            "claims": {"type": "array", "items": {"type": ["boolean", "null"]}},
+        },
+    ),
+    "verify_delivery": (
+        (
+            "Replay every scenario, recompute derived fields and optionally compare values "
+            "and claims with a separate receipt. Does not certify economic reasoning."
+        ),
+        {
+            "delivery": {"type": "object"},
+            "expected": {"type": "object"},
+            "task": {"type": "object"},
+        },
+    ),
     "replay_experiment": (
         "Recompute a saved experiment and report the first mismatch.",
         {"record": {"type": "object"}},
@@ -455,6 +481,9 @@ _TOOLS = {
 
 
 _OPTIONAL = {
+    "delivery_instructions": ("arm", "task"),
+    "build_delivery": ("claims",),
+    "verify_delivery": ("expected", "task"),
     "ask": ("review",),
     "search_library": tuple(catalog.SCHEMA["properties"]),
     "check_certificate": ("transfer",),
@@ -507,6 +536,22 @@ def call_tool(name: str, arguments: dict) -> dict:
         raise SpecError("unknown_tool", "name", "Select a tool from tool_definitions().")
     optional = _OPTIONAL.get(name, ())
     fields(arguments, "arguments", tuple(k for k in _TOOLS[name][1] if k not in optional), optional)
+    if name in ("delivery_instructions", "verify_delivery") and arguments.get("task", {}) is None:
+        raise SpecError("expected_object", "task", "Provide a question object.")
+    if name == "delivery_instructions":
+        from .delivery_prompt import instructions
+
+        return {"instructions": instructions(**arguments)}
+    if name in ("build_delivery", "verify_delivery"):
+        from .delivery import build_delivery, verify_delivery
+
+        if name == "build_delivery":
+            if "claims" in arguments and arguments["claims"] is None:
+                raise SpecError("invalid_claims", "claims", "Supply a list of judgments.")
+            return build_delivery(**arguments)
+        if "expected" in arguments and arguments["expected"] is None:
+            raise SpecError("expected_object", "expected", "Provide the original receipt.")
+        return verify_delivery(**arguments)
     if name in ("ask", "export_ask"):
         if "review" not in arguments:
             return ask.draft(arguments["question"])

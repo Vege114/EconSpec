@@ -1,0 +1,5 @@
+{
+  "prompt": "一家企业选择劳动量 L，产出为 8√L，产品单价为 1，0 ≤ L ≤ 3。工资从 2 升至 4。求两种情景下利润最大化的劳动量、工资总额和利润。",
+  "fields": ["base_labor", "base_payroll", "base_profit", "alt_labor", "alt_payroll", "alt_profit"],
+  "claims": ["工资提高后，劳动量下降。", "工资提高后，工资总额上升。"]
+}

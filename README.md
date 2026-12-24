@@ -1,10 +1,12 @@
 # EconSpec
 
-[下载 v3.0.1](https://github.com/Vege114/EconSpec/archive/refs/tags/v3.0.1.zip) · [English](README.en.md) · [使用手册](docs/guide.md) · [更新记录](CHANGELOG.md)
+[下载 v3.1.0](https://github.com/Vege114/EconSpec/archive/refs/tags/v3.1.0.zip) · [English](README.en.md) · [使用手册](docs/guide.md) · [更新记录](CHANGELOG.md)
 
 **EconSpec 的初衷，是让研究者只需提出一个经济学问题，就能借助 AI 自动建立一般均衡模型。** 目前，EconSpec 已能从家庭和企业的目标与约束出发，自动推导均衡条件、求解模型，并保存模型设定和结果，供他人独立复算。
 
 ## 从一句话起草模型
+
+用 AI 比较两种情景时，先运行 `python3 -m econspec delivery prompt --task docs/delivery/task.json`。首轮说明包含可运行的求解示例。[多情景交付](docs/delivery/README.md)把每个数字追溯到对应的引擎解，支持逐条复算和单独审阅。
 
 运行 `python3 -m econspec serve --open --page ask`，输入“养老金缴费率从 10% 提高到 15%，哪一代受益？”核对四项假设后，可以改动参数、比较各代福利、导出复算记录。[命令行与网页说明](docs/ask.md) · [离线报告](docs/evidence/v2.1/pension/) · [算力扩容对劳动份额的影响](docs/automation.md)
 
@@ -26,7 +28,7 @@
 
 如果政府今天宣布三期后开始补贴研发，今天的研发投入就会改变吗？补贴退出后，影响能持续多久？
 
-[下载并解压项目](https://github.com/Vege114/EconSpec/archive/refs/tags/v3.0.1.zip)，打开 `docs → evidence → v2.0 → knowledge_growth` 文件夹，双击 **`index.html`**。这份报告可以离线阅读，无需安装任何软件包。旁边的 `paths.csv` 是逐期数据，`comparison.csv` 汇总了六种情景。
+[下载并解压项目](https://github.com/Vege114/EconSpec/archive/refs/tags/v3.1.0.zip)，打开 `docs → evidence → v2.0 → knowledge_growth` 文件夹，双击 **`index.html`**。这份报告可以离线阅读，无需安装任何软件包。旁边的 `paths.csv` 是逐期数据，`comparison.csv` 汇总了六种情景。
 
 这个例子里，政府从第 3 期到第 6 期补贴研发算力支出的 25%，每期向家庭征收定额税来支付补贴。所有人从第 0 期就知道这项安排。
 
