@@ -1,0 +1,60 @@
+{
+  "engine": "b86f359c7fe3e120815cdbc52bd10ce1446870d704492a39dfd34c52e0ced8e1",
+  "version": "3.3.0",
+  "example_sha256": "05786b6a4b8599c5d5bcc34138fc53f0e192401476e3b2b39708fd18d1dcdbc4",
+  "scope": "post_study_only",
+  "checks": {
+    "c14": {
+      "id": "H3fd1ab7ac2c654cb",
+      "max_residual": 3.552713678800501e-15,
+      "numeric_fields": 12,
+      "theorem": "EconSpec.Production.certify",
+      "scenarios": {
+        "base_r0": {
+          "status": "checked",
+          "request_sha256": "51d843c754e032f80c54db8873d6cbc260d04e0d57876ea3b253af2f7819c7ba",
+          "source_sha256": "3ff3be526ea3650d2b7d5153bfc57bd62f6e28fb487abfa2e978b0c2dd085901",
+          "library_source_sha256": "7a48785b70194c3b7cc00d97e89c9d7eb7aa9b9d144070da56e66e51d57da9d3"
+        },
+        "base_r1": {
+          "status": "checked",
+          "request_sha256": "9bbf83301cd1bd923695c6b3bf420f789074f3eb5d916536f4bd9e863e0e006b",
+          "source_sha256": "ea956e4d96a61412196d2df541c8b750cdf81ccb0fed285485a7ca5a21084d16",
+          "library_source_sha256": "7a48785b70194c3b7cc00d97e89c9d7eb7aa9b9d144070da56e66e51d57da9d3"
+        },
+        "alt_r0": {
+          "status": "checked",
+          "request_sha256": "51d843c754e032f80c54db8873d6cbc260d04e0d57876ea3b253af2f7819c7ba",
+          "source_sha256": "3ff3be526ea3650d2b7d5153bfc57bd62f6e28fb487abfa2e978b0c2dd085901",
+          "library_source_sha256": "7a48785b70194c3b7cc00d97e89c9d7eb7aa9b9d144070da56e66e51d57da9d3"
+        },
+        "alt_r1": {
+          "status": "checked",
+          "request_sha256": "9bbf83301cd1bd923695c6b3bf420f789074f3eb5d916536f4bd9e863e0e006b",
+          "source_sha256": "ea956e4d96a61412196d2df541c8b750cdf81ccb0fed285485a7ca5a21084d16",
+          "library_source_sha256": "7a48785b70194c3b7cc00d97e89c9d7eb7aa9b9d144070da56e66e51d57da9d3"
+        }
+      }
+    },
+    "c15": {
+      "id": "Ha6b96ec88251b26d",
+      "max_residual": 3.552713678800501e-15,
+      "numeric_fields": 10,
+      "theorem": "EconSpec.certify",
+      "scenarios": {
+        "base": {
+          "status": "checked",
+          "request_sha256": "a5182448956f611f085c60df1a0078863a2fea856ea2d62ac8a2ee6faeb5e3bf",
+          "source_sha256": "6050e9377cb816320001bdc51677e8b7a824bb17883ebb6b0987d2ccc8681499",
+          "library_source_sha256": "e0809faf60bb79a2e1b45c4584fc814a347884dcd4adb0655ad2c01ba1dc43b8"
+        },
+        "alt": {
+          "status": "checked",
+          "request_sha256": "26d7fdb37320d24045d4e126cb042db904b4d90a152232bc261a3953350fd1f1",
+          "source_sha256": "c44aec7626d82af09bbd703aa74e8519aceaae2e6c39bf2a97fe58cfe966db14",
+          "library_source_sha256": "e0809faf60bb79a2e1b45c4584fc814a347884dcd4adb0655ad2c01ba1dc43b8"
+        }
+      }
+    }
+  }
+}

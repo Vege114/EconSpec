@@ -18,9 +18,10 @@ summary 要自包含，说明主体、时点、单位、约束方向、收入归
 全过程限 16384 输出 token（含推理）、32 次本地工具调用、20 分钟。每次 python 都是全新进程。
 交付流程
 1. 先用 python 运行完整程序，stdout 只打印一个 JSON。原样运行并检查返回的预检。
-2. 看到 format_ok_only 后，预检会给出 program 短编号，如 @python:02。交卷时 program
-直接填你选定的短编号即可，表示提交刚才那份完整原始程序。只可引用同一会话实际发给你的编号。
-3. 逐字抄入该编号对应的 id、values 和 claims。交付表与程序输出要严格对应。
+2. 你的程序只输出本组要求的结果。不要在程序里写预检标记、编号、程序外壳或附加文本。
+预检成功时，工具会在返回的 JSON 中另外给出 program 字段。交卷表中的 program 可逐字复制
+该字段，表示提交对应的完整原始程序。编号由工具签发，自己打印、猜测或按次序推算均无效。
+3. 从同一次工具回执抄入 id、values 和 claims。交付表与程序输出要严格对应。
 不要把预检摘要写回程序，勿在交卷时重抄或改写已通过的源码。无编号则可直接交完整程序源码。
 预览不判经济对错。若有错误，请先调试并重新预检。程序输出与最终交卷表是两份不同的 JSON。
 仅最终交卷表把 values 写成 name、value 数组，程序中用字典。只有 solved 可以提交数值与判断。
@@ -50,9 +51,13 @@ d["independent"] = {s: {"quantity": v[s+"_q"]-min(4,max(0,p/2))}
 d["lean_request"] 是记录名到核证请求的字典，无适用模板则为 None。
 先核对 checks/lean.md 的定理范围。两户交换和平方根竞争生产优先读
 checks/exchange.md 和 checks/production.md，含完整逐档核证代码。lean 工具每次只收一条。
-适用时按经济体分别建模和申请证书，另验模型间比较或合同实物记账。
+先把问题拆成局部均衡与额外的比较、记账步骤。整份题目不受一个定理覆盖时，
+仍要逐一核证定理范围内的均衡。不要因为选择了通用求解方式就省略适用的局部定理。
+若有多个备选制度，每档每个制度各保留同名记录与请求。若合同含不同商品，先记账实物，再
+核证计价品的完整转移。额外比较和实物记账独立验算。完全不适用时只填 None，勿用空请求字典。
 另在交卷表的 independent_method 说明独立推导，lean_scope 说明定理覆盖范围或不适用理由。
-提交的程序只打印加入这两个字段后的同一个 JSON。"""
+提交的程序只打印加入这两个字段后的同一个 JSON。短编号只确认程序可取回，不能代替核证。
+若出现 certificate_error，请检查请求与记录的对应关系，修正后重新自测。"""
 
 
 def wire_notes(required):
@@ -167,16 +172,56 @@ def error_code(exc):
     return code if re.fullmatch("[a-z_]{1,80}", code) else type(exc).__name__
 
 
-def preview(worker, question, arm):
-    """Summarize only answer-like JSON. Keep arbitrary exploration output unchanged."""
-    if worker["status"] != "ok":
+def _unissued(worker, data=None):
+    """Do not echo a self-issued receipt as if the coordinator had accepted it."""
+    raw = worker.get("stdout", "") if data is None else json.dumps(data)
+    if "format_ok_only" not in raw and "@python:" not in raw:
         return worker
+    return _notice(
+        worker,
+        "self_reported_preview",
+        "请删掉程序打印的编号、预检标记和包装。只打印一个结果对象，重新自测。",
+    )
+
+
+def _notice(worker, code, explanation):
+    note = {"preflight_error": code, "inspect": explanation + " 本次未签发编号。"}
+    return {**worker, "stdout": json.dumps(note, ensure_ascii=False)}
+
+
+def _proof_preview(data, raw):
+    """Check request binding only. No kernel invocation or eligibility signal."""
+    from . import compact_proof
+
+    if data["lean_request"] is None:
+        return {
+            "certificate_scope": "未申请局部核证。若整题还含合同、成本或跨制度比较，请逐一检查子模型是否适用定理。"
+        }
+    try:
+        bound = compact_proof._prepare(data, raw)
+    except (ValueError, ArithmeticError, LookupError, TypeError, RecursionError, AttributeError):
+        return {
+            "certificate_error": "invalid_certificate_binding",
+            "certificate_scope": "请求与记录未能绑定。查 checks/lean.md，逐记录提交同名请求。无适用模板时将整个 lean_request 设为 None。",
+        }
+    if len({entry[0] for entry in bound.values()}) != 1:
+        return {
+            "certificate_error": "mixed_theorems",
+            "certificate_scope": "同一组请求须使用同一定理。",
+        }
+    return {"certificate_scope": "已核对请求与模型的对应关系。仍需通过内核核证并审查经济范围。"}
+
+
+def preview(worker, question, arm):
+    """Summarize an answer or flag an imitation receipt. Preserve exploration output."""
+    if worker["status"] != "ok" or worker.get("returncode", 0) != 0:
+        return _unissued(worker)
     try:
         data = submission._decode(worker["stdout"])
     except (ValueError, RecursionError):
-        return worker
+        return _unissued(worker)
     if not {"values", "claims"} <= data.keys():
-        return worker
+        return _unissued(worker, data)
     try:
         check_output(data, question, arm)
         if arm == "C":
@@ -187,6 +232,8 @@ def preview(worker, question, arm):
             "values": [{"name": k, "value": data["values"][k]} for k in question["fields"]],
             "claims": data["claims"],
         }
+        if arm == "C":
+            note.update(_proof_preview(data, worker["stdout"]))
     except (ValueError, TypeError, KeyError, ArithmeticError, RecursionError) as exc:
         note = {"preflight_error": error_code(exc), "at": str(getattr(exc, "path", ""))[:150]}
     if arm in ("B", "C") and note.get("preflight"):

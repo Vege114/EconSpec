@@ -62,7 +62,7 @@ def instructions(arm: str = "B", *, task: dict | None = None) -> str:
     scope = (
         "B 组可自行验算，交卷时保留引擎结果。"
         if arm == "B"
-        else "C 组还须另附独立核验，按任务要求提供适用的 Lean 证书及范围。"
+        else "C 组还须另附独立核验，按任务要求提供适用的 Lean 证书及范围。即使整题含有额外步骤，也要分别核对各子模型可证明的部分。"
     )
     text = f"""在离线 Python 中导入 econspec.delivery，使用内置引擎建模求解。
 {scope}交卷前允许独立试算、交叉核验。若发现差异，检查设定并说明原因。
@@ -79,9 +79,11 @@ sources 的键与题目字段一致。路径以情景名开头，后接该记录
 比较 gt、ge、lt、le 给出数值 1 或 0。多方案可用 base_old、base_new 等名分组。
 不要用零乘路径、同项相减等拼接常数。外生价格可用相应经济方程和模型解推导。
 先写出原始预算和实物平衡。区分放贷和还款、税前和税后、每人和总量。
+核对按单位收取的费用是否乘上对应数量，保留成本系数和结算时点。
 价格接受者在决策时固定价格，之后才用市场出清确定价格。求博弈最优反应时固定对手。
 economy.system 在对私人决策求偏导时固定公共变量，自身税费、需求等随选择变化的关系
-要放进目标或私人约束。optimization.separable 的 quadratic 按平方项本身的系数填写。
+要放进目标或私人约束。可以在求解前调用 econspec.delivery_diagnostics.warnings(models)
+检查遗漏的私人关系。optimization.separable 的 quadratic 按平方项本身的系数填写。
 若为求解略去常数项，报告总收入、总利润或效用水平时要还原。用原始条件复核两档和角点。
 路径指向的分数字符串会自动转换为数值，无需自行调用 float。
 保留 build_delivery 生成的 values，按题面顺序从结果计算 claims。

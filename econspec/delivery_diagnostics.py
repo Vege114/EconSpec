@@ -64,6 +64,89 @@ def _agent_notes(model, agent, public):
             )
 
 
+def _slope(expr, name, params):
+    """Check structural dependence. A zero derivative at one start is not enough."""
+    if name not in expr.names():
+        return None
+
+    def substitute(node):
+        if node.op == "var" and node.atom in params:
+            return algebra.number(params[node.atom])
+        return algebra.Expression(node.op, tuple(map(substitute, node.args)), node.atom)
+
+    # At a zero tax rate, for example, tax * sqrt(x) is constant for all x.
+    if expr.names() & params.keys():
+        expr = substitute(expr)
+    derivative = expr.derivative(name, params)
+    if derivative.names() <= params.keys():
+        try:
+            if derivative.evaluate(params)[0] == 0:
+                return None
+        except (ArithmeticError, ValueError):
+            return None
+    return derivative
+
+
+def _free_controls(agent):
+    controls = set(agent.controls)
+    restrictions = [(row, row.slack.names() & controls) for row in agent.constraints]
+    if sum(not row.inequality for row in agent.constraints) >= len(controls):
+        return set()
+    # Remove pinned choices before looking for any public channel.
+    while True:
+        pinned = {
+            x
+            for x in controls
+            if _possibly_fixed({x}, [row for row, used in restrictions if used & controls == {x}])
+        }
+        if not pinned:
+            return controls
+        controls -= pinned
+
+
+def _indirect_notes(model, agent):
+    """Look only for explicit, one-step definitions returning to the same agent."""
+    controls = set(agent.controls)
+    free = _free_controls(agent)
+    if not free or not (agent.objective.names() & controls):
+        return
+    private = [("objective", agent.objective)]
+    private.extend((f"constraints.{c.id.rsplit('.', 1)[-1]}", c.slack) for c in agent.constraints)
+    # Exclude other agents' decisions and shared prices, payments or aggregates.
+    all_controls = {x for other in model.agents for x in other.controls}
+    excluded = all_controls.copy()
+    for other in model.agents:
+        if other is not agent:
+            excluded.update(other.objective.names())
+            for row in other.constraints:
+                excluded.update(row.slack.names())
+    candidates = (model.initial.keys() - excluded) & set().union(*(e.names() for _, e in private))
+    for row in model.equations:
+        if row.check_only:
+            continue
+        for lhs, rhs in ((row.left, row.right), (row.right, row.left)):
+            if lhs.op != "var" or lhs.atom not in candidates:
+                continue
+            target = lhs.atom
+            inputs = rhs.names()
+            if target in inputs or inputs & (all_controls - controls):
+                continue
+            used = [x for x in sorted(free & inputs) if _slope(rhs, x, model.parameters)]
+            if not used:
+                continue
+            for location, expr in private:
+                slope = _slope(expr, target, model.parameters)
+                # Prices multiplying a choice are commonly taken as given.
+                if slope is None or slope.names() & controls:
+                    continue
+                yield (
+                    f"{location} 使用 {target}。公共方程 {row.id} 中 {target} 随 {'、'.join(used)} "
+                    f"变化，私人求导时固定 {target}。若主体预见变化，请代入定义，或将 {target} "
+                    "加入 controls 并把定义移入 constraints。给定的价格或返还可保留。"
+                )
+                break
+
+
 def warnings(models: dict) -> list[str]:
     """Inspect named models without solving, changing, or grading a submission.
 
@@ -86,6 +169,7 @@ def warnings(models: dict) -> list[str]:
             if not e.check_only
         ]
         for agent in model.agents:
-            for note in _agent_notes(model, agent, public):
+            notes_for_agent = list(_agent_notes(model, agent, public))
+            for note in notes_for_agent or _indirect_notes(model, agent):
                 notes.append(f"{name}/{agent.id} 的 {note}")
     return notes

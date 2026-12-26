@@ -1,10 +1,10 @@
 # EconSpec
 
-[下载 v3.3.1](https://github.com/Vege114/EconSpec/archive/refs/tags/v3.3.1.zip) · [English](README.en.md) · [使用手册](docs/guide.md) · [更新记录](CHANGELOG.md)
+[下载 v3.3.2](https://github.com/Vege114/EconSpec/archive/refs/tags/v3.3.2.zip) · [English](README.en.md) · [使用手册](docs/guide.md) · [更新记录](CHANGELOG.md)
 
 **EconSpec 的初衷，是让研究者只需提出一个经济学问题，就能借助 AI 自动建立一般均衡模型。** 目前，EconSpec 已能从家庭和企业的目标与约束出发，自动推导均衡条件、求解模型，并保存模型设定和结果，供他人独立复算。
 
-[配对试验结果](docs/evidence/compact/README.md) · [按题查看](docs/evidence/compact/reader.html) · [开发轮结果](docs/evidence/compact/development.md) · [私人决策检查](docs/delivery/diagnostics.md) · [通用建模示例](docs/delivery/modeling.md) · [多方案比较与取数检查](docs/delivery/sources.md) · [小规模配对试验](docs/compact-protocol.md)
+[交卷与核证诊断](docs/evidence/compact/diagnosis/README.md) · [配对试验结果](docs/evidence/compact/README.md) · [按题查看](docs/evidence/compact/reader.html) · [开发轮结果](docs/evidence/compact/development.md) · [私人决策检查](docs/delivery/diagnostics.md) · [通用建模示例](docs/delivery/modeling.md) · [多方案比较与取数检查](docs/delivery/sources.md) · [小规模配对试验](docs/compact-protocol.md)
 
 ## 从一句话起草模型
 
@@ -30,7 +30,7 @@
 
 如果政府今天宣布三期后开始补贴研发，今天的研发投入就会改变吗？补贴退出后，影响能持续多久？
 
-[下载并解压项目](https://github.com/Vege114/EconSpec/archive/refs/tags/v3.3.1.zip)，打开 `docs → evidence → v2.0 → knowledge_growth` 文件夹，双击 **`index.html`**。这份报告可以离线阅读，无需安装任何软件包。旁边的 `paths.csv` 是逐期数据，`comparison.csv` 汇总了六种情景。
+[下载并解压项目](https://github.com/Vege114/EconSpec/archive/refs/tags/v3.3.2.zip)，打开 `docs → evidence → v2.0 → knowledge_growth` 文件夹，双击 **`index.html`**。这份报告可以离线阅读，无需安装任何软件包。旁边的 `paths.csv` 是逐期数据，`comparison.csv` 汇总了六种情景。
 
 这个例子里，政府从第 3 期到第 6 期补贴研发算力支出的 25%，每期向家庭征收定额税来支付补贴。所有人从第 0 期就知道这项安排。
 

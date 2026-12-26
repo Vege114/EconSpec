@@ -8,6 +8,7 @@ import json
 import re
 
 from . import compact_session as session
+from . import trial_session
 from . import trial_transport as wire
 
 _PATTERN = re.compile(r"@python:(0[1-9]|[12][0-9]|3[0-2])")
@@ -20,9 +21,18 @@ def offer(worker, question, arm, number):
         return response
     note = json.loads(response["stdout"])
     if note.get("preflight") == "format_ok_only":
+        if type(number) is not int or not 1 <= number <= 32:
+            raise ValueError("invalid_attachment_number")
         note["program"] = f"@python:{number:02}"
         note["usage"] = "把 program 的短编号原样填入交卷表，按本次输出填写 values、claims。"
-        return {**response, "stdout": json.dumps(note, ensure_ascii=False, allow_nan=False)}
+        outgoing = json.dumps(note, ensure_ascii=False, allow_nan=False)
+        if len(outgoing) > trial_session.PAGE or len(worker.get("stderr", "")) > 600:
+            return session._notice(
+                worker,
+                "preview_too_long",
+                "预检回执将被截断。请精简输出、去掉额外日志或直接交完整程序。",
+            )
+        return {**response, "stdout": outgoing}
     return response
 
 

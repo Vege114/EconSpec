@@ -1,5 +1,10 @@
 # 版本记录
 
+## v3.3.2
+
+- [预检提示与核证诊断](docs/evidence/compact/diagnosis/README.md)区分协调方签发的编号与程序打印的标记。处理回执截断、检查证书请求绑定并单独说明核证范围。两道已公开试题的事后示例均通过局部证明检查，不改动 v3.3.0 的实验成绩。
+- [私人决策检查](docs/delivery/diagnostics.md)追踪一条显式公共定义对效用或私人预算的影响，提醒遗漏的未来回报和按决策量征收的费用。
+
 ## v3.3.1
 
 - 发布[缩小配对试验](docs/evidence/compact/README.md)。保留 v3.3.0 的全部 288 个留出会话，分开列出 96 个开发会话。提供[逐题查看页](docs/evidence/compact/reader.html)、三次重放的指纹、匿名评语、裁决和同题历史对照。

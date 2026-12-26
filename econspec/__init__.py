@@ -10,7 +10,7 @@ from .replay import replay
 from .replication import reproduce
 from .solver import Solution, compile_model, solve_equilibrium, verify_equilibrium
 
-__version__ = "3.3.1"
+__version__ = "3.3.2"
 __all__ = [
     "Agent",
     "DataComputeParameters",
