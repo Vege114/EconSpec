@@ -1,5 +1,11 @@
 # 版本记录
 
+## v3.2.0
+
+- [来源检查](docs/delivery/sources.md)拒绝用零系数和可消去项伪装的常数，允许同一情景下比较多个方案。增加四种比较运算，保留原始计算顺序。
+- [建模示例](docs/delivery/modeling.md)覆盖价格接受、市场出清、跨期预算、投入产出与博弈。交付预检只回显答卷自身的数值与判断。核验组可提交[独立残差和逐记录的证书申请](docs/delivery/verification.md)。
+- 固定[缩小试验的抽样与排程](docs/compact-design.md)和[判分办法](docs/compact-protocol.md)。96 个开发会话与 288 个留出会话按题隔离，保留原试验的公开题面与历史判分。
+
 ## v3.1.0
 
 - [多情景交付](docs/delivery/README.md)支持 Python、命令行和 MCP。首轮说明含可运行的两情景建模、取数与预检示例。

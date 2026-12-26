@@ -11,6 +11,7 @@ import operator
 import re
 from decimal import Decimal
 
+from . import delivery_sources
 from .model import SpecError, fields, identifier, rational
 
 MAX_FIELDS = 256
@@ -39,7 +40,7 @@ def _number(value, path):
         raise SpecError("invalid_number", path, "Value outside floating-point range.") from exc
 
 
-def _reference(records, ref, path, used):
+def _reference(records, ref, path):
     if len(ref) > MAX_PATH:
         raise SpecError("invalid_source", path, f"Limit result paths to {MAX_PATH} characters.")
     ref = _BRACKET.sub(r".\1", ref)
@@ -52,7 +53,10 @@ def _reference(records, ref, path, used):
     if record.get("tool") == "run_model" and parts[0] != "solution":
         raise SpecError("invalid_source", path, "Select a run_model output under solution.")
     relative = parts[1:] if record.get("tool") == "run_model" else parts
-    if relative and relative[0] in ("start", "solver", "iterations", "initial_guess"):
+    if relative and (
+        relative[0] in ("start", "solver", "iterations", "initial_guess", "tolerance")
+        or relative[:2] == ["checks", "tolerance"]
+    ):
         raise SpecError("invalid_source", path, "Use a solved quantity, not a solver diagnostic.")
     value = record["result"]
     for i, key in enumerate(parts):
@@ -69,14 +73,15 @@ def _reference(records, ref, path, used):
             value = value[int(key)]
             continue
         raise SpecError("unknown_result", path, f"Cannot resolve {ref!r} at {key!r}.")
-    used.add(name)
-    return _number(value, path)
+    return _number(value, path), delivery_sources.reference(ref)
 
 
 def _calculate(op, args, path):
     try:
         if op in _UNARY and len(args) == 1:
             value = _UNARY[op](*args)
+        elif op in delivery_sources.COMPARISONS and len(args) == 2:
+            value = float(delivery_sources.COMPARISONS[op](*args))
         elif op in _BINARY and len(args) == 2:
             value = _BINARY[op](*args)
         elif op in _MANY and len(args) >= 2:
@@ -97,7 +102,7 @@ def _calculate(op, args, path):
         raise SpecError("invalid_expression", path, f"Undefined or out-of-range {op}.") from exc
 
 
-def _evaluate(records, expr, path, used):
+def _evaluate(records, expr, path):
     remaining = MAX_NODES
 
     def visit(node, where, depth):
@@ -106,23 +111,27 @@ def _evaluate(records, expr, path, used):
         if depth > MAX_DEPTH or remaining < 0:
             raise SpecError("invalid_expression", where, "Simplify the source expression.")
         if isinstance(node, str):
-            return _reference(records, node, where, used)
+            return _reference(records, node, where)
         if not isinstance(node, dict):
-            return _number(node, where)
+            value = _number(node, where)
+            return value, delivery_sources.constant(value)
         fields(node, where, ("op", "args"))
         op, args = node["op"], node["args"]
         if not isinstance(op, str) or not isinstance(args, list) or not 1 <= len(args) <= 16:
             raise SpecError("invalid_expression", where, "Provide an operation and 1–16 arguments.")
-        values = [visit(arg, f"{where}.args[{i}]", depth + 1) for i, arg in enumerate(args)]
-        return _calculate(op, values, where)
+        parts = [visit(arg, f"{where}.args[{i}]", depth + 1) for i, arg in enumerate(args)]
+        value = _calculate(op, [v for v, _ in parts], where)
+        return value, delivery_sources.combine(op, [form for _, form in parts], value)
 
-    return visit(expr, path, 0)
+    value, form = visit(expr, path, 0)
+    return value, delivery_sources.records_used(form)
 
 
 def resolve_values(records: dict, sources: dict) -> dict[str, float]:
     """Resolve result paths and JSON arithmetic, requiring evidence for each field.
 
-    The reserved prefixes base_ and alt_ select the corresponding records.
+    The prefixes base_ and alt_ select the exact record or, if absent, a
+    member of its group, e.g. base_old and base_new for two alternatives.
     A single joint record may supply both when the model solves them together.
     """
     if not isinstance(records, dict) or not records:
@@ -138,14 +147,25 @@ def resolve_values(records: dict, sources: dict) -> dict[str, float]:
     for field, expr in sources.items():
         identifier(field, "sources")
         path = f"sources.{field}"
-        used = set()
-        values[field] = _evaluate(records, expr, path, used)
+        values[field], used = _evaluate(records, expr, path)
         if not used:
-            raise SpecError("missing_source", path, "Reference at least one record result.")
+            raise SpecError(
+                "missing_source",
+                path,
+                "Derive the field from a result. Zero weights and cancelled terms do not count.",
+            )
         if not joint and field.startswith(("base_", "alt_")):
             prefix = field.partition("_")[0]
-            if prefix not in used:
-                raise SpecError("wrong_scenario", path, f"Reference the {prefix!r} record.")
+            if prefix in records:
+                matched = prefix in used
+            else:
+                matched = any(
+                    name.startswith(prefix + "_") and len(name) > len(prefix) + 1 for name in used
+                )
+            if not matched:
+                raise SpecError(
+                    "wrong_scenario", path, f"Reference a result from the {prefix!r} scenario."
+                )
         referenced.update(used)
     for name in records:
         if name not in referenced:
