@@ -6,6 +6,9 @@ docs/evidence/protocol-v2/*.zip binary
 docs/evidence/protocol-v2/*.pdf binary
 tools/protocol_v2.py text eol=lf
 tools/trial_*.py text eol=lf
+tools/compact_*.py text eol=lf
+tools/fresh_*.py text eol=lf
+tools/fresh_reader.html text eol=lf
 docs/trial-ballots.md text eol=lf
 docs/protocol-v2.md text eol=lf
 # Retain the independent reviewers' scripts, including the original file endings.

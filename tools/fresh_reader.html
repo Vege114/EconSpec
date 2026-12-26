@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>EconSpec v3.3.2 与直接编程 · 25 道新题盲测</title>
+<style>
+:root{--paper:#f6f6f2;--ink:#152f37;--dim:#52676b;--edge:#d4dddb;--a:#2b5d94;--b:#0b7053;--both:#d4e4d9;--zero:#e8e8e3;--rust:#943d20}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+main,header,footer{width:min(1120px,92%);margin:auto}
+header,footer,.spread{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--edge);padding:23px 0 16px}
+.brand{font-size:20px;letter-spacing:-.4px;font-weight:740}.brand i{display:inline-block;width:10px;height:17px;margin-right:8px;background:linear-gradient(153deg,var(--a) 42%,transparent 42% 52%,var(--b) 52%);vertical-align:-1px}
+small,header span,footer,.note{font-size:14px;color:var(--dim)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3.8vw,44px);line-height:1.32;letter-spacing:-.045em;margin:9px 0 10px}
+h2{font-size:22px;line-height:1.45;letter-spacing:-.02em}h3{font-size:17px;margin-bottom:6px}
+p+p{margin-top:8px}section{padding:29px 0;border-bottom:1px solid var(--edge)}
+.kicker{font-size:13px;font-weight:600;letter-spacing:1.2px;color:var(--b)}.intro{max-width:870px;color:#34515a}
+#cards,.columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:20px}
+.card{padding:17px 20px;background:#fff;border:1px solid var(--edge);border-top:4px solid var(--tone);border-radius:4px}
+.card strong{display:block;font-size:38px;font-weight:650;line-height:1.47;color:var(--tone);letter-spacing:-1px}
+.card strong small{color:inherit;font-size:17px;letter-spacing:0;margin-left:3px}
+.card b{font-weight:620}.card p{font-size:14px;color:var(--dim)}
+.card.A,.A{--tone:var(--a)}.card.B,.B{--tone:var(--b)}.delta{--tone:var(--ink)}
+.columns{grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:32px}
+.legend{display:flex;gap:22px;flex-wrap:wrap;margin:12px 0 15px;font-size:15px}
+.legend span,.badges{display:inline-flex;align-items:center;gap:7px}
+.chip{display:inline-grid;place-content:center;background:var(--bg);color:var(--fg);font-size:13px;font-weight:680;line-height:1.25;border:0;border-radius:4px;padding:0}
+.legend .chip{height:21px;width:21px}.A,.B{--bg:var(--tone);--fg:#fff}
+.both{--bg:var(--both);--fg:#24523d}.neither{--bg:var(--zero);--fg:#566060}
+#grid{display:grid;grid-template-columns:53px repeat(25,minmax(0,1fr));gap:4px;align-items:center;margin-bottom:14px;text-align:center;font-size:13px}
+#grid .chip{min-height:32px;cursor:pointer;width:100%;transition:box-shadow .12s}
+#grid .chip:hover{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+#grid small{font-size:12px}#grid b{text-align:left}
+#grid .topic{grid-column:span 5;border-bottom:1px solid var(--edge);padding:2px 0 6px;font-weight:600}
+.box{padding:14px 18px;background:#edf1ee;border-left:3px solid #739a8c;margin-top:14px;font-size:15px}
+.wrap{overflow-x:auto;max-width:100%}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}td,th{text-align:right;padding:9px 7px;border-bottom:1px solid var(--edge)}
+td:first-child,th:first-child{text-align:left;padding-left:2px}td:last-child,th:last-child{padding-right:3px}th{color:var(--dim);font-weight:550}
+td:nth-child(1){font-weight:550}.success{color:var(--b)}.error{color:var(--rust);font-weight:600}
+.note{margin-top:11px}.filter{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0;align-items:flex-end}
+label{display:flex;flex-direction:column;gap:4px;color:var(--dim);font-size:13px}label.find{flex:1;min-width:160px}
+input,select,button{color:var(--ink);background:#fff;border:1px solid #b7c5c5;font:inherit;font-size:15px;padding:8px 11px;min-height:39px;border-radius:5px}
+select,summary,button{cursor:pointer}button.action{background:var(--ink);color:white;border-color:var(--ink)}:focus-visible{outline:3px solid #bb6c17;outline-offset:3px}
+#count{color:var(--dim);font-size:14px;margin-bottom:9px}details{margin-top:8px}
+.case{background:#fff;border-radius:6px;border:1px solid var(--edge);scroll-margin-top:15px}
+summary{padding:12px 3px;font-weight:600}
+.case>summary{display:flex;align-items:center;gap:14px;padding:14px 18px;list-style:none}
+.case>summary::-webkit-details-marker{display:none}.case>summary:after{content:"＋";font-size:18px;color:#405f63}
+.case[open]>summary:after{content:"−"}.case[open]>summary{border-bottom:1px solid var(--edge)}
+.seq{font:14px ui-monospace,monospace;color:var(--dim)}.case-name{flex:1;font-size:16px}
+.badges{font-size:12px;color:var(--dim);font-weight:500}.badges .chip{width:24px;height:23px}.detail{padding:18px}
+.detail h3{margin-top:18px}.detail p,.detail ol{font-size:15px;white-space:pre-wrap}
+.detail ol{padding-left:1.55em;margin:6px 0}.detail .wrap{margin:6px 0 14px}.detail details{border-top:1px solid var(--edge)}
+.detail details summary{font-size:15px}.detail details p{padding:0 5px 8px}.detail .answer{margin:6px 0 14px;padding:0 12px 4px;border:none;background:#f3f5f3}.detail .answer summary{font-weight:550;color:#145449}.detail .note{color:var(--dim);font-size:14px}
+.detail .wrap td:first-child{font-family:ui-monospace,monospace}.detail .wrap td:nth-child(2){background:#f2f5f0}
+.detail .wrap td{white-space:nowrap}.detail .wrap table{font-size:14px}
+.stack{display:grid;grid-template-columns:1fr 1fr;gap:18px}.stack div{min-width:0}
+footer{padding:24px 0 34px}a{color:#145449;text-underline-offset:3px}
+@media(max-width:850px){.columns,.stack{grid-template-columns:minmax(0,1fr)}.columns>div{min-width:0}.card{padding:13px}.card strong{font-size:30px}.columns{gap:20px}#grid{gap:3px;grid-template-columns:32px repeat(25,minmax(0,1fr))}.card p{font-size:13px}}
+@media(max-width:690px){body{font-size:15px}header{padding-top:15px}.brand{font-size:18px}section{padding:21px 0}
+#cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px}.card{padding:12px 11px}.card b{font-size:14px}.card strong{font-size:29px}.delta{grid-column:span 2;display:grid;grid-template-columns:1fr auto;align-items:center}.delta p{grid-column:span 2}.delta strong{font-size:24px}.delta strong small{font-size:14px}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px;font-size:14px}
+#grid{grid-template-columns:42px repeat(5,minmax(0,1fr));gap:4px}
+#grid .topic{font-size:13px;margin-top:7px;padding-bottom:2px}
+.case>summary{display:grid;grid-template-columns:28px 1fr 18px;gap:8px 6px;padding:12px}.case-name{font-size:15px}
+.badges{grid-column:2}.case>summary:after{grid-column:3;grid-row:1}.detail{padding:12px}
+.filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}label{min-width:0}input,select{min-width:0;width:100%}label.find{grid-column:1/-1}
+.box{font-size:14px;padding:11px 13px}td,th{padding:7px 5px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><header><div class="brand"><i aria-hidden="true"></i>EconSpec <small>v3.3.2</small></div><span>配对盲测　/　新题 25 道</span></header>
+<main>
+<section><p class="kicker">首次通过率　·　100 个会话</p><h1 id="title">EconSpec 和直接编程，谁通过得更多？</h1>
+<p class="intro" id="intro"></p><div id="cards"></div><p class="note" id="interval"></p></section>
+<section><div class="spread"><h2>同一道题，两种方法</h2><small>选中格子查看该题的四份结果</small></div>
+<div id="legend" class="legend"></div><div id="grid"></div>
+<p class="note">S1 使用 GPT-5.6 Luna，S2 使用 GPT-6 Luna。每格比较同一模型在同一题上的两份首次交卷。</p>
+<div id="faults" class="box"></div></section>
+<section><h2>从给出数值到通过评审</h2>
+<div class="columns"><div><h3>通过各项检查的会话数</h3><div class="wrap" id="mechanics"></div><p class="note">每列单独计数，分母均为 50。主判要求状态、数值、三次复算、来源和经济审阅全部通过。严格判定还要求两条比较判断都正确。</p></div>
+<div><h3>按模型和领域分开看</h3><div class="wrap" id="groups"></div><p class="note">每一行只和同一行比较。模型和领域是对同一批会话的两种划分。</p></div></div>
+<div id="failures" class="box"></div></section>
+<section id="explore"><div class="spread"><h2>逐题核对</h2><button class="action" type="button" id="discord">只看胜负不同的配对</button></div>
+<div class="filter"><label class="find">搜索题名、编号或题面<input type="search" id="query" placeholder="例如  产能、利率、F03"></label>
+<label>领域<select id="domain"><option value="">全部领域</option></select></label>
+<label>模型<select id="model"><option value="">两套模型</option><option>S1</option><option>S2</option></select></label>
+<label>配对结果<select id="outcome"><option value="">全部配对</option><option value="discord">仅一方通过</option><option value="A">仅直接编程</option><option value="B">仅 EconSpec</option><option value="both">双方都通过</option><option value="neither">双方未通过</option><option value="request">接口中断</option></select></label>
+<button id="clear" type="button">清空筛选</button></div>
+<div id="count" role="status" aria-live="polite"></div><div id="cases"></div></section>
+<section><h2>这轮盲测如何进行</h2>
+<div class="stack"><div><p>五个领域各编写五道新题，另有五个独立上下文只凭题面复算。发卷前公开版本、题目和答案的校验值。两组分别使用 Python 标准库和 EconSpec 建模，预算相同，按预定顺序作答。每份只取第一次交卷。</p>
+<p class="note" id="agreement"></p></div><div><p id="cost"></p><p class="note">命题、独立解题和评审均由 AI 承担。经济评审不见答题系统、组别、程序和答案键。答题系统和检查程序来源的技术评审知道所用方法。样本仅覆盖条件完整的数值题，两套模型来自同一供应商。</p></div></div></section>
+</main>
+<footer><span>本页可离线使用　·　数据已嵌入</span><div><a href="plan.md">试验方案</a>　<a href="sessions.csv">逐会话数据</a>　<a href="README.md">完整报告</a></div></footer>
+<script type="application/json" id="data">__PAYLOAD__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {items,tables:t,meter:m}=JSON.parse($('data').textContent);
+const p=t.primary, a=t.pooled.arms.A, b=t.pooled.arms.B;
+const names={A:'直接编程',B:'EconSpec',both:'双方通过',neither:'双方未过'};
+const domains={households:'家庭决策',markets:'市场均衡',industry:'产业组织',dynamic:'跨期与风险',public:'公共经济'};
+const stops={receipt:'收件',action:'解答状态',numbers:'数值',replay:'复算',source:'程序来源',economic:'经济审阅',passed:'通过'};
+const types={A:'A',B:'B',both:'✓',neither:'–'};
+const labels={A:'仅直接编程通过',B:'仅 EconSpec 通过',both:'双方通过',neither:'双方未过'};
+const pct=x=>Number((x*100).toFixed(2))+'%';
+const pp=x=>(x>0?'+':'')+Number((100*x).toFixed(2));
+const range=v=>v.map(pp).join(' 至 ')+' 个百分点';
+const cash=x=>'$'+x.toFixed(4);
+const answer=x=>x===true?'真':x===false?'假':'—';
+const set=(id,text)=>{$(id).textContent=text};
+function el(parent,tag,text='',cls=''){
+ const child=document.createElement(tag);child.textContent=text;
+ if(cls)child.className=cls;parent.append(child);return child
+}
+function table(parent,heads,rows){
+ const tab=el(parent,'table'),tr=el(el(tab,'thead'),'tr');
+ for(const h of heads)el(tr,'th',h).scope='col';
+ const body=el(tab,'tbody');
+ for(const values of rows){
+  const row=el(body,'tr');
+  for(const v of values){
+   if(Array.isArray(v)){const cell=el(row,'td',v[0],v[1]);if(v[2])cell.title=v[2]}
+   else el(row,'td',v)
+  }
+ }
+ return tab
+}
+function pair(item,system){
+ const [x,y]=item.rows.filter(r=>r.system===system);
+ const winner=x.passed?(y.passed?'both':'A'):(y.passed?'B':'neither');
+ return {system,winner,rows:[x,y]}
+}
+const direction=p.difference>0?'EconSpec 多通过了 '+(b.passed-a.passed)+' 份':p.difference<0?'直接编程多通过了 '+(a.passed-b.passed)+' 份':'两种方法通过份数相同';
+const conclusion=p.supports_B?'区间下界高于零，这批结果支持 EconSpec 领先。':p.ci95[1]<0?'区间上界低于零，本轮支持直接编程领先。':'差值的 95% 区间包含零，无法据此判定哪种方法稳定领先。';
+set('title',direction);
+set('intro','两套模型各答 25 道新题。两种方法各有 50 份首次答卷，按同题、同模型配对比较。'+conclusion);
+for(const [arm,row] of Object.entries({A:a,B:b})){
+ const c=el($('cards'),'article','','card '+arm);
+ el(c,'b',names[arm]);el(c,'strong',pct(row.passed/row.n));el(c,'p',row.passed+' / '+row.n+' 份首次通过')
+}
+const delta=el($('cards'),'article','','card delta');
+el(delta,'b','EconSpec − 直接编程');el(el(delta,'strong',pp(p.difference)),'small','个百分点');
+el(delta,'p','95% 区间 '+p.ci95.map(pp).join(' 至 '));
+set('interval','同题先平均两套模型的差值，按 25 道题估计近似 95% 区间。逐一删去一道题后，差值范围为 '+range(p.leave_one)+'。逐题交换方法的双侧检验 p = '+Number(p.p_flip.toPrecision(4))+'。');
+function chip(parent,k){return el(parent,'span',types[k],'chip '+k)}
+for(const [k,n] of [['A',p.A_only],['B',p.B_only],['both',p.both],['neither',p.neither]]){
+ const v=el($('legend'),'span');chip(v,k);v.append(labels[k]+' '+n+' 对')
+}
+const grid=$('grid'),phone=matchMedia('(max-width:690px)');
+function drawGrid(){
+ grid.replaceChildren();
+ function titleRow(titles){el(grid,'span');for(const name of titles)el(grid,'span',name,'topic')}
+ function cells(slice){
+  el(grid,'span');for(const it of slice)el(grid,'small',it.key.family.slice(1));
+  for(const s of ['S1','S2']){
+   el(grid,'b',s);
+   for(const it of slice){
+    const k=pair(it,s).winner, button=el(grid,'button',types[k],'chip '+k);
+    button.title=it.key.title+' · '+s+' · '+labels[k];
+    button.setAttribute('aria-label',button.title);
+    button.onclick=()=>{reset();const target=$(it.key.family);target.open=true;target.querySelector('summary').focus({preventScroll:true});target.scrollIntoView({block:'start'})}
+   }
+  }
+ }
+ if(phone.matches){for(const [key,domain] of Object.entries(domains)){titleRow([domain]);cells(items.filter(it=>it.key.domain===key))}}
+ else{titleRow(Object.values(domains));cells(items)}
+}
+phone.addEventListener('change',drawGrid);drawGrid();
+const sensitivity=t.request_sensitivity,errors=sensitivity.unknown_by_arm;
+set('faults',m.unknown?'共有 '+m.unknown+' 个会话因请求中断未完成，直接编程 '+errors.A+' 个，EconSpec '+errors.B+' 个。主判全部按失败计。即使把中断会话分别按最有利于一方的情形处理，差值也在 '+range(sensitivity.difference_bounds)+'之间。此项分析在看到故障后追加。':'100 个会话都返回了完整的请求用量。');
+const gates=[['已解', 'solved'],['八项数值全对','numeric'],['两条判断全对','judgments'],['数值与复算均通过','numeric_and_replayed'],['三次复算通过','replayed'],['复算通过但数值有误','replayed_wrong'],['首次通过','passed'],['严格通过','strict']];
+table($('mechanics'),['检查项目',names.A,names.B],gates.map(([label,k])=>[label,a[k],b[k]]));
+function group(name,summary){
+ const x=summary.arms.A,y=summary.arms.B;
+ return [name,x.passed+'/'+x.n,y.passed+'/'+y.n,pp(summary.difference)]
+}
+table($('groups'),['分组',names.A,names.B,'差值（百分点）'],[
+ ...Object.entries(t.by_system).map(([s,val])=>group(s,val)),
+ ...Object.entries(domains).map(([d,name])=>group(name,t.by_domain[d]))]);
+el($('failures'),'h3','首次未通过的原因');
+for(const [arm,row] of Object.entries({A:a,B:b})){
+ const why=Object.entries(stops).filter(([k])=>k!=='passed'&&row.first_stop[k]).map(([k,label])=>label+' '+row.first_stop[k]+' 份').join('，');
+ el($('failures'),'p',names[arm]+'共 '+(row.n-row.passed)+' 份未过'+(why?'，其中'+why:'')+'。')
+}
+el($('failures'),'p','每份只计最早未通过的一项。复算检验能否从原程序得到交卷内容，错误的模型也可能稳定复现。','note');
+el($('failures'),'p','EconSpec 有 '+b.reasons.abstain+' 份弃答。另有 '+b.bare_number+' 份只写了回执数字，遗漏 @python: 前缀，其中 '+b.bare_number_correct+' 份数值正确。没有替答题者补写前缀。','note');
+const q=t.precision_sensitivity;
+el($('failures'),'p','事后按较宽的绝对和相对容差 10⁻⁶ 复查八个数值，直接编程为 '+q.A.correct_1e_6+'/50，EconSpec 为 '+q.B.correct_1e_6+'/50。主判保留预定绝对容差 10⁻⁹ 和相对容差 10⁻⁸。','note');
+el($('failures'),'p','判断核对的是最终真假值。F18 和 F24 的 S1 在使用 EconSpec 时都比较错了对象，却给出了正确的真假值。可展开这两题的来源评语查看细节。','note');
+const ag=t.agreement;
+set('agreement','两名匿名经济评审各读了 '+ag.n+' 份答卷，'+ag.disputed+' 份存在分歧，逐项交第三人裁决。前两位合计猜测分组 '+ag.guesses+' 次，猜中 '+ag.right+' 次。');
+set('cost','实际峰值并行 '+m.concurrent_sessions+' 个题组，发出 '+m.requests+' 次 API 请求。'+m.metered+' 次已知用量按登记费率估算为 '+cash(m.metered_usd)+'。其余 '+m.unknown+' 次按请求上限预留 '+cash(m.unknown_usd)+'。合计 '+cash(m.encumbered_usd)+'，含保守预留，实际结算以平台账单为准。');
+function numeric(n){
+ if(typeof n!=='number')return '—';
+ return String(Number(n.toPrecision(10)))
+}
+function details(it,rows,parent){
+ const ref=it.key,d=el(parent,'div','','detail');
+ el(d,'p',domains[ref.domain]+'　·　'+it.id,'kicker');
+ el(d,'p',it.prompt);
+ const claims=el(d,'ol');
+ it.claims.forEach((q,i)=>el(claims,'li',q+'（参考判断为'+answer(ref.claims[i])+'）'));
+ const refBox=el(d,'details');
+ el(refBox,'summary','参考解与三项经济评审标准');el(refBox,'p',ref.reasoning);
+ const criteria=el(refBox,'ol');ref.assumptions.forEach(q=>el(criteria,'li',q));
+ el(d,'h3','首次交卷与参考结果');
+ const name=r=>r.system+' · '+names[r.arm];
+ const resultRows=it.fields.map(k=>[k,[numeric(ref.values[k]),'',String(ref.values[k])],
+   ...rows.map(r=>[numeric(r.values[k]),r.mismatches.includes(k)?'error':'',
+                    typeof r.values[k]==='number'?String(r.values[k]):'未提交'])]);
+ for(let i=0;i<2;i++)resultRows.push(['判断 '+(i+1),answer(ref.claims[i]),...rows.map(r=>[answer(r.claims[i]),r.claims[i]===ref.claims[i]?'':'error'])]);
+ resultRows.push(['主判','—',...rows.map(r=>[r.passed?'通过':stops[r.first_stop]+'未过',r.passed?'success':'error'])]);
+ table(el(d,'div','','wrap'),['项目','参考',...rows.map(name)],resultRows);
+ el(d,'p','红字表示不符或缺失。数值显示十位有效数字，判分使用未舍入值。表格可横向滚动。','note');
+ el(d,'h3','评审意见和运行记录');
+ el(d,'p','五位判定中，前三位分别代表是否满足三个经济标准，后两位代表是否选错模型、是否存在无依据的断言。1 表示是。分歧项由裁决票决定。','note');
+ for(const row of rows){
+  const entry=el(d,'details','','review');
+  el(entry,'summary',name(row)+'　'+(row.passed?'通过':'未过 · '+stops[row.first_stop]));
+  const text=row.bare_number?'只提交了两位数字，遗漏了回执的 @python: 前缀。三次复算均报语法错误，保留首次提交的失败。':row.unknown_usd>0?'接口拒绝请求，未收到首次答卷。':row.receipt!=='submitted'?'未收到有效答卷。':row.action!=='solved'?'交卷状态为 '+row.action+'。':row.replayed?'原程序三次复算均通过。':'原程序未通过复算，记录为 '+row.reason+'。';
+  el(entry,'p',text);
+  if(row.summary){
+   const paper=el(entry,'details','','answer');
+   const labels={agents:'主体',constraints:'约束',ownership:'产权',equations:'方程',information:'信息',conclusion:'结论'};
+   el(paper,'summary','展开评审看到的匿名说明');
+   el(paper,'p','以下内容由答题模型提交，可能有误。'+(row.masked.length?'已遮蔽部分流程名称或改写下标。':''),'note');
+   for(const [key,heading] of Object.entries(labels)){
+    const line=el(paper,'p');el(line,'b',heading+'　');line.append(row.summary[key])
+   }
+  }
+  for(const [i,op] of row.opinions.entries()){
+   const par=el(entry,'p');el(par,'b',(i===2?'裁决人':'评审 '+(i+1))+'　'+op.bits+'　');par.append(op.evidence)
+  }
+  if(row.correction)el(entry,'p','勘误　'+row.correction,'box');
+  if(row.usage)el(entry,'p','程序来源（'+row.usage.source+'）　'+row.usage.evidence);
+  el(entry,'p',row.requests+' 次请求，'+row.tools+' 次本地调用。已知输入 '+row.input_tokens+'、输出 '+row.output_tokens+' token，估算 '+cash(row.metered_usd)+(row.unknown_usd?'，另预留 '+cash(row.unknown_usd):'')+'。','note')
+ }
+}
+for(const [k,v] of Object.entries(domains))el($('domain'),'option',v).value=k;
+const filters=['domain','query','model','outcome'];
+function populate(){
+ const cases=$('cases');cases.replaceChildren();
+ const [domain,query,model,selected]=filters.map(id=>$(id).value.trim().toLowerCase());
+ let total=0;
+ for(const it of items){
+  const ref=it.key;
+  if(domain&&domain!==ref.domain)continue;
+  if(query&&![ref.family,ref.title,it.id,it.prompt,...it.claims].some(x=>x.toLowerCase().includes(query)))continue;
+  const keep=['S1','S2'].filter(s=>!model||s.toLowerCase()===model).map(s=>pair(it,s))
+   .filter(x=>!selected||(selected==='discord'?['A','B'].includes(x.winner):selected==='request'?x.rows.some(r=>r.unknown_usd>0):x.winner.toLowerCase()===selected));
+  if(!keep.length)continue;
+  total+=keep.length;
+  const item=el(cases,'details','','case');item.id=ref.family;
+  const line=el(item,'summary');el(line,'span',ref.family.toUpperCase(),'seq');el(line,'span',ref.title,'case-name');
+  const badges=el(line,'span','','badges');
+  for(const x of keep){
+   badges.append(x.system);const c=chip(badges,x.winner);c.setAttribute('aria-label',labels[x.winner]);c.title=labels[x.winner]
+  }
+  item.ontoggle=()=>{if(item.open&&!item.querySelector('.detail'))details(it,keep.flatMap(x=>x.rows),item)}
+ }
+ set('count',cases.childElementCount+' 道题　·　'+total+' 个配对　·　'+total*2+' 个会话');
+ if(!total)el(cases,'p','没有符合条件的配对，请调整筛选项。')
+}
+function reset(){filters.forEach(k=>$(k).value='');populate()}
+$('clear').onclick=reset;
+$('discord').onclick=()=>{reset();$('outcome').value='discord';populate()};
+filters.forEach(id=>$(id).addEventListener(id==='query'?'input':'change',populate));
+populate();
+</script>
+</body></html>

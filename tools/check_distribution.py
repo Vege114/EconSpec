@@ -83,6 +83,17 @@ def distributions(work, version):
         "tools/trial_reader.html",
         "tools/trial_clarification.py",
         "tools/trial_delivery.py",
+        "tools/fresh_design.py",
+        "tools/fresh_references.py",
+        "tools/fresh_results.py",
+        "tools/fresh_reader.py",
+        "tools/fresh_reader.html",
+        "tests/test_fresh_results.py",
+        *(
+            p.relative_to(source).as_posix()
+            for p in sorted((source / "docs/evidence/fresh25").rglob("*"))
+            if p.is_file() and p.suffix in {".md", ".html", ".csv", ".json", ".py"}
+        ),
         "tools/methods_tex.py",
         "tests/test_trial_publication.py",
         "tests/test_release.py",

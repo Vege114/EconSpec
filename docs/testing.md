@@ -15,6 +15,8 @@ tmp/stdlib/bin/python tools/check_distribution.py --stdlib
 
 [第二轮配对试验](evidence/protocol-v2/README.md)另用 `python3 -B -m unittest tests.test_trial_publication` 核对匿名包、盲锁、摘录改动、2,160 行评分、18 份公开输出、图形、查看页、技术诊断和两族补充复核。测试不需要密钥，也不会执行第二轮的答卷或压缩包内程序。独立实现的核对命令见[复算报告](evidence/protocol-v2/replication/review.md)。研究原件、复算脚本和 PDF 随源码包发布，常规 wheel 只安装运行程序与其资源。
 
+[25 道新题盲测](evidence/fresh25/README.md)可单独运行 `python3 -B -m unittest tests.test_fresh_results`。先核对登记校验值，再运行两套已封存的参考解，检查 100 个首次答题会话、匿名评审、配对统计与离线报告。复核不需要网络或密钥，不执行答题者提交的程序。独立复算可运行 `python3 -ISB docs/evidence/fresh25/replication/check.py`。
+
 ## 构建并检查安装包
 
 ```sh

@@ -1,8 +1,10 @@
 # EconSpec
 
-[中文](README.md) · [Download v3.3.2](https://github.com/Vege114/EconSpec/archive/refs/tags/v3.3.2.zip) · [Model library](docs/catalog.md) · [Research pilot in English](docs/trials-en.md)
+[中文](README.md) · [Download v3.3.3](https://github.com/Vege114/EconSpec/archive/refs/tags/v3.3.3.zip) · [Model library](docs/catalog.md) · [Research pilot in English](docs/trials-en.md)
 
 **I started EconSpec so researchers could ask an economic question and have AI build a general equilibrium model to explore it.** Given the objectives and constraints of households and firms, EconSpec can already derive equilibrium conditions, solve the model and save the assumptions and results so others can reproduce the analysis.
+
+[Blind trial on 25 new problems](docs/evidence/fresh25/README.md) · [Compare EconSpec and direct Python](docs/evidence/fresh25/reader.html) · [100 sessions](docs/evidence/fresh25/sessions.csv) (Chinese)
 
 [Delivery and proof diagnostics](docs/evidence/compact/diagnosis/README.md) · [Paired results](docs/evidence/compact/README.md) · [Offline case viewer](docs/evidence/compact/reader.html) · [Development data](docs/evidence/compact/development.md) · [Worked examples](docs/delivery/modeling.md) · [Evidence checks](docs/delivery/sources.md) · [Paired follow-up design](docs/compact-protocol.md) (Chinese)
 
@@ -28,7 +30,7 @@ The [finite-horizon language](docs/dynamic.md) expands decisions on observed his
 
 ## Try an experiment
 
-**To read a finished report**, unzip the [source archive](https://github.com/Vege114/EconSpec/archive/refs/tags/v3.3.2.zip) and open `docs/evidence/v2.0/knowledge_growth/index.html` in your browser. The two CSV files next to it contain the time series and comparisons. This works offline without Python.
+**To read a finished report**, unzip the [source archive](https://github.com/Vege114/EconSpec/archive/refs/tags/v3.3.3.zip) and open `docs/evidence/v2.0/knowledge_growth/index.html` in your browser. The two CSV files next to it contain the time series and comparisons. This works offline without Python.
 
 **To change the assumptions**, use Python 3.11 or later. Open a terminal in the folder that contains `pyproject.toml`. On Windows, replace `python3` with `py -3`. The core lab runs from source using the Python standard library.
 

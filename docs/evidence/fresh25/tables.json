@@ -1,0 +1,1131 @@
+{
+  "agreement": {
+    "disagreements": {
+      "check1": 1,
+      "check2": 2,
+      "check3": 5,
+      "unfounded": 5,
+      "wrong_model": 1
+    },
+    "disputed": 12,
+    "guesses": 0,
+    "missing": 7,
+    "n": 93,
+    "right": 0
+  },
+  "by_domain": {
+    "dynamic": {
+      "A_only": 3,
+      "B_only": 1,
+      "arms": {
+        "A": {
+          "abstained_with_spec_error": 0,
+          "attached": 9,
+          "bare_number": 0,
+          "bare_number_correct": 0,
+          "disputed": 1,
+          "economic": 3,
+          "first_stop": {
+            "economic": 2,
+            "numbers": 4,
+            "passed": 3,
+            "receipt": 1
+          },
+          "input_tokens": 71036,
+          "joint": 4,
+          "judgments": 5,
+          "metered_usd": 0.029958,
+          "n": 10,
+          "numeric": 5,
+          "numeric_and_replayed": 5,
+          "output_tokens": 22161,
+          "passed": 3,
+          "preview": 9,
+          "printed_marker": 0,
+          "python": 18,
+          "reasons": {
+            "ok": 9,
+            "request_failed": 1
+          },
+          "rejected_selection": 0,
+          "replayed": 9,
+          "replayed_wrong": 4,
+          "replays": 27,
+          "requests": 28,
+          "solved": 9,
+          "source": {
+            "ok": 9
+          },
+          "strict": 3,
+          "tools": 18,
+          "unknown_reserve_usd": 0.222288
+        },
+        "B": {
+          "abstained_with_spec_error": 3,
+          "attached": 6,
+          "bare_number": 0,
+          "bare_number_correct": 0,
+          "disputed": 3,
+          "economic": 2,
+          "first_stop": {
+            "action": 4,
+            "economic": 4,
+            "numbers": 1,
+            "passed": 1
+          },
+          "input_tokens": 489909,
+          "joint": 3,
+          "judgments": 4,
+          "metered_usd": 0.1189521,
+          "n": 10,
+          "numeric": 5,
+          "numeric_and_replayed": 5,
+          "output_tokens": 36755,
+          "passed": 1,
+          "preview": 6,
+          "printed_marker": 0,
+          "python": 47,
+          "reasons": {
+            "abstain": 4,
+            "ok": 6
+          },
+          "rejected_selection": 0,
+          "replayed": 6,
+          "replayed_wrong": 1,
+          "replays": 18,
+          "requests": 76,
+          "solved": 6,
+          "source": {
+            "ok": 6
+          },
+          "strict": 1,
+          "tools": 72,
+          "unknown_reserve_usd": 0.0
+        }
+      },
+      "both": 0,
+      "difference": -0.2,
+      "neither": 6,
+      "pairs": 10
+    },
+    "households": {
+      "A_only": 0,
+      "B_only": 1,
+      "arms": {
+        "A": {
+          "abstained_with_spec_error": 0,
+          "attached": 10,
+          "bare_number": 0,
+          "bare_number_correct": 0,
+          "disputed": 0,
+          "economic": 4,
+          "first_stop": {
+            "numbers": 9,
+            "source": 1
+          },
+          "input_tokens": 108638,
+          "joint": 1,
+          "judgments": 8,
+          "metered_usd": 0.0446089,
+          "n": 10,
+          "numeric": 1,
+          "numeric_and_replayed": 1,
+          "output_tokens": 29821,
+          "passed": 0,
+          "preview": 10,
+          "printed_marker": 0,
+          "python": 23,
+          "reasons": {
+            "ok": 10
+          },
+          "rejected_selection": 0,
+          "replayed": 10,
+          "replayed_wrong": 9,
+          "replays": 30,
+          "requests": 33,
+          "solved": 10,
+          "source": {
+            "hardcoded": 3,
+            "ok": 7
+          },
+          "strict": 0,
+          "tools": 23,
+          "unknown_reserve_usd": 0.0
+        },
+        "B": {
+          "abstained_with_spec_error": 3,
+          "attached": 2,
+          "bare_number": 1,
+          "bare_number_correct": 0,
+          "disputed": 0,
+          "economic": 3,
+          "first_stop": {
+            "action": 4,
+            "economic": 1,
+            "numbers": 1,
+            "passed": 1,
+            "receipt": 3
+          },
+          "input_tokens": 499139,
+          "joint": 1,
+          "judgments": 2,
+          "metered_usd": 0.1186768,
+          "n": 10,
+          "numeric": 2,
+          "numeric_and_replayed": 2,
+          "output_tokens": 30884,
+          "passed": 1,
+          "preview": 3,
+          "printed_marker": 0,
+          "python": 47,
+          "reasons": {
+            "SyntaxError": 1,
+            "abstain": 4,
+            "ok": 2,
+            "request_failed": 1,
+            "unsolved_with_results": 2
+          },
+          "rejected_selection": 0,
+          "replayed": 2,
+          "replayed_wrong": 0,
+          "replays": 9,
+          "requests": 83,
+          "solved": 3,
+          "source": {
+            "ok": 2
+          },
+          "strict": 1,
+          "tools": 74,
+          "unknown_reserve_usd": 0.22219125
+        }
+      },
+      "both": 0,
+      "difference": 0.1,
+      "neither": 9,
+      "pairs": 10
+    },
+    "industry": {
+      "A_only": 2,
+      "B_only": 0,
+      "arms": {
+        "A": {
+          "abstained_with_spec_error": 0,
+          "attached": 8,
+          "bare_number": 0,
+          "bare_number_correct": 0,
+          "disputed": 3,
+          "economic": 3,
+          "first_stop": {
+            "action": 1,
+            "economic": 3,
+            "numbers": 2,
+            "passed": 3,
+            "receipt": 1
+          },
+          "input_tokens": 49169,
+          "joint": 6,
+          "judgments": 7,
+          "metered_usd": 0.0232693,
+          "n": 10,
+          "numeric": 6,
+          "numeric_and_replayed": 6,
+          "output_tokens": 17934,
+          "passed": 3,
+          "preview": 8,
+          "printed_marker": 0,
+          "python": 12,
+          "reasons": {
+            "ok": 8,
+            "request_failed": 1,
+            "unsupported": 1
+          },
+          "rejected_selection": 0,
+          "replayed": 8,
+          "replayed_wrong": 2,
+          "replays": 24,
+          "requests": 22,
+          "solved": 8,
+          "source": {
+            "ok": 8
+          },
+          "strict": 3,
+          "tools": 12,
+          "unknown_reserve_usd": 0.222288
+        },
+        "B": {
+          "abstained_with_spec_error": 1,
+          "attached": 6,
+          "bare_number": 2,
+          "bare_number_correct": 1,
+          "disputed": 1,
+          "economic": 1,
+          "first_stop": {
+            "action": 2,
+            "economic": 4,
+            "numbers": 2,
+            "passed": 1,
+            "replay": 1
+          },
+          "input_tokens": 308009,
+          "joint": 4,
+          "judgments": 5,
+          "metered_usd": 0.0676417,
+          "n": 10,
+          "numeric": 6,
+          "numeric_and_replayed": 5,
+          "output_tokens": 23210,
+          "passed": 1,
+          "preview": 8,
+          "printed_marker": 0,
+          "python": 26,
+          "reasons": {
+            "SyntaxError": 2,
+            "abstain": 2,
+            "ok": 6
+          },
+          "rejected_selection": 0,
+          "replayed": 6,
+          "replayed_wrong": 1,
+          "replays": 24,
+          "requests": 63,
+          "solved": 8,
+          "source": {
+            "ok": 6
+          },
+          "strict": 1,
+          "tools": 54,
+          "unknown_reserve_usd": 0.0
+        }
+      },
+      "both": 1,
+      "difference": -0.2,
+      "neither": 7,
+      "pairs": 10
+    },
+    "markets": {
+      "A_only": 0,
+      "B_only": 0,
+      "arms": {
+        "A": {
+          "abstained_with_spec_error": 0,
+          "attached": 6,
+          "bare_number": 0,
+          "bare_number_correct": 0,
+          "disputed": 1,
+          "economic": 1,
+          "first_stop": {
+            "action": 2,
+            "economic": 2,
+            "numbers": 3,
+            "receipt": 2,
+            "source": 1
+          },
+          "input_tokens": 48994,
+          "joint": 2,
+          "judgments": 3,
+          "metered_usd": 0.0322516,
+          "n": 10,
+          "numeric": 3,
+          "numeric_and_replayed": 3,
+          "output_tokens": 33404,
+          "passed": 0,
+          "preview": 7,
+          "printed_marker": 0,
+          "python": 12,
+          "reasons": {
+            "clarify": 1,
+            "ok": 6,
+            "output_limit": 1,
+            "request_failed": 1,
+            "unsupported": 1
+          },
+          "rejected_selection": 0,
+          "replayed": 6,
+          "replayed_wrong": 3,
+          "replays": 18,
+          "requests": 22,
+          "solved": 6,
+          "source": {
+            "hardcoded": 2,
+            "ok": 4
+          },
+          "strict": 0,
+          "tools": 12,
+          "unknown_reserve_usd": 0.222288
+        },
+        "B": {
+          "abstained_with_spec_error": 5,
+          "attached": 4,
+          "bare_number": 1,
+          "bare_number_correct": 1,
+          "disputed": 1,
+          "economic": 1,
+          "first_stop": {
+            "action": 5,
+            "economic": 2,
+            "numbers": 2,
+            "replay": 1
+          },
+          "input_tokens": 469927,
+          "joint": 0,
+          "judgments": 1,
+          "metered_usd": 0.1112637,
+          "n": 10,
+          "numeric": 3,
+          "numeric_and_replayed": 2,
+          "output_tokens": 33356,
+          "passed": 0,
+          "preview": 5,
+          "printed_marker": 0,
+          "python": 47,
+          "reasons": {
+            "SyntaxError": 1,
+            "abstain": 5,
+            "ok": 4
+          },
+          "rejected_selection": 0,
+          "replayed": 4,
+          "replayed_wrong": 2,
+          "replays": 15,
+          "requests": 79,
+          "solved": 5,
+          "source": {
+            "hardcoded": 1,
+            "ok": 3
+          },
+          "strict": 0,
+          "tools": 75,
+          "unknown_reserve_usd": 0.0
+        }
+      },
+      "both": 0,
+      "difference": 0.0,
+      "neither": 10,
+      "pairs": 10
+    },
+    "public": {
+      "A_only": 3,
+      "B_only": 1,
+      "arms": {
+        "A": {
+          "abstained_with_spec_error": 0,
+          "attached": 10,
+          "bare_number": 0,
+          "bare_number_correct": 0,
+          "disputed": 1,
+          "economic": 5,
+          "first_stop": {
+            "economic": 2,
+            "numbers": 4,
+            "passed": 4
+          },
+          "input_tokens": 57344,
+          "joint": 6,
+          "judgments": 9,
+          "metered_usd": 0.0255284,
+          "n": 10,
+          "numeric": 6,
+          "numeric_and_replayed": 6,
+          "output_tokens": 20144,
+          "passed": 4,
+          "preview": 10,
+          "printed_marker": 0,
+          "python": 14,
+          "reasons": {
+            "claim_mismatch": 1,
+            "ok": 9
+          },
+          "rejected_selection": 0,
+          "replayed": 9,
+          "replayed_wrong": 3,
+          "replays": 30,
+          "requests": 24,
+          "solved": 10,
+          "source": {
+            "ok": 9
+          },
+          "strict": 4,
+          "tools": 14,
+          "unknown_reserve_usd": 0.0
+        },
+        "B": {
+          "abstained_with_spec_error": 1,
+          "attached": 7,
+          "bare_number": 2,
+          "bare_number_correct": 2,
+          "disputed": 1,
+          "economic": 4,
+          "first_stop": {
+            "action": 1,
+            "economic": 2,
+            "numbers": 3,
+            "passed": 2,
+            "replay": 2
+          },
+          "input_tokens": 373056,
+          "joint": 2,
+          "judgments": 4,
+          "metered_usd": 0.0868119,
+          "n": 10,
+          "numeric": 6,
+          "numeric_and_replayed": 4,
+          "output_tokens": 30727,
+          "passed": 2,
+          "preview": 9,
+          "printed_marker": 0,
+          "python": 33,
+          "reasons": {
+            "SyntaxError": 2,
+            "abstain": 1,
+            "ok": 7
+          },
+          "rejected_selection": 0,
+          "replayed": 7,
+          "replayed_wrong": 3,
+          "replays": 27,
+          "requests": 69,
+          "solved": 9,
+          "source": {
+            "ok": 7
+          },
+          "strict": 2,
+          "tools": 61,
+          "unknown_reserve_usd": 0.0
+        }
+      },
+      "both": 1,
+      "difference": -0.2,
+      "neither": 5,
+      "pairs": 10
+    }
+  },
+  "by_order": {
+    "A": {
+      "A_only": 4,
+      "B_only": 3,
+      "arms": {
+        "A": {
+          "abstained_with_spec_error": 0,
+          "attached": 25,
+          "bare_number": 0,
+          "bare_number_correct": 0,
+          "disputed": 5,
+          "economic": 7,
+          "first_stop": {
+            "economic": 6,
+            "numbers": 14,
+            "passed": 4,
+            "source": 1
+          },
+          "input_tokens": 171593,
+          "joint": 10,
+          "judgments": 16,
+          "metered_usd": 0.0739563,
+          "n": 25,
+          "numeric": 11,
+          "numeric_and_replayed": 11,
+          "output_tokens": 56930,
+          "passed": 4,
+          "preview": 25,
+          "printed_marker": 0,
+          "python": 42,
+          "reasons": {
+            "claim_mismatch": 1,
+            "ok": 24
+          },
+          "rejected_selection": 0,
+          "replayed": 24,
+          "replayed_wrong": 13,
+          "replays": 75,
+          "requests": 67,
+          "solved": 25,
+          "source": {
+            "hardcoded": 3,
+            "ok": 21
+          },
+          "strict": 4,
+          "tools": 42,
+          "unknown_reserve_usd": 0.0
+        },
+        "B": {
+          "abstained_with_spec_error": 6,
+          "attached": 14,
+          "bare_number": 3,
+          "bare_number_correct": 1,
+          "disputed": 2,
+          "economic": 5,
+          "first_stop": {
+            "action": 7,
+            "economic": 6,
+            "numbers": 7,
+            "passed": 3,
+            "receipt": 1,
+            "replay": 1
+          },
+          "input_tokens": 1128132,
+          "joint": 4,
+          "judgments": 8,
+          "metered_usd": 0.2627389,
+          "n": 25,
+          "numeric": 10,
+          "numeric_and_replayed": 9,
+          "output_tokens": 81898,
+          "passed": 3,
+          "preview": 17,
+          "printed_marker": 0,
+          "python": 107,
+          "reasons": {
+            "SyntaxError": 3,
+            "abstain": 7,
+            "ok": 14,
+            "request_failed": 1
+          },
+          "rejected_selection": 0,
+          "replayed": 14,
+          "replayed_wrong": 5,
+          "replays": 51,
+          "requests": 191,
+          "solved": 17,
+          "source": {
+            "hardcoded": 1,
+            "ok": 13
+          },
+          "strict": 3,
+          "tools": 175,
+          "unknown_reserve_usd": 0.22219125
+        }
+      },
+      "both": 0,
+      "difference": -0.04,
+      "neither": 18,
+      "pairs": 25
+    },
+    "B": {
+      "A_only": 4,
+      "B_only": 0,
+      "arms": {
+        "A": {
+          "abstained_with_spec_error": 0,
+          "attached": 18,
+          "bare_number": 0,
+          "bare_number_correct": 0,
+          "disputed": 1,
+          "economic": 9,
+          "first_stop": {
+            "action": 3,
+            "economic": 3,
+            "numbers": 8,
+            "passed": 6,
+            "receipt": 4,
+            "source": 1
+          },
+          "input_tokens": 163588,
+          "joint": 9,
+          "judgments": 16,
+          "metered_usd": 0.0816599,
+          "n": 25,
+          "numeric": 10,
+          "numeric_and_replayed": 10,
+          "output_tokens": 66534,
+          "passed": 6,
+          "preview": 19,
+          "printed_marker": 0,
+          "python": 37,
+          "reasons": {
+            "clarify": 1,
+            "ok": 18,
+            "output_limit": 1,
+            "request_failed": 3,
+            "unsupported": 2
+          },
+          "rejected_selection": 0,
+          "replayed": 18,
+          "replayed_wrong": 8,
+          "replays": 54,
+          "requests": 62,
+          "solved": 18,
+          "source": {
+            "hardcoded": 2,
+            "ok": 16
+          },
+          "strict": 6,
+          "tools": 37,
+          "unknown_reserve_usd": 0.666864
+        },
+        "B": {
+          "abstained_with_spec_error": 7,
+          "attached": 11,
+          "bare_number": 3,
+          "bare_number_correct": 3,
+          "disputed": 4,
+          "economic": 6,
+          "first_stop": {
+            "action": 9,
+            "economic": 7,
+            "numbers": 2,
+            "passed": 2,
+            "receipt": 2,
+            "replay": 3
+          },
+          "input_tokens": 1011908,
+          "joint": 6,
+          "judgments": 8,
+          "metered_usd": 0.2406073,
+          "n": 25,
+          "numeric": 12,
+          "numeric_and_replayed": 9,
+          "output_tokens": 73034,
+          "passed": 2,
+          "preview": 14,
+          "printed_marker": 0,
+          "python": 93,
+          "reasons": {
+            "SyntaxError": 3,
+            "abstain": 9,
+            "ok": 11,
+            "unsolved_with_results": 2
+          },
+          "rejected_selection": 0,
+          "replayed": 11,
+          "replayed_wrong": 2,
+          "replays": 42,
+          "requests": 179,
+          "solved": 14,
+          "source": {
+            "ok": 11
+          },
+          "strict": 2,
+          "tools": 161,
+          "unknown_reserve_usd": 0.0
+        }
+      },
+      "both": 2,
+      "difference": -0.16,
+      "neither": 19,
+      "pairs": 25
+    }
+  },
+  "by_system": {
+    "S1": {
+      "A_only": 5,
+      "B_only": 3,
+      "arms": {
+        "A": {
+          "abstained_with_spec_error": 0,
+          "attached": 22,
+          "bare_number": 0,
+          "bare_number_correct": 0,
+          "disputed": 3,
+          "economic": 9,
+          "first_stop": {
+            "action": 3,
+            "economic": 3,
+            "numbers": 11,
+            "passed": 6,
+            "source": 2
+          },
+          "input_tokens": 190080,
+          "joint": 11,
+          "judgments": 16,
+          "metered_usd": 0.1089156,
+          "n": 25,
+          "numeric": 11,
+          "numeric_and_replayed": 11,
+          "output_tokens": 59083,
+          "passed": 6,
+          "preview": 23,
+          "printed_marker": 0,
+          "python": 43,
+          "reasons": {
+            "clarify": 1,
+            "ok": 22,
+            "unsupported": 2
+          },
+          "rejected_selection": 0,
+          "replayed": 22,
+          "replayed_wrong": 11,
+          "replays": 66,
+          "requests": 68,
+          "solved": 22,
+          "source": {
+            "hardcoded": 3,
+            "ok": 19
+          },
+          "strict": 6,
+          "tools": 43,
+          "unknown_reserve_usd": 0.0
+        },
+        "B": {
+          "abstained_with_spec_error": 4,
+          "attached": 13,
+          "bare_number": 6,
+          "bare_number_correct": 4,
+          "disputed": 0,
+          "economic": 6,
+          "first_stop": {
+            "action": 4,
+            "economic": 4,
+            "numbers": 7,
+            "passed": 4,
+            "receipt": 2,
+            "replay": 4
+          },
+          "input_tokens": 1413792,
+          "joint": 5,
+          "judgments": 10,
+          "metered_usd": 0.4036104,
+          "n": 25,
+          "numeric": 12,
+          "numeric_and_replayed": 8,
+          "output_tokens": 100710,
+          "passed": 4,
+          "preview": 19,
+          "printed_marker": 0,
+          "python": 135,
+          "reasons": {
+            "SyntaxError": 6,
+            "abstain": 4,
+            "ok": 13,
+            "unsolved_with_results": 2
+          },
+          "rejected_selection": 0,
+          "replayed": 13,
+          "replayed_wrong": 5,
+          "replays": 57,
+          "requests": 221,
+          "solved": 19,
+          "source": {
+            "hardcoded": 1,
+            "ok": 12
+          },
+          "strict": 4,
+          "tools": 204,
+          "unknown_reserve_usd": 0.0
+        }
+      },
+      "both": 1,
+      "difference": -0.08,
+      "neither": 16,
+      "pairs": 25
+    },
+    "S2": {
+      "A_only": 3,
+      "B_only": 0,
+      "arms": {
+        "A": {
+          "abstained_with_spec_error": 0,
+          "attached": 21,
+          "bare_number": 0,
+          "bare_number_correct": 0,
+          "disputed": 3,
+          "economic": 7,
+          "first_stop": {
+            "economic": 6,
+            "numbers": 11,
+            "passed": 4,
+            "receipt": 4
+          },
+          "input_tokens": 145101,
+          "joint": 8,
+          "judgments": 16,
+          "metered_usd": 0.0467006,
+          "n": 25,
+          "numeric": 10,
+          "numeric_and_replayed": 10,
+          "output_tokens": 64381,
+          "passed": 4,
+          "preview": 21,
+          "printed_marker": 0,
+          "python": 36,
+          "reasons": {
+            "claim_mismatch": 1,
+            "ok": 20,
+            "output_limit": 1,
+            "request_failed": 3
+          },
+          "rejected_selection": 0,
+          "replayed": 20,
+          "replayed_wrong": 10,
+          "replays": 63,
+          "requests": 61,
+          "solved": 21,
+          "source": {
+            "hardcoded": 2,
+            "ok": 18
+          },
+          "strict": 4,
+          "tools": 36,
+          "unknown_reserve_usd": 0.666864
+        },
+        "B": {
+          "abstained_with_spec_error": 9,
+          "attached": 12,
+          "bare_number": 0,
+          "bare_number_correct": 0,
+          "disputed": 6,
+          "economic": 5,
+          "first_stop": {
+            "action": 12,
+            "economic": 9,
+            "numbers": 2,
+            "passed": 1,
+            "receipt": 1
+          },
+          "input_tokens": 726248,
+          "joint": 5,
+          "judgments": 6,
+          "metered_usd": 0.0997358,
+          "n": 25,
+          "numeric": 10,
+          "numeric_and_replayed": 10,
+          "output_tokens": 54222,
+          "passed": 1,
+          "preview": 12,
+          "printed_marker": 0,
+          "python": 65,
+          "reasons": {
+            "abstain": 12,
+            "ok": 12,
+            "request_failed": 1
+          },
+          "rejected_selection": 0,
+          "replayed": 12,
+          "replayed_wrong": 2,
+          "replays": 36,
+          "requests": 149,
+          "solved": 12,
+          "source": {
+            "ok": 12
+          },
+          "strict": 1,
+          "tools": 132,
+          "unknown_reserve_usd": 0.22219125
+        }
+      },
+      "both": 1,
+      "difference": -0.12,
+      "neither": 21,
+      "pairs": 25
+    }
+  },
+  "numeric": {
+    "A_only": 10,
+    "B_only": 11,
+    "both": 11,
+    "ci95": [
+      -0.18186855271538213,
+      0.2218685527153821
+    ],
+    "difference": 0.02,
+    "items": 25,
+    "leave_one": [
+      -0.020833333333333332,
+      0.0625
+    ],
+    "neither": 18,
+    "p_flip": 1.0,
+    "pairs": 50,
+    "supports_B": false
+  },
+  "pooled": {
+    "A_only": 8,
+    "B_only": 3,
+    "arms": {
+      "A": {
+        "abstained_with_spec_error": 0,
+        "attached": 43,
+        "bare_number": 0,
+        "bare_number_correct": 0,
+        "disputed": 6,
+        "economic": 16,
+        "first_stop": {
+          "action": 3,
+          "economic": 9,
+          "numbers": 22,
+          "passed": 10,
+          "receipt": 4,
+          "source": 2
+        },
+        "input_tokens": 335181,
+        "joint": 19,
+        "judgments": 32,
+        "metered_usd": 0.1556162,
+        "n": 50,
+        "numeric": 21,
+        "numeric_and_replayed": 21,
+        "output_tokens": 123464,
+        "passed": 10,
+        "preview": 44,
+        "printed_marker": 0,
+        "python": 79,
+        "reasons": {
+          "claim_mismatch": 1,
+          "clarify": 1,
+          "ok": 42,
+          "output_limit": 1,
+          "request_failed": 3,
+          "unsupported": 2
+        },
+        "rejected_selection": 0,
+        "replayed": 42,
+        "replayed_wrong": 21,
+        "replays": 129,
+        "requests": 129,
+        "solved": 43,
+        "source": {
+          "hardcoded": 5,
+          "ok": 37
+        },
+        "strict": 10,
+        "tools": 79,
+        "unknown_reserve_usd": 0.666864
+      },
+      "B": {
+        "abstained_with_spec_error": 13,
+        "attached": 25,
+        "bare_number": 6,
+        "bare_number_correct": 4,
+        "disputed": 6,
+        "economic": 11,
+        "first_stop": {
+          "action": 16,
+          "economic": 13,
+          "numbers": 9,
+          "passed": 5,
+          "receipt": 3,
+          "replay": 4
+        },
+        "input_tokens": 2140040,
+        "joint": 10,
+        "judgments": 16,
+        "metered_usd": 0.5033462,
+        "n": 50,
+        "numeric": 22,
+        "numeric_and_replayed": 18,
+        "output_tokens": 154932,
+        "passed": 5,
+        "preview": 31,
+        "printed_marker": 0,
+        "python": 200,
+        "reasons": {
+          "SyntaxError": 6,
+          "abstain": 16,
+          "ok": 25,
+          "request_failed": 1,
+          "unsolved_with_results": 2
+        },
+        "rejected_selection": 0,
+        "replayed": 25,
+        "replayed_wrong": 7,
+        "replays": 93,
+        "requests": 370,
+        "solved": 31,
+        "source": {
+          "hardcoded": 1,
+          "ok": 24
+        },
+        "strict": 5,
+        "tools": 336,
+        "unknown_reserve_usd": 0.22219125
+      }
+    },
+    "both": 2,
+    "difference": -0.1,
+    "neither": 37,
+    "pairs": 50
+  },
+  "precision_sensitivity": {
+    "A": {
+      "additional": [
+        "f01-S2",
+        "f02-S2",
+        "f03-S2",
+        "f12-S1",
+        "f22-S1"
+      ],
+      "correct_1e_6": 26
+    },
+    "B": {
+      "additional": [],
+      "correct_1e_6": 22
+    }
+  },
+  "primary": {
+    "A_only": 8,
+    "B_only": 3,
+    "both": 2,
+    "ci95": [
+      -0.24593966686083346,
+      0.04593966686083345
+    ],
+    "difference": -0.1,
+    "items": 25,
+    "leave_one": [
+      -0.125,
+      -0.0625
+    ],
+    "neither": 37,
+    "p_flip": 0.28125,
+    "pairs": 50,
+    "supports_B": false
+  },
+  "request_sensitivity": {
+    "difference_bounds": [
+      -0.16,
+      -0.08
+    ],
+    "intact": {
+      "A_only": 8,
+      "B_only": 3,
+      "both": 2,
+      "difference": -0.10869565217391304,
+      "neither": 33,
+      "pairs": 46
+    },
+    "unknown_by_arm": {
+      "A": 3,
+      "B": 1
+    }
+  },
+  "review_sensitivity": {
+    "A": {
+      "bare_number_eligible": 0,
+      "before_economic": 19,
+      "by_single_reader": [
+        14,
+        10
+      ],
+      "only_unfounded_failed": 4,
+      "without_unfounded": 14
+    },
+    "B": {
+      "bare_number_eligible": 2,
+      "before_economic": 18,
+      "by_single_reader": [
+        8,
+        5
+      ],
+      "only_unfounded_failed": 8,
+      "without_unfounded": 13
+    }
+  },
+  "strict": {
+    "A_only": 8,
+    "B_only": 3,
+    "both": 2,
+    "ci95": [
+      -0.24593966686083346,
+      0.04593966686083345
+    ],
+    "difference": -0.1,
+    "items": 25,
+    "leave_one": [
+      -0.125,
+      -0.0625
+    ],
+    "neither": 37,
+    "p_flip": 0.28125,
+    "pairs": 50,
+    "supports_B": false
+  }
+}
