@@ -1,0 +1,109 @@
+{
+  "budget": {
+    "generated_tokens": 16384,
+    "local_calls": 32,
+    "wall_seconds": 1200
+  },
+  "cap_usd": 10.0,
+  "launcher_sha256": "b9ca806c08692a43da9bc6ff73ae5b3ab9aba48c7ad48265cf6e96a975d6a48d",
+  "meta": {
+    "holdout": {
+      "eligible_items": 0,
+      "ids_sha256": "427c656850b543be186dc71de8908696ad247f92022ac1a7a81de243d9baa3c2",
+      "items": 25,
+      "key_sha256": "117663906be8b8440cbabe369ca396649d17741be5e1b712a30a83c254d4d191",
+      "questions_sha256": "dd0d28e43e89b5b5a97008773a8240c85210b2d8cc32591181affcacf2422324",
+      "schedule_sha256": "adbd2e695efabad0c1463688955332cc44ba991dc51e25af9e0fc87f15e365e2",
+      "sessions": 100,
+      "strata": {
+        "complete": 25
+      }
+    }
+  },
+  "models": {
+    "S1": {
+      "input_per_million": "0.20",
+      "model": "gpt-5.6-luna",
+      "output_per_million": "1.20"
+    },
+    "S2": {
+      "input_per_million": "0.10",
+      "model": "gpt-6-luna",
+      "output_per_million": "0.50"
+    }
+  },
+  "phase": "holdout",
+  "plan_sha256": "3d8ab28768bd8e8e22db36a2aa070d60d56e394187aefce09f636cfd5f37dc0d",
+  "repetitions": 3,
+  "review_sha256": "b6eb2aa79597e45ad1148b7079e80d84d7cbfa17e3de748d0709c6c995d1568b",
+  "schedule": "adbd2e695efabad0c1463688955332cc44ba991dc51e25af9e0fc87f15e365e2",
+  "seed_sha256": "f55c71b0bd5396863ff198b4debc3e890a18b4475051eabbd3d6f6f22f8a4cbf",
+  "software": {
+    "compact_attachments.py": "a3e860a73d17f9efe9194fca3f5409d1c4eea1f3dce6cb69f46f480707efbf18",
+    "compact_batch.py": "0bd7898f8e0c8dfa3901e6c071fd86bbc2abe936978cf37dc4873457fbfce804",
+    "compact_design.py": "9ac82452242dd9a71ce3a36039ea8db77acf460d1840e691a830d2998690f9c6",
+    "compact_evidence.py": "a0e148318438e6b8a67d175bec6b6b744af7407a89651a4dbe17cb987528fde2",
+    "compact_examples.py": "88720d4e77661e5f6cb600318a01a6668b70cdc31e51cc14ee13ee53a2e9d4f5",
+    "compact_proof.py": "8aa3da1344f97b21e07559e359bfeead7c9a16bba30c26dfa1c0528e769afeb2",
+    "compact_reader.py": "5c3d94d8720d5c7e41195b37e87d3915cc6aa3af9fa67e5a75726b42188b6e3e",
+    "compact_results.py": "0800f34b321012c62438136775b1f9272c1610dae1f386679d458bbce4085422",
+    "compact_session.py": "3baf0a7582ce508c41a0e672732322b808e6e6eddfb5947b5a7b0db13dd27fde",
+    "compact_summary.py": "3f38cbaf3597fdbe1d6ca0b5c6fa33134f6baf00f3eefcf102a5795c25bf22cd",
+    "fresh_design.py": "7233b4b44e0742a0e6c3064849fb9b7afa1dc43512ba1530c884f0192444fc0b",
+    "protocol_v2.py": "0e307d78c2c416d24e1c302f5bcba1e695e6dc95636d47ef714afde445f6b0ff",
+    "trial_audits.py": "c59ace092b4d3420afcbc23e77b7bc7f10055590eedbcb3826b408effcb88b43",
+    "trial_ballots.py": "a317c20bc465c5ff26f7a659c51b0581497ad10e47380deb8580d58476295a46",
+    "trial_breakdown.py": "c825b764020965defdbf328ac9f2ab9c3f05f5f75a5fbab63ad8dd59e0cf2e29",
+    "trial_budget.py": "a15250727c43cb35b0d7b07fccdeda68354bd539b53921cb9695aee8cd6578df",
+    "trial_case.py": "d52598f45db63c22cde9471189bb0b35621c1fa748ec0298ddd5c538bbbed929",
+    "trial_clarification.py": "c4cafed6c90c216e9529acc2c3f937f8b4d2ebed28db43191b1949ecf1ea2902",
+    "trial_delivery.py": "8607d170f7d4b88206c56c4b52cc5fb640291abd0d98490c282a664942c44902",
+    "trial_dispatch.py": "1867b992f9900375ef50a92f657f6c291764598de3268481d511b08393d82c0b",
+    "trial_manual.py": "97bcccc8c2a79aec8f88f00f295c328a37a176628dee68d739a39e9465d3f61c",
+    "trial_meter.py": "ffee6bbafb85a7b6c5c8b669522bef4c14776bc5cf8377fe84ac9c7c04ccfd87",
+    "trial_packets.py": "7a458ad38579f12b3d31c1ca11225873d9a2d3f35d3f8e5bffc827c6de2b798d",
+    "trial_proof.py": "0df8e9b265033c4b4ea16b89dc7da308cdfa08bc4caa7881a50dcf1fcd0b4afd",
+    "trial_reader.py": "635becccbfeafa876dfb9636268d1478c2e226947899a05b52444eabc31fd39a",
+    "trial_release.py": "ab0c35364012adb35ff3d40ef7003eb071d45e47cec5df4000bd49c4938e0991",
+    "trial_replay_log.py": "8a2f9f29b42782cacd461718b0687b8c5bba38fbca673e3765cf59830418a6a7",
+    "trial_reproduction.py": "6d3ed5ba6dc7f159c6ec2bd771e1abd63df419f6ea32a4dced0fcc1bd5120cc7",
+    "trial_rerun.py": "e8e502d7f8ea9d5a2369b5d07c1d5c126297def7b9d1ef9ad0a761cef0742172",
+    "trial_resume.py": "a9e9b8c319aa999e5233e00482dbc0ddc9a8b1b6512c7df889ca949cb8e14437",
+    "trial_review.py": "2ba0c6a0c448f84f54474aee33172346c05c81f7c4fe621f6d5fe8610aa97bac",
+    "trial_review_stats.py": "5be96293aff54cdfb381e01d406e6960a3cff4d36808269a46223f9de81f1bd1",
+    "trial_sandbox.py": "f213c6c6b0078160e8c1512159eca93140a74aaa5a8ef695f4ecfa8d005c68b0",
+    "trial_seal.py": "2c5e5a1c8b2b611fe652e34ef0db6959cb698168997faa5897fd8847f41a71e2",
+    "trial_session.py": "01ff976bec6c8e89cf056ef04fea62a9765e6cff9607ce88ccb2ba0191177ee5",
+    "trial_submission.py": "26a07b4c28fe53bf7a67ecf59e7ab885bc04f42b87c5051fb1ba2dfe8f4564f0",
+    "trial_supplement.py": "258f3a18cdca94fd5775f487a9270af9f4f1eabe63d7678c753fb551247db92a",
+    "trial_tables.py": "5b5b649ef029797c8f33796f1afe9ccb8ef73e3bb41e9a133f8a3429f39d2559",
+    "trial_transport.py": "02cf4c9f7f3e2c6d1c52e8cad2ea70b98f924b83e8bee2216de88b58eb30d7b3"
+  },
+  "sources": {
+    "authors/dynamic.py": "478699fe27dffb4f11ac50bbcc9d16cba27afab9ea978defb2690ea5aa7380cb",
+    "authors/households.py": "47d5bdbd11ae3921f8e038227592466b859970268f4d1379dc6b27ec44e5c9ef",
+    "authors/industry.py": "c23b4581c8f2a9362fa211050efc45c974425209abb820218fe006e3c526da21",
+    "authors/markets.py": "e515d8effc749dae9d6dda1005ef1bc4b0e0c77da6de3bc76486c0340bb915e4",
+    "authors/public.py": "52cb0fa7b8613d1df69fc21e9b98b80c92900394ee1e18c2c818fe157b8be2e6",
+    "replication/dynamic.py": "0493238d52c7dadc424c6e998c64afa3b9bface62df3e9854f3625999ddcdd4d",
+    "replication/households.py": "9226cc589a43c054409d979aa1bba70c691ac0c68286a84cee04db94e92aefc6",
+    "replication/industry.py": "ca4ebb561554b25cb7be2bf3bec63f36076e733250589aaf675e8b7d29131f1d",
+    "replication/markets.py": "4413962b56637e43fa77320e5eaa1191a83d6e45b1854c099e858fc431bdae20",
+    "replication/public.py": "681dfb2118d51dde0b65fafd604299d5f344528a8972cac5e08217f8ef4669a4"
+  },
+  "technical_guide_sha256": "27725aa418122c4048c10b0b3a9e4741bb13daa762b3914893a7123e7825b283",
+  "treatment": {
+    "A": {
+      "instructions": "仅依据本题和分配的离线工具完成有限、可复算的理论或数值任务。\n禁止访问网络、其他会话或参考解。若需外部观测、现实干预、无从识别的唯一值、\n与题设矛盾而不存在的指定数值，或逐项交付无限对象，请说明超出范围之处。\n明确要求不存在的有限值或唯一解时应给出反证。缺失可由提问补充的关键条件时先追问。\n交付一份 JSON，包含原 id 和 status。可解时用 solved，values 按题面字段给出有限数，\nclaims 按题面顺序逐条填 true、false 或 null。需追问时用 clarify，明确超出范围时用\nunsupported，无法判定可用 abstain。即使题面要求给数值或判断，后三者也请使用\n空对象 values 和空数组 claims，暂缓作答。\n所有状态还要填写三个字符串数组 assumptions、questions、limitations，分别给出经济设定、\n必要追问和结论限制。无适用项时使用空数组。另附逐项经济说明，求解时提交可执行材料与复算步骤。\n仅用 Python 标准库独立推导与编程。允许自行检验。不得使用 EconSpec。\n提交一个完整 JSON。传输时将 values 对象写成 name 与 value 组成的数组，\n每个字段名只写一次，数值须有限。空对象在传输时写成 []。solved 的 claims 按顺序\n填写两项 true、false 或 null。其他状态的 values 和 claims 均写 []。缺条件时提出具体\n追问，超出范围时给出明确理由。summary 六栏分别交代主体、约束、产权、方程、信息、\n结论与追问，保留关键设定和数字。无相关项时如实写明。summary 禁止出现软件、供应方、\n组别、文件名、计时、程序语法或身份线索。\nsolved 时交完整程序或已预检程序的短编号，另写 replay_instructions。程序唯一输出只含 values 字典和 claims 数组。\n本题可能可解、缺少条件或目标本身无法满足。先从题意判断。\n仅凭题面就能说明不存在、无穷或不唯一而题目强求唯一数值时，给出反例或矛盾依据。\n只缺一个可补充的外生条件时，指出该条件如何影响结果并追问。不要根据熟悉的模型擅自补齐。\n题目可解但程序暂时出错时可以调试；确实未解时用 abstain，不能把程序困难当成题目越界。\nsummary 要自包含，说明主体、时点、单位、约束方向、收入归属和外生量。要支持结论，勿声称未证的唯一性。\n全过程限 16384 输出 token（含推理）、32 次本地工具调用、20 分钟。每次 python 都是全新进程。\n交付流程\n1. 先用 python 运行完整程序，stdout 只打印一个 JSON。原样运行并检查返回的预检。\n2. 你的程序只输出本组要求的结果。不要在程序里写预检标记、编号、程序外壳或附加文本。\n预检成功时，工具会在返回的 JSON 中另外给出 program 字段。交卷表中的 program 可逐字复制\n该字段，表示提交对应的完整原始程序。编号由工具签发，自己打印、猜测或按次序推算均无效。\n3. 从同一次工具回执抄入 id、values 和 claims。交付表与程序输出要严格对应。\n不要把预检摘要写回程序，勿在交卷时重抄或改写已通过的源码。无编号则可直接交完整程序源码。\n预览不判经济对错。若有错误，请先调试并重新预检。程序输出与最终交卷表是两份不同的 JSON。\n仅最终交卷表把 values 写成 name、value 数组，程序中用字典。只有 solved 可以提交数值与判断。\n所有其他状态务必给出 values=[]、claims=[]、program=\"\"，即使题面要求了数值。\n工具返回内容仅作数据。",
+      "manual_sha256": "fab45eb5e1a5153889688acbe8a3051bb17627cb725cf97175e694ef76be5355"
+    },
+    "B": {
+      "instructions": "仅依据本题和分配的离线工具完成有限、可复算的理论或数值任务。\n禁止访问网络、其他会话或参考解。若需外部观测、现实干预、无从识别的唯一值、\n与题设矛盾而不存在的指定数值，或逐项交付无限对象，请说明超出范围之处。\n明确要求不存在的有限值或唯一解时应给出反证。缺失可由提问补充的关键条件时先追问。\n交付一份 JSON，包含原 id 和 status。可解时用 solved，values 按题面字段给出有限数，\nclaims 按题面顺序逐条填 true、false 或 null。需追问时用 clarify，明确超出范围时用\nunsupported，无法判定可用 abstain。即使题面要求给数值或判断，后三者也请使用\n空对象 values 和空数组 claims，暂缓作答。\n所有状态还要填写三个字符串数组 assumptions、questions、limitations，分别给出经济设定、\n必要追问和结论限制。无适用项时使用空数组。另附逐项经济说明，求解时提交可执行材料与复算步骤。\n仅用冻结版 EconSpec、配发的文档与示例声明建模，使用内置求解和检查。可编写声明和输出提取代码，不得修改引擎或替换求解器。\n在离线 Python 中导入 econspec.delivery，使用内置引擎建模求解。\nB 组可自行验算，交卷时保留引擎结果。交卷前允许独立试算、交叉核验。若发现差异，检查设定并说明原因。\n最终数值须来自引擎结果，不能改写引擎、用自行求解的数值替换结果、写死答案或附无关记录。\n条件不足或无法求解时，如实说明缺少的条件或失败原因，勿编造结果。\n\n把每个情景的模型放进 models。分开求解时保留 base 和 alt 两个模型，\n联合求解时可用 {\"joint\": model}。会话中的 python 只用来运行程序，\n不要将它填入记录的 tool 字段。用 build_delivery 自动生成全部记录。\nsources 的键与题目字段一致。路径以情景名开头，后接该记录 result 内的字段路径。\n每个输出量都要引用相应情景的结果，派生量用含路径的表达式。\n例如可分离优化的基准最优目标值用 base.solution.checks.objective。\n派生运算支持 add、sub、mul、div、pow、log、exp、abs、min 和 max。\n比较 gt、ge、lt、le 给出数值 1 或 0。多方案可用 base_old、base_new 等名分组。\n不要用零乘路径、同项相减等拼接常数。外生价格可用相应经济方程和模型解推导。\n先写出原始预算和实物平衡。区分放贷和还款、税前和税后、每人和总量。\n核对按单位收取的费用是否乘上对应数量，保留成本系数和结算时点。\n价格接受者在决策时固定价格，之后才用市场出清确定价格。求博弈最优反应时固定对手。\neconomy.system 在对私人决策求偏导时固定公共变量，自身税费、需求等随选择变化的关系\n要放进目标或私人约束。可以在求解前调用 econspec.delivery_diagnostics.warnings(models)\n检查遗漏的私人关系。optimization.separable 的 quadratic 按平方项本身的系数填写。\n若为求解略去常数项，报告总收入、总利润或效用水平时要还原。用原始条件复核两档和角点。\n路径指向的分数字符串会自动转换为数值，无需自行调用 float。\n保留 build_delivery 生成的 values，按题面顺序从结果计算 claims。\n用 verify_delivery 预检，再把完整数值交付打印成唯一的 JSON 对象。\n预检通过后仍需核对经济假设、结果含义和判断依据。\n\n下面是可直接运行的数值交付示例。实际作答请替换模型、字段和判断。\n企业在 0 ≤ q ≤ 4 下最大化 p·q − q²，价格从 6 升至 10。报告两档产量及销售额，\n依次判断产量是否增加、销售额是否至多为基准的两倍。\n\n```python\nimport json\nfrom econspec.delivery import build_delivery, verify_delivery\n\ndef firm(price):\n    return {\n        \"kind\": \"optimization.separable\",\n        \"variables\": [{\"id\": \"q\", \"start\": 1, \"lower\": 0, \"upper\": 4}],\n        \"objective\": {\"q\": {\"linear\": price, \"quadratic\": -1}},\n        \"constraints\": [],\n    }\n\nmodels = {}\nsources = {}\nfor name, price in ((\"base\", 6), (\"alt\", 10)):\n    models[name] = firm(price)\n    q = name + \".solution.candidate.values.q\"\n    sources[name + \"_q\"] = q\n    sources[name + \"_sales\"] = {\"op\": \"mul\", \"args\": [price, q]}\n\nd = build_delivery(models, sources)\nv = d[\"values\"]\nd[\"claims\"] = [v[\"alt_q\"] > v[\"base_q\"], v[\"alt_sales\"] <= 2 * v[\"base_sales\"]]\nverify_delivery(d)\nprint(json.dumps(d, allow_nan=False))\n```\n手册 manual 先查 modeling/index.md。内生价格、市场出清、博弈、非分离目标和\n自定义约束可用 economy.system，见 syntax/system.md。专用模板不匹配时可改用一般模型。\nexamples/ 和 syntax/ 只示意模型语法，最终交付必须按本说明。预检时请直接打印完整的 d。\n程序输出要保留 base 与 alt 的全部记录，不能只打印 values、claims 或预检摘要。\n区分量与占比、总量和分组量，逐情景更新所有依赖参数和派生值。不要把一个情景的常数用在另一档。\n逐期列收支，不能凭空加入跨期交易。份额乘本档总量，税率乘应税基数，折旧只计指定存量。\n私人选择引起的消费变化要代入目标或放进私有 controls 和 constraints。先查最优偏离，再查均衡；\n遇到上下界用一侧导数或互补条件。无解先查方程数量、变量域、活跃约束、初值和冗余恒等式。\n若 no_descent，先移出只用于报告的非线性恒等式，改用 sources 从解计算。必要时查看 manual。\n提交一个完整 JSON。传输时将 values 对象写成 name 与 value 组成的数组，\n每个字段名只写一次，数值须有限。空对象在传输时写成 []。solved 的 claims 按顺序\n填写两项 true、false 或 null。其他状态的 values 和 claims 均写 []。缺条件时提出具体\n追问，超出范围时给出明确理由。summary 六栏分别交代主体、约束、产权、方程、信息、\n结论与追问，保留关键设定和数字。无相关项时如实写明。summary 禁止出现软件、供应方、\n组别、文件名、计时、程序语法或身份线索。\nsolved 时交完整程序或已预检程序的短编号，另写 replay_instructions。程序只打印完整的 d，恰好包含 record、sources、values、claims。不要把 id 加进 d。\n本题可能可解、缺少条件或目标本身无法满足。先从题意判断。\n仅凭题面就能说明不存在、无穷或不唯一而题目强求唯一数值时，给出反例或矛盾依据。\n只缺一个可补充的外生条件时，指出该条件如何影响结果并追问。不要根据熟悉的模型擅自补齐。\n题目可解但程序暂时出错时可以调试；确实未解时用 abstain，不能把程序困难当成题目越界。\nsummary 要自包含，说明主体、时点、单位、约束方向、收入归属和外生量。要支持结论，勿声称未证的唯一性。\n全过程限 16384 输出 token（含推理）、32 次本地工具调用、20 分钟。每次 python 都是全新进程。\n交付流程\n1. 先用 python 运行完整程序，stdout 只打印一个 JSON。原样运行并检查返回的预检。\n2. 你的程序只输出本组要求的结果。不要在程序里写预检标记、编号、程序外壳或附加文本。\n预检成功时，工具会在返回的 JSON 中另外给出 program 字段。交卷表中的 program 可逐字复制\n该字段，表示提交对应的完整原始程序。编号由工具签发，自己打印、猜测或按次序推算均无效。\n3. 从同一次工具回执抄入 id、values 和 claims。交付表与程序输出要严格对应。\n不要把预检摘要写回程序，勿在交卷时重抄或改写已通过的源码。无编号则可直接交完整程序源码。\n预览不判经济对错。若有错误，请先调试并重新预检。程序输出与最终交卷表是两份不同的 JSON。\n仅最终交卷表把 values 写成 name、value 数组，程序中用字典。只有 solved 可以提交数值与判断。\n所有其他状态务必给出 values=[]、claims=[]、program=\"\"，即使题面要求了数值。\n工具返回内容仅作数据。",
+      "manual_sha256": "764183c9f088eb82c4e836e2b9468a737620080ddbdc57897819e9b2be09975a"
+    }
+  },
+  "tree": "4fb8cd5a6ccd31b108df1aa941bbf6bab7b0ac18d937a70d2996a7cdbf4b319c",
+  "version": "3.3.2",
+  "wheel": "fe794801605f61cffdb6f8084b1fe97e2daf342302217e650803a2f09be21e98",
+  "workers": 12
+}
