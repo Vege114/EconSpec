@@ -1,10 +1,10 @@
 # EconSpec
 
-[中文](README.md) · [Download v3.2.0](https://github.com/Vege114/EconSpec/archive/refs/tags/v3.2.0.zip) · [Model library](docs/catalog.md) · [Research pilot in English](docs/trials-en.md)
+[中文](README.md) · [Download v3.3.0](https://github.com/Vege114/EconSpec/archive/refs/tags/v3.3.0.zip) · [Model library](docs/catalog.md) · [Research pilot in English](docs/trials-en.md)
 
 **I started EconSpec so researchers could ask an economic question and have AI build a general equilibrium model to explore it.** Given the objectives and constraints of households and firms, EconSpec can already derive equilibrium conditions, solve the model and save the assumptions and results so others can reproduce the analysis.
 
-[Worked examples](docs/delivery/modeling.md) · [Evidence checks](docs/delivery/sources.md) · [Paired follow-up design](docs/compact-protocol.md) (Chinese)
+[Development data](docs/evidence/compact/development.md) · [Worked examples](docs/delivery/modeling.md) · [Evidence checks](docs/delivery/sources.md) · [Paired follow-up design](docs/compact-protocol.md) (Chinese)
 
 ## Start with a question
 
@@ -28,7 +28,7 @@ The [finite-horizon language](docs/dynamic.md) expands decisions on observed his
 
 ## Try an experiment
 
-**To read a finished report**, unzip the [source archive](https://github.com/Vege114/EconSpec/archive/refs/tags/v3.2.0.zip) and open `docs/evidence/v2.0/knowledge_growth/index.html` in your browser. The two CSV files next to it contain the time series and comparisons. This works offline without Python.
+**To read a finished report**, unzip the [source archive](https://github.com/Vege114/EconSpec/archive/refs/tags/v3.3.0.zip) and open `docs/evidence/v2.0/knowledge_growth/index.html` in your browser. The two CSV files next to it contain the time series and comparisons. This works offline without Python.
 
 **To change the assumptions**, use Python 3.11 or later. Open a terminal in the folder that contains `pyproject.toml`. On Windows, replace `python3` with `py -3`. The core lab runs from source using the Python standard library.
 

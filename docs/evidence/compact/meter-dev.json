@@ -1,0 +1,47 @@
+{
+  "stages": {
+    "dev": {
+      "expected": 96,
+      "started": 96,
+      "receipts": 96,
+      "closed": 96,
+      "concurrent_sessions": 12,
+      "preflight_sha256": "514e4042f5f046788992f50330f43e9e3eccbab372994aba0d58859ff09d0c49",
+      "requests": 745,
+      "metered": 745,
+      "unknown": 0,
+      "pending": 0,
+      "handshake_retries": 1,
+      "input_tokens": 4076896,
+      "output_tokens": 336344,
+      "manual": 288,
+      "python": 397,
+      "lean": 0,
+      "metered_usd": 0.9325634,
+      "unknown_usd": 0.0,
+      "pending_usd": 0.0,
+      "encumbered_usd": 0.9325634,
+      "peak_usd": 5.62632595
+    }
+  },
+  "shared": {
+    "cap_usd": 10,
+    "requests": 745,
+    "metered": 745,
+    "unknown": 0,
+    "pending": 0,
+    "handshake_retries": 1,
+    "input_tokens": 4076896,
+    "output_tokens": 336344,
+    "manual": 288,
+    "python": 397,
+    "lean": 0,
+    "metered_usd": 0.9325634,
+    "unknown_usd": 0.0,
+    "pending_usd": 0.0,
+    "encumbered_usd": 0.9325634,
+    "peak_usd": 5.62632595
+  },
+  "files_checked": 4667,
+  "checked_files_sha256": "50e5df29c47c372c512d23cd3580b827109e83abbbd38b4e79cfe52eb1060d44"
+}

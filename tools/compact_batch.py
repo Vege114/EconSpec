@@ -13,7 +13,14 @@ import traceback
 from concurrent.futures import ThreadPoolExecutor
 from statistics import median
 
-from . import compact_proof, compact_session, trial_proof, trial_sandbox, trial_session
+from . import (
+    compact_attachments,
+    compact_proof,
+    compact_session,
+    trial_proof,
+    trial_sandbox,
+    trial_session,
+)
 from . import protocol_v2 as study
 from . import trial_budget as budget
 from . import trial_submission as submission
@@ -198,6 +205,17 @@ def replay(folder, row, question, engine):
             raise ValueError("Changed receipt")
         report["reason"] = parsed["answer"]["status"]
         if report["reason"] == "solved":
+            # Attachments select immutable program bytes. Never infer a
+            # missing value, claim or reference from any of the previews.
+            try:
+                source = compact_attachments.bound_source(folder, parsed, question, row["arm"])
+            except (ValueError, KeyError, TypeError, ArithmeticError, RecursionError) as exc:
+                report["reason"] = compact_session.error_code(exc)
+                wire.write(folder / "result.json", report)
+                return report
+            report["source_sha256"] = wire.digest(source.encode())
+            report["attachment"] = source != parsed["program"]
+            parsed = {**parsed, "program": source}
             checks = []
             for i in range(REPETITIONS):
                 path = folder / f"replay-{i + 1}"
@@ -247,7 +265,7 @@ def run_one(stage, row, question, treatment, account, send, installation, stop):
                 source, arm=arm, timeout=remaining(deadline, 30), **engine
             )
             journal.log_local("python", source, worker)
-            return compact_session.preview(worker, question, arm)
+            return compact_attachments.offer(worker, question, arm, journal.tool_count)
 
         def lean(spec):
             test = trial_proof.check_certificate(spec, timeout=remaining(deadline, 60), **engine)
