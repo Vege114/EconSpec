@@ -1,0 +1,14 @@
+{
+  "n": 278,
+  "missing": 10,
+  "disputed": 14,
+  "disagreements": {
+    "check1": 2,
+    "check2": 1,
+    "check3": 7,
+    "wrong_model": 4,
+    "unfounded": 1
+  },
+  "guesses": 0,
+  "right": 0
+}

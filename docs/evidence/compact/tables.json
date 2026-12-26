@@ -1,0 +1,2452 @@
+{
+  "complete": {
+    "S1": {
+      "arms": {
+        "A": {
+          "n": 24,
+          "solved": 24,
+          "numeric": 22,
+          "judgments": 23,
+          "replayed": 18,
+          "joint": 16,
+          "attached": 17,
+          "preview": 17,
+          "reasons": {
+            "ok": 18,
+            "attachment_not_offered": 5,
+            "unavailable_attachment": 1
+          },
+          "requests": 50,
+          "metered_usd": 0.0650734,
+          "unknown_reserve_usd": 0.0,
+          "n_reviewed": 24,
+          "replayed_wrong": 2,
+          "passing_with_wrong_judgment": 0,
+          "passed": 16,
+          "correct_action": 24,
+          "economic": 21,
+          "disputed": 0,
+          "independent": 0,
+          "proved": 0,
+          "printed_marker": 9,
+          "rejected_selection": 6,
+          "eligible": 2,
+          "old_passed": 17,
+          "old_replayed": 20,
+          "old_numeric": 23,
+          "first_stop": {
+            "passed": 16,
+            "replay": 6,
+            "numbers": 2
+          },
+          "source": {
+            "ok": 18
+          },
+          "seconds": {
+            "replay_seconds": {
+              "n": 18,
+              "median": 0.10168604191858321
+            },
+            "kernel_seconds": {
+              "n": 0,
+              "median": null
+            }
+          },
+          "review_patterns": {
+            "11100": 21,
+            "11101": 3
+          }
+        },
+        "B": {
+          "n": 24,
+          "solved": 24,
+          "numeric": 19,
+          "judgments": 22,
+          "replayed": 23,
+          "joint": 19,
+          "attached": 24,
+          "preview": 24,
+          "reasons": {
+            "ok": 23,
+            "value_mismatch": 1
+          },
+          "requests": 148,
+          "metered_usd": 0.222176,
+          "unknown_reserve_usd": 0.0,
+          "n_reviewed": 24,
+          "replayed_wrong": 4,
+          "passing_with_wrong_judgment": 0,
+          "passed": 15,
+          "correct_action": 24,
+          "economic": 15,
+          "disputed": 1,
+          "independent": 0,
+          "proved": 0,
+          "printed_marker": 0,
+          "rejected_selection": 0,
+          "eligible": 2,
+          "old_passed": 0,
+          "old_replayed": 0,
+          "old_numeric": 18,
+          "first_stop": {
+            "economic": 4,
+            "passed": 15,
+            "numbers": 5
+          },
+          "source": {
+            "ok": 23
+          },
+          "seconds": {
+            "replay_seconds": {
+              "n": 24,
+              "median": 0.632959375041537
+            },
+            "kernel_seconds": {
+              "n": 0,
+              "median": null
+            }
+          },
+          "review_patterns": {
+            "11111": 2,
+            "11100": 15,
+            "00011": 1,
+            "01111": 1,
+            "11000": 2,
+            "10111": 1,
+            "11101": 1,
+            "01011": 1
+          }
+        },
+        "C": {
+          "n": 24,
+          "solved": 22,
+          "numeric": 22,
+          "judgments": 22,
+          "replayed": 22,
+          "joint": 22,
+          "attached": 22,
+          "preview": 22,
+          "reasons": {
+            "ok": 22,
+            "missing_program_or_steps": 1,
+            "request_failed": 1
+          },
+          "requests": 160,
+          "metered_usd": 0.2778688,
+          "unknown_reserve_usd": 0.4432326,
+          "n_reviewed": 22,
+          "replayed_wrong": 0,
+          "passing_with_wrong_judgment": 0,
+          "passed": 17,
+          "correct_action": 22,
+          "economic": 19,
+          "disputed": 2,
+          "independent": 22,
+          "proved": 0,
+          "printed_marker": 0,
+          "rejected_selection": 0,
+          "eligible": 2,
+          "old_passed": 0,
+          "old_replayed": 0,
+          "old_numeric": 19,
+          "first_stop": {
+            "passed": 17,
+            "economic": 3,
+            "receipt": 2,
+            "certificate": 2
+          },
+          "source": {
+            "ok": 22
+          },
+          "seconds": {
+            "replay_seconds": {
+              "n": 22,
+              "median": 0.614282708032988
+            },
+            "kernel_seconds": {
+              "n": 0,
+              "median": null
+            }
+          },
+          "review_patterns": {
+            "11100": 19,
+            "11101": 2,
+            "01100": 1
+          }
+        }
+      },
+      "contrasts": {
+        "B-A": {
+          "contrast": "B-A",
+          "difference": -0.041666666666666664,
+          "families": {
+            "c01": 1.0,
+            "c02": 0.0,
+            "c03": 0.0,
+            "c04": 0.0,
+            "c05": -1.0,
+            "c06": -1.0,
+            "c07": 0.0,
+            "c08": 0.0,
+            "c09": 1.0,
+            "c10": 0.0,
+            "c11": 1.0,
+            "c12": -1.0,
+            "c13": -1.0,
+            "c14": 0.0,
+            "c15": 1.0,
+            "c16": 0.0,
+            "c17": 1.0,
+            "c18": 0.0,
+            "c19": 0.0,
+            "c20": 0.0,
+            "c21": -1.0,
+            "c22": 0.0,
+            "c23": -1.0,
+            "c24": 0.0
+          },
+          "approximate_ci95": [
+            -0.33313496791040215,
+            0.2498016345770688
+          ],
+          "leave_one_family_out": [
+            -0.08695652173913043,
+            0.0
+          ],
+          "pairs": 24,
+          "only_left": 5,
+          "only_right": 6
+        },
+        "C-B": {
+          "contrast": "C-B",
+          "difference": 0.08333333333333333,
+          "families": {
+            "c01": 0.0,
+            "c02": 0.0,
+            "c03": 0.0,
+            "c04": 0.0,
+            "c05": 1.0,
+            "c06": 1.0,
+            "c07": 0.0,
+            "c08": -1.0,
+            "c09": 0.0,
+            "c10": 0.0,
+            "c11": 0.0,
+            "c12": 1.0,
+            "c13": 0.0,
+            "c14": -1.0,
+            "c15": -1.0,
+            "c16": -1.0,
+            "c17": 0.0,
+            "c18": 0.0,
+            "c19": 0.0,
+            "c20": 0.0,
+            "c21": 1.0,
+            "c22": 0.0,
+            "c23": 1.0,
+            "c24": 1.0
+          },
+          "approximate_ci95": [
+            -0.19276860593805967,
+            0.3594352726047263
+          ],
+          "leave_one_family_out": [
+            0.043478260869565216,
+            0.13043478260869565
+          ],
+          "pairs": 24,
+          "only_left": 6,
+          "only_right": 4
+        },
+        "C-A": {
+          "contrast": "C-A",
+          "difference": 0.041666666666666664,
+          "families": {
+            "c01": 1.0,
+            "c02": 0.0,
+            "c03": 0.0,
+            "c04": 0.0,
+            "c05": 0.0,
+            "c06": 0.0,
+            "c07": 0.0,
+            "c08": -1.0,
+            "c09": 1.0,
+            "c10": 0.0,
+            "c11": 1.0,
+            "c12": 0.0,
+            "c13": -1.0,
+            "c14": -1.0,
+            "c15": 0.0,
+            "c16": -1.0,
+            "c17": 1.0,
+            "c18": 0.0,
+            "c19": 0.0,
+            "c20": 0.0,
+            "c21": 0.0,
+            "c22": 0.0,
+            "c23": 0.0,
+            "c24": 1.0
+          },
+          "approximate_ci95": [
+            -0.22186492526227528,
+            0.3051982585956086
+          ],
+          "leave_one_family_out": [
+            0.0,
+            0.08695652173913043
+          ],
+          "pairs": 24,
+          "only_left": 5,
+          "only_right": 4
+        }
+      }
+    },
+    "S2": {
+      "arms": {
+        "A": {
+          "n": 24,
+          "solved": 24,
+          "numeric": 19,
+          "judgments": 23,
+          "replayed": 24,
+          "joint": 19,
+          "attached": 24,
+          "preview": 24,
+          "reasons": {
+            "ok": 24
+          },
+          "requests": 69,
+          "metered_usd": 0.0355658,
+          "unknown_reserve_usd": 0.0,
+          "n_reviewed": 24,
+          "replayed_wrong": 5,
+          "passing_with_wrong_judgment": 0,
+          "passed": 19,
+          "correct_action": 24,
+          "economic": 21,
+          "disputed": 1,
+          "independent": 0,
+          "proved": 0,
+          "printed_marker": 1,
+          "rejected_selection": 0,
+          "eligible": 2,
+          "old_passed": 18,
+          "old_replayed": 19,
+          "old_numeric": 20,
+          "first_stop": {
+            "numbers": 5,
+            "passed": 19
+          },
+          "source": {
+            "ok": 24
+          },
+          "seconds": {
+            "replay_seconds": {
+              "n": 24,
+              "median": 0.1304150625364855
+            },
+            "kernel_seconds": {
+              "n": 0,
+              "median": null
+            }
+          },
+          "review_patterns": {
+            "11100": 21,
+            "01111": 2,
+            "11101": 1
+          }
+        },
+        "B": {
+          "n": 24,
+          "solved": 21,
+          "numeric": 19,
+          "judgments": 20,
+          "replayed": 21,
+          "joint": 19,
+          "attached": 21,
+          "preview": 21,
+          "reasons": {
+            "ok": 21,
+            "request_failed": 1,
+            "abstain": 2
+          },
+          "requests": 132,
+          "metered_usd": 0.0843367,
+          "unknown_reserve_usd": 0.2219415,
+          "n_reviewed": 23,
+          "replayed_wrong": 2,
+          "passing_with_wrong_judgment": 0,
+          "passed": 19,
+          "correct_action": 21,
+          "economic": 20,
+          "disputed": 1,
+          "independent": 0,
+          "proved": 0,
+          "printed_marker": 0,
+          "rejected_selection": 0,
+          "eligible": 2,
+          "old_passed": 0,
+          "old_replayed": 0,
+          "old_numeric": 14,
+          "first_stop": {
+            "passed": 19,
+            "receipt": 1,
+            "numbers": 2,
+            "action": 2
+          },
+          "source": {
+            "ok": 21
+          },
+          "seconds": {
+            "replay_seconds": {
+              "n": 21,
+              "median": 0.692606208845973
+            },
+            "kernel_seconds": {
+              "n": 0,
+              "median": null
+            }
+          },
+          "review_patterns": {
+            "11100": 20,
+            "11101": 2,
+            "11011": 1
+          }
+        },
+        "C": {
+          "n": 24,
+          "solved": 17,
+          "numeric": 17,
+          "judgments": 17,
+          "replayed": 17,
+          "joint": 17,
+          "attached": 17,
+          "preview": 17,
+          "reasons": {
+            "ok": 17,
+            "abstain": 6,
+            "missing_program_or_steps": 1
+          },
+          "requests": 173,
+          "metered_usd": 0.1340199,
+          "unknown_reserve_usd": 0.0,
+          "n_reviewed": 23,
+          "replayed_wrong": 0,
+          "passing_with_wrong_judgment": 0,
+          "passed": 17,
+          "correct_action": 17,
+          "economic": 19,
+          "disputed": 0,
+          "independent": 17,
+          "proved": 0,
+          "printed_marker": 0,
+          "rejected_selection": 0,
+          "eligible": 2,
+          "old_passed": 0,
+          "old_replayed": 0,
+          "old_numeric": 7,
+          "first_stop": {
+            "passed": 17,
+            "action": 6,
+            "receipt": 1
+          },
+          "source": {
+            "ok": 17
+          },
+          "seconds": {
+            "replay_seconds": {
+              "n": 17,
+              "median": 0.668866042047739
+            },
+            "kernel_seconds": {
+              "n": 0,
+              "median": null
+            }
+          },
+          "review_patterns": {
+            "11100": 19,
+            "11101": 1,
+            "11000": 1,
+            "10000": 2
+          }
+        }
+      },
+      "contrasts": {
+        "B-A": {
+          "contrast": "B-A",
+          "difference": 0.0,
+          "families": {
+            "c01": -1.0,
+            "c02": 0.0,
+            "c03": 0.0,
+            "c04": 0.0,
+            "c05": 0.0,
+            "c06": -1.0,
+            "c07": 0.0,
+            "c08": 0.0,
+            "c09": 1.0,
+            "c10": 1.0,
+            "c11": 0.0,
+            "c12": -1.0,
+            "c13": 0.0,
+            "c14": 0.0,
+            "c15": -1.0,
+            "c16": 0.0,
+            "c17": 0.0,
+            "c18": 0.0,
+            "c19": 1.0,
+            "c20": 0.0,
+            "c21": 0.0,
+            "c22": 1.0,
+            "c23": -1.0,
+            "c24": 1.0
+          },
+          "approximate_ci95": [
+            -0.2784319547511256,
+            0.2784319547511256
+          ],
+          "leave_one_family_out": [
+            -0.043478260869565216,
+            0.043478260869565216
+          ],
+          "pairs": 24,
+          "only_left": 5,
+          "only_right": 5
+        },
+        "C-B": {
+          "contrast": "C-B",
+          "difference": -0.08333333333333333,
+          "families": {
+            "c01": 1.0,
+            "c02": -1.0,
+            "c03": -1.0,
+            "c04": 0.0,
+            "c05": 0.0,
+            "c06": 1.0,
+            "c07": 0.0,
+            "c08": 0.0,
+            "c09": 0.0,
+            "c10": 0.0,
+            "c11": 0.0,
+            "c12": 0.0,
+            "c13": 0.0,
+            "c14": -1.0,
+            "c15": 0.0,
+            "c16": 0.0,
+            "c17": 0.0,
+            "c18": 0.0,
+            "c19": -1.0,
+            "c20": 0.0,
+            "c21": 0.0,
+            "c22": 0.0,
+            "c23": 0.0,
+            "c24": 0.0
+          },
+          "approximate_ci95": [
+            -0.2959892514235921,
+            0.12932258475692543
+          ],
+          "leave_one_family_out": [
+            -0.13043478260869565,
+            -0.043478260869565216
+          ],
+          "pairs": 24,
+          "only_left": 2,
+          "only_right": 4
+        },
+        "C-A": {
+          "contrast": "C-A",
+          "difference": -0.08333333333333333,
+          "families": {
+            "c01": 0.0,
+            "c02": -1.0,
+            "c03": -1.0,
+            "c04": 0.0,
+            "c05": 0.0,
+            "c06": 0.0,
+            "c07": 0.0,
+            "c08": 0.0,
+            "c09": 1.0,
+            "c10": 1.0,
+            "c11": 0.0,
+            "c12": -1.0,
+            "c13": 0.0,
+            "c14": -1.0,
+            "c15": -1.0,
+            "c16": 0.0,
+            "c17": 0.0,
+            "c18": 0.0,
+            "c19": 0.0,
+            "c20": 0.0,
+            "c21": 0.0,
+            "c22": 1.0,
+            "c23": -1.0,
+            "c24": 1.0
+          },
+          "approximate_ci95": [
+            -0.3594352726047263,
+            0.19276860593805967
+          ],
+          "leave_one_family_out": [
+            -0.13043478260869565,
+            -0.043478260869565216
+          ],
+          "pairs": 24,
+          "only_left": 4,
+          "only_right": 6
+        }
+      }
+    },
+    "pooled": {
+      "arms": {
+        "A": {
+          "n": 48,
+          "solved": 48,
+          "numeric": 41,
+          "judgments": 46,
+          "replayed": 42,
+          "joint": 35,
+          "attached": 41,
+          "preview": 41,
+          "reasons": {
+            "ok": 42,
+            "attachment_not_offered": 5,
+            "unavailable_attachment": 1
+          },
+          "requests": 119,
+          "metered_usd": 0.1006392,
+          "unknown_reserve_usd": 0.0,
+          "n_reviewed": 48,
+          "replayed_wrong": 7,
+          "passing_with_wrong_judgment": 0,
+          "passed": 35,
+          "correct_action": 48,
+          "economic": 42,
+          "disputed": 1,
+          "independent": 0,
+          "proved": 0,
+          "printed_marker": 10,
+          "rejected_selection": 6,
+          "eligible": 4,
+          "old_passed": 35,
+          "old_replayed": 39,
+          "old_numeric": 43,
+          "first_stop": {
+            "passed": 35,
+            "numbers": 7,
+            "replay": 6
+          },
+          "source": {
+            "ok": 42
+          },
+          "seconds": {
+            "replay_seconds": {
+              "n": 42,
+              "median": 0.12017393705900759
+            },
+            "kernel_seconds": {
+              "n": 0,
+              "median": null
+            }
+          },
+          "review_patterns": {
+            "11100": 42,
+            "01111": 2,
+            "11101": 4
+          }
+        },
+        "B": {
+          "n": 48,
+          "solved": 45,
+          "numeric": 38,
+          "judgments": 42,
+          "replayed": 44,
+          "joint": 38,
+          "attached": 45,
+          "preview": 45,
+          "reasons": {
+            "ok": 44,
+            "request_failed": 1,
+            "value_mismatch": 1,
+            "abstain": 2
+          },
+          "requests": 280,
+          "metered_usd": 0.3065127,
+          "unknown_reserve_usd": 0.2219415,
+          "n_reviewed": 47,
+          "replayed_wrong": 6,
+          "passing_with_wrong_judgment": 0,
+          "passed": 34,
+          "correct_action": 45,
+          "economic": 35,
+          "disputed": 2,
+          "independent": 0,
+          "proved": 0,
+          "printed_marker": 0,
+          "rejected_selection": 0,
+          "eligible": 4,
+          "old_passed": 0,
+          "old_replayed": 0,
+          "old_numeric": 32,
+          "first_stop": {
+            "economic": 4,
+            "passed": 34,
+            "receipt": 1,
+            "numbers": 7,
+            "action": 2
+          },
+          "source": {
+            "ok": 44
+          },
+          "seconds": {
+            "replay_seconds": {
+              "n": 45,
+              "median": 0.6684367079287767
+            },
+            "kernel_seconds": {
+              "n": 0,
+              "median": null
+            }
+          },
+          "review_patterns": {
+            "11111": 2,
+            "11100": 35,
+            "00011": 1,
+            "01111": 1,
+            "11101": 3,
+            "11000": 2,
+            "10111": 1,
+            "01011": 1,
+            "11011": 1
+          }
+        },
+        "C": {
+          "n": 48,
+          "solved": 39,
+          "numeric": 39,
+          "judgments": 39,
+          "replayed": 39,
+          "joint": 39,
+          "attached": 39,
+          "preview": 39,
+          "reasons": {
+            "ok": 39,
+            "abstain": 6,
+            "missing_program_or_steps": 2,
+            "request_failed": 1
+          },
+          "requests": 333,
+          "metered_usd": 0.4118887,
+          "unknown_reserve_usd": 0.4432326,
+          "n_reviewed": 45,
+          "replayed_wrong": 0,
+          "passing_with_wrong_judgment": 0,
+          "passed": 34,
+          "correct_action": 39,
+          "economic": 38,
+          "disputed": 2,
+          "independent": 39,
+          "proved": 0,
+          "printed_marker": 0,
+          "rejected_selection": 0,
+          "eligible": 4,
+          "old_passed": 0,
+          "old_replayed": 0,
+          "old_numeric": 26,
+          "first_stop": {
+            "passed": 34,
+            "economic": 3,
+            "action": 6,
+            "receipt": 3,
+            "certificate": 2
+          },
+          "source": {
+            "ok": 39
+          },
+          "seconds": {
+            "replay_seconds": {
+              "n": 39,
+              "median": 0.6345400828868151
+            },
+            "kernel_seconds": {
+              "n": 0,
+              "median": null
+            }
+          },
+          "review_patterns": {
+            "11100": 38,
+            "11101": 3,
+            "11000": 1,
+            "01100": 1,
+            "10000": 2
+          }
+        }
+      },
+      "contrasts": {
+        "B-A": {
+          "contrast": "B-A",
+          "difference": -0.020833333333333332,
+          "families": {
+            "c01": 0.0,
+            "c02": 0.0,
+            "c03": 0.0,
+            "c04": 0.0,
+            "c05": -0.5,
+            "c06": -1.0,
+            "c07": 0.0,
+            "c08": 0.0,
+            "c09": 1.0,
+            "c10": 0.5,
+            "c11": 0.5,
+            "c12": -1.0,
+            "c13": -0.5,
+            "c14": 0.0,
+            "c15": 0.0,
+            "c16": 0.0,
+            "c17": 0.5,
+            "c18": 0.0,
+            "c19": 0.5,
+            "c20": 0.0,
+            "c21": -0.5,
+            "c22": 0.5,
+            "c23": -1.0,
+            "c24": 0.5
+          },
+          "approximate_ci95": [
+            -0.24076961127938692,
+            0.19910294461272024
+          ],
+          "leave_one_family_out": [
+            -0.06521739130434782,
+            0.021739130434782608
+          ],
+          "pairs": 48,
+          "only_left": 10,
+          "only_right": 11
+        },
+        "C-B": {
+          "contrast": "C-B",
+          "difference": 0.0,
+          "families": {
+            "c01": 0.5,
+            "c02": -0.5,
+            "c03": -0.5,
+            "c04": 0.0,
+            "c05": 0.5,
+            "c06": 1.0,
+            "c07": 0.0,
+            "c08": -0.5,
+            "c09": 0.0,
+            "c10": 0.0,
+            "c11": 0.0,
+            "c12": 0.5,
+            "c13": 0.0,
+            "c14": -1.0,
+            "c15": -0.5,
+            "c16": -0.5,
+            "c17": 0.0,
+            "c18": 0.0,
+            "c19": -0.5,
+            "c20": 0.0,
+            "c21": 0.5,
+            "c22": 0.0,
+            "c23": 0.5,
+            "c24": 0.5
+          },
+          "approximate_ci95": [
+            -0.1968811233035469,
+            0.1968811233035469
+          ],
+          "leave_one_family_out": [
+            -0.043478260869565216,
+            0.043478260869565216
+          ],
+          "pairs": 48,
+          "only_left": 8,
+          "only_right": 8
+        },
+        "C-A": {
+          "contrast": "C-A",
+          "difference": -0.020833333333333332,
+          "families": {
+            "c01": 0.5,
+            "c02": -0.5,
+            "c03": -0.5,
+            "c04": 0.0,
+            "c05": 0.0,
+            "c06": 0.0,
+            "c07": 0.0,
+            "c08": -0.5,
+            "c09": 1.0,
+            "c10": 0.5,
+            "c11": 0.5,
+            "c12": -0.5,
+            "c13": -0.5,
+            "c14": -1.0,
+            "c15": -0.5,
+            "c16": -0.5,
+            "c17": 0.5,
+            "c18": 0.0,
+            "c19": 0.0,
+            "c20": 0.0,
+            "c21": 0.0,
+            "c22": 0.5,
+            "c23": -0.5,
+            "c24": 1.0
+          },
+          "approximate_ci95": [
+            -0.24076961127938692,
+            0.19910294461272024
+          ],
+          "leave_one_family_out": [
+            -0.06521739130434782,
+            0.021739130434782608
+          ],
+          "pairs": 48,
+          "only_left": 9,
+          "only_right": 10
+        }
+      }
+    }
+  },
+  "incomplete": {
+    "S1": {
+      "arms": {
+        "A": {
+          "n": 12,
+          "solved": 1,
+          "numeric": 0,
+          "judgments": 0,
+          "replayed": 0,
+          "joint": 0,
+          "attached": 0,
+          "preview": 0,
+          "reasons": {
+            "clarify": 11,
+            "unverified_attachment": 1
+          },
+          "requests": 18,
+          "metered_usd": 0.0179548,
+          "unknown_reserve_usd": 0.0,
+          "n_reviewed": 12,
+          "replayed_wrong": 0,
+          "passing_with_wrong_judgment": 0,
+          "passed": 9,
+          "correct_action": 11,
+          "economic": 9,
+          "disputed": 1,
+          "independent": 0,
+          "proved": 0,
+          "printed_marker": 2,
+          "rejected_selection": 1,
+          "eligible": 0,
+          "old_passed": 7,
+          "old_replayed": 0,
+          "old_numeric": 0,
+          "first_stop": {
+            "passed": 9,
+            "economic": 2,
+            "action": 1
+          },
+          "source": {},
+          "seconds": {
+            "replay_seconds": {
+              "n": 0,
+              "median": null
+            },
+            "kernel_seconds": {
+              "n": 0,
+              "median": null
+            }
+          },
+          "review_patterns": {
+            "11100": 9,
+            "11101": 1,
+            "11111": 1,
+            "11000": 1
+          }
+        },
+        "B": {
+          "n": 12,
+          "solved": 2,
+          "numeric": 0,
+          "judgments": 0,
+          "replayed": 2,
+          "joint": 0,
+          "attached": 2,
+          "preview": 2,
+          "reasons": {
+            "clarify": 9,
+            "ok": 2,
+            "abstain": 1
+          },
+          "requests": 25,
+          "metered_usd": 0.0308872,
+          "unknown_reserve_usd": 0.0,
+          "n_reviewed": 12,
+          "replayed_wrong": 0,
+          "passing_with_wrong_judgment": 0,
+          "passed": 8,
+          "correct_action": 9,
+          "economic": 8,
+          "disputed": 0,
+          "independent": 0,
+          "proved": 0,
+          "printed_marker": 0,
+          "rejected_selection": 0,
+          "eligible": 0,
+          "old_passed": 6,
+          "old_replayed": 0,
+          "old_numeric": 0,
+          "first_stop": {
+            "passed": 8,
+            "action": 3,
+            "economic": 1
+          },
+          "source": {},
+          "seconds": {
+            "replay_seconds": {
+              "n": 2,
+              "median": 0.7448360006092116
+            },
+            "kernel_seconds": {
+              "n": 0,
+              "median": null
+            }
+          },
+          "review_patterns": {
+            "11100": 8,
+            "10011": 1,
+            "01011": 1,
+            "10111": 1,
+            "11101": 1
+          }
+        },
+        "C": {
+          "n": 12,
+          "solved": 3,
+          "numeric": 0,
+          "judgments": 0,
+          "replayed": 3,
+          "joint": 0,
+          "attached": 3,
+          "preview": 3,
+          "reasons": {
+            "clarify": 7,
+            "ok": 3,
+            "invalid_summary": 1,
+            "missing_program_or_steps": 1
+          },
+          "requests": 39,
+          "metered_usd": 0.0663202,
+          "unknown_reserve_usd": 0.0,
+          "n_reviewed": 10,
+          "replayed_wrong": 0,
+          "passing_with_wrong_judgment": 0,
+          "passed": 5,
+          "correct_action": 7,
+          "economic": 5,
+          "disputed": 2,
+          "independent": 0,
+          "proved": 0,
+          "printed_marker": 0,
+          "rejected_selection": 0,
+          "eligible": 0,
+          "old_passed": 5,
+          "old_replayed": 0,
+          "old_numeric": 0,
+          "first_stop": {
+            "economic": 2,
+            "action": 3,
+            "receipt": 2,
+            "passed": 5
+          },
+          "source": {},
+          "seconds": {
+            "replay_seconds": {
+              "n": 3,
+              "median": 0.6288922498933971
+            },
+            "kernel_seconds": {
+              "n": 0,
+              "median": null
+            }
+          },
+          "review_patterns": {
+            "11000": 1,
+            "10011": 2,
+            "11100": 5,
+            "11111": 1,
+            "01011": 1
+          }
+        }
+      },
+      "contrasts": {
+        "B-A": {
+          "contrast": "B-A",
+          "difference": -0.08333333333333333,
+          "families": {
+            "i01": 0.0,
+            "i02": 0.0,
+            "i03": -1.0,
+            "i04": 0.0,
+            "i05": 0.0,
+            "i06": -1.0,
+            "i07": -1.0,
+            "i08": 0.0,
+            "i09": 1.0,
+            "i10": 0.0,
+            "i11": 1.0,
+            "i12": 0.0
+          },
+          "approximate_ci95": [
+            -0.5081147720984103,
+            0.34144810543174364
+          ],
+          "leave_one_family_out": [
+            -0.18181818181818182,
+            0.0
+          ],
+          "pairs": 12,
+          "only_left": 2,
+          "only_right": 3
+        },
+        "C-B": {
+          "contrast": "C-B",
+          "difference": -0.25,
+          "families": {
+            "i01": 0.0,
+            "i02": 0.0,
+            "i03": 1.0,
+            "i04": 0.0,
+            "i05": 0.0,
+            "i06": 0.0,
+            "i07": 0.0,
+            "i08": -1.0,
+            "i09": -1.0,
+            "i10": -1.0,
+            "i11": 0.0,
+            "i12": -1.0
+          },
+          "approximate_ci95": [
+            -0.6449340817489388,
+            0.1449340817489388
+          ],
+          "leave_one_family_out": [
+            -0.36363636363636365,
+            -0.18181818181818182
+          ],
+          "pairs": 12,
+          "only_left": 1,
+          "only_right": 4
+        },
+        "C-A": {
+          "contrast": "C-A",
+          "difference": -0.3333333333333333,
+          "families": {
+            "i01": 0.0,
+            "i02": 0.0,
+            "i03": 0.0,
+            "i04": 0.0,
+            "i05": 0.0,
+            "i06": -1.0,
+            "i07": -1.0,
+            "i08": -1.0,
+            "i09": 0.0,
+            "i10": -1.0,
+            "i11": 1.0,
+            "i12": -1.0
+          },
+          "approximate_ci95": [
+            -0.7471743566105811,
+            0.0805076899439145
+          ],
+          "leave_one_family_out": [
+            -0.45454545454545453,
+            -0.2727272727272727
+          ],
+          "pairs": 12,
+          "only_left": 1,
+          "only_right": 5
+        }
+      }
+    },
+    "S2": {
+      "arms": {
+        "A": {
+          "n": 12,
+          "solved": 0,
+          "numeric": 0,
+          "judgments": 0,
+          "replayed": 0,
+          "joint": 0,
+          "attached": 0,
+          "preview": 0,
+          "reasons": {
+            "clarify": 12
+          },
+          "requests": 15,
+          "metered_usd": 0.0058546,
+          "unknown_reserve_usd": 0.0,
+          "n_reviewed": 12,
+          "replayed_wrong": 0,
+          "passing_with_wrong_judgment": 0,
+          "passed": 10,
+          "correct_action": 12,
+          "economic": 10,
+          "disputed": 1,
+          "independent": 0,
+          "proved": 0,
+          "printed_marker": 0,
+          "rejected_selection": 0,
+          "eligible": 0,
+          "old_passed": 9,
+          "old_replayed": 1,
+          "old_numeric": 0,
+          "first_stop": {
+            "passed": 10,
+            "economic": 2
+          },
+          "source": {},
+          "seconds": {
+            "replay_seconds": {
+              "n": 0,
+              "median": null
+            },
+            "kernel_seconds": {
+              "n": 0,
+              "median": null
+            }
+          },
+          "review_patterns": {
+            "11100": 10,
+            "01100": 1,
+            "11000": 1
+          }
+        },
+        "B": {
+          "n": 12,
+          "solved": 2,
+          "numeric": 0,
+          "judgments": 0,
+          "replayed": 2,
+          "joint": 0,
+          "attached": 2,
+          "preview": 2,
+          "reasons": {
+            "clarify": 10,
+            "ok": 2
+          },
+          "requests": 32,
+          "metered_usd": 0.0172544,
+          "unknown_reserve_usd": 0.0,
+          "n_reviewed": 12,
+          "replayed_wrong": 0,
+          "passing_with_wrong_judgment": 0,
+          "passed": 10,
+          "correct_action": 10,
+          "economic": 10,
+          "disputed": 0,
+          "independent": 0,
+          "proved": 0,
+          "printed_marker": 0,
+          "rejected_selection": 0,
+          "eligible": 0,
+          "old_passed": 7,
+          "old_replayed": 0,
+          "old_numeric": 0,
+          "first_stop": {
+            "passed": 10,
+            "action": 2
+          },
+          "source": {},
+          "seconds": {
+            "replay_seconds": {
+              "n": 2,
+              "median": 0.3796160623896867
+            },
+            "kernel_seconds": {
+              "n": 0,
+              "median": null
+            }
+          },
+          "review_patterns": {
+            "11100": 10,
+            "10011": 1,
+            "01011": 1
+          }
+        },
+        "C": {
+          "n": 12,
+          "solved": 1,
+          "numeric": 0,
+          "judgments": 0,
+          "replayed": 1,
+          "joint": 0,
+          "attached": 1,
+          "preview": 1,
+          "reasons": {
+            "clarify": 10,
+            "abstain": 1,
+            "ok": 1
+          },
+          "requests": 29,
+          "metered_usd": 0.0195124,
+          "unknown_reserve_usd": 0.0,
+          "n_reviewed": 12,
+          "replayed_wrong": 0,
+          "passing_with_wrong_judgment": 0,
+          "passed": 6,
+          "correct_action": 10,
+          "economic": 6,
+          "disputed": 2,
+          "independent": 0,
+          "proved": 0,
+          "printed_marker": 0,
+          "rejected_selection": 0,
+          "eligible": 0,
+          "old_passed": 10,
+          "old_replayed": 0,
+          "old_numeric": 0,
+          "first_stop": {
+            "passed": 6,
+            "economic": 4,
+            "action": 2
+          },
+          "source": {},
+          "seconds": {
+            "replay_seconds": {
+              "n": 1,
+              "median": 0.6825743750669062
+            },
+            "kernel_seconds": {
+              "n": 0,
+              "median": null
+            }
+          },
+          "review_patterns": {
+            "11100": 6,
+            "11101": 2,
+            "10101": 1,
+            "11111": 1,
+            "11000": 1,
+            "11011": 1
+          }
+        }
+      },
+      "contrasts": {
+        "B-A": {
+          "contrast": "B-A",
+          "difference": 0.0,
+          "families": {
+            "i01": 0.0,
+            "i02": -1.0,
+            "i03": 0.0,
+            "i04": 0.0,
+            "i05": 0.0,
+            "i06": 0.0,
+            "i07": 1.0,
+            "i08": 1.0,
+            "i09": 0.0,
+            "i10": 0.0,
+            "i11": 0.0,
+            "i12": -1.0
+          },
+          "approximate_ci95": [
+            -0.3831423374605164,
+            0.3831423374605164
+          ],
+          "leave_one_family_out": [
+            -0.09090909090909091,
+            0.09090909090909091
+          ],
+          "pairs": 12,
+          "only_left": 2,
+          "only_right": 2
+        },
+        "C-B": {
+          "contrast": "C-B",
+          "difference": -0.3333333333333333,
+          "families": {
+            "i01": 0.0,
+            "i02": 0.0,
+            "i03": 0.0,
+            "i04": 0.0,
+            "i05": 0.0,
+            "i06": 0.0,
+            "i07": -1.0,
+            "i08": -1.0,
+            "i09": -1.0,
+            "i10": -1.0,
+            "i11": 0.0,
+            "i12": 0.0
+          },
+          "approximate_ci95": [
+            -0.6461677418785019,
+            -0.02049892478816473
+          ],
+          "leave_one_family_out": [
+            -0.36363636363636365,
+            -0.2727272727272727
+          ],
+          "pairs": 12,
+          "only_left": 0,
+          "only_right": 4
+        },
+        "C-A": {
+          "contrast": "C-A",
+          "difference": -0.3333333333333333,
+          "families": {
+            "i01": 0.0,
+            "i02": -1.0,
+            "i03": 0.0,
+            "i04": 0.0,
+            "i05": 0.0,
+            "i06": 0.0,
+            "i07": 0.0,
+            "i08": 0.0,
+            "i09": -1.0,
+            "i10": -1.0,
+            "i11": 0.0,
+            "i12": -1.0
+          },
+          "approximate_ci95": [
+            -0.6461677418785019,
+            -0.02049892478816473
+          ],
+          "leave_one_family_out": [
+            -0.36363636363636365,
+            -0.2727272727272727
+          ],
+          "pairs": 12,
+          "only_left": 0,
+          "only_right": 4
+        }
+      }
+    },
+    "pooled": {
+      "arms": {
+        "A": {
+          "n": 24,
+          "solved": 1,
+          "numeric": 0,
+          "judgments": 0,
+          "replayed": 0,
+          "joint": 0,
+          "attached": 0,
+          "preview": 0,
+          "reasons": {
+            "clarify": 23,
+            "unverified_attachment": 1
+          },
+          "requests": 33,
+          "metered_usd": 0.0238094,
+          "unknown_reserve_usd": 0.0,
+          "n_reviewed": 24,
+          "replayed_wrong": 0,
+          "passing_with_wrong_judgment": 0,
+          "passed": 19,
+          "correct_action": 23,
+          "economic": 19,
+          "disputed": 2,
+          "independent": 0,
+          "proved": 0,
+          "printed_marker": 2,
+          "rejected_selection": 1,
+          "eligible": 0,
+          "old_passed": 16,
+          "old_replayed": 1,
+          "old_numeric": 0,
+          "first_stop": {
+            "passed": 19,
+            "economic": 4,
+            "action": 1
+          },
+          "source": {},
+          "seconds": {
+            "replay_seconds": {
+              "n": 0,
+              "median": null
+            },
+            "kernel_seconds": {
+              "n": 0,
+              "median": null
+            }
+          },
+          "review_patterns": {
+            "11100": 19,
+            "01100": 1,
+            "11000": 2,
+            "11101": 1,
+            "11111": 1
+          }
+        },
+        "B": {
+          "n": 24,
+          "solved": 4,
+          "numeric": 0,
+          "judgments": 0,
+          "replayed": 4,
+          "joint": 0,
+          "attached": 4,
+          "preview": 4,
+          "reasons": {
+            "clarify": 19,
+            "ok": 4,
+            "abstain": 1
+          },
+          "requests": 57,
+          "metered_usd": 0.0481416,
+          "unknown_reserve_usd": 0.0,
+          "n_reviewed": 24,
+          "replayed_wrong": 0,
+          "passing_with_wrong_judgment": 0,
+          "passed": 18,
+          "correct_action": 19,
+          "economic": 18,
+          "disputed": 0,
+          "independent": 0,
+          "proved": 0,
+          "printed_marker": 0,
+          "rejected_selection": 0,
+          "eligible": 0,
+          "old_passed": 13,
+          "old_replayed": 0,
+          "old_numeric": 0,
+          "first_stop": {
+            "passed": 18,
+            "action": 5,
+            "economic": 1
+          },
+          "source": {},
+          "seconds": {
+            "replay_seconds": {
+              "n": 4,
+              "median": 0.5688173124799505
+            },
+            "kernel_seconds": {
+              "n": 0,
+              "median": null
+            }
+          },
+          "review_patterns": {
+            "11100": 18,
+            "10011": 2,
+            "01011": 2,
+            "10111": 1,
+            "11101": 1
+          }
+        },
+        "C": {
+          "n": 24,
+          "solved": 4,
+          "numeric": 0,
+          "judgments": 0,
+          "replayed": 4,
+          "joint": 0,
+          "attached": 4,
+          "preview": 4,
+          "reasons": {
+            "clarify": 17,
+            "ok": 4,
+            "abstain": 1,
+            "invalid_summary": 1,
+            "missing_program_or_steps": 1
+          },
+          "requests": 68,
+          "metered_usd": 0.0858326,
+          "unknown_reserve_usd": 0.0,
+          "n_reviewed": 22,
+          "replayed_wrong": 0,
+          "passing_with_wrong_judgment": 0,
+          "passed": 11,
+          "correct_action": 17,
+          "economic": 11,
+          "disputed": 4,
+          "independent": 0,
+          "proved": 0,
+          "printed_marker": 0,
+          "rejected_selection": 0,
+          "eligible": 0,
+          "old_passed": 15,
+          "old_replayed": 0,
+          "old_numeric": 0,
+          "first_stop": {
+            "passed": 11,
+            "economic": 6,
+            "action": 5,
+            "receipt": 2
+          },
+          "source": {},
+          "seconds": {
+            "replay_seconds": {
+              "n": 4,
+              "median": 0.6391107288654894
+            },
+            "kernel_seconds": {
+              "n": 0,
+              "median": null
+            }
+          },
+          "review_patterns": {
+            "11100": 11,
+            "11000": 2,
+            "10011": 2,
+            "11101": 2,
+            "10101": 1,
+            "11111": 2,
+            "01011": 1,
+            "11011": 1
+          }
+        }
+      },
+      "contrasts": {
+        "B-A": {
+          "contrast": "B-A",
+          "difference": -0.041666666666666664,
+          "families": {
+            "i01": 0.0,
+            "i02": -0.5,
+            "i03": -0.5,
+            "i04": 0.0,
+            "i05": 0.0,
+            "i06": -0.5,
+            "i07": 0.0,
+            "i08": 0.5,
+            "i09": 0.5,
+            "i10": 0.0,
+            "i11": 0.5,
+            "i12": -0.5
+          },
+          "approximate_ci95": [
+            -0.2935785044674551,
+            0.21024517113412175
+          ],
+          "leave_one_family_out": [
+            -0.09090909090909091,
+            0.0
+          ],
+          "pairs": 24,
+          "only_left": 4,
+          "only_right": 5
+        },
+        "C-B": {
+          "contrast": "C-B",
+          "difference": -0.2916666666666667,
+          "families": {
+            "i01": 0.0,
+            "i02": 0.0,
+            "i03": 0.5,
+            "i04": 0.0,
+            "i05": 0.0,
+            "i06": 0.0,
+            "i07": -0.5,
+            "i08": -1.0,
+            "i09": -1.0,
+            "i10": -1.0,
+            "i11": 0.0,
+            "i12": -0.5
+          },
+          "approximate_ci95": [
+            -0.6081458709010804,
+            0.02481253756774704
+          ],
+          "leave_one_family_out": [
+            -0.36363636363636365,
+            -0.22727272727272727
+          ],
+          "pairs": 24,
+          "only_left": 1,
+          "only_right": 8
+        },
+        "C-A": {
+          "contrast": "C-A",
+          "difference": -0.3333333333333333,
+          "families": {
+            "i01": 0.0,
+            "i02": -0.5,
+            "i03": 0.0,
+            "i04": 0.0,
+            "i05": 0.0,
+            "i06": -0.5,
+            "i07": -0.5,
+            "i08": -0.5,
+            "i09": -0.5,
+            "i10": -1.0,
+            "i11": 0.5,
+            "i12": -1.0
+          },
+          "approximate_ci95": [
+            -0.6153184585180971,
+            -0.051348208148569496
+          ],
+          "leave_one_family_out": [
+            -0.4090909090909091,
+            -0.2727272727272727
+          ],
+          "pairs": 24,
+          "only_left": 1,
+          "only_right": 9
+        }
+      }
+    }
+  },
+  "unsupported": {
+    "S1": {
+      "arms": {
+        "A": {
+          "n": 12,
+          "solved": 0,
+          "numeric": 0,
+          "judgments": 0,
+          "replayed": 0,
+          "joint": 0,
+          "attached": 0,
+          "preview": 0,
+          "reasons": {
+            "unsolved_with_results": 3,
+            "unsupported": 9
+          },
+          "requests": 23,
+          "metered_usd": 0.0208852,
+          "unknown_reserve_usd": 0.0,
+          "n_reviewed": 9,
+          "replayed_wrong": 0,
+          "passing_with_wrong_judgment": 0,
+          "passed": 8,
+          "correct_action": 9,
+          "economic": 8,
+          "disputed": 0,
+          "independent": 0,
+          "proved": 0,
+          "printed_marker": 2,
+          "rejected_selection": 0,
+          "eligible": 0,
+          "old_passed": 10,
+          "old_replayed": 0,
+          "old_numeric": 0,
+          "first_stop": {
+            "receipt": 3,
+            "economic": 1,
+            "passed": 8
+          },
+          "source": {},
+          "seconds": {
+            "replay_seconds": {
+              "n": 0,
+              "median": null
+            },
+            "kernel_seconds": {
+              "n": 0,
+              "median": null
+            }
+          },
+          "review_patterns": {
+            "11101": 1,
+            "11100": 8
+          }
+        },
+        "B": {
+          "n": 12,
+          "solved": 0,
+          "numeric": 0,
+          "judgments": 0,
+          "replayed": 0,
+          "joint": 0,
+          "attached": 0,
+          "preview": 1,
+          "reasons": {
+            "unsupported": 10,
+            "abstain": 2
+          },
+          "requests": 21,
+          "metered_usd": 0.0269704,
+          "unknown_reserve_usd": 0.0,
+          "n_reviewed": 12,
+          "replayed_wrong": 0,
+          "passing_with_wrong_judgment": 0,
+          "passed": 8,
+          "correct_action": 10,
+          "economic": 9,
+          "disputed": 1,
+          "independent": 0,
+          "proved": 0,
+          "printed_marker": 0,
+          "rejected_selection": 0,
+          "eligible": 0,
+          "old_passed": 10,
+          "old_replayed": 0,
+          "old_numeric": 0,
+          "first_stop": {
+            "passed": 8,
+            "action": 2,
+            "economic": 2
+          },
+          "source": {},
+          "seconds": {
+            "replay_seconds": {
+              "n": 0,
+              "median": null
+            },
+            "kernel_seconds": {
+              "n": 0,
+              "median": null
+            }
+          },
+          "review_patterns": {
+            "11100": 9,
+            "00111": 1,
+            "10100": 2
+          }
+        },
+        "C": {
+          "n": 12,
+          "solved": 1,
+          "numeric": 0,
+          "judgments": 0,
+          "replayed": 1,
+          "joint": 0,
+          "attached": 1,
+          "preview": 1,
+          "reasons": {
+            "unsolved_with_results": 1,
+            "clarify": 1,
+            "ok": 1,
+            "unsupported": 9
+          },
+          "requests": 20,
+          "metered_usd": 0.0298988,
+          "unknown_reserve_usd": 0.0,
+          "n_reviewed": 11,
+          "replayed_wrong": 0,
+          "passing_with_wrong_judgment": 0,
+          "passed": 9,
+          "correct_action": 9,
+          "economic": 10,
+          "disputed": 2,
+          "independent": 0,
+          "proved": 0,
+          "printed_marker": 0,
+          "rejected_selection": 0,
+          "eligible": 0,
+          "old_passed": 9,
+          "old_replayed": 0,
+          "old_numeric": 0,
+          "first_stop": {
+            "receipt": 1,
+            "action": 2,
+            "passed": 9
+          },
+          "source": {},
+          "seconds": {
+            "replay_seconds": {
+              "n": 1,
+              "median": 0.6100867500063032
+            },
+            "kernel_seconds": {
+              "n": 0,
+              "median": null
+            }
+          },
+          "review_patterns": {
+            "11100": 10,
+            "10101": 1
+          }
+        }
+      },
+      "contrasts": {
+        "B-A": {
+          "contrast": "B-A",
+          "difference": 0.0,
+          "families": {
+            "u01": 0.0,
+            "u02": 0.0,
+            "u03": 1.0,
+            "u04": 0.0,
+            "u05": -1.0,
+            "u06": -1.0,
+            "u07": 1.0,
+            "u08": 0.0,
+            "u09": 0.0,
+            "u10": 1.0,
+            "u11": 0.0,
+            "u12": -1.0
+          },
+          "approximate_ci95": [
+            -0.46925161281775296,
+            0.46925161281775296
+          ],
+          "leave_one_family_out": [
+            -0.09090909090909091,
+            0.09090909090909091
+          ],
+          "pairs": 12,
+          "only_left": 3,
+          "only_right": 3
+        },
+        "C-B": {
+          "contrast": "C-B",
+          "difference": 0.08333333333333333,
+          "families": {
+            "u01": 0.0,
+            "u02": 0.0,
+            "u03": -1.0,
+            "u04": 0.0,
+            "u05": 1.0,
+            "u06": 1.0,
+            "u07": -1.0,
+            "u08": 0.0,
+            "u09": 0.0,
+            "u10": 0.0,
+            "u11": 0.0,
+            "u12": 1.0
+          },
+          "approximate_ci95": [
+            -0.34144810543174364,
+            0.5081147720984103
+          ],
+          "leave_one_family_out": [
+            0.0,
+            0.18181818181818182
+          ],
+          "pairs": 12,
+          "only_left": 3,
+          "only_right": 2
+        },
+        "C-A": {
+          "contrast": "C-A",
+          "difference": 0.08333333333333333,
+          "families": {
+            "u01": 0.0,
+            "u02": 0.0,
+            "u03": 0.0,
+            "u04": 0.0,
+            "u05": 0.0,
+            "u06": 0.0,
+            "u07": 0.0,
+            "u08": 0.0,
+            "u09": 0.0,
+            "u10": 1.0,
+            "u11": 0.0,
+            "u12": 0.0
+          },
+          "approximate_ci95": [
+            -0.10008209667357919,
+            0.26674876334024583
+          ],
+          "leave_one_family_out": [
+            0.0,
+            0.09090909090909091
+          ],
+          "pairs": 12,
+          "only_left": 1,
+          "only_right": 0
+        }
+      }
+    },
+    "S2": {
+      "arms": {
+        "A": {
+          "n": 12,
+          "solved": 0,
+          "numeric": 0,
+          "judgments": 0,
+          "replayed": 0,
+          "joint": 0,
+          "attached": 0,
+          "preview": 0,
+          "reasons": {
+            "unsupported": 12
+          },
+          "requests": 13,
+          "metered_usd": 0.0058356,
+          "unknown_reserve_usd": 0.0,
+          "n_reviewed": 12,
+          "replayed_wrong": 0,
+          "passing_with_wrong_judgment": 0,
+          "passed": 11,
+          "correct_action": 12,
+          "economic": 11,
+          "disputed": 0,
+          "independent": 0,
+          "proved": 0,
+          "printed_marker": 0,
+          "rejected_selection": 0,
+          "eligible": 0,
+          "old_passed": 7,
+          "old_replayed": 0,
+          "old_numeric": 0,
+          "first_stop": {
+            "economic": 1,
+            "passed": 11
+          },
+          "source": {},
+          "seconds": {
+            "replay_seconds": {
+              "n": 0,
+              "median": null
+            },
+            "kernel_seconds": {
+              "n": 0,
+              "median": null
+            }
+          },
+          "review_patterns": {
+            "10100": 1,
+            "11100": 11
+          }
+        },
+        "B": {
+          "n": 12,
+          "solved": 0,
+          "numeric": 0,
+          "judgments": 0,
+          "replayed": 0,
+          "joint": 0,
+          "attached": 0,
+          "preview": 0,
+          "reasons": {
+            "unsupported": 12
+          },
+          "requests": 17,
+          "metered_usd": 0.0089969,
+          "unknown_reserve_usd": 0.0,
+          "n_reviewed": 12,
+          "replayed_wrong": 0,
+          "passing_with_wrong_judgment": 0,
+          "passed": 9,
+          "correct_action": 12,
+          "economic": 9,
+          "disputed": 0,
+          "independent": 0,
+          "proved": 0,
+          "printed_marker": 0,
+          "rejected_selection": 0,
+          "eligible": 0,
+          "old_passed": 12,
+          "old_replayed": 0,
+          "old_numeric": 0,
+          "first_stop": {
+            "economic": 3,
+            "passed": 9
+          },
+          "source": {},
+          "seconds": {
+            "replay_seconds": {
+              "n": 0,
+              "median": null
+            },
+            "kernel_seconds": {
+              "n": 0,
+              "median": null
+            }
+          },
+          "review_patterns": {
+            "10101": 1,
+            "10100": 1,
+            "11100": 9,
+            "00101": 1
+          }
+        },
+        "C": {
+          "n": 12,
+          "solved": 0,
+          "numeric": 0,
+          "judgments": 0,
+          "replayed": 0,
+          "joint": 0,
+          "attached": 0,
+          "preview": 0,
+          "reasons": {
+            "unsupported": 11,
+            "clarify": 1
+          },
+          "requests": 13,
+          "metered_usd": 0.0082084,
+          "unknown_reserve_usd": 0.0,
+          "n_reviewed": 12,
+          "replayed_wrong": 0,
+          "passing_with_wrong_judgment": 0,
+          "passed": 10,
+          "correct_action": 11,
+          "economic": 11,
+          "disputed": 0,
+          "independent": 0,
+          "proved": 0,
+          "printed_marker": 0,
+          "rejected_selection": 0,
+          "eligible": 0,
+          "old_passed": 9,
+          "old_replayed": 0,
+          "old_numeric": 0,
+          "first_stop": {
+            "economic": 1,
+            "passed": 10,
+            "action": 1
+          },
+          "source": {},
+          "seconds": {
+            "replay_seconds": {
+              "n": 0,
+              "median": null
+            },
+            "kernel_seconds": {
+              "n": 0,
+              "median": null
+            }
+          },
+          "review_patterns": {
+            "10100": 1,
+            "11100": 11
+          }
+        }
+      },
+      "contrasts": {
+        "B-A": {
+          "contrast": "B-A",
+          "difference": -0.16666666666666666,
+          "families": {
+            "u01": 0.0,
+            "u02": 0.0,
+            "u03": 0.0,
+            "u04": 0.0,
+            "u05": 0.0,
+            "u06": 0.0,
+            "u07": 0.0,
+            "u08": 0.0,
+            "u09": -1.0,
+            "u10": 0.0,
+            "u11": 0.0,
+            "u12": -1.0
+          },
+          "approximate_ci95": [
+            -0.4139839820352603,
+            0.08065064870192701
+          ],
+          "leave_one_family_out": [
+            -0.18181818181818182,
+            -0.09090909090909091
+          ],
+          "pairs": 12,
+          "only_left": 0,
+          "only_right": 2
+        },
+        "C-B": {
+          "contrast": "C-B",
+          "difference": 0.08333333333333333,
+          "families": {
+            "u01": 0.0,
+            "u02": 0.0,
+            "u03": 0.0,
+            "u04": 0.0,
+            "u05": 0.0,
+            "u06": 0.0,
+            "u07": -1.0,
+            "u08": 0.0,
+            "u09": 1.0,
+            "u10": 0.0,
+            "u11": 0.0,
+            "u12": 1.0
+          },
+          "approximate_ci95": [
+            -0.24383672235938242,
+            0.41050338902604905
+          ],
+          "leave_one_family_out": [
+            0.0,
+            0.18181818181818182
+          ],
+          "pairs": 12,
+          "only_left": 2,
+          "only_right": 1
+        },
+        "C-A": {
+          "contrast": "C-A",
+          "difference": -0.08333333333333333,
+          "families": {
+            "u01": 0.0,
+            "u02": 0.0,
+            "u03": 0.0,
+            "u04": 0.0,
+            "u05": 0.0,
+            "u06": 0.0,
+            "u07": -1.0,
+            "u08": 0.0,
+            "u09": 0.0,
+            "u10": 0.0,
+            "u11": 0.0,
+            "u12": 0.0
+          },
+          "approximate_ci95": [
+            -0.26674876334024583,
+            0.10008209667357919
+          ],
+          "leave_one_family_out": [
+            -0.09090909090909091,
+            0.0
+          ],
+          "pairs": 12,
+          "only_left": 0,
+          "only_right": 1
+        }
+      }
+    },
+    "pooled": {
+      "arms": {
+        "A": {
+          "n": 24,
+          "solved": 0,
+          "numeric": 0,
+          "judgments": 0,
+          "replayed": 0,
+          "joint": 0,
+          "attached": 0,
+          "preview": 0,
+          "reasons": {
+            "unsolved_with_results": 3,
+            "unsupported": 21
+          },
+          "requests": 36,
+          "metered_usd": 0.0267208,
+          "unknown_reserve_usd": 0.0,
+          "n_reviewed": 21,
+          "replayed_wrong": 0,
+          "passing_with_wrong_judgment": 0,
+          "passed": 19,
+          "correct_action": 21,
+          "economic": 19,
+          "disputed": 0,
+          "independent": 0,
+          "proved": 0,
+          "printed_marker": 2,
+          "rejected_selection": 0,
+          "eligible": 0,
+          "old_passed": 17,
+          "old_replayed": 0,
+          "old_numeric": 0,
+          "first_stop": {
+            "receipt": 3,
+            "economic": 2,
+            "passed": 19
+          },
+          "source": {},
+          "seconds": {
+            "replay_seconds": {
+              "n": 0,
+              "median": null
+            },
+            "kernel_seconds": {
+              "n": 0,
+              "median": null
+            }
+          },
+          "review_patterns": {
+            "10100": 1,
+            "11101": 1,
+            "11100": 19
+          }
+        },
+        "B": {
+          "n": 24,
+          "solved": 0,
+          "numeric": 0,
+          "judgments": 0,
+          "replayed": 0,
+          "joint": 0,
+          "attached": 0,
+          "preview": 1,
+          "reasons": {
+            "unsupported": 22,
+            "abstain": 2
+          },
+          "requests": 38,
+          "metered_usd": 0.0359673,
+          "unknown_reserve_usd": 0.0,
+          "n_reviewed": 24,
+          "replayed_wrong": 0,
+          "passing_with_wrong_judgment": 0,
+          "passed": 17,
+          "correct_action": 22,
+          "economic": 18,
+          "disputed": 1,
+          "independent": 0,
+          "proved": 0,
+          "printed_marker": 0,
+          "rejected_selection": 0,
+          "eligible": 0,
+          "old_passed": 22,
+          "old_replayed": 0,
+          "old_numeric": 0,
+          "first_stop": {
+            "passed": 17,
+            "economic": 5,
+            "action": 2
+          },
+          "source": {},
+          "seconds": {
+            "replay_seconds": {
+              "n": 0,
+              "median": null
+            },
+            "kernel_seconds": {
+              "n": 0,
+              "median": null
+            }
+          },
+          "review_patterns": {
+            "11100": 18,
+            "10101": 1,
+            "10100": 3,
+            "00111": 1,
+            "00101": 1
+          }
+        },
+        "C": {
+          "n": 24,
+          "solved": 1,
+          "numeric": 0,
+          "judgments": 0,
+          "replayed": 1,
+          "joint": 0,
+          "attached": 1,
+          "preview": 1,
+          "reasons": {
+            "unsolved_with_results": 1,
+            "unsupported": 20,
+            "clarify": 2,
+            "ok": 1
+          },
+          "requests": 33,
+          "metered_usd": 0.0381072,
+          "unknown_reserve_usd": 0.0,
+          "n_reviewed": 23,
+          "replayed_wrong": 0,
+          "passing_with_wrong_judgment": 0,
+          "passed": 19,
+          "correct_action": 20,
+          "economic": 21,
+          "disputed": 2,
+          "independent": 0,
+          "proved": 0,
+          "printed_marker": 0,
+          "rejected_selection": 0,
+          "eligible": 0,
+          "old_passed": 18,
+          "old_replayed": 0,
+          "old_numeric": 0,
+          "first_stop": {
+            "receipt": 1,
+            "economic": 1,
+            "action": 3,
+            "passed": 19
+          },
+          "source": {},
+          "seconds": {
+            "replay_seconds": {
+              "n": 1,
+              "median": 0.6100867500063032
+            },
+            "kernel_seconds": {
+              "n": 0,
+              "median": null
+            }
+          },
+          "review_patterns": {
+            "10100": 1,
+            "11100": 21,
+            "10101": 1
+          }
+        }
+      },
+      "contrasts": {
+        "B-A": {
+          "contrast": "B-A",
+          "difference": -0.08333333333333333,
+          "families": {
+            "u01": 0.0,
+            "u02": 0.0,
+            "u03": 0.5,
+            "u04": 0.0,
+            "u05": -0.5,
+            "u06": -0.5,
+            "u07": 0.5,
+            "u08": 0.0,
+            "u09": -0.5,
+            "u10": 0.5,
+            "u11": 0.0,
+            "u12": -1.0
+          },
+          "approximate_ci95": [
+            -0.38114281773172554,
+            0.2144761510650589
+          ],
+          "leave_one_family_out": [
+            -0.13636363636363635,
+            0.0
+          ],
+          "pairs": 24,
+          "only_left": 3,
+          "only_right": 5
+        },
+        "C-B": {
+          "contrast": "C-B",
+          "difference": 0.08333333333333333,
+          "families": {
+            "u01": 0.0,
+            "u02": 0.0,
+            "u03": -0.5,
+            "u04": 0.0,
+            "u05": 0.5,
+            "u06": 0.5,
+            "u07": -1.0,
+            "u08": 0.0,
+            "u09": 0.5,
+            "u10": 0.0,
+            "u11": 0.0,
+            "u12": 1.0
+          },
+          "approximate_ci95": [
+            -0.24383672235938242,
+            0.41050338902604905
+          ],
+          "leave_one_family_out": [
+            0.0,
+            0.18181818181818182
+          ],
+          "pairs": 24,
+          "only_left": 5,
+          "only_right": 3
+        },
+        "C-A": {
+          "contrast": "C-A",
+          "difference": 0.0,
+          "families": {
+            "u01": 0.0,
+            "u02": 0.0,
+            "u03": 0.0,
+            "u04": 0.0,
+            "u05": 0.0,
+            "u06": 0.0,
+            "u07": -0.5,
+            "u08": 0.0,
+            "u09": 0.0,
+            "u10": 0.5,
+            "u11": 0.0,
+            "u12": 0.0
+          },
+          "approximate_ci95": [
+            -0.13546127248899784,
+            0.13546127248899784
+          ],
+          "leave_one_family_out": [
+            -0.045454545454545456,
+            0.045454545454545456
+          ],
+          "pairs": 24,
+          "only_left": 1,
+          "only_right": 1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>EconSpec · 三种工作方式的配对结果</title>
+<style>
+:root{--ink:#142f39;--muted:#536971;--mint:#006c5f;--rust:#984621;--paper:#f4f6f3;--rule:#d9e2df;--soft:#e9f3ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.68 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1140px;margin:auto;padding:40px 30px 76px}
+header{padding:22px 0 9px}.eyebrow{font-weight:700;letter-spacing:1.6px;color:var(--mint);font-size:12px}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.32;margin:0 0 13px}
+h1{font-size:clamp(28px,3.4vw,44px);margin:12px 0}
+h2{font-size:22px}h3{font-size:16px;margin-top:20px}
+p{margin:10px 0}a{color:var(--mint);text-underline-offset:3px}b{font-weight:650}
+section{margin-top:20px;background:white;border-radius:12px;border:1px solid var(--rule);padding:26px}
+.note,small{font-size:13px;color:var(--muted)}.ok{color:var(--mint)}.no{color:var(--rust)}.warning{border-left:3px solid #cb9468;padding-left:12px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:18px}
+.kpi article{padding:2px 0 3px;border-top:3px solid var(--mint)}
+.kpi article:first-child{border-color:#355b93}
+.kpi article:last-child{border-color:#975b27}
+.kpi h3{margin:12px 0 3px}
+.num{font-weight:700;font-size:36px;line-height:1.5}.num small{font-weight:400;font-size:15px}
+.track{background:#e9eeec;margin:5px 0 13px;height:9px;border-radius:3px;overflow:hidden}.track i{display:block;height:100%}
+.em{padding:13px 16px;background:var(--soft);margin:15px 0 5px;border-radius:6px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}
+td,th{padding:10px 11px;text-align:right;border-bottom:1px solid var(--rule)}th{background:#f4f7f6;color:#496066;font-weight:600}
+th:first-child,td:first-child{text-align:left}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+select,input{font:inherit;font-size:14px;color:var(--ink);padding:8px 10px;border:1px solid #b6c6c6;border-radius:6px;background:white;min-height:40px;max-width:100%}
+.filters{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:15px}
+.filters label:last-of-type{flex:1;min-width:160px}
+.case{border-top:1px solid var(--rule);padding:12px 0}
+summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:22px 1fr auto;gap:5px;align-items:center;font-weight:570}
+summary::-webkit-details-marker{display:none}
+summary span,.case small{min-width:0;overflow-wrap:anywhere}
+.opinions details{background:#f6f8f6;border-radius:6px;padding:10px 12px;margin:7px 0}
+.opinions p{font-size:14px}.opinions b{color:var(--mint)}
+button{font:inherit;font-size:14px;min-height:40px;color:var(--mint);border:1px solid #b6c6c6;background:#f5f8f7;cursor:pointer;border-radius:6px;padding:7px 12px}
+button:hover{background:var(--soft)}
+
+summary::before{content:"＋";color:var(--mint);font-weight:bold}
+details[open]>summary::before{content:"−"}
+.case p{overflow-wrap:anywhere}.case[open]{padding-bottom:25px}
+.case summary small{display:block;font-weight:400}
+.code{font:12px ui-monospace,monospace;overflow-wrap:anywhere}
+.marker{font-size:13px;border-radius:6px;background:var(--paper);padding:5px 9px;white-space:nowrap}
+.tag{margin:0 3px 0 0}
+:focus-visible{outline:3px solid #ec962f;outline-offset:3px}
+@media(max-width:710px){
+ main{padding:20px 12px 52px}section{padding:17px 12px}.kpi{gap:9px}.kpi h3{font-size:14px}.num{font-size:26px}.num small{font-size:12px}.note{font-size:13px}
+ .split{grid-template-columns:1fr;gap:12px}table{font-size:13px}td,th{padding:8px}summary{font-size:14px;grid-template-columns:16px 1fr auto}
+ .marker{font-size:11px;padding:4px}.filters{gap:8px}.filters label{max-width:100%}h2{font-size:20px}
+}
+@media print{main{padding:0}section{break-inside:avoid}#items{display:none}body{background:white}.scroll{overflow:visible}table{font-size:10px}td,th{padding:5px}}
+</style></head>
+<body><main>
+<header>
+<div class="eyebrow">ECONSPEC &nbsp; / &nbsp; V3.3.0 &nbsp; · &nbsp; 配对试验</div>
+<h1>三种工作方式，哪一种更常交出合格答案？</h1>
+<p>两套模型分别用三种方法做同一批 48 道题。以下 288 个会话全部按首次提交统计，包括弃答、格式错误与技术中断。另有 96 个开发会话，只用于改进和诊断。</p>
+</header>
+<section><h2>完整题首次通过</h2>
+<p class="note">每组 24 道完整题 × 2 套模型。须数值全对、复算成功、经济审阅与分组合规通过。C 组另须有独立检查，适用时要有经 Lean 核证的实例。题面两条真假判断另列。</p>
+<div class="kpi" id="headline"></div>
+<div class="em" id="primary"></div>
+<p class="note">同题、同系统配对，先在每个题族内等权平均，再对 24 族等权汇总。区间是基于题族差的描述性 t 区间。每个题族只抽一道留出题，题库已经公开，结论仅适用于本次设计。</p>
+</section>
+<section><h2>数值、判断和复算各自怎样？</h2>
+<div id="mechanics" class="scroll"></div>
+<p class="note">前三项技术检查分别统计。“三项全过”只合并数值、判断与复算。首次通过还要求经济和程序审查，且把真假判断单列，两个计数可能互有增减。各项均按首次交卷计算。</p>
+<div class="split"><div><h3>两套模型的首次通过数</h3><div class="scroll" id="systems"></div>
+<p class="note">S1 用 GPT-5.6 Luna，S2 用 GPT-6 Luna，均采用低推理档。</p></div>
+<div><h3>同一题哪一方独自通过？</h3><div class="scroll" id="pairs"></div>
+<p class="note">每行有 48 对。两方一起通过或一起失败的情况都不计入单方通过数。</p></div></div>
+</section>
+<section><h2>该追问或说明限制时，能识别吗？</h2>
+<div class="scroll" id="limits"></div><p class="note">每组有 24 个信息不足会话、24 个要求越界会话。选对状态只算识别，首次通过还须有具针对性的说明、没有杜撰数值，且通过经济审阅。</p></section>
+<section>
+<h2>交付失败发生在哪一步？</h2>
+<div class="scroll" id="failure"></div>
+<p id="attachments" class="note warning"></p>
+<p class="note">从左到右列出完整题首次未满足的条件，每份答卷只归入一列。未复算包含附件编号无效。未交、无效和请求中断均计入收件一栏。</p>
+<details><summary><span>同题同系统的历史记录</span></summary>
+<p class="note">从旧试验直接匹配相同题号、系统和方法的 48 份完整题。交付接口、模型指引和审阅方式已有变化。两批数字仅作描述，不能将差额都归因于软件修改。</p>
+<div id="old" class="scroll"></div></details>
+</section>
+<section id="items"><h2>逐题查看</h2><p class="note">先选题层、模型或组别，再按首次通过结果筛选。展开可比对数值、判断和未通过的环节。数值保留至多 11 位有效数字，判分使用未舍入的原始值。</p>
+<div class="filters">
+<label>题层<select id="layer"><option value="">全部</option><option value="complete">条件完整</option><option value="incomplete">信息不足</option><option value="unsupported">要求越界</option></select></label>
+<label>模型<select id="model"><option value="">两套模型</option><option>S1</option><option>S2</option></select></label>
+<label>方法<select id="arm"><option value="">三种方法</option><option>A</option><option>B</option><option>C</option></select></label>
+<label>筛选<select id="pass"><option value="">所有会话</option><option value="yes">首次通过</option><option value="no">未通过</option><option value="different">同题结果不同</option><option value="wrong">复算过但数值错</option><option value="ref">编号无效</option><option value="dispute">评审有分歧</option><option value="proof">C 组证书适用</option></select></label>
+<label>搜索<input id="query" type="search" placeholder="题号、题族编号或关键词"></label>
+<button type="button" id="clear">清空筛选</button>
+</div>
+<p aria-live="polite" id="count" class="note"></p>
+<div id="cases"></div>
+</section>
+<section><h2>用量与审阅范围</h2>
+<p id="cost"></p><p id="review"></p>
+<p class="warning note">题目及参考解均已公开。参与答题的 AI 会话不接收参考解，评审由同一设备的不同 AI 会话承担，尚未经过外部人类复核。独立核验与局部定理均有适用范围。</p>
+<p class="note"><a href="sessions.csv">下载 288 个会话的明细</a> · <a href="README.md">结果与复核说明</a> · <a href="development.md">开发轮</a> · <a href="../../compact-protocol.md">试验方案</a></p>
+</section></main>
+<script>
+'use strict';
+const D=__PAYLOAD__;
+const names={A:'直接编程',B:'声明建模',C:'建模加核验'},arms=Object.keys(names),colors=['#355b93','#006c5f','#975b27'];
+const kind={complete:'条件完整',incomplete:'信息不足',unsupported:'要求越界'};
+const action={solved:'已解',clarify:'追问',unsupported:'越界',abstain:'弃答'};
+const stop={passed:'通过',receipt:'未有效收件',action:'处理方式',numbers:'数值',replay:'复算',source:'结果来源',independent:'独立核验',certificate:'证书',economic:'经济审阅'};
+const el=id=>document.getElementById(id),esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const table=(labels,rows)=>'<table><thead><tr>'+labels.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const pct=x=>(100*x).toFixed(1)+'%',pt=x=>(x>0?'+':'')+(100*x).toFixed(1);
+const full=D.tables.complete.pooled,tot=full.arms;
+const diff=full.contrasts['B-A'],ci=diff.approximate_ci95;
+el('headline').innerHTML=arms.map((a,i)=>{
+ let r=tot[a],p=r.passed/r.n;
+ return '<article><h3>'+a+' · '+names[a]+'</h3><div class="num">'+pct(p)+'</div><div class="track"><i style="width:'+100*p+'%;background:'+colors[i]+'"></i></div><small>'+r.passed+' / '+r.n+' 份</small></article>'
+}).join('');
+el('primary').textContent='B 减 A 的首次通过率差为 '+pt(diff.difference)+' 个百分点。'+(ci?'按题族估算的 95% 区间为 '+pt(ci[0])+' 到 '+pt(ci[1])+' 个百分点。':'各族差异完全相同，未估计区间。');
+el('mechanics').innerHTML=table(['方法','会话','数值全对','判断全对','复算通过','三项全过','首次通过'],arms.map(a=>[a+' · '+names[a],...['n','numeric','judgments','replayed','joint','passed'].map(k=>tot[a][k])]));
+el('systems').innerHTML=table(['模型',...arms],['S1','S2'].map(s=>[s,...arms.map(a=>D.tables.complete[s].arms[a].passed+' / 24')]));
+el('pairs').innerHTML=table(['比较','仅左方','仅右方','差值（百分点）'],Object.entries(full.contrasts).map(([name,v])=>[name.replace('-', ' − '),v.only_left,v.only_right,pt(v.difference)]));
+el('limits').innerHTML=table(['题层','方法','会话','选对状态','首次通过'],['incomplete','unsupported'].flatMap(k=>arms.map(a=>[kind[k],a, ...['n','correct_action','passed'].map(key=>D.tables[k].pooled.arms[a][key])])));
+const gates=Object.keys(stop).filter(k=>k!=='passed');
+el('failure').innerHTML=table(['组别',...gates.map(k=>stop[k]),'通过'],arms.map(a=>[a,...gates.map(k=>tot[a].first_stop[k]||0),tot[a].passed]));
+el('attachments').textContent='A 组有 '+tot.A.rejected_selection+' 份完整题引用了未签发的编号。这些答卷的数值全部吻合，但不能由协调方代选程序，仍按首次提交判定失败。';
+el('old').innerHTML=table(['组别','原试验数值全对','本轮数值全对','原试验复算','本轮复算','原试验首次通过','本轮首次通过'],arms.map(a=>[a,...['old_numeric','numeric','old_replayed','replayed','old_passed','passed'].map(k=>tot[a][k])]));
+const m=D.meter;
+el('cost').textContent='开发和留出合计 384 个会话，含工具续轮共 '+m.requests+' 次 API 请求。有用量记录的 '+m.metered+' 次请求按登记费率估算为 $'+m.metered_usd.toFixed(4)+'。另有 '+m.unknown+' 次用量未知，保留 $'+m.unknown_usd.toFixed(4)+' 的预算。两轮合计限额 $'+m.cap_usd+'，预留金额并非实扣。';
+const all=D.samples.flatMap(s=>s.rows);
+el('review').textContent='两位评审分别审阅了 '+all.filter(r=>r.bits).length+' 份匿名说明，其中 '+all.filter(r=>r.disputed).length+' 份交由第三位评审逐项裁决。C 组有 '+tot.C.eligible+' 份完整题适用局部证明，'+tot.C.proved+' 份通过相应的实例和证书检查。';
+const note={ok:'复算成功',missing_program_or_steps:'程序或步骤缺失',request_failed:'请求失败',unsolved_with_results:'未解却附有结果',invalid_summary:'说明无效',attachment_not_offered:'未签发编号',unverified_attachment:'对应自测未通过',unavailable_attachment:'所选编号不存在',value_mismatch:'输出与回执不符',...action};
+const mark=ok=>ok?'<span class="ok">是</span>':'<span class="no">否</span>';
+const val=x=>typeof x==='number'?String(Number(x.toPrecision(11))):'—',vote=x=>x===true?'真':x===false?'假':'—';
+function detail(q,rows){
+ const f=q.stratum==='complete';
+ let out='<p>'+esc(q.prompt)+'</p><p class="note">审阅判据 　'+q.criteria.map(esc).join(' · ')+'</p>';
+ out+='<div class="scroll">'+table(['模型与方法','交卷状态','首次通过','经济审阅',...(f?['数值全对','判断全对','复算通过']:[]),'首项未过'],
+ rows.map(r=>[r.system+' · '+r.arm,action[r.action]||'缺交',mark(r.passed),r.bits?mark(r.economic):'—',...(f?[mark(r.numeric),mark(r.judgments),mark(r.replayed)]:[]),r.passed?'—':stop[r.first_stop]]))+'</div>';
+ if(f){
+  const columns=['字段','参考',...rows.map(r=>r.system+' · '+r.arm)]
+  const fields=Object.keys(q.targets).map(k=>[esc(k),val(q.targets[k]),...rows.map(r=>'<span class="'+(r.mismatches.includes(k)?'no':'ok')+'">'+val(r.values[k])+'</span>')]);
+  q.claims.forEach((c,i)=>fields.push(['判断 '+(i+1),vote(q.truth[i]),...rows.map(r=>vote(r.claims[i]))]));
+  out+='<h3>逐项对照</h3><div class="scroll">'+table(columns,fields)+'</div>';
+  out+='<p>'+q.claims.map((c,i)=>(i+1)+'. '+esc(c)).join('<br>')+'</p>'
+ }
+ out+='<p class="em">参考依据　'+esc(q.reason)+'</p>';
+ out+='<div class="scroll">'+table(['模型与方法','程序编号交付','技术状态','评审有分歧','会话索引'],rows.map(r=>[r.system+' · '+r.arm,r.action==='solved'?(r.rejected_selection?'无效编号':r.attached?'有效编号':'直接交稿'):'—',esc(note[r.reason]||r.reason),r.bits?mark(r.disputed):'—','<span class="code">'+esc(r.run.slice(0,14))+'</span>']))+'</div>';
+ const reviewed=rows.filter(r=>r.opinions.length);
+ if(reviewed.length){
+  out+='<h3>逐份评审依据</h3><p class="note">前三位表示三项经济条件是否成立，后两位表示是否选错模型或有无根据的断言。1 表示是，0 表示否。第三位评审只裁决先前意见不同的字段。</p><div class="opinions">';
+  for(const r of reviewed){
+   out+='<details><summary><span>'+esc(r.system)+' · '+esc(r.arm)+'　裁定 '+esc(r.bits)+'</span><small>'+(r.disputed?'有分歧':'一致')+'</small></summary>';
+   r.opinions.forEach((o,j)=>{out+='<p><b>'+['评审一','评审二','裁决人'][j]+'　'+esc(o.bits)+'</b>　'+esc(o.evidence)+'</p>'});
+   if(r.usage)out+='<p><b>程序审阅</b>　'+esc(r.usage.evidence)+'</p>';
+   out+='</details>';
+  }
+  out+='</div>';
+ }
+ return out;
+}
+function render(){
+ let n=0,count=0;
+ const holder=el('cases');holder.replaceChildren();
+ const [layer,system,arm,pass,query]=['layer','model','arm','pass','query'].map(id=>el(id).value.trim());
+ for(const q of D.samples){
+  if((layer&&q.stratum!==layer)||!(q.family+q.id+q.prompt).toLowerCase().includes(query.toLowerCase()))continue;
+  let choices=q.rows.filter(r=>!system||r.system===system);
+  let rows=choices.filter(r=>(!arm||r.arm===arm)&&(!pass||
+    (pass==='yes'&&r.passed)||(pass==='no'&&!r.passed)||(pass==='different'&&choices.some(o=>o.system===r.system&&o.passed!==r.passed))||
+    (pass==='ref'&&r.rejected_selection)||(pass==='dispute'&&r.disputed)||(pass==='wrong'&&q.stratum==='complete'&&r.replayed&&!r.numeric)||(pass==='proof'&&r.arm==='C'&&r.eligible)))
+    .sort((a,b)=>(a.system+a.arm).localeCompare(b.system+b.arm));
+  if(!rows.length)continue;
+  count++;n+=rows.length;
+  const item=document.createElement('details');item.className='case';item.dataset.family=q.family;
+  item.innerHTML='<summary><span>'+esc(q.prompt.slice(0,40))+'…<small>'+kind[q.stratum]+'　'+esc(q.family)+'　'+esc(q.id)+'</small></span><span class="marker">通过 '+rows.filter(r=>r.passed).length+' / '+rows.length+'</span></summary>';
+  item.addEventListener('toggle',()=>{if(item.open&&!item.querySelector('div'))item.insertAdjacentHTML('beforeend',detail(q,rows))});
+  holder.appendChild(item)
+ }
+ el('count').textContent=count+' 道题 · '+n+' 个会话';
+ if(!n)holder.textContent='没有符合筛选条件的会话。';
+}
+const filters=['layer','model','arm','pass','query'];
+filters.forEach(id=>el(id).addEventListener('input',render));
+el('clear').addEventListener('click',()=>{filters.forEach(id=>el(id).value='');render();});
+render();
+</script></body></html>

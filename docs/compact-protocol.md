@@ -1,5 +1,7 @@
 # EconSpec 小规模配对试验
 
+[查看已完成的试验](evidence/compact/README.md) · [逐题比较](evidence/compact/reader.html) · [留出轮开始前的方案](https://github.com/Vege114/EconSpec/blob/v3.3.0/docs/compact-protocol.md)
+
 ## 先定问题，再收答卷
 
 问题是，在同一系统、同一道题上，用引擎代替直接编程后，完整题的首次交付通过率相差多少？附加独立核验又怎样影响结果？[抽样与排程](compact-design.md)给出每道题进入开发或留出的固定规则。原材料和参考解已经公开，不能用这批数据估计对全新题目的泛化表现。[原试验](evidence/protocol-v2/README.md)的题面、旧版软件、评分、评语和披露均保持不变。

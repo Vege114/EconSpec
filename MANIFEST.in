@@ -7,4 +7,5 @@ include docs/evidence/protocol-v2/typeset/head.tex
 recursive-include tests *.py
 recursive-include tools *.py
 include tools/trial_reader.html
+include tools/compact_reader.html
 include econspec/trial_data.json econspec/catalog.json econspec/figure_refs.json econspec/paper_tables.json
